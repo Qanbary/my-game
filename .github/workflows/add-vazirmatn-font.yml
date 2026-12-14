@@ -1,0 +1,30 @@
+name: add-vazirmatn-font
+	on:
+	  push:
+	    paths:
+	      - '.github/workflows/add-vazirmatn-font.yml'
+	permissions:
+	  contents: write
+	
+	jobs:
+	  font:
+	    runs-on: ubuntu-latest
+	    steps:
+	      - uses: actions/checkout@v4
+	      - name: Install font tools
+	        run: python3 -m pip install --quiet fonttools brotli
+	      - name: Fetch and subset Vazirmatn
+	        run: |
+	          curl -sL -o /tmp/vaz.zip https://github.com/rastikerdar/vazirmatn/releases/download/v33.003/vazirmatn-v33.003.zip
+	          unzip -q /tmp/vaz.zip -d /tmp/vaz
+	          U="U+0020-007E,U+00A0,U+00AB,U+00BB,U+00D7,U+0600-06FF,U+200C-200F,U+2010-2027,U+2030-203A,U+20AC,U+2190-2193,U+25A0,U+25CF"
+	          mkdir -p SevenSeals/assets/fonts
+	          python3 -m fontTools.subset /tmp/vaz/fonts/ttf/Vazirmatn-Regular.ttf --unicodes="$U" --layout-features='*' --no-hinting --desubroutinize --name-IDs='*' --notdef-outline --output-file=SevenSeals/assets/fonts/Vazirmatn-Regular.ttf
+	          cp /tmp/vaz/OFL.txt SevenSeals/assets/fonts/OFL.txt
+	      - name: Commit font
+	        run: |
+	          git config user.name "github-actions[bot]"
+	          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+	          git add SevenSeals/assets/fonts/Vazirmatn-Regular.ttf SevenSeals/assets/fonts/OFL.txt
+	          git commit -m "chore(font): add bundled Vazirmatn Regular subset"
+	          git push
