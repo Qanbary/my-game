@@ -5,3 +5,9 @@
 build/
 export/
 *.tmp
+
+# local editor / manual backups (keep history in Git instead)
+*.bak
+*.bak_*
+*.orig
+*~

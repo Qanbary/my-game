@@ -33,6 +33,7 @@ func load_settings() -> bool:
 		SSNEDiagnostics.log_warning("Settings", "Could not read %s (err=%d); fell back to defaults" % [SETTINGS_PATH, err])
 
 	apply_audio_settings()
+	apply_ui_scale()
 	SSNEEventBus.settings_changed.emit(current)
 	return true
 
@@ -53,6 +54,7 @@ func save_settings() -> bool:
 		return false
 
 	apply_audio_settings()
+	apply_ui_scale()
 	SSNEDiagnostics.log_info("Settings", "Saved settings (locale=%s, ui_scale=%.2f)" % [current.locale, current.ui_scale])
 	SSNEEventBus.settings_changed.emit(current)
 	return true
@@ -64,6 +66,13 @@ func set_locale(new_locale: String) -> void:
 		return
 	current.locale = new_locale
 	save_settings()
+
+
+func apply_ui_scale() -> void:
+	# The UI scale slider was saved but never applied; drive the window content scale.
+	var win: Window = get_window()
+	if win != null:
+		win.content_scale_factor = clampf(current.ui_scale, 0.85, 1.35)
 
 
 func apply_audio_settings() -> void:
