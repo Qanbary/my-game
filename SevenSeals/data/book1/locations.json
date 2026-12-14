@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0.0",
+  "book_scope": "Book I: The First Seal (~500-330 BCE)",
+  "records": [
+    {
+      "id": "LOC-REG-PERSIS",
+      "entity_type": "LOCATION",
+      "name": {
+        "key": "loc.persis.name",
+        "fa": "پارس (منطقه آغازین پیشنهادی)",
+        "en": "Persis (Proposed Starting Region)"
+      },
+      "canon_status": "PROVISIONAL",
+      "location_kind": "REGION",
+      "chapters": [
+        "C1",
+        "C2",
+        "C5",
+        "C8"
+      ],
+      "gis_polygon": null,
+      "map_ref": "MAP-002",
+      "summary": {
+        "key": "loc.persis.desc",
+        "fa": "منطقه پیشنهادی آغاز کتاب اول حدود ۵۰۰ ق.م؛ محدوده دقیق و پلیگون GIS نیازمند پژوهش و تأیید مالک است.",
+        "en": "Proposed Book I starting region around 500 BCE; exact polygon requires research and owner approval."
+      },
+      "provenance": {
+        "source_document": "05_Atlas_Geography.txt; 08_Book_I_First_Seal.txt; 18_OPEN_DECISIONS_AND_RISK_REGISTER.md",
+        "source_section": "BOOK I CANDIDATE REGIONS; Decision #5",
+        "truth_label": "FACT",
+        "verification_status": "NEEDS_RESEARCH",
+        "missing_info_status": "NEEDS_RESEARCH",
+        "missing_fields": [
+          "gis_polygon",
+          "exact_start_year",
+          "population_estimate"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "LOC-SET-START",
+      "entity_type": "LOCATION",
+      "name": {
+        "key": "loc.start.name",
+        "fa": "سکونتگاه آغازین کنترل‌شده (داستانی)",
+        "en": "Controlled Starting Settlement (Fictional)"
+      },
+      "canon_status": "PROVISIONAL",
+      "location_kind": "SETTLEMENT",
+      "chapters": [
+        "C1",
+        "C2"
+      ],
+      "gis_polygon": null,
+      "map_ref": "MAP-002",
+      "summary": {
+        "key": "loc.start.desc",
+        "fa": "آبادی شروع با وضعیت داستانی کنترل‌شده تا ادعای مکان تاریخی نادرست ایجاد نشود.",
+        "en": "Controlled fictional starting settlement to avoid false historical site claims."
+      },
+      "provenance": {
+        "source_document": "03_SEASON1_CONTENT_BIBLE.md; 09_Quest_Design_Templates.txt",
+        "source_section": "محیط‌های فصل اول; QST-B1-001",
+        "truth_label": "FICTION",
+        "verification_status": "VERIFIED_FROM_SOURCE",
+        "missing_info_status": "NEEDS_OWNER_DECISION",
+        "missing_fields": [
+          "canonical_settlement_name",
+          "gis_polygon"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "LOC-RTE-ROYAL",
+      "entity_type": "LOCATION",
+      "name": {
+        "key": "loc.royalroad.name",
+        "fa": "مسیر راه شاهی و ایستگاه‌های راه",
+        "en": "Royal Road & Road Stations"
+      },
+      "canon_status": "PROVISIONAL",
+      "location_kind": "ROUTE",
+      "chapters": [
+        "C3"
+      ],
+      "gis_polygon": null,
+      "map_ref": "MAP-003",
+      "summary": {
+        "key": "loc.royalroad.desc",
+        "fa": "مسیر کاروان‌ها، پیک‌ها و ایستگاه‌های راه؛ تاریخ و مسیر دقیق نیازمند پژوهش است.",
+        "en": "Caravan, messenger, and road station corridor; exact date and route require research."
+      },
+      "provenance": {
+        "source_document": "08_Book_I_First_Seal.txt; 03_SEASON1_CONTENT_BIBLE.md",
+        "source_section": "CHAPTER 3 — THE ROYAL ROAD",
+        "truth_label": "FACT",
+        "verification_status": "NEEDS_RESEARCH",
+        "missing_info_status": "NEEDS_RESEARCH",
+        "missing_fields": [
+          "exact_route_geometry",
+          "date_association"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "LOC-DNG-RUIN01",
+      "entity_type": "LOCATION",
+      "name": {
+        "key": "loc.ruin01.name",
+        "fa": "ویرانه بی‌نام (خاکسترهای بی‌نام)",
+        "en": "Nameless Ruin (Ashes Without a Name)"
+      },
+      "canon_status": "PROVISIONAL",
+      "location_kind": "DUNGEON_RUIN",
+      "chapters": [
+        "C4"
+      ],
+      "gis_polygon": null,
+      "map_ref": "MAP-004",
+      "summary": {
+        "key": "loc.ruin01.desc",
+        "fa": "ویرانه و سیاهچال داستانی که نام سازندگانش ناپدید شده است.",
+        "en": "Original fictional ruin/dungeon whose builders' names have vanished."
+      },
+      "provenance": {
+        "source_document": "09_Quest_Design_Templates.txt; 03_SEASON1_CONTENT_BIBLE.md",
+        "source_section": "QST-B1-004",
+        "truth_label": "FICTION",
+        "verification_status": "VERIFIED_FROM_SOURCE",
+        "missing_info_status": "TODO",
+        "missing_fields": [
+          "layout_map",
+          "puzzle_symbols"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "LOC-FRT-REDPASS",
+      "entity_type": "LOCATION",
+      "name": {
+        "key": "loc.redpass.name",
+        "fa": "گذرگاه سرخ (جبهه مرزی)",
+        "en": "The Red Pass (Frontier Pass)"
+      },
+      "canon_status": "PROPOSED",
+      "location_kind": "FRONTIER_PASS",
+      "chapters": [
+        "C6"
+      ],
+      "gis_polygon": null,
+      "map_ref": "MAP-005",
+      "summary": {
+        "key": "loc.redpass.desc",
+        "fa": "گذرگاه مرزی برای رویداد تدارکاتی و PvP اختیاری؛ تا تعیین مکان و تاریخ دقیق، پیشنهادی است.",
+        "en": "Frontier pass for supply event and optional PvP; proposed until location/date verified."
+      },
+      "provenance": {
+        "source_document": "09_Quest_Design_Templates.txt; 03_SEASON1_CONTENT_BIBLE.md",
+        "source_section": "QST-B1-006",
+        "truth_label": "FICTION",
+        "verification_status": "PROVISIONAL_SOURCE",
+        "missing_info_status": "NEEDS_RESEARCH",
+        "missing_fields": [
+          "exact_location",
+          "date"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "LOC-FIN-ARCHIVE",
+      "entity_type": "LOCATION",
+      "name": {
+        "key": "loc.finarchive.name",
+        "fa": "بایگانی داستانی رویداد پایانی",
+        "en": "Finale Fictional Archive Site"
+      },
+      "canon_status": "PROPOSED",
+      "location_kind": "EVENT_SITE",
+      "chapters": [
+        "C8"
+      ],
+      "gis_polygon": null,
+      "map_ref": "MAP-006",
+      "summary": {
+        "key": "loc.finarchive.desc",
+        "fa": "محل نگهداری بایگانی داستانی در جریان رویداد پایانی ۳۳۰ ق.م؛ نیازمند انتخاب مکان و پژوهش.",
+        "en": "Site of the fictional archive during the 330 BCE finale; requires site selection and research."
+      },
+      "provenance": {
+        "source_document": "08_Book_I_First_Seal.txt; 09_Quest_Design_Templates.txt; 03_SEASON1_CONTENT_BIBLE.md",
+        "source_section": "Chapter 8; QST-B1-008",
+        "truth_label": "FICTION",
+        "verification_status": "NEEDS_RESEARCH",
+        "missing_info_status": "NEEDS_RESEARCH",
+        "missing_fields": [
+          "exact_site_selection"
+        ],
+        "revision": "1.0.0"
+      }
+    }
+  ]
+}

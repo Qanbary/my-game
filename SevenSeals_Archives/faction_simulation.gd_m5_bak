@@ -1,0 +1,95 @@
+class_name SSNEFactionSimulation
+extends RefCounted
+## Seven-Faction Reputation, Alliance/Hostility Matrix & Access Simulation (Milestone 3).
+## Covers all 7 canonical Book I factions with real gameplay and narrative consequences.
+
+const FACTION_META := {
+	"FACTION-ROYAL": {
+		"name_fa": "نهادهای شاهی و مأموران شاهنشاهی",
+		"rival": "FACTION-LOCAL",
+		"ally": "FACTION-TRADE",
+	},
+	"FACTION-LOCAL": {
+		"name_fa": "خاندان‌های محلی پارس",
+		"rival": "FACTION-ROYAL",
+		"ally": "FACTION-NOMAD",
+	},
+	"FACTION-TRADE": {
+		"name_fa": "بازرگانان و شبکه‌های کاروانی",
+		"rival": "",
+		"ally": "FACTION-ROYAL",
+	},
+	"FACTION-ARCHIVE": {
+		"name_fa": "کاتبان، بایگانان و پژوهشگران",
+		"rival": "",
+		"ally": "FACTION-VEIL",
+	},
+	"FACTION-VEIL": {
+		"name_fa": "گروه پرده (مرتبط با هفت مهر)",
+		"rival": "FACTION-ROYAL",
+		"ally": "FACTION-ARCHIVE",
+	},
+	"FACTION-NOMAD": {
+		"name_fa": "جوامع کوچ‌رو و دیده‌بانان مرزی",
+		"rival": "",
+		"ally": "FACTION-LOCAL",
+	},
+	"FACTION-PLAYER": {
+		"name_fa": "هم‌پیمانان و انجمن مسافر",
+		"rival": "",
+		"ally": "",
+	},
+}
+
+
+static func get_standing_label_fa(score: int) -> String:
+	if score >= 35:
+		return "متحد"
+	if score >= 15:
+		return "دوست"
+	if score >= -10:
+		return "بی‌طرف"
+	if score >= -35:
+		return "مظنون"
+	return "متخاصم"
+
+
+static func apply_diplomatic_shift(primary_faction: String, delta: int) -> Array[String]:
+	var notes: Array[String] = []
+	SSNEPlayerState.change_reputation(primary_faction, delta)
+	var meta: Dictionary = FACTION_META.get(primary_faction, {})
+	notes.append("%s: %+d" % [str(meta.get("name_fa", primary_faction)), delta])
+
+	var rival := str(meta.get("rival", ""))
+	if rival != "" and abs(delta) >= 10:
+		var rival_delta := int(-roundf(float(delta) * 0.35))
+		if rival_delta != 0:
+			SSNEPlayerState.change_reputation(rival, rival_delta)
+			var rmeta: Dictionary = FACTION_META.get(rival, {})
+			notes.append("%s: %+d" % [str(rmeta.get("name_fa", rival)), rival_delta])
+
+	var ally := str(meta.get("ally", ""))
+	if ally != "" and delta >= 15:
+		var ally_delta := int(roundf(float(delta) * 0.25))
+		if ally_delta > 0:
+			SSNEPlayerState.change_reputation(ally, ally_delta)
+			var ameta: Dictionary = FACTION_META.get(ally, {})
+			notes.append("%s: %+d" % [str(ameta.get("name_fa", ally)), ally_delta])
+	return notes
+
+
+static func has_royal_archive_clearance() -> bool:
+	return int(SSNEPlayerState.faction_rep.get("FACTION-ROYAL", 0)) >= 15 or int(SSNEPlayerState.faction_rep.get("FACTION-ARCHIVE", 0)) >= 20
+
+
+static func has_nomad_scout_intel() -> bool:
+	return int(SSNEPlayerState.faction_rep.get("FACTION-NOMAD", 0)) >= 10 or int(SSNEPlayerState.faction_rep.get("FACTION-LOCAL", 0)) >= 20
+
+
+static func format_factions_report_fa() -> PackedStringArray:
+	var out := PackedStringArray()
+	for fid in FACTION_META.keys():
+		var sc := int(SSNEPlayerState.faction_rep.get(fid, 0))
+		var meta: Dictionary = FACTION_META[fid]
+		out.append("- %s (%s): %d [%s]" % [str(meta["name_fa"]), fid, sc, get_standing_label_fa(sc)])
+	return out

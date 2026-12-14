@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/phase02_modular_equipment_preview.gd" id="1_p02_prev"]
+
+[node name="Phase02ModularEquipmentPreview" type="Node3D"]
+script = ExtResource("1_p02_prev")

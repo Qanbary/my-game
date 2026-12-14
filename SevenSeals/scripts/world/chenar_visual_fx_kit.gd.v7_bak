@@ -1,0 +1,739 @@
+class_name ChenarVisualFXKit
+extends RefCounted
+## Seven Seals — Modern Godot 4.7.2 (gl_compatibility / Android ES 3.0) Visual FX & Shader Kit
+## Built from verified Godot 4.x mobile & spatial shader techniques:
+## 1. Stylized Zagros Water Spatial Shader (dual crossing scrolling ripples, edge/radial foam, Fresnel sky sheen)
+## 2. MultiMeshInstance3D Traveling-Gust Grass & Golden Wheat Fields (1 draw call per field, root-locked vertex bend)
+## 3. Height-Masked Wind-Swaying Tree Canopy Shader (world-space phase offset + sunlit leaf rim translucency)
+## 4. CPUParticles3D Mobile-Safe Atmospheric VFX (smoke plumes, forge sparks, drifting Chenar leaves, footstep dust)
+## 5. HD-2D Character Contact Shadow & Dynamic Zagros Valley Atmosphere (4-phase fog, ambient, water reflection sync)
+
+static var _cached_water_shader: Shader = null
+static var _cached_grass_shader: Shader = null
+static var _cached_foliage_shader: Shader = null
+static var _cached_arch_shader: Shader = null
+static var _cached_terrain_shader: Shader = null
+static var _cached_shadow_tex: ImageTexture = null
+static var _cached_soft_circle_tex: ImageTexture = null
+
+
+# ==============================================================================
+# 1. STYLIZED ZAGROS WATER SPATIAL SHADER (100% gl_compatibility / ES 3.0 SAFE)
+# ==============================================================================
+static func _get_water_shader() -> Shader:
+	if _cached_water_shader != null:
+		return _cached_water_shader
+	var sh := Shader.new()
+	sh.code = """shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
+
+uniform vec4 deep_color : source_color = vec4(0.08, 0.34, 0.44, 0.92);
+uniform vec4 shallow_color : source_color = vec4(0.18, 0.56, 0.62, 0.88);
+uniform vec4 foam_color : source_color = vec4(0.90, 0.96, 0.98, 0.94);
+uniform vec4 sky_sheen_color : source_color = vec4(0.76, 0.88, 0.96, 1.0);
+uniform vec2 flow_dir = vec2(0.0, 1.0);
+uniform float flow_speed = 0.42;
+uniform float wave_amp = 0.028;
+uniform float foam_width = 0.14;
+uniform float is_radial_pool = 0.0;
+uniform float roughness_val = 0.12;
+
+varying vec3 v_world_pos;
+
+void vertex() {
+	vec3 wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	float w1 = sin(wp.x * 1.45 + wp.z * 0.95 + TIME * 2.1);
+	float w2 = cos(wp.x * 0.85 - wp.z * 1.65 + TIME * 1.7);
+	VERTEX.y += (w1 + w2) * 0.5 * wave_amp;
+	v_world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+}
+
+void fragment() {
+	vec2 p = v_world_pos.xz * 0.48;
+	vec2 t1 = flow_dir * TIME * flow_speed;
+	vec2 t2 = vec2(-flow_dir.y, flow_dir.x) * TIME * (flow_speed * 0.55);
+
+	float r1 = sin(p.x * 3.4 + p.y * 2.1 + t1.y * 5.0 + sin(p.y * 2.0 + t1.y * 2.5));
+	float r2 = sin(p.x * 2.3 - p.y * 3.8 - t1.y * 3.8 + cos(p.x * 2.6 + t2.x * 3.0));
+	float ripples = clamp((r1 + r2) * 0.25 + 0.5, 0.0, 1.0);
+	float caustics = smoothstep(0.68, 0.94, ripples);
+
+	float edge_dist = 1.0;
+	if (is_radial_pool > 0.5) {
+		float dist_c = length(UV - vec2(0.5)) * 2.0;
+		edge_dist = clamp(1.0 - dist_c, 0.0, 1.0);
+	} else {
+		edge_dist = min(UV.x, 1.0 - UV.x);
+	}
+
+	float bank_wave = edge_dist + (ripples - 0.5) * 0.055;
+	float foam_mask = 1.0 - smoothstep(foam_width * 0.35, foam_width, bank_wave);
+	float shallow_mask = 1.0 - smoothstep(0.05, 0.38, edge_dist);
+
+	vec3 base_col = mix(deep_color.rgb, shallow_color.rgb, clamp(shallow_mask * 0.72 + ripples * 0.28, 0.0, 1.0));
+	base_col += vec3(0.14, 0.20, 0.22) * caustics;
+
+	float fresnel = pow(1.0 - clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0), 3.0);
+	vec3 water_col = mix(base_col, sky_sheen_color.rgb, fresnel * 0.48);
+	water_col = mix(water_col, foam_color.rgb, foam_mask * 0.82);
+
+	ALBEDO = water_col;
+	ALPHA = clamp(mix(deep_color.a, foam_color.a, foam_mask), 0.78, 0.98);
+	ROUGHNESS = mix(roughness_val, 0.55, foam_mask);
+	METALLIC = 0.06;
+	SPECULAR = 0.68;
+}
+"""
+	_cached_water_shader = sh
+	return sh
+
+
+static func make_stylized_water_material(is_radial_pool: bool = false, flow_speed: float = 0.44) -> ShaderMaterial:
+	var mat := ShaderMaterial.new()
+	mat.shader = _get_water_shader()
+	mat.set_shader_parameter("is_radial_pool", 1.0 if is_radial_pool else 0.0)
+	mat.set_shader_parameter("flow_speed", flow_speed)
+	mat.set_shader_parameter("foam_width", 0.16 if is_radial_pool else 0.13)
+	mat.set_shader_parameter("wave_amp", 0.015 if is_radial_pool else 0.032)
+	return mat
+
+
+# ==============================================================================
+# 2. MULTIMESH TRAVELING-GUST GRASS & GOLDEN WHEAT SHADER (1 DRAW CALL/FIELD)
+# ==============================================================================
+static func _get_grass_shader() -> Shader:
+	if _cached_grass_shader != null:
+		return _cached_grass_shader
+	var sh := Shader.new()
+	sh.code = """shader_type spatial;
+render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
+
+uniform vec4 root_color : source_color = vec4(0.24, 0.33, 0.14, 1.0);
+uniform vec4 tip_color : source_color = vec4(0.56, 0.62, 0.26, 1.0);
+uniform vec4 gust_tint : source_color = vec4(0.84, 0.78, 0.44, 1.0);
+uniform vec2 wind_dir = vec2(0.86, 0.51);
+uniform float wind_strength = 0.24;
+uniform float gust_speed = 1.65;
+
+varying float v_tip;
+varying float v_gust;
+varying vec3 v_inst_col;
+
+void vertex() {
+	float tip = clamp(1.0 - UV.y, 0.0, 1.0);
+	v_tip = tip;
+	v_inst_col = COLOR.rgb;
+
+	// Taper quad smoothly into a sharp grass/wheat blade without alpha-test cost
+	VERTEX.x *= mix(1.0, 0.14, tip * tip);
+
+	vec3 world_origin = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+	float gust_phase = dot(world_origin.xz, wind_dir) * 0.19 - TIME * gust_speed;
+	float gust = sin(gust_phase) * 0.5 + 0.5;
+	float flutter = sin(TIME * 4.2 + world_origin.x * 1.9 + world_origin.z * 2.3) * 0.28;
+	v_gust = gust;
+
+	float bend = (gust * 0.82 + 0.18 + flutter * 0.35) * wind_strength * (tip * tip);
+	VERTEX.x += wind_dir.x * bend;
+	VERTEX.z += wind_dir.y * bend;
+	VERTEX.y -= abs(bend) * 0.22 * tip;
+
+	// Stylized upward-biased normal so blades catch soft golden Zagros light evenly
+	NORMAL = normalize(vec3(0.0, 1.0, 0.0));
+}
+
+void fragment() {
+	vec3 grad = mix(root_color.rgb, tip_color.rgb, pow(v_tip, 0.85));
+	grad *= mix(vec3(0.88), vec3(1.14), v_inst_col);
+	grad = mix(grad, gust_tint.rgb, v_gust * v_tip * 0.32);
+	ALBEDO = grad;
+	ROUGHNESS = 0.86;
+	SPECULAR = 0.15;
+}
+"""
+	_cached_grass_shader = sh
+	return sh
+
+
+static func build_grass_multimesh_field(
+	parent: Node3D,
+	positions: Array,
+	is_wheat: bool,
+	rng: RandomNumberGenerator
+) -> MultiMeshInstance3D:
+	if positions.is_empty():
+		return null
+
+	var mmi := MultiMeshInstance3D.new()
+	mmi.name = "ZagrosWheatMultiMesh" if is_wheat else "ZagrosGrassMultiMesh"
+	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mmi.extra_cull_margin = 2.5
+
+	var quad := QuadMesh.new()
+	quad.size = Vector2(0.18, 1.05) if is_wheat else Vector2(0.16, 0.64)
+	quad.subdivide_width = 0
+	quad.subdivide_depth = 3
+	quad.center_offset = Vector3(0.0, quad.size.y * 0.5, 0.0)
+
+	var mat := ShaderMaterial.new()
+	mat.shader = _get_grass_shader()
+	if is_wheat:
+		mat.set_shader_parameter("root_color", Color(0.50, 0.40, 0.16))
+		mat.set_shader_parameter("tip_color", Color(0.88, 0.74, 0.34))
+		mat.set_shader_parameter("gust_tint", Color(1.0, 0.90, 0.56))
+		mat.set_shader_parameter("wind_strength", 0.34)
+		mat.set_shader_parameter("gust_speed", 1.85)
+	else:
+		mat.set_shader_parameter("root_color", Color(0.22, 0.32, 0.14))
+		mat.set_shader_parameter("tip_color", Color(0.50, 0.58, 0.24))
+		mat.set_shader_parameter("gust_tint", Color(0.72, 0.76, 0.38))
+		mat.set_shader_parameter("wind_strength", 0.22)
+		mat.set_shader_parameter("gust_speed", 1.55)
+	quad.material = mat
+
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = true
+	mm.mesh = quad
+	mm.instance_count = positions.size()
+
+	for i in range(positions.size()):
+		var p: Vector3 = positions[i] as Vector3
+		var yaw: float = rng.randf_range(0.0, TAU)
+		var sc_y: float = rng.randf_range(0.78, 1.28)
+		var sc_x: float = rng.randf_range(0.85, 1.25)
+		var basis := Basis(Vector3.UP, yaw).scaled(Vector3(sc_x, sc_y, sc_x))
+		mm.set_instance_transform(i, Transform3D(basis, p))
+		var tint_v: float = rng.randf_range(0.45, 0.95)
+		mm.set_instance_color(i, Color(tint_v, rng.randf_range(0.5, 0.95), tint_v, 1.0))
+
+	mmi.multimesh = mm
+	parent.add_child(mmi)
+	return mmi
+
+
+# ==============================================================================
+# 3. HEIGHT-MASKED WIND-SWAYING TREE CANOPY SHADER
+# ==============================================================================
+static func _get_foliage_shader() -> Shader:
+	if _cached_foliage_shader != null:
+		return _cached_foliage_shader
+	var sh := Shader.new()
+	sh.code = """shader_type spatial;
+render_mode cull_back, diffuse_burley, specular_schlick_ggx;
+
+uniform vec4 shadow_leaf_color : source_color = vec4(0.18, 0.32, 0.15, 1.0);
+uniform vec4 sunlit_leaf_color : source_color = vec4(0.42, 0.54, 0.22, 1.0);
+uniform vec4 rim_leaf_color : source_color = vec4(0.76, 0.78, 0.38, 1.0);
+uniform vec2 wind_dir = vec2(0.86, 0.51);
+uniform float sway_amp = 0.14;
+uniform float sway_speed = 1.6;
+
+varying float v_height;
+
+void vertex() {
+	vec3 wp = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+	float h_mask = clamp((VERTEX.y + 1.4) * 0.36, 0.0, 1.0);
+	v_height = h_mask;
+
+	float phase = wp.x * 0.45 + wp.z * 0.38 + VERTEX.x * 1.1;
+	float sway = sin(TIME * sway_speed + phase) * 0.7 + cos(TIME * (sway_speed * 1.8) + phase * 1.4) * 0.3;
+	VERTEX.x += wind_dir.x * sway * sway_amp * h_mask;
+	VERTEX.z += wind_dir.y * sway * sway_amp * h_mask;
+	VERTEX.y += sin(TIME * (sway_speed * 1.3) + phase) * (sway_amp * 0.28) * h_mask;
+}
+
+void fragment() {
+	vec3 col = mix(shadow_leaf_color.rgb, sunlit_leaf_color.rgb, clamp(v_height * 0.85 + 0.15, 0.0, 1.0));
+	float rim = pow(1.0 - clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0), 2.6);
+	col = mix(col, rim_leaf_color.rgb, rim * 0.34);
+	ALBEDO = col;
+	ROUGHNESS = 0.84;
+	SPECULAR = 0.12;
+}
+"""
+	_cached_foliage_shader = sh
+	return sh
+
+
+static func make_foliage_wind_material(variant: String = "oak") -> ShaderMaterial:
+	var mat := ShaderMaterial.new()
+	mat.shader = _get_foliage_shader()
+	match variant:
+		"chenar":
+			mat.set_shader_parameter("shadow_leaf_color", Color(0.24, 0.38, 0.14))
+			mat.set_shader_parameter("sunlit_leaf_color", Color(0.56, 0.62, 0.20))
+			mat.set_shader_parameter("rim_leaf_color", Color(0.88, 0.82, 0.36))
+			mat.set_shader_parameter("sway_amp", 0.18)
+		"walnut":
+			mat.set_shader_parameter("shadow_leaf_color", Color(0.14, 0.28, 0.14))
+			mat.set_shader_parameter("sunlit_leaf_color", Color(0.30, 0.46, 0.20))
+			mat.set_shader_parameter("rim_leaf_color", Color(0.60, 0.70, 0.34))
+			mat.set_shader_parameter("sway_amp", 0.14)
+		_:
+			mat.set_shader_parameter("shadow_leaf_color", Color(0.18, 0.33, 0.15))
+			mat.set_shader_parameter("sunlit_leaf_color", Color(0.42, 0.52, 0.22))
+			mat.set_shader_parameter("rim_leaf_color", Color(0.76, 0.76, 0.38))
+			mat.set_shader_parameter("sway_amp", 0.13)
+	return mat
+
+
+# ==============================================================================
+# 4. CPUPARTICLES3D MOBILE-SAFE ATMOSPHERIC VFX SUITE (ZERO GPUParticles3D!)
+# ==============================================================================
+static func _get_soft_circle_texture() -> ImageTexture:
+	if _cached_soft_circle_tex != null:
+		return _cached_soft_circle_tex
+	var sz: int = 32
+	var img := Image.create(sz, sz, false, Image.FORMAT_RGBA8)
+	var half: float = float(sz) * 0.5
+	for y in range(sz):
+		for x in range(sz):
+			var dx: float = (float(x) + 0.5 - half) / half
+			var dy: float = (float(y) + 0.5 - half) / half
+			var d: float = sqrt(dx * dx + dy * dy)
+			var a: float = clampf(1.0 - smoothstep(0.18, 1.0, d), 0.0, 1.0)
+			img.set_pixel(x, y, Color(1.0, 1.0, 1.0, a * a))
+	_cached_soft_circle_tex = ImageTexture.create_from_image(img)
+	return _cached_soft_circle_tex
+
+
+static func _make_particle_quad_mesh(sz: Vector2, additive: bool = false) -> QuadMesh:
+	var q := QuadMesh.new()
+	q.size = sz
+	var mat := StandardMaterial3D.new()
+	mat.albedo_texture = _get_soft_circle_texture()
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	mat.vertex_color_use_as_albedo = true
+	if additive:
+		mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	q.material = mat
+	return q
+
+
+static func add_smoke_plume(parent: Node3D, local_pos: Vector3, amount: int = 10, scale_mult: float = 1.0) -> CPUParticles3D:
+	var p := CPUParticles3D.new()
+	p.position = local_pos
+	p.mesh = _make_particle_quad_mesh(Vector2(0.85, 0.85) * scale_mult, false)
+	p.amount = amount
+	p.lifetime = 3.2
+	p.preprocess = 1.6
+	p.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	p.emission_sphere_radius = 0.22
+	p.direction = Vector3(0.45, 1.0, 0.22)
+	p.spread = 18.0
+	p.gravity = Vector3(0.52, 0.45, 0.24)
+	p.initial_velocity_min = 0.65
+	p.initial_velocity_max = 1.10
+	p.scale_amount_min = 0.55
+	p.scale_amount_max = 1.45
+
+	var grad := Gradient.new()
+	grad.offsets = PackedFloat32Array([0.0, 0.22, 0.72, 1.0])
+	grad.colors = PackedColorArray([
+		Color(0.76, 0.70, 0.64, 0.0),
+		Color(0.80, 0.75, 0.68, 0.36),
+		Color(0.84, 0.80, 0.74, 0.20),
+		Color(0.86, 0.82, 0.78, 0.0),
+	])
+	p.color_ramp = grad
+	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(p)
+	return p
+
+
+static func add_forge_sparks(parent: Node3D, local_pos: Vector3, amount: int = 14) -> CPUParticles3D:
+	var p := CPUParticles3D.new()
+	p.position = local_pos
+	p.mesh = _make_particle_quad_mesh(Vector2(0.14, 0.14), true)
+	p.amount = amount
+	p.lifetime = 1.35
+	p.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	p.emission_sphere_radius = 0.28
+	p.direction = Vector3(0.2, 1.0, 0.1)
+	p.spread = 32.0
+	p.gravity = Vector3(0.35, 0.85, 0.15)
+	p.initial_velocity_min = 1.1
+	p.initial_velocity_max = 2.1
+	p.scale_amount_min = 0.6
+	p.scale_amount_max = 1.2
+
+	var grad := Gradient.new()
+	grad.offsets = PackedFloat32Array([0.0, 0.3, 1.0])
+	grad.colors = PackedColorArray([
+		Color(1.0, 0.92, 0.52, 0.95),
+		Color(1.0, 0.52, 0.12, 0.85),
+		Color(0.85, 0.20, 0.04, 0.0),
+	])
+	p.color_ramp = grad
+	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(p)
+	return p
+
+
+static func add_falling_chenar_leaves(parent: Node3D, local_pos: Vector3) -> CPUParticles3D:
+	var p := CPUParticles3D.new()
+	p.position = local_pos
+	p.mesh = _make_particle_quad_mesh(Vector2(0.24, 0.18), false)
+	p.amount = 18
+	p.lifetime = 5.4
+	p.preprocess = 2.5
+	p.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	p.emission_box_extents = Vector3(3.6, 0.6, 3.6)
+	p.direction = Vector3(0.85, -0.55, 0.45)
+	p.spread = 28.0
+	p.gravity = Vector3(0.36, -0.45, 0.18)
+	p.initial_velocity_min = 0.35
+	p.initial_velocity_max = 0.80
+	p.scale_amount_min = 0.75
+	p.scale_amount_max = 1.25
+
+	var grad := Gradient.new()
+	grad.offsets = PackedFloat32Array([0.0, 0.2, 0.82, 1.0])
+	grad.colors = PackedColorArray([
+		Color(0.86, 0.66, 0.22, 0.0),
+		Color(0.90, 0.68, 0.24, 0.92),
+		Color(0.78, 0.48, 0.18, 0.85),
+		Color(0.70, 0.42, 0.14, 0.0),
+	])
+	p.color_ramp = grad
+	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(p)
+	return p
+
+
+static func create_footstep_dust_emitter(parent: Node3D, amount: int = 8) -> CPUParticles3D:
+	var p := CPUParticles3D.new()
+	p.name = "FootstepDustCPU"
+	p.position = Vector3(0.0, 0.08, 0.0)
+	p.mesh = _make_particle_quad_mesh(Vector2(0.36, 0.36), false)
+	p.amount = amount
+	p.lifetime = 0.58
+	p.emitting = false
+	p.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	p.emission_sphere_radius = 0.16
+	p.direction = Vector3(0.0, 1.0, 0.0)
+	p.spread = 52.0
+	p.gravity = Vector3(0.25, 0.35, 0.12)
+	p.initial_velocity_min = 0.28
+	p.initial_velocity_max = 0.65
+	p.scale_amount_min = 0.65
+	p.scale_amount_max = 1.35
+
+	var grad := Gradient.new()
+	grad.offsets = PackedFloat32Array([0.0, 0.35, 1.0])
+	grad.colors = PackedColorArray([
+		Color(0.76, 0.64, 0.46, 0.44),
+		Color(0.80, 0.70, 0.54, 0.24),
+		Color(0.82, 0.74, 0.60, 0.0),
+	])
+	p.color_ramp = grad
+	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(p)
+	return p
+
+
+# ==============================================================================
+# 5. HD-2D CHARACTER CONTACT SHADOW & DYNAMIC ZAGROS ATMOSPHERE
+# ==============================================================================
+static func _get_contact_shadow_texture() -> ImageTexture:
+	if _cached_shadow_tex != null:
+		return _cached_shadow_tex
+	var sz: int = 32
+	var img := Image.create(sz, sz, false, Image.FORMAT_RGBA8)
+	var half: float = float(sz) * 0.5
+	for y in range(sz):
+		for x in range(sz):
+			var dx: float = (float(x) + 0.5 - half) / half
+			var dy: float = (float(y) + 0.5 - half) / half
+			var d: float = sqrt(dx * dx + dy * dy)
+			var a: float = clampf(1.0 - smoothstep(0.15, 0.96, d), 0.0, 1.0)
+			img.set_pixel(x, y, Color(0.05, 0.03, 0.02, a * 0.56))
+	_cached_shadow_tex = ImageTexture.create_from_image(img)
+	return _cached_shadow_tex
+
+
+static func add_contact_shadow(parent: Node3D, radius_m: float = 0.68) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	mi.name = "ContactShadow"
+	var pm := PlaneMesh.new()
+	pm.size = Vector2(radius_m * 2.0, radius_m * 1.5)
+	mi.mesh = pm
+	var mat := StandardMaterial3D.new()
+	mat.albedo_texture = _get_contact_shadow_texture()
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.render_priority = 1
+	mi.material_override = mat
+	mi.position = Vector3(0.0, 0.022, 0.0)
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(mi)
+	return mi
+
+
+static func apply_atmosphere_phase(world_env: WorldEnvironment, water_mats: Array, phase_key: String) -> void:
+	var sky_sheen := Color(0.76, 0.88, 0.96)
+	var fog_col := Color(0.84, 0.80, 0.72)
+	var fog_dens: float = 0.0042
+	var amb_col := Color(0.92, 0.88, 0.78)
+	var amb_e: float = 0.48
+	var exp_val: float = 1.04
+
+	match phase_key:
+		"dawn":
+			sky_sheen = Color(0.94, 0.78, 0.66)
+			fog_col = Color(0.88, 0.72, 0.60)
+			fog_dens = 0.0062
+			amb_col = Color(0.94, 0.78, 0.66)
+			amb_e = 0.44
+			exp_val = 0.98
+		"midday":
+			sky_sheen = Color(0.74, 0.90, 0.98)
+			fog_col = Color(0.86, 0.84, 0.78)
+			fog_dens = 0.0036
+			amb_col = Color(0.95, 0.92, 0.84)
+			amb_e = 0.52
+			exp_val = 1.06
+		"afternoon":
+			sky_sheen = Color(0.96, 0.76, 0.52)
+			fog_col = Color(0.88, 0.70, 0.50)
+			fog_dens = 0.0052
+			amb_col = Color(0.94, 0.74, 0.54)
+			amb_e = 0.46
+			exp_val = 1.02
+		"night":
+			sky_sheen = Color(0.24, 0.36, 0.58)
+			fog_col = Color(0.10, 0.14, 0.24)
+			fog_dens = 0.0074
+			amb_col = Color(0.32, 0.42, 0.64)
+			amb_e = 0.32
+			exp_val = 0.90
+
+	if world_env != null and world_env.environment != null:
+		var env := world_env.environment
+		env.ambient_light_color = amb_col
+		env.ambient_light_energy = amb_e
+		env.fog_enabled = true
+		env.fog_light_color = fog_col
+		env.fog_density = fog_dens
+		env.fog_sky_affect = 0.35
+		env.tonemap_exposure = exp_val
+
+	for wm_var in water_mats:
+		if wm_var is ShaderMaterial:
+			(wm_var as ShaderMaterial).set_shader_parameter("sky_sheen_color", sky_sheen)
+
+
+# ==============================================================================
+# 6. TRIPLANAR ARCHITECTURAL WEATHERING & FAKE GROUND-CONTACT AO SHADER (ES 3.0)
+# ==============================================================================
+static func _get_arch_weathering_shader() -> Shader:
+	if _cached_arch_shader != null:
+		return _cached_arch_shader
+	var sh := Shader.new()
+	sh.code = """shader_type spatial;
+render_mode cull_back, diffuse_burley, specular_schlick_ggx;
+
+uniform vec4 base_color : source_color = vec4(0.76, 0.62, 0.44, 1.0);
+uniform vec4 strata_color : source_color = vec4(0.58, 0.45, 0.31, 1.0);
+uniform vec4 ground_ao_color : source_color = vec4(0.32, 0.24, 0.17, 1.0);
+uniform float course_freq = 2.6;
+uniform float grain_strength = 0.14;
+uniform float ao_height = 1.15;
+uniform float roughness_base = 0.88;
+
+varying vec3 v_world_pos;
+varying vec3 v_world_nrm;
+
+float hash21(vec2 p) {
+	p = fract(p * vec2(123.34, 456.21));
+	p += dot(p, p + 45.32);
+	return fract(p.x * p.y);
+}
+
+float vnoise(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	float a = hash21(i);
+	float b = hash21(i + vec2(1.0, 0.0));
+	float c = hash21(i + vec2(0.0, 1.0));
+	float d = hash21(i + vec2(1.0, 1.0));
+	return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+
+void vertex() {
+	v_world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	v_world_nrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+}
+
+void fragment() {
+	vec3 n = abs(v_world_nrm);
+	vec2 tri_uv = (n.x > n.z) ? v_world_pos.zy : v_world_pos.xy;
+	if (n.y > 0.72) {
+		tri_uv = v_world_pos.xz;
+	}
+
+	float macro_n = vnoise(tri_uv * 0.65);
+	float micro_n = vnoise(tri_uv * 3.8);
+	float course = smoothstep(0.82, 0.96, abs(sin(v_world_pos.y * course_freq + macro_n * 0.45)));
+
+	vec3 col = mix(base_color.rgb, strata_color.rgb, (macro_n * 0.55 + course * 0.45) * grain_strength * 2.6);
+	col *= (0.93 + micro_n * 0.14);
+
+	// Fake Ground-Contact Ambient Occlusion & sun-bleached top parapet highlight
+	float ground_ao = smoothstep(0.0, ao_height, max(0.0, v_world_pos.y));
+	col = mix(ground_ao_color.rgb, col, mix(0.62, 1.0, ground_ao));
+	if (n.y > 0.65) {
+		col *= 1.06;
+	}
+
+	ALBEDO = col;
+	ROUGHNESS = clamp(roughness_base + (micro_n - 0.5) * 0.14, 0.55, 0.98);
+	SPECULAR = 0.22;
+}
+"""
+	_cached_arch_shader = sh
+	return sh
+
+
+static func make_arch_weathering_material(preset: String) -> ShaderMaterial:
+	var mat := ShaderMaterial.new()
+	mat.shader = _get_arch_weathering_shader()
+	match preset:
+		"mudbrick":
+			mat.set_shader_parameter("base_color", Color(0.78, 0.63, 0.45))
+			mat.set_shader_parameter("strata_color", Color(0.58, 0.44, 0.30))
+			mat.set_shader_parameter("ground_ao_color", Color(0.38, 0.28, 0.19))
+			mat.set_shader_parameter("course_freq", 3.4)
+			mat.set_shader_parameter("grain_strength", 0.16)
+			mat.set_shader_parameter("ao_height", 1.25)
+		"weathered_mudbrick":
+			mat.set_shader_parameter("base_color", Color(0.68, 0.54, 0.38))
+			mat.set_shader_parameter("strata_color", Color(0.48, 0.37, 0.25))
+			mat.set_shader_parameter("ground_ao_color", Color(0.32, 0.23, 0.15))
+			mat.set_shader_parameter("course_freq", 3.2)
+			mat.set_shader_parameter("grain_strength", 0.20)
+			mat.set_shader_parameter("ao_height", 1.35)
+		"limestone":
+			mat.set_shader_parameter("base_color", Color(0.76, 0.72, 0.63))
+			mat.set_shader_parameter("strata_color", Color(0.54, 0.50, 0.43))
+			mat.set_shader_parameter("ground_ao_color", Color(0.34, 0.31, 0.26))
+			mat.set_shader_parameter("course_freq", 2.4)
+			mat.set_shader_parameter("grain_strength", 0.22)
+			mat.set_shader_parameter("ao_height", 1.10)
+			mat.set_shader_parameter("roughness_base", 0.84)
+		"red_rock":
+			mat.set_shader_parameter("base_color", Color(0.64, 0.42, 0.30))
+			mat.set_shader_parameter("strata_color", Color(0.42, 0.26, 0.19))
+			mat.set_shader_parameter("ground_ao_color", Color(0.28, 0.19, 0.14))
+			mat.set_shader_parameter("course_freq", 1.35)
+			mat.set_shader_parameter("grain_strength", 0.28)
+			mat.set_shader_parameter("ao_height", 2.40)
+			mat.set_shader_parameter("roughness_base", 0.92)
+		"karst_ridge":
+			mat.set_shader_parameter("base_color", Color(0.60, 0.56, 0.48))
+			mat.set_shader_parameter("strata_color", Color(0.38, 0.35, 0.30))
+			mat.set_shader_parameter("ground_ao_color", Color(0.28, 0.25, 0.20))
+			mat.set_shader_parameter("course_freq", 1.15)
+			mat.set_shader_parameter("grain_strength", 0.30)
+			mat.set_shader_parameter("ao_height", 3.20)
+			mat.set_shader_parameter("roughness_base", 0.94)
+	return mat
+
+
+# ==============================================================================
+# 7. MACRO-DETILED PROCEDURAL ZAGROS TERRAIN SHADER (NO REPEATING TILE GRID)
+# ==============================================================================
+static func _get_terrain_shader() -> Shader:
+	if _cached_terrain_shader != null:
+		return _cached_terrain_shader
+	var sh := Shader.new()
+	sh.code = """shader_type spatial;
+render_mode cull_back, diffuse_burley, specular_schlick_ggx;
+
+uniform sampler2D albedo_tex : source_color, filter_linear_mipmap, repeat_enable;
+uniform vec2 uv_tile = vec2(24.0, 20.0);
+uniform vec4 warm_patch_tint : source_color = vec4(1.08, 1.02, 0.92, 1.0);
+uniform vec4 cool_patch_tint : source_color = vec4(0.84, 0.80, 0.72, 1.0);
+uniform float macro_variation = 0.26;
+uniform float base_roughness = 0.94;
+
+varying vec3 v_world_pos;
+
+float hash21(vec2 p) {
+	p = fract(p * vec2(127.1, 311.7));
+	p += dot(p, p + 34.5);
+	return fract(p.x * p.y);
+}
+
+float vnoise(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	float a = hash21(i);
+	float b = hash21(i + vec2(1.0, 0.0));
+	float c = hash21(i + vec2(0.0, 1.0));
+	float d = hash21(i + vec2(1.0, 1.0));
+	return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+
+void vertex() {
+	v_world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+}
+
+void fragment() {
+	vec3 tex_col = texture(albedo_tex, UV * uv_tile).rgb;
+	float macro_n = vnoise(v_world_pos.xz * 0.055);
+	float mid_n = vnoise(v_world_pos.xz * 0.24);
+	float blend = clamp(macro_n * 0.65 + mid_n * 0.35, 0.0, 1.0);
+	vec3 tint = mix(cool_patch_tint.rgb, warm_patch_tint.rgb, blend);
+	ALBEDO = mix(tex_col, tex_col * tint, macro_variation * 2.2);
+	ROUGHNESS = clamp(base_roughness + (mid_n - 0.5) * 0.10, 0.75, 0.99);
+	SPECULAR = 0.14;
+}
+"""
+	_cached_terrain_shader = sh
+	return sh
+
+
+static func make_zagros_terrain_material(tex: Texture2D, uv_tile: Vector2, roughness: float = 0.94) -> Material:
+	if tex == null:
+		var fallback := StandardMaterial3D.new()
+		fallback.albedo_color = Color(0.66, 0.56, 0.42)
+		fallback.roughness = roughness
+		return fallback
+	var mat := ShaderMaterial.new()
+	mat.shader = _get_terrain_shader()
+	mat.set_shader_parameter("albedo_tex", tex)
+	mat.set_shader_parameter("uv_tile", uv_tile)
+	mat.set_shader_parameter("base_roughness", roughness)
+	return mat
+
+
+# ==============================================================================
+# 8. 2-SPLIT CASCADED DIRECTIONAL SHADOWS + SKY BOUNCE FILL LIGHT
+# ==============================================================================
+static func setup_architectural_lighting(parent: Node3D, sun: DirectionalLight3D) -> DirectionalLight3D:
+	if sun != null:
+		sun.shadow_enabled = true
+		sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+		sun.directional_shadow_split_1 = 0.28
+		sun.directional_shadow_max_distance = 112.0
+		sun.directional_shadow_fade_start = 0.82
+		sun.shadow_bias = 0.045
+		sun.shadow_normal_bias = 1.25
+		sun.shadow_blur = 1.15
+
+	var fill := parent.get_node_or_null("ZagrosSkyFillLight") as DirectionalLight3D
+	if fill == null:
+		fill = DirectionalLight3D.new()
+		fill.name = "ZagrosSkyFillLight"
+		fill.shadow_enabled = false
+		fill.light_color = Color(0.72, 0.82, 0.96)
+		fill.light_energy = 0.22
+		fill.rotation_degrees = Vector3(-35.0, -145.0, 0.0)
+		parent.add_child(fill)
+	return fill

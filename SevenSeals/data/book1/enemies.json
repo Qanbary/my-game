@@ -1,0 +1,203 @@
+{
+  "schema_version": "1.0.0",
+  "book_scope": "Book I: The First Seal (~500-330 BCE)",
+  "records": [
+    {
+      "id": "ENY-FIC-001",
+      "entity_type": "ENEMY",
+      "name": {
+        "key": "eny.bandit.name",
+        "fa": "راهزن جاده",
+        "en": "Road Bandit"
+      },
+      "canon_status": "PROPOSED",
+      "is_boss": false,
+      "chapters": [
+        "C3",
+        "C6"
+      ],
+      "behavior_notes": {
+        "key": "eny.bandit.notes",
+        "fa": "دشمن مسیر کاروان (قابل مقابله یا مذاکره در QST-B1-003)؛ هویت دقیق داستانی/نامشخص.",
+        "en": "Route bandit encountered in QST-B1-003 (confront or negotiate); exact identity fictional/undetermined."
+      },
+      "combat_stats": null,
+      "provenance": {
+        "source_document": "03_SEASON1_CONTENT_BIBLE.md; 02_ASSET_MASTER_REGISTER.csv",
+        "source_section": "Enemies: ENY-FIC-001",
+        "truth_label": "FICTION",
+        "verification_status": "PROVISIONAL_SOURCE",
+        "missing_info_status": "TODO",
+        "missing_fields": [
+          "combat_stats",
+          "telegraph_timings"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "ENY-FIC-002",
+      "entity_type": "ENEMY",
+      "name": {
+        "key": "eny.rider.name",
+        "fa": "سوار بی‌نشان",
+        "en": "Unmarked Rider"
+      },
+      "canon_status": "PROPOSED",
+      "is_boss": false,
+      "chapters": [
+        "C1",
+        "C3",
+        "C6"
+      ],
+      "behavior_notes": {
+        "key": "eny.rider.notes",
+        "fa": "گروه داستانی متخاصم یا مبهم که از فصل اول نزدیک می‌شوند.",
+        "en": "Fictional hostile or ambiguous riders approaching from Chapter 1."
+      },
+      "combat_stats": null,
+      "provenance": {
+        "source_document": "08_Book_I_First_Seal.txt; 03_SEASON1_CONTENT_BIBLE.md; 02_ASSET_MASTER_REGISTER.csv",
+        "source_section": "Chapter 1; ENY-FIC-002",
+        "truth_label": "FICTION",
+        "verification_status": "PROVISIONAL_SOURCE",
+        "missing_info_status": "TODO",
+        "missing_fields": [
+          "combat_stats",
+          "faction_affiliation"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "ENY-FIC-003",
+      "entity_type": "ENEMY",
+      "name": {
+        "key": "eny.ruinalpha.name",
+        "fa": "موجود ویرانه الف",
+        "en": "Ruin Creature Alpha"
+      },
+      "canon_status": "PROPOSED",
+      "is_boss": false,
+      "chapters": [
+        "C4"
+      ],
+      "behavior_notes": {
+        "key": "eny.ruinalpha.notes",
+        "fa": "موجود عجیب فصل ۴؛ نیازمند طراحی زیستگاه، رفتار و منطق داستانی.",
+        "en": "Strange creature in Chapter 4 ruins; requires habitat, behavior, and lore logic."
+      },
+      "combat_stats": null,
+      "provenance": {
+        "source_document": "08_Book_I_First_Seal.txt; 03_SEASON1_CONTENT_BIBLE.md; 02_ASSET_MASTER_REGISTER.csv",
+        "source_section": "Chapter 4; ENY-FIC-003",
+        "truth_label": "FICTION",
+        "verification_status": "PROVISIONAL_SOURCE",
+        "missing_info_status": "TODO",
+        "missing_fields": [
+          "habitat",
+          "behavior",
+          "combat_stats"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "ENY-FIC-004",
+      "entity_type": "ENEMY",
+      "name": {
+        "key": "eny.ruinbeta.name",
+        "fa": "موجود ویرانه ب",
+        "en": "Ruin Creature Beta"
+      },
+      "canon_status": "PROPOSED",
+      "is_boss": false,
+      "chapters": [
+        "C4"
+      ],
+      "behavior_notes": {
+        "key": "eny.ruinbeta.notes",
+        "fa": "گونه دوم موجودات ویرانه در فصل ۴؛ نیازمند طراحی رفتار و زیستگاه.",
+        "en": "Second ruin creature type in Chapter 4; requires habitat and behavior design."
+      },
+      "combat_stats": null,
+      "provenance": {
+        "source_document": "03_SEASON1_CONTENT_BIBLE.md; 02_ASSET_MASTER_REGISTER.csv",
+        "source_section": "Chapter 4; ENY-FIC-004",
+        "truth_label": "FICTION",
+        "verification_status": "PROVISIONAL_SOURCE",
+        "missing_info_status": "TODO",
+        "missing_fields": [
+          "habitat",
+          "behavior",
+          "combat_stats"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "ENY-FIC-005",
+      "entity_type": "ENEMY",
+      "name": {
+        "key": "eny.frontier.name",
+        "fa": "مهاجم مرزی",
+        "en": "Frontier Hostile"
+      },
+      "canon_status": "PROPOSED",
+      "is_boss": false,
+      "chapters": [
+        "C6"
+      ],
+      "behavior_notes": {
+        "key": "eny.frontier.notes",
+        "fa": "تهدید مرزی فصل ۶؛ تا تعیین مکان و تاریخ دقیق، داستانی/محلی است.",
+        "en": "Chapter 6 frontier hostile; local/fictional unless tied to researched historical event."
+      },
+      "combat_stats": null,
+      "provenance": {
+        "source_document": "08_Book_I_First_Seal.txt; 02_ASSET_MASTER_REGISTER.csv",
+        "source_section": "Chapter 6; ENY-FIC-005",
+        "truth_label": "FICTION",
+        "verification_status": "PROVISIONAL_SOURCE",
+        "missing_info_status": "NEEDS_RESEARCH",
+        "missing_fields": [
+          "historical_context",
+          "combat_stats"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "ENY-BOSS-001",
+      "entity_type": "ENEMY",
+      "name": {
+        "key": "eny.faceless.name",
+        "fa": "نگهبان بی‌چهره",
+        "en": "Faceless Guardian"
+      },
+      "canon_status": "CANON_SEED",
+      "is_boss": true,
+      "chapters": [
+        "C4"
+      ],
+      "behavior_notes": {
+        "key": "eny.faceless.notes",
+        "fa": "باس سیاهچال ویرانه خیالی در QST-B1-004؛ مکانیک: بازسازی نمادهای محیطی برای آشکارکردن الگوهای حمله.",
+        "en": "Group dungeon boss in QST-B1-004; mechanic: restore environmental symbols to reveal attack patterns."
+      },
+      "combat_stats": null,
+      "provenance": {
+        "source_document": "09_Quest_Design_Templates.txt; 03_SEASON1_CONTENT_BIBLE.md; 02_ASSET_MASTER_REGISTER.csv",
+        "source_section": "QST-B1-004; ENY-BOSS-001",
+        "truth_label": "FICTION",
+        "verification_status": "VERIFIED_FROM_SOURCE",
+        "missing_info_status": "TODO",
+        "missing_fields": [
+          "phase_timings",
+          "combat_stats"
+        ],
+        "revision": "1.0.0"
+      }
+    }
+  ]
+}

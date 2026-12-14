@@ -1,0 +1,644 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "PHASE_04",
+  "directions": [
+    "S",
+    "SSW",
+    "SW",
+    "WSW",
+    "W",
+    "WNW",
+    "NW",
+    "NNW",
+    "N",
+    "NNE",
+    "NE",
+    "ENE",
+    "E",
+    "ESE",
+    "SE",
+    "SSE"
+  ],
+  "atlas_layout": {
+    "base_atlas_pattern": "res://assets/characters/modular/base_hero/sheets/base_hero_{layer}_phase03_move_16dir.png",
+    "equip_atlas_pattern": "res://assets/characters/modular/equipment/pilot/pilot_{layer}_phase03_move_16dir.png",
+    "atlas_dims": [
+      3072,
+      2048
+    ],
+    "hframes": 24,
+    "vframes": 16,
+    "cell_size": [
+      128,
+      128
+    ]
+  },
+  "states": {
+    "IDLE": {
+      "priority": 10,
+      "loop": true,
+      "anim_source": "idle",
+      "hframes": 4,
+      "col_offset": 0,
+      "frame_count": 4,
+      "frame_durations": [
+        0.24,
+        0.22,
+        0.24,
+        0.2
+      ],
+      "root_motion": "none",
+      "foot_contact_frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "interruptible_by": [
+        "START_MOVING",
+        "WALK",
+        "RUN",
+        "SPRINT",
+        "DIRECTION_CHANGE",
+        "DODGE",
+        "ROLL",
+        "BACKSTEP",
+        "HIT_REACTION",
+        "EQUIP_PREPARE",
+        "UNEQUIP_PREPARE"
+      ],
+      "next_state_on_complete": "IDLE"
+    },
+    "START_MOVING": {
+      "priority": 22,
+      "loop": false,
+      "anim_source": "phase03_move",
+      "hframes": 24,
+      "col_offset": 0,
+      "frame_sequence": [
+        0,
+        1
+      ],
+      "frame_durations": [
+        0.065,
+        0.065
+      ],
+      "root_motion": "accelerate",
+      "foot_contact_frames": [
+        0
+      ],
+      "interruptible_by": [
+        "DODGE",
+        "ROLL",
+        "BACKSTEP",
+        "HIT_REACTION",
+        "STOPPING"
+      ],
+      "next_state_on_complete": "WALK",
+      "note": "Anticipation lean-in transition from idle into locomotion using run[0..1] start frames."
+    },
+    "WALK": {
+      "priority": 20,
+      "loop": true,
+      "anim_source": "walk",
+      "hframes": 4,
+      "col_offset": 0,
+      "frame_count": 4,
+      "frame_durations": [
+        0.15,
+        0.14,
+        0.15,
+        0.14
+      ],
+      "root_motion": "walk_speed",
+      "foot_contact_frames": [
+        0,
+        2
+      ],
+      "interruptible_by": [
+        "RUN",
+        "SPRINT",
+        "STOPPING",
+        "DIRECTION_CHANGE",
+        "DODGE",
+        "ROLL",
+        "BACKSTEP",
+        "HIT_REACTION",
+        "EQUIP_PREPARE",
+        "UNEQUIP_PREPARE"
+      ],
+      "next_state_on_complete": "WALK"
+    },
+    "RUN": {
+      "priority": 25,
+      "loop": true,
+      "anim_source": "phase03_move",
+      "hframes": 24,
+      "col_offset": 0,
+      "frame_count": 4,
+      "frame_durations": [
+        0.105,
+        0.095,
+        0.105,
+        0.095
+      ],
+      "root_motion": "run_speed",
+      "foot_contact_frames": [
+        0,
+        2
+      ],
+      "interruptible_by": [
+        "WALK",
+        "SPRINT",
+        "STOPPING",
+        "DIRECTION_CHANGE",
+        "DODGE",
+        "ROLL",
+        "BACKSTEP",
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "RUN"
+    },
+    "SPRINT": {
+      "priority": 30,
+      "loop": true,
+      "anim_source": "phase03_move",
+      "hframes": 24,
+      "col_offset": 4,
+      "frame_count": 4,
+      "frame_durations": [
+        0.082,
+        0.075,
+        0.082,
+        0.075
+      ],
+      "root_motion": "sprint_speed",
+      "foot_contact_frames": [
+        0,
+        2
+      ],
+      "interruptible_by": [
+        "RUN",
+        "WALK",
+        "STOPPING",
+        "DIRECTION_CHANGE",
+        "DODGE",
+        "ROLL",
+        "BACKSTEP",
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "SPRINT"
+    },
+    "STOPPING": {
+      "priority": 24,
+      "loop": false,
+      "anim_source": "walk",
+      "hframes": 4,
+      "col_offset": 0,
+      "frame_sequence": [
+        2,
+        3
+      ],
+      "frame_durations": [
+        0.075,
+        0.085
+      ],
+      "root_motion": "decelerate",
+      "foot_contact_frames": [
+        0,
+        1
+      ],
+      "interruptible_by": [
+        "START_MOVING",
+        "WALK",
+        "RUN",
+        "DODGE",
+        "ROLL",
+        "BACKSTEP",
+        "HIT_REACTION",
+        "EQUIP_PREPARE",
+        "UNEQUIP_PREPARE"
+      ],
+      "next_state_on_complete": "IDLE",
+      "note": "Heel-plant deceleration settling smoothly into idle without snapping."
+    },
+    "DIRECTION_CHANGE": {
+      "priority": 28,
+      "loop": false,
+      "anim_source": "phase03_move",
+      "hframes": 24,
+      "col_offset": 0,
+      "frame_sequence": [
+        1,
+        3
+      ],
+      "frame_durations": [
+        0.06,
+        0.06
+      ],
+      "root_motion": "pivot",
+      "foot_contact_frames": [
+        0,
+        1
+      ],
+      "interruptible_by": [
+        "DODGE",
+        "ROLL",
+        "BACKSTEP",
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "RUN",
+      "note": "Smooth stepped 16-dir pivot transition coordinated with SSNEDirectionResolver hysteresis."
+    },
+    "DODGE": {
+      "priority": 60,
+      "loop": false,
+      "anim_source": "phase03_move",
+      "hframes": 24,
+      "col_offset": 8,
+      "frame_count": 4,
+      "frame_durations": [
+        0.055,
+        0.075,
+        0.075,
+        0.07
+      ],
+      "root_motion": "dodge_burst",
+      "foot_contact_frames": [
+        0,
+        3
+      ],
+      "interruptible_by": [
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "RECOVERY"
+    },
+    "ROLL": {
+      "priority": 65,
+      "loop": false,
+      "anim_source": "phase03_move",
+      "hframes": 24,
+      "col_offset": 12,
+      "frame_count": 4,
+      "frame_durations": [
+        0.075,
+        0.095,
+        0.095,
+        0.085
+      ],
+      "root_motion": "roll_burst",
+      "foot_contact_frames": [
+        0,
+        3
+      ],
+      "interruptible_by": [
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "RECOVERY"
+    },
+    "BACKSTEP": {
+      "priority": 58,
+      "loop": false,
+      "anim_source": "phase03_move",
+      "hframes": 24,
+      "col_offset": 16,
+      "frame_count": 4,
+      "frame_durations": [
+        0.06,
+        0.085,
+        0.08,
+        0.075
+      ],
+      "root_motion": "backstep_hop",
+      "foot_contact_frames": [
+        0,
+        3
+      ],
+      "interruptible_by": [
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "RECOVERY"
+    },
+    "HIT_REACTION": {
+      "priority": 90,
+      "loop": false,
+      "anim_source": "phase03_move",
+      "hframes": 24,
+      "col_offset": 20,
+      "frame_count": 4,
+      "frame_durations": [
+        0.07,
+        0.095,
+        0.085,
+        0.08
+      ],
+      "root_motion": "knockback",
+      "foot_contact_frames": [
+        2,
+        3
+      ],
+      "interruptible_by": [],
+      "next_state_on_complete": "RECOVERY"
+    },
+    "RECOVERY": {
+      "priority": 50,
+      "loop": false,
+      "anim_source": "phase03_move",
+      "hframes": 24,
+      "col_offset": 20,
+      "frame_sequence": [
+        3
+      ],
+      "frame_durations": [
+        0.095
+      ],
+      "root_motion": "settle",
+      "foot_contact_frames": [
+        0
+      ],
+      "interruptible_by": [
+        "DODGE",
+        "ROLL",
+        "BACKSTEP",
+        "HIT_REACTION",
+        "WALK",
+        "RUN",
+        "SPRINT",
+        "EQUIP_PREPARE",
+        "UNEQUIP_PREPARE"
+      ],
+      "next_state_on_complete": "IDLE",
+      "note": "Controlled balance recovery bridge after dodge, roll, backstep, or hit reaction."
+    },
+    "EQUIP_PREPARE": {
+      "priority": 45,
+      "loop": false,
+      "anim_source": "phase04_dress",
+      "hframes": 32,
+      "col_offset": 0,
+      "frame_sequence": [
+        0
+      ],
+      "frame_durations": [
+        0.16
+      ],
+      "root_motion": "none",
+      "interruptible_by": [
+        "DODGE",
+        "ROLL",
+        "BACKSTEP",
+        "HIT_REACTION",
+        "INTERACTION_CANCEL"
+      ],
+      "next_state_on_complete": "EQUIP_HOLD_ITEM",
+      "event_on_enter": "on_grab_item"
+    },
+    "EQUIP_HOLD_ITEM": {
+      "priority": 45,
+      "loop": false,
+      "anim_source": "phase04_dress",
+      "hframes": 32,
+      "col_offset": 0,
+      "frame_sequence": [
+        1
+      ],
+      "frame_durations": [
+        0.22
+      ],
+      "root_motion": "none",
+      "interruptible_by": [
+        "DODGE",
+        "ROLL",
+        "BACKSTEP",
+        "HIT_REACTION",
+        "INTERACTION_CANCEL"
+      ],
+      "next_state_on_complete": "EQUIP_APPLY",
+      "event_on_enter": ""
+    },
+    "EQUIP_APPLY": {
+      "priority": 46,
+      "loop": false,
+      "anim_source": "phase04_dress",
+      "hframes": 32,
+      "col_offset": 0,
+      "frame_sequence": [
+        2
+      ],
+      "frame_durations": [
+        0.24
+      ],
+      "root_motion": "none",
+      "interruptible_by": [
+        "DODGE",
+        "ROLL",
+        "BACKSTEP",
+        "HIT_REACTION",
+        "INTERACTION_CANCEL"
+      ],
+      "next_state_on_complete": "EQUIP_ADJUST",
+      "event_on_enter": "on_attach_item"
+    },
+    "EQUIP_ADJUST": {
+      "priority": 46,
+      "loop": false,
+      "anim_source": "phase04_dress",
+      "hframes": 32,
+      "col_offset": 0,
+      "frame_sequence": [
+        3
+      ],
+      "frame_durations": [
+        0.2
+      ],
+      "root_motion": "none",
+      "interruptible_by": [
+        "DODGE",
+        "ROLL",
+        "BACKSTEP",
+        "HIT_REACTION",
+        "INTERACTION_CANCEL"
+      ],
+      "next_state_on_complete": "EQUIP_COMPLETE",
+      "event_on_enter": "on_adjust_fit"
+    },
+    "EQUIP_COMPLETE": {
+      "priority": 44,
+      "loop": false,
+      "anim_source": "phase04_dress",
+      "hframes": 32,
+      "col_offset": 0,
+      "frame_sequence": [
+        3
+      ],
+      "frame_durations": [
+        0.1
+      ],
+      "root_motion": "none",
+      "interruptible_by": [
+        "IDLE",
+        "WALK",
+        "RUN",
+        "DODGE",
+        "ROLL",
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "IDLE",
+      "event_on_enter": "on_transaction_commit"
+    },
+    "UNEQUIP_PREPARE": {
+      "priority": 45,
+      "loop": false,
+      "anim_source": "phase04_dress",
+      "hframes": 32,
+      "col_offset": 0,
+      "frame_sequence": [
+        3
+      ],
+      "frame_durations": [
+        0.16
+      ],
+      "root_motion": "none",
+      "interruptible_by": [
+        "DODGE",
+        "ROLL",
+        "BACKSTEP",
+        "HIT_REACTION",
+        "INTERACTION_CANCEL"
+      ],
+      "next_state_on_complete": "UNEQUIP_REMOVE",
+      "event_on_enter": ""
+    },
+    "UNEQUIP_REMOVE": {
+      "priority": 46,
+      "loop": false,
+      "anim_source": "phase04_dress",
+      "hframes": 32,
+      "col_offset": 0,
+      "frame_sequence": [
+        1
+      ],
+      "frame_durations": [
+        0.24
+      ],
+      "root_motion": "none",
+      "interruptible_by": [
+        "DODGE",
+        "ROLL",
+        "BACKSTEP",
+        "HIT_REACTION",
+        "INTERACTION_CANCEL"
+      ],
+      "next_state_on_complete": "UNEQUIP_HOLD_ITEM",
+      "event_on_enter": "on_detach_item"
+    },
+    "UNEQUIP_HOLD_ITEM": {
+      "priority": 45,
+      "loop": false,
+      "anim_source": "phase04_dress",
+      "hframes": 32,
+      "col_offset": 0,
+      "frame_sequence": [
+        0
+      ],
+      "frame_durations": [
+        0.2
+      ],
+      "root_motion": "none",
+      "interruptible_by": [
+        "DODGE",
+        "ROLL",
+        "BACKSTEP",
+        "HIT_REACTION",
+        "INTERACTION_CANCEL"
+      ],
+      "next_state_on_complete": "UNEQUIP_COMPLETE",
+      "event_on_enter": "on_store_item"
+    },
+    "UNEQUIP_COMPLETE": {
+      "priority": 44,
+      "loop": false,
+      "anim_source": "phase04_dress",
+      "hframes": 32,
+      "col_offset": 0,
+      "frame_sequence": [
+        0
+      ],
+      "frame_durations": [
+        0.1
+      ],
+      "root_motion": "none",
+      "interruptible_by": [
+        "IDLE",
+        "WALK",
+        "RUN",
+        "DODGE",
+        "ROLL",
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "IDLE",
+      "event_on_enter": "on_transaction_commit"
+    },
+    "INTERACTION_CANCEL": {
+      "priority": 55,
+      "loop": false,
+      "anim_source": "phase04_dress",
+      "hframes": 32,
+      "col_offset": 0,
+      "frame_sequence": [
+        0
+      ],
+      "frame_durations": [
+        0.12
+      ],
+      "root_motion": "none",
+      "interruptible_by": [
+        "DODGE",
+        "ROLL",
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "INTERACTION_RECOVERY",
+      "event_on_enter": "on_transaction_rollback"
+    },
+    "INTERACTION_RECOVERY": {
+      "priority": 48,
+      "loop": false,
+      "anim_source": "idle",
+      "hframes": 4,
+      "col_offset": 0,
+      "frame_sequence": [
+        0
+      ],
+      "frame_durations": [
+        0.12
+      ],
+      "root_motion": "settle",
+      "interruptible_by": [
+        "IDLE",
+        "WALK",
+        "RUN",
+        "SPRINT",
+        "DODGE",
+        "ROLL",
+        "BACKSTEP",
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "IDLE",
+      "event_on_enter": ""
+    }
+  },
+  "phase04_dress_layout": {
+    "base_atlas_pattern": "res://assets/characters/modular/base_hero/sheets/base_hero_{layer}_phase04_dress_16dir.png",
+    "equip_atlas_pattern": "res://assets/characters/modular/equipment/pilot/pilot_{layer}_phase04_dress_16dir.png",
+    "atlas_dims": [
+      4096,
+      2048
+    ],
+    "hframes": 32,
+    "vframes": 16,
+    "cell_size": [
+      128,
+      128
+    ]
+  }
+}

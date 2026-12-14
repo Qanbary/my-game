@@ -1,0 +1,701 @@
+extends RefCounted
+## ==============================================================================
+## SEVEN SEALS — ARCHITECTURAL MASTER-PLAN TERRAIN ZONING & WEATHER SPLATMAP KIT
+## ==============================================================================
+## OpenGL ES 3.0 (gl_compatibility) Safe — Samsung Galaxy S20 FE Optimized:
+##   1. Master-Plan 8-Zone Organic Brush Splatmap (256x256 x 2 RGBA textures):
+##        - Splat A: [R] Open Pastures/Meadows, [G] Zagros Foothills/Mountains,
+##                   [B] Orchards/Wheat Terraces, [A] Riverbanks/Canals/Damp Silt
+##        - Splat B: [R] Village Quarters/Courtyards, [G] Main Royal Road (Entry/Exit),
+##                   [B] Internal Alleys & Footpaths, [A] Stone-Paved Plazas
+##   2. Architect's Zoning Overlay Mode (toggleable color-coded master-plan brush
+##      map with contour boundaries directly on the 3D ground).
+##   3. 8 Seamless Procedural Base PBR Textures packed into 2 ES 3.0 Atlases
+##      (only 4 sampler2D units total -> ultra-fast on mobile).
+##   4. Continuous 4-Season Ground Phenology (synced to ssne_persian_calendar.gd)
+##      + Dynamic Weather Reactivity (Clear / Rain puddles & wet sheen / Snow cover).
+## ==============================================================================
+
+const WORLD_W: float = 216.0
+const WORLD_D: float = 192.0
+const PLAN_CENTER_X: float = 92.0
+const PLAN_CENTER_Y: float = 78.0
+const SCALE_XY: float = 0.92
+const SPLAT_RES: int = 256
+const TILE_RES: int = 128
+
+# Architect's Color-Coded Zoning Legend (matches shader brush colors verbatim)
+const ZONING_LEGEND_FA: Array = [
+	["جاده اصلی ورودی/خروجی (راه شاهی)", Color(0.85, 0.42, 0.15)],
+	["کوچه‌ها و مسیرهای حرکتی محله‌ها", Color(0.91, 0.77, 0.35)],
+	["میدان‌ها و کف‌سازی سنگ‌فرش", Color(0.87, 0.82, 0.71)],
+	["بافت مسکونی، کارگاه‌ها و حیاط‌ها", Color(0.78, 0.54, 0.29)],
+	["باغ‌های انار و مزارع گندم", Color(0.31, 0.54, 0.24)],
+	["مراتع و دشت‌های باز زاگرس", Color(0.45, 0.62, 0.28)],
+	["حریم رودخانه، جوی و خاک مرطوب", Color(0.23, 0.55, 0.60)],
+	["تپه‌ها، دامنه‌های سنگی و کوهستان", Color(0.54, 0.49, 0.44)],
+]
+
+static var _terrain_shader: Shader = null
+static var _atlas_a_tex: ImageTexture = null
+static var _atlas_b_tex: ImageTexture = null
+static var _active_mat: ShaderMaterial = null
+
+static var _season_id: String = "autumn"
+static var _season_progress: float = 0.5
+static var _weather_mode: String = "clear"  # "clear" | "rain" | "snow"
+static var _zoning_view: bool = false
+
+
+# ==============================================================================
+# PUBLIC API
+# ==============================================================================
+static func build_masterplan_terrain_material(plan_data: Dictionary, zone_world_pos: Dictionary) -> ShaderMaterial:
+	var splats: Array = _bake_masterplan_splatmaps(plan_data, zone_world_pos)
+	var splat_a: ImageTexture = splats[0] as ImageTexture
+	var splat_b: ImageTexture = splats[1] as ImageTexture
+
+	if _atlas_a_tex == null or _atlas_b_tex == null:
+		_build_procedural_atlases()
+
+	var mat := ShaderMaterial.new()
+	mat.shader = _get_terrain_shader()
+	mat.set_shader_parameter("splat_a", splat_a)
+	mat.set_shader_parameter("splat_b", splat_b)
+	mat.set_shader_parameter("atlas_a", _atlas_a_tex)
+	mat.set_shader_parameter("atlas_b", _atlas_b_tex)
+	mat.set_shader_parameter("world_size", Vector2(WORLD_W, WORLD_D))
+	mat.set_shader_parameter("zoning_overlay", 1.0 if _zoning_view else 0.0)
+	_active_mat = mat
+
+	apply_season_and_weather(_season_id, _season_progress, _weather_mode)
+	return mat
+
+
+static func set_zoning_overlay(enabled: bool) -> void:
+	_zoning_view = enabled
+	if _active_mat != null:
+		_active_mat.set_shader_parameter("zoning_overlay", 1.0 if enabled else 0.0)
+
+
+static func is_zoning_overlay() -> bool:
+	return _zoning_view
+
+
+static func set_weather_mode(mode: String) -> void:
+	_weather_mode = mode
+	apply_season_and_weather(_season_id, _season_progress, _weather_mode)
+
+
+static func get_weather_mode() -> String:
+	return _weather_mode
+
+
+static func apply_day_of_year(day_of_year: int) -> void:
+	var d: int = clampi(day_of_year, 1, 365)
+	if d <= 90:
+		_season_id = "spring"
+		_season_progress = clampf(float(d - 1) / 89.0, 0.0, 1.0)
+	elif d <= 180:
+		_season_id = "summer"
+		_season_progress = clampf(float(d - 91) / 89.0, 0.0, 1.0)
+	elif d <= 270:
+		_season_id = "autumn"
+		_season_progress = clampf(float(d - 181) / 89.0, 0.0, 1.0)
+	else:
+		_season_id = "winter"
+		_season_progress = clampf(float(d - 271) / 94.0, 0.0, 1.0)
+	apply_season_and_weather(_season_id, _season_progress, _weather_mode)
+
+
+static func apply_season_and_weather(season_id: String, progress: float, weather_mode: String) -> void:
+	_season_id = season_id
+	_season_progress = clampf(progress, 0.0, 1.0)
+	_weather_mode = weather_mode
+	if _active_mat == null:
+		return
+
+	# Seasonal tint vectors for organic ground evolution (Pastures, Orchards, Soil/Roads)
+	var pasture_tint := Vector3(1.0, 1.0, 1.0)
+	var orchard_tint := Vector3(1.0, 1.0, 1.0)
+	var earth_tint := Vector3(1.0, 1.0, 1.0)
+	var base_snow: float = 0.0
+
+	match season_id:
+		"spring":
+			# Lush emerald pastures, dark moist orchard loam, crisp stone
+			pasture_tint = Vector3(0.76, 1.18, 0.62)
+			orchard_tint = Vector3(0.72, 1.10, 0.58)
+			earth_tint = Vector3(0.96, 0.98, 0.94)
+			base_snow = 0.0
+		"summer":
+			# Sun-baked golden steppe grass, warm terracotta earth & dusty ochre road
+			pasture_tint = Vector3(1.22, 1.06, 0.66)
+			orchard_tint = Vector3(1.04, 1.02, 0.72)
+			earth_tint = Vector3(1.08, 1.00, 0.88)
+			base_snow = 0.0
+		"autumn":
+			# Amber-russet leaf-strewn meadows & orchards, rich ochre earth
+			pasture_tint = Vector3(1.18, 0.90, 0.58)
+			orchard_tint = Vector3(1.14, 0.82, 0.52)
+			earth_tint = Vector3(1.02, 0.94, 0.84)
+			base_snow = 0.0
+		"winter":
+			# Frost-bleached dormant steppe + natural winter snow accumulation
+			pasture_tint = Vector3(0.84, 0.86, 0.90)
+			orchard_tint = Vector3(0.78, 0.80, 0.86)
+			earth_tint = Vector3(0.86, 0.89, 0.95)
+			base_snow = 0.42 + 0.24 * _season_progress
+
+	var rain_w: float = 0.0
+	var snow_c: float = base_snow
+	if weather_mode == "rain":
+		rain_w = 0.92
+		snow_c = maxf(0.0, base_snow - 0.35)
+	elif weather_mode == "snow":
+		rain_w = 0.12
+		snow_c = clampf(maxf(base_snow, 0.78), 0.0, 1.0)
+
+	_active_mat.set_shader_parameter("pasture_season_tint", pasture_tint)
+	_active_mat.set_shader_parameter("orchard_season_tint", orchard_tint)
+	_active_mat.set_shader_parameter("earth_season_tint", earth_tint)
+	_active_mat.set_shader_parameter("rain_wetness", rain_w)
+	_active_mat.set_shader_parameter("snow_cover", snow_c)
+
+
+# ==============================================================================
+# MASTER-PLAN 8-ZONE BRUSH SPLATMAP BAKER (256x256 ORGANIC FEATHERED ZONING)
+# ==============================================================================
+static func _plan_to_world_2d(px: float, py: float) -> Vector2:
+	return Vector2((px - PLAN_CENTER_X) * SCALE_XY, -(py - PLAN_CENTER_Y) * SCALE_XY)
+
+
+static func _dist_to_segment(p: Vector2, a: Vector2, b: Vector2) -> float:
+	var ab := b - a
+	var l2: float = ab.length_squared()
+	if l2 < 0.0001:
+		return p.distance_to(a)
+	var t: float = clampf((p - a).dot(ab) / l2, 0.0, 1.0)
+	return p.distance_to(a + ab * t)
+
+
+static func _dist_to_polyline(p: Vector2, pts: Array) -> float:
+	var best: float = 9999.0
+	for i in range(pts.size() - 1):
+		var d: float = _dist_to_segment(p, pts[i] as Vector2, pts[i + 1] as Vector2)
+		if d < best:
+			best = d
+	return best
+
+
+static func _hash2(x: float, y: float) -> float:
+	var s: float = sin(x * 127.1 + y * 311.7) * 43758.5453
+	return s - floor(s)
+
+
+static func _value_noise(x: float, y: float) -> float:
+	var ix: float = floor(x)
+	var iy: float = floor(y)
+	var fx: float = x - ix
+	var fy: float = y - iy
+	var ux: float = fx * fx * (3.0 - 2.0 * fx)
+	var uy: float = fy * fy * (3.0 - 2.0 * fy)
+	var a: float = _hash2(ix, iy)
+	var b: float = _hash2(ix + 1.0, iy)
+	var c: float = _hash2(ix, iy + 1.0)
+	var d: float = _hash2(ix + 1.0, iy + 1.0)
+	return lerpf(lerpf(a, b, ux), lerpf(c, d, ux), uy)
+
+
+static func _bake_masterplan_splatmaps(plan_data: Dictionary, zone_world_pos: Dictionary) -> Array:
+	# 1. Extract Master-Plan Geometry into fast 2D world polylines & points
+	var main_roads: Array = []   # Array of [pts: Array[Vector2], half_w: float]
+	var alleys: Array = []       # Array of [pts: Array[Vector2], half_w: float]
+	var water_lines: Array = []  # Array of [pts: Array[Vector2], half_w: float]
+	var bldg_pads: Array = []    # Array of [pos: Vector2, radius: float]
+
+	# Primary East-West Royal Road (West Entry -> Stone Bridge -> Chenar Square -> Caravanserai -> East Exit)
+	var royal_pts: Array = [
+		_plan_to_world_2d(-8.0, 82.0),
+		_plan_to_world_2d(24.0, 84.0),
+		_plan_to_world_2d(46.0, 84.0),
+		_plan_to_world_2d(74.0, 80.0),
+		_plan_to_world_2d(92.0, 78.0),
+		_plan_to_world_2d(126.0, 78.0),
+		_plan_to_world_2d(156.0, 82.0),
+		_plan_to_world_2d(198.0, 82.0),
+	]
+	main_roads.append([royal_pts, 3.8])
+
+	# Roads & Alleys from Master Plan JSON
+	var json_roads: Array = plan_data.get("roads_and_alleys", plan_data.get("roads_and_paths", []))
+	for r_var in json_roads:
+		var r: Dictionary = r_var as Dictionary
+		var raw_pts: Array = r.get("points", [])
+		if raw_pts.size() < 2:
+			continue
+		var wpts: Array = []
+		for rp in raw_pts:
+			var arr: Array = rp as Array
+			wpts.append(_plan_to_world_2d(float(arr[0]), float(arr[1])))
+		var wm: float = float(r.get("width_m", 3.4)) * SCALE_XY * 0.5
+		if wm >= 2.2:
+			main_roads.append([wpts, maxf(wm, 2.8)])
+		else:
+			alleys.append([wpts, maxf(wm, 1.8)])
+
+	# Core North-South village access alleys (Shrine Approach & Orchard/Wheat Farm Track)
+	alleys.append([[_plan_to_world_2d(92.0, 78.0), _plan_to_world_2d(92.0, 108.0), _plan_to_world_2d(94.0, 134.0)], 2.3])
+	alleys.append([[_plan_to_world_2d(92.0, 78.0), _plan_to_world_2d(92.0, 52.0), _plan_to_world_2d(104.0, 24.0)], 2.2])
+	alleys.append([[_plan_to_world_2d(74.0, 80.0), _plan_to_world_2d(62.0, 62.0), _plan_to_world_2d(46.0, 56.0)], 1.9])
+	alleys.append([[_plan_to_world_2d(118.0, 78.0), _plan_to_world_2d(128.0, 58.0), _plan_to_world_2d(146.0, 46.0)], 1.9])
+
+	# Water channels from Master Plan JSON (plus guaranteed winding river fallback)
+	var ws: Dictionary = plan_data.get("water_systems", {})
+	for wk in ["mountain_river", "mill_race_canal", "qanat_surface_channel", "qanat_channel"]:
+		if ws.has(wk):
+			var wobj: Dictionary = ws[wk] as Dictionary
+			var rpts: Array = wobj.get("points", [])
+			if rpts.size() >= 2:
+				var wpts2: Array = []
+				for rp in rpts:
+					var arr: Array = rp as Array
+					wpts2.append(_plan_to_world_2d(float(arr[0]), float(arr[1])))
+				water_lines.append([wpts2, 6.2 if wk == "mountain_river" else 3.2])
+	if water_lines.is_empty():
+		water_lines.append([[
+			_plan_to_world_2d(32.0, 128.0), _plan_to_world_2d(35.0, 102.0),
+			_plan_to_world_2d(32.0, 82.0),  _plan_to_world_2d(38.0, 64.0),
+			_plan_to_world_2d(48.0, 46.0),  _plan_to_world_2d(64.0, 18.0),
+		], 6.2])
+
+	# Building courtyards + automatic pedestrian footpath from each house/workshop to central plaza axis
+	var c01_2d: Vector2 = _plan_to_world_2d(92.0, 78.0)
+	var c02_2d: Vector2 = _plan_to_world_2d(156.0, 84.0)
+	var l01_2d: Vector2 = _plan_to_world_2d(94.0, 134.0)
+	var orchard_2d: Vector2 = _plan_to_world_2d(92.0, 44.0)
+	var wheat_2d: Vector2 = _plan_to_world_2d(112.0, 22.0)
+
+	for bid in zone_world_pos.keys():
+		var k: String = str(bid)
+		if k.begins_with("AGR-") or k == "FOREST":
+			continue
+		var wp3: Vector3 = zone_world_pos[bid] as Vector3
+		var wp2 := Vector2(wp3.x, wp3.z)
+		var rad: float = 9.2 if (k.begins_with("W") or k.begins_with("C")) else 7.6
+		bldg_pads.append([wp2, rad])
+		# Connect residential & workshop thresholds cleanly to the nearest primary road spine
+		if k != "C01" and k != "C02" and k != "L01":
+			var anchor_y: float = c01_2d.y
+			var spine_pt := Vector2(clampf(wp2.x, -45.0, 62.0), anchor_y)
+			if wp2.distance_to(spine_pt) > 5.0 and wp2.distance_to(spine_pt) < 42.0:
+				alleys.append([[wp2, spine_pt], 1.55])
+
+	# 2. Bake 256x256 Splatmaps A & B with organic brush feathering
+	var img_a := Image.create(SPLAT_RES, SPLAT_RES, false, Image.FORMAT_RGBA8)
+	var img_b := Image.create(SPLAT_RES, SPLAT_RES, false, Image.FORMAT_RGBA8)
+
+	for py in range(SPLAT_RES):
+		var vz: float = (float(py) + 0.5) / float(SPLAT_RES)
+		var wz: float = (vz - 0.5) * WORLD_D
+		var plan_y: float = PLAN_CENTER_Y - (wz / SCALE_XY)
+		for px in range(SPLAT_RES):
+			var vx: float = (float(px) + 0.5) / float(SPLAT_RES)
+			var wx: float = (vx - 0.5) * WORLD_W
+			var plan_x: float = PLAN_CENTER_X + (wx / SCALE_XY)
+			var wp := Vector2(wx, wz)
+
+			# Multi-octave organic brush warp so NO zone boundary looks geometric or boxy
+			var n1: float = _value_noise(wx * 0.045 + 11.3, wz * 0.045 - 7.1) - 0.5
+			var n2: float = _value_noise(wx * 0.13 - 3.7, wz * 0.13 + 19.4) - 0.5
+			var warp: float = n1 * 7.5 + n2 * 2.4
+
+			# --- Layer Weights (8 zones, normalized cleanly at the end) ---
+			# Z1: Open Pastures & Meadows (natural valley floor base)
+			var w_pasture: float = 0.65
+
+			# Z2: Zagros Foothills, Slopes & Northern Karst Mountain Rim
+			var north_slope: float = clampf(((plan_y + warp * 0.8) - 108.0) / 28.0, 0.0, 1.0)
+			var edge_slope: float = clampf((maxf(absf(wx) - 76.0, absf(wz) - 66.0) + warp * 1.1) / 22.0, 0.0, 1.0)
+			var w_mountain: float = maxf(north_slope, edge_slope * 0.85)
+			if wp.distance_to(l01_2d) < 16.0 + warp * 0.5:
+				w_mountain = maxf(w_mountain, clampf((16.0 + warp * 0.5 - wp.distance_to(l01_2d)) / 8.0, 0.0, 0.85))
+
+			# Z3: Orchards & Cultivated Wheat Terraces
+			var d_orch: float = Vector2((wp.x - orchard_2d.x) / 22.0, (wp.y - orchard_2d.y) / 14.0).length()
+			var d_wheat: float = Vector2((wp.x - wheat_2d.x) / 30.0, (wp.y - wheat_2d.y) / 18.0).length()
+			var w_orchard: float = maxf(
+				clampf(1.18 - d_orch + n1 * 0.25, 0.0, 1.0),
+				clampf(1.15 - d_wheat + n1 * 0.22, 0.0, 1.0)
+			)
+
+			# Z4: Riverbanks, Canals & Damp Silt
+			var w_river: float = 0.0
+			for wl in water_lines:
+				var d_w: float = _dist_to_polyline(wp, wl[0] as Array)
+				var rw: float = float(wl[1]) + n2 * 1.6
+				var ww: float = clampf((rw + 3.8 - d_w) / 4.2, 0.0, 1.0)
+				if ww > w_river:
+					w_river = ww
+
+			# Z5: Village Residential/Artisan Quarters & Lived-In Courtyards
+			var w_village: float = 0.0
+			for bp in bldg_pads:
+				var db: float = wp.distance_to(bp[0] as Vector2)
+				var br: float = float(bp[1]) + n2 * 1.8
+				var vb: float = clampf((br + 3.2 - db) / 4.0, 0.0, 1.0)
+				if vb > w_village:
+					w_village = vb
+
+			# Z6: Main Royal Road (Entry & Exit Caravan Highway)
+			var w_main_road: float = 0.0
+			for mr in main_roads:
+				var dm: float = _dist_to_polyline(wp, mr[0] as Array)
+				var hw: float = float(mr[1]) + n2 * 0.75
+				var vm: float = clampf((hw + 1.8 - dm) / 2.2, 0.0, 1.0)
+				if vm > w_main_road:
+					w_main_road = vm
+
+			# Z7: Internal Village Alleys & Pedestrian Footpaths
+			var w_alley: float = 0.0
+			for al in alleys:
+				var da: float = _dist_to_polyline(wp, al[0] as Array)
+				var ahw: float = float(al[1]) + n2 * 0.55
+				var va: float = clampf((ahw + 1.4 - da) / 1.8, 0.0, 1.0)
+				if va > w_alley:
+					w_alley = va
+
+			# Z8: Stone-Paved Plazas (Chenar Square & Caravanserai Courtyard)
+			var d_c01: float = Vector2((wp.x - c01_2d.x) / 17.0, (wp.y - c01_2d.y) / 13.5).length()
+			var d_c02: float = Vector2((wp.x - c02_2d.x) / 14.5, (wp.y - c02_2d.y) / 11.8).length()
+			var w_plaza: float = maxf(
+				clampf((1.08 + n2 * 0.14 - d_c01) / 0.24, 0.0, 1.0),
+				clampf((1.08 + n2 * 0.14 - d_c02) / 0.24, 0.0, 1.0)
+			)
+
+			# Architectural Priority Masking (Higher circulation/plaza cleanly overrides base meadow/soil)
+			var p_mask: float = 1.0 - w_plaza
+			w_main_road *= p_mask
+			var r_mask: float = clampf(1.0 - w_plaza - w_main_road, 0.0, 1.0)
+			w_alley *= r_mask
+			var c_mask: float = clampf(r_mask - w_alley * 0.85, 0.0, 1.0)
+			w_village *= c_mask
+			var v_mask: float = clampf(c_mask - w_village * 0.80, 0.0, 1.0)
+			w_river *= clampf(1.0 - w_plaza * 0.9 - w_main_road * 0.6, 0.0, 1.0)
+			w_orchard *= clampf(v_mask - w_river * 0.75, 0.0, 1.0)
+			w_mountain *= clampf(v_mask - w_river * 0.50, 0.0, 1.0)
+			w_pasture *= clampf(v_mask - w_river * 0.85 - w_orchard * 0.85 - w_mountain * 0.85, 0.02, 1.0)
+
+			var total: float = w_pasture + w_mountain + w_orchard + w_river + w_village + w_main_road + w_alley + w_plaza
+			if total < 0.001:
+				w_pasture = 1.0
+				total = 1.0
+			var inv: float = 1.0 / total
+			img_a.set_pixel(px, py, Color(w_pasture * inv, w_mountain * inv, w_orchard * inv, w_river * inv))
+			img_b.set_pixel(px, py, Color(w_village * inv, w_main_road * inv, w_alley * inv, w_plaza * inv))
+
+	return [ImageTexture.create_from_image(img_a), ImageTexture.create_from_image(img_b)]
+
+
+# ==============================================================================
+# 8 PROCEDURAL SEAMLESS BASE TEXTURES (PACKED INTO 2 ES 3.0 ATLASES)
+# ==============================================================================
+static func _build_procedural_atlases() -> void:
+	var atl_a := Image.create(TILE_RES * 2, TILE_RES * 2, false, Image.FORMAT_RGBA8)
+	var atl_b := Image.create(TILE_RES * 2, TILE_RES * 2, false, Image.FORMAT_RGBA8)
+
+	# Atlas A: (0,0) Pasture | (1,0) Mountain Rock | (0,1) Orchard Soil | (1,1) Riverbank Pebbles
+	_fill_tile_pasture(atl_a, 0, 0)
+	_fill_tile_mountain(atl_a, TILE_RES, 0)
+	_fill_tile_orchard(atl_a, 0, TILE_RES)
+	_fill_tile_riverbank(atl_a, TILE_RES, TILE_RES)
+
+	# Atlas B: (0,0) Village Courtyard | (1,0) Main Royal Road | (0,1) Alley Footpath | (1,1) Flagstone Plaza
+	_fill_tile_courtyard(atl_b, 0, 0)
+	_fill_tile_royal_road(atl_b, TILE_RES, 0)
+	_fill_tile_alley(atl_b, 0, TILE_RES)
+	_fill_tile_plaza(atl_b, TILE_RES, TILE_RES)
+
+	_atlas_a_tex = ImageTexture.create_from_image(atl_a)
+	_atlas_b_tex = ImageTexture.create_from_image(atl_b)
+
+
+static func _tile_noise(x: int, y: int, freq: float, seed_off: float) -> float:
+	# Periodic seamless value noise on [0..TILE_RES)
+	var fx: float = float(x) / float(TILE_RES) * freq
+	var fy: float = float(y) / float(TILE_RES) * freq
+	var ix: int = int(floor(fx))
+	var iy: int = int(floor(fy))
+	var tx: float = fx - float(ix)
+	var ty: float = fy - float(iy)
+	var ux: float = tx * tx * (3.0 - 2.0 * tx)
+	var uy: float = ty * ty * (3.0 - 2.0 * ty)
+	var ifreq: int = maxi(1, int(round(freq)))
+	var x0: float = float(ix % ifreq) + seed_off
+	var x1: float = float((ix + 1) % ifreq) + seed_off
+	var y0: float = float(iy % ifreq) + seed_off * 1.7
+	var y1: float = float((iy + 1) % ifreq) + seed_off * 1.7
+	var a: float = _hash2(x0, y0)
+	var b: float = _hash2(x1, y0)
+	var c: float = _hash2(x0, y1)
+	var d: float = _hash2(x1, y1)
+	return lerpf(lerpf(a, b, ux), lerpf(c, d, ux), uy)
+
+
+static func _fill_tile_pasture(img: Image, ox: int, oy: int) -> void:
+	for y in range(TILE_RES):
+		for x in range(TILE_RES):
+			var n1: float = _tile_noise(x, y, 6.0, 1.1)
+			var n2: float = _tile_noise(x, y, 18.0, 4.7)
+			var blade: float = _tile_noise(x, y, 36.0, 9.3)
+			var c_earth := Color(0.56, 0.47, 0.30)
+			var c_grass := Color(0.42, 0.56, 0.25)
+			var c_tip := Color(0.58, 0.66, 0.32)
+			var col: Color = c_earth.lerp(c_grass, clampf(n1 * 0.75 + n2 * 0.45, 0.0, 1.0))
+			if blade > 0.68:
+				col = col.lerp(c_tip, 0.45)
+			img.set_pixel(ox + x, oy + y, Color(col.r, col.g, col.b, 1.0))
+
+
+static func _fill_tile_mountain(img: Image, ox: int, oy: int) -> void:
+	for y in range(TILE_RES):
+		for x in range(TILE_RES):
+			var strata: float = sin(float(y) * 0.24 + _tile_noise(x, y, 6.0, 2.5) * 4.5) * 0.5 + 0.5
+			var grit: float = _tile_noise(x, y, 22.0, 7.2)
+			var pebble: float = _tile_noise(x, y, 42.0, 13.8)
+			var col := Color(0.54, 0.48, 0.40).lerp(Color(0.72, 0.66, 0.56), strata * 0.55 + grit * 0.35)
+			if pebble > 0.78:
+				col = col.darkened(0.22)
+			img.set_pixel(ox + x, oy + y, Color(col.r, col.g, col.b, 1.0))
+
+
+static func _fill_tile_orchard(img: Image, ox: int, oy: int) -> void:
+	for y in range(TILE_RES):
+		for x in range(TILE_RES):
+			# Subtle tilled irrigation furrows + rich dark orchard loam
+			var furrow: float = sin(float(y) * TAU * 4.0 / float(TILE_RES) + _tile_noise(x, y, 4.0, 3.1) * 0.8) * 0.5 + 0.5
+			var loam: float = _tile_noise(x, y, 16.0, 6.4)
+			var clover: float = _tile_noise(x, y, 24.0, 11.2)
+			var col := Color(0.32, 0.24, 0.16).lerp(Color(0.46, 0.36, 0.22), furrow * 0.65 + loam * 0.35)
+			if clover > 0.64:
+				col = col.lerp(Color(0.34, 0.48, 0.22), (clover - 0.64) * 2.0)
+			img.set_pixel(ox + x, oy + y, Color(col.r, col.g, col.b, 1.0))
+
+
+static func _fill_tile_riverbank(img: Image, ox: int, oy: int) -> void:
+	for y in range(TILE_RES):
+		for x in range(TILE_RES):
+			var silt: float = _tile_noise(x, y, 8.0, 5.5)
+			var peb: float = _tile_noise(x, y, 26.0, 14.3)
+			var moss: float = _tile_noise(x, y, 10.0, 19.1)
+			var col := Color(0.30, 0.27, 0.22).lerp(Color(0.48, 0.45, 0.38), silt * 0.6)
+			if peb > 0.62:
+				col = col.lerp(Color(0.62, 0.60, 0.55), (peb - 0.62) * 1.8)
+			if moss > 0.72:
+				col = col.lerp(Color(0.24, 0.42, 0.22), 0.55)
+			img.set_pixel(ox + x, oy + y, Color(col.r, col.g, col.b, 1.0))
+
+
+static func _fill_tile_courtyard(img: Image, ox: int, oy: int) -> void:
+	for y in range(TILE_RES):
+		for x in range(TILE_RES):
+			var sweep: float = _tile_noise(x, y, 8.0, 2.2)
+			var grain: float = _tile_noise(x, y, 28.0, 8.9)
+			var col := Color(0.66, 0.53, 0.36).lerp(Color(0.76, 0.64, 0.46), sweep * 0.65 + grain * 0.35)
+			img.set_pixel(ox + x, oy + y, Color(col.r, col.g, col.b, 1.0))
+
+
+static func _fill_tile_royal_road(img: Image, ox: int, oy: int) -> void:
+	for y in range(TILE_RES):
+		for x in range(TILE_RES):
+			# Packed ochre gravel with subtle caravan cart-wheel tracks & pebble grit
+			var fx: float = float(x) / float(TILE_RES)
+			var rut: float = exp(-pow((fx - 0.28) * 10.0, 2.0)) + exp(-pow((fx - 0.72) * 10.0, 2.0))
+			var gravel: float = _tile_noise(x, y, 24.0, 3.7)
+			var dust: float = _tile_noise(x, y, 8.0, 12.1)
+			var col := Color(0.64, 0.48, 0.30).lerp(Color(0.78, 0.64, 0.42), dust * 0.55 + gravel * 0.35)
+			col = col.darkened(rut * 0.16)
+			if gravel > 0.76:
+				col = col.lerp(Color(0.84, 0.78, 0.66), 0.40)
+			img.set_pixel(ox + x, oy + y, Color(col.r, col.g, col.b, 1.0))
+
+
+static func _fill_tile_alley(img: Image, ox: int, oy: int) -> void:
+	for y in range(TILE_RES):
+		for x in range(TILE_RES):
+			var clay: float = _tile_noise(x, y, 10.0, 6.8)
+			var peb: float = _tile_noise(x, y, 32.0, 15.4)
+			var col := Color(0.70, 0.58, 0.39).lerp(Color(0.80, 0.70, 0.52), clay * 0.7 + peb * 0.3)
+			if peb < 0.22:
+				col = col.darkened(0.14)
+			img.set_pixel(ox + x, oy + y, Color(col.r, col.g, col.b, 1.0))
+
+
+static func _fill_tile_plaza(img: Image, ox: int, oy: int) -> void:
+	# Dressed Achaemenid Limestone Flagstones (staggered masonry courses + mortar grout)
+	var rows: int = 8
+	var cols: int = 6
+	var row_h: float = float(TILE_RES) / float(rows)
+	var col_w: float = float(TILE_RES) / float(cols)
+	for y in range(TILE_RES):
+		var r_idx: int = int(floor(float(y) / row_h))
+		var ly: float = fmod(float(y), row_h)
+		var x_off: float = (col_w * 0.5) if (r_idx % 2 == 1) else 0.0
+		for x in range(TILE_RES):
+			var sx: float = fmod(float(x) + x_off, float(TILE_RES))
+			var c_idx: int = int(floor(sx / col_w))
+			var lx: float = fmod(sx, col_w)
+			var is_grout: bool = (lx < 1.6 or ly < 1.6)
+			var stone_id: float = _hash2(float(c_idx) + 3.0, float(r_idx) + 7.0)
+			var grain: float = _tile_noise(x, y, 22.0, 4.4)
+			var col: Color
+			if is_grout:
+				col = Color(0.42, 0.35, 0.25)
+			else:
+				col = Color(0.76, 0.69, 0.56).lerp(Color(0.86, 0.79, 0.65), stone_id * 0.7 + grain * 0.3)
+			img.set_pixel(ox + x, oy + y, Color(col.r, col.g, col.b, 1.0))
+
+
+# ==============================================================================
+# ES 3.0 MASTER-PLAN SPLATMAP + 4-SEASON + RAIN/SNOW WEATHER SHADER
+# ==============================================================================
+static func _get_terrain_shader() -> Shader:
+	if _terrain_shader != null:
+		return _terrain_shader
+	var sh := Shader.new()
+	sh.code = """shader_type spatial;
+render_mode diffuse_burley, specular_schlick_ggx;
+
+uniform sampler2D splat_a : filter_linear, repeat_disable;
+uniform sampler2D splat_b : filter_linear, repeat_disable;
+uniform sampler2D atlas_a : source_color, filter_linear, repeat_disable;
+uniform sampler2D atlas_b : source_color, filter_linear, repeat_disable;
+
+uniform vec2 world_size = vec2(216.0, 192.0);
+uniform float zoning_overlay : hint_range(0.0, 1.0) = 0.0;
+uniform vec3 pasture_season_tint = vec3(1.0, 1.0, 1.0);
+uniform vec3 orchard_season_tint = vec3(1.0, 1.0, 1.0);
+uniform vec3 earth_season_tint = vec3(1.0, 1.0, 1.0);
+uniform float rain_wetness : hint_range(0.0, 1.0) = 0.0;
+uniform float snow_cover : hint_range(0.0, 1.0) = 0.0;
+
+varying vec3 v_world_pos;
+
+vec3 sample_quad(sampler2D atl, vec2 tile_uv, vec2 q_off) {
+	vec2 f = fract(tile_uv);
+	vec2 uv = q_off + vec2(0.008) + f * 0.484;
+	return texture(atl, uv).rgb;
+}
+
+float hash21(vec2 p) {
+	p = fract(p * vec2(123.34, 456.21));
+	p += dot(p, p + 45.32);
+	return fract(p.x * p.y);
+}
+
+float vnoise(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	float a = hash21(i);
+	float b = hash21(i + vec2(1.0, 0.0));
+	float c = hash21(i + vec2(0.0, 1.0));
+	float d = hash21(i + vec2(1.0, 1.0));
+	return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+
+void vertex() {
+	v_world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+}
+
+void fragment() {
+	vec2 splat_uv = clamp((v_world_pos.xz / world_size) + vec2(0.5), vec2(0.002), vec2(0.998));
+	vec4 sa = texture(splat_a, splat_uv);
+	vec4 sb = texture(splat_b, splat_uv);
+	float wsum = max(0.001, sa.r + sa.g + sa.b + sa.a + sb.r + sb.g + sb.b + sb.a);
+	sa /= wsum;
+	sb /= wsum;
+
+	// Macro non-repeating organic breakup noise
+	float macro_n = vnoise(v_world_pos.xz * 0.065);
+	float micro_n = vnoise(v_world_pos.xz * 0.42);
+
+	// Sample 8 seamless procedural base textures from the 2 ES 3.0 atlases
+	vec2 uv_nat = v_world_pos.xz * 0.22;
+	vec2 uv_road = v_world_pos.xz * 0.30;
+	vec2 uv_plaza = v_world_pos.xz * 0.38;
+
+	vec3 t_pasture   = sample_quad(atlas_a, uv_nat, vec2(0.0, 0.0)) * pasture_season_tint;
+	vec3 t_mountain  = sample_quad(atlas_a, uv_nat * 0.85, vec2(0.5, 0.0)) * earth_season_tint;
+	vec3 t_orchard   = sample_quad(atlas_a, uv_nat * 1.15, vec2(0.0, 0.5)) * orchard_season_tint;
+	vec3 t_riverbank = sample_quad(atlas_a, uv_road, vec2(0.5, 0.5)) * earth_season_tint;
+
+	vec3 t_courtyard = sample_quad(atlas_b, uv_road, vec2(0.0, 0.0)) * earth_season_tint;
+	vec3 t_royalroad = sample_quad(atlas_b, uv_road, vec2(0.5, 0.0)) * earth_season_tint;
+	vec3 t_alley     = sample_quad(atlas_b, uv_road * 1.1, vec2(0.0, 0.5)) * earth_season_tint;
+	vec3 t_plaza     = sample_quad(atlas_b, uv_plaza, vec2(0.5, 0.5)) * mix(vec3(1.0), earth_season_tint, 0.55);
+
+	vec3 tex_col = t_pasture * sa.r + t_mountain * sa.g + t_orchard * sa.b + t_riverbank * sa.a
+	             + t_courtyard * sb.r + t_royalroad * sb.g + t_alley * sb.b + t_plaza * sb.a;
+	tex_col *= (0.90 + 0.20 * macro_n);
+
+	float rough = 0.92 - sb.a * 0.10 - sa.a * 0.14;
+	float spec = 0.28 + sb.a * 0.14;
+
+	// --- RAIN REACTIVITY (Darkened Wet Soil + Glossy Flagstones + Animated Puddles) ---
+	if (rain_wetness > 0.01) {
+		float porous = sa.r + sa.b + sb.r + sb.g + sb.b;
+		float darken = mix(1.0, 0.56 + 0.14 * (1.0 - porous), rain_wetness);
+		tex_col *= darken;
+		rough = mix(rough, 0.26, rain_wetness * (0.65 + 0.35 * (sb.a + sa.a + sb.g)));
+		spec = mix(spec, 0.68, rain_wetness);
+
+		// Rainwater puddles in organic depressions along roads, alleys, plazas & riverbanks
+		float puddle_zone = clamp(sb.g + sb.b + sb.a + sa.a + sb.r * 0.5, 0.0, 1.0);
+		float puddle_mask = smoothstep(0.58, 0.72, macro_n * 0.7 + micro_n * 0.3) * rain_wetness * puddle_zone;
+		float ripple = sin(length(fract(v_world_pos.xz * 0.85) - vec2(0.5)) * 28.0 - TIME * 7.0) * 0.5 + 0.5;
+		vec3 sky_reflect = vec3(0.32, 0.40, 0.48) + vec3(0.08) * ripple;
+		tex_col = mix(tex_col, sky_reflect, puddle_mask * 0.52);
+		rough = mix(rough, 0.08, puddle_mask);
+		spec = mix(spec, 0.90, puddle_mask);
+	}
+
+	// --- SNOW REACTIVITY (Natural Accumulation + Trodden Roads/Plazas) ---
+	if (snow_cover > 0.01) {
+		float trodden = clamp(sb.g * 0.55 + sb.a * 0.45 + sb.b * 0.35 + sa.a * 0.65, 0.0, 0.75);
+		float snow_thresh = clamp(1.0 - snow_cover + trodden * 0.42, 0.05, 0.95);
+		float s_mask = smoothstep(snow_thresh - 0.18, snow_thresh + 0.14, macro_n * 0.65 + micro_n * 0.35 + 0.22);
+		vec3 snow_col = vec3(0.90, 0.94, 0.99) * (0.94 + 0.08 * micro_n);
+		tex_col = mix(tex_col, snow_col, s_mask * clamp(snow_cover * 1.15, 0.0, 0.96));
+		rough = mix(rough, 0.68, s_mask * snow_cover);
+	}
+
+	// --- ARCHITECT'S COLOR-CODED ZONING BRUSH VIEW (Toggleable Master-Plan Inspection) ---
+	if (zoning_overlay > 0.01) {
+		vec3 z_col = vec3(0.45, 0.62, 0.28) * sa.r
+		           + vec3(0.54, 0.49, 0.44) * sa.g
+		           + vec3(0.31, 0.54, 0.24) * sa.b
+		           + vec3(0.23, 0.55, 0.60) * sa.a
+		           + vec3(0.78, 0.54, 0.29) * sb.r
+		           + vec3(0.85, 0.42, 0.15) * sb.g
+		           + vec3(0.91, 0.77, 0.35) * sb.b
+		           + vec3(0.87, 0.82, 0.71) * sb.a;
+		// Crisp architectural grid & subtle zone boundary contour tint
+		float max_w = max(max(max(sa.r, sa.g), max(sa.b, sa.a)), max(max(sb.r, sb.g), max(sb.b, sb.a)));
+		float border = smoothstep(0.56, 0.44, max_w);
+		z_col = mix(z_col, vec3(0.14, 0.10, 0.07), border * 0.42);
+		vec2 g = abs(fract(v_world_pos.xz * 0.10) - vec2(0.5));
+		float grid_l = step(0.485, max(g.x, g.y));
+		z_col = mix(z_col, vec3(0.18, 0.16, 0.14), grid_l * 0.18);
+		tex_col = mix(tex_col, z_col, zoning_overlay);
+		rough = mix(rough, 0.94, zoning_overlay);
+	}
+
+	ALBEDO = tex_col;
+	ROUGHNESS = clamp(rough, 0.06, 0.98);
+	SPECULAR = spec;
+	METALLIC = 0.0;
+}
+"""
+	_terrain_shader = sh
+	return _terrain_shader

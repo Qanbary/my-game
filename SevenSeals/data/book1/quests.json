@@ -1,0 +1,405 @@
+{
+  "schema_version": "1.0.0",
+  "book_scope": "Book I: The First Seal (~500-330 BCE)",
+  "records": [
+    {
+      "id": "QST-B1-001",
+      "entity_type": "QUEST",
+      "name": {
+        "key": "qst.b1.001.name",
+        "fa": "نامی که از زبان افتاد",
+        "en": "The Name That Fell From the Tongue"
+      },
+      "canon_status": "CANON_SEED",
+      "quest_type": "Main / Investigation",
+      "chapter": "C1",
+      "summary": {
+        "key": "qst.b1.001.sum",
+        "fa": "عضوی از کاروان نام و خاطراتش را از دست داده است.",
+        "en": "A caravan member has lost his name and memories."
+      },
+      "starting_npc_ref": "CHR-FIC-001",
+      "location_ref": "LOC-SET-START",
+      "stages": [
+        "interview travelers",
+        "inspect belongings",
+        "find a black stone fragment",
+        "follow tracks to a watercourse",
+        "return to Azarbod with one of three interpretations"
+      ],
+      "choices": [
+        "give fragment to Azarbod",
+        "hide it",
+        "show it to a local scribe"
+      ],
+      "rewards_summary": [
+        "investigation tool",
+        "local standing",
+        "first page of Clue Ledger"
+      ],
+      "prophecy_ref": null,
+      "item_refs": [
+        "ITM-FIC-001",
+        "ITM-FIC-002"
+      ],
+      "enemy_refs": [],
+      "provenance": {
+        "source_document": "09_Quest_Design_Templates.txt",
+        "source_section": "SAMPLE QST-B1-001",
+        "truth_label": "FICTION",
+        "verification_status": "VERIFIED_FROM_SOURCE",
+        "missing_info_status": "TODO",
+        "missing_fields": [
+          "xp_value",
+          "currency",
+          "full_dialogue"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "QST-B1-002",
+      "entity_type": "QUEST",
+      "name": {
+        "key": "qst.b1.002.name",
+        "fa": "پیمان آب",
+        "en": "The Water Covenant"
+      },
+      "canon_status": "CANON_SEED",
+      "quest_type": "Side / Social / Resource",
+      "chapter": "C2",
+      "summary": {
+        "key": "qst.b1.002.sum",
+        "fa": "دو گروه بر سر دسترسی به آب اختلاف دارند؛ فناوری و اصطلاحات آبی باید با منطقه و تاریخ تطبیق یابد.",
+        "en": "Two groups dispute access to water; water technology and terminology must match region and date."
+      },
+      "starting_npc_ref": null,
+      "location_ref": "LOC-SET-START",
+      "stages": [
+        "inspect source",
+        "interview farmer, guard and mobile family",
+        "find sabotage/leak",
+        "repair, ration or negotiate"
+      ],
+      "choices": [
+        "repair",
+        "ration",
+        "negotiate"
+      ],
+      "rewards_summary": [
+        "temporary local trust, crop yield, and access change"
+      ],
+      "prophecy_ref": null,
+      "item_refs": [],
+      "enemy_refs": [],
+      "provenance": {
+        "source_document": "09_Quest_Design_Templates.txt",
+        "source_section": "QST-B1-002",
+        "truth_label": "DESIGN",
+        "verification_status": "NEEDS_RESEARCH",
+        "missing_info_status": "NEEDS_RESEARCH",
+        "missing_fields": [
+          "starting_npc_ref",
+          "period_water_terminology"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "QST-B1-003",
+      "entity_type": "QUEST",
+      "name": {
+        "key": "qst.b1.003.name",
+        "fa": "سه سایه در جاده",
+        "en": "Three Shadows on the Road"
+      },
+      "canon_status": "CANON_SEED",
+      "quest_type": "Main / Escort / Investigation",
+      "chapter": "C3",
+      "summary": {
+        "key": "qst.b1.003.sum",
+        "fa": "محافظت از کاروان، بررسی سه نشانه، برخورد یا مذاکره با راهزنان، کشف پیام دستکاری‌شده و شنیدن پیشگویی.",
+        "en": "Protect a caravan, inspect three signs, confront or negotiate with bandits, discover a tampered message, hear seer's prophecy."
+      },
+      "starting_npc_ref": "CHR-FIC-003",
+      "location_ref": "LOC-RTE-ROYAL",
+      "stages": [
+        "protect caravan",
+        "inspect three signs",
+        "confront or negotiate with bandits",
+        "discover tampered message",
+        "hear prophecy"
+      ],
+      "choices": [
+        "confront bandits",
+        "negotiate with bandits"
+      ],
+      "rewards_summary": [
+        "route map",
+        "caravan-guard token",
+        "prophecy ledger entry"
+      ],
+      "prophecy_ref": "PROP-003",
+      "item_refs": [
+        "ITM-FIC-004"
+      ],
+      "enemy_refs": [
+        "ENY-FIC-001"
+      ],
+      "provenance": {
+        "source_document": "09_Quest_Design_Templates.txt",
+        "source_section": "QST-B1-003",
+        "truth_label": "FICTION",
+        "verification_status": "VERIFIED_FROM_SOURCE",
+        "missing_info_status": "TODO",
+        "missing_fields": [
+          "exact_route_date",
+          "full_dialogue"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "QST-B1-004",
+      "entity_type": "QUEST",
+      "name": {
+        "key": "qst.b1.004.name",
+        "fa": "خاکسترهای بی‌نام",
+        "en": "Ashes Without a Name"
+      },
+      "canon_status": "CANON_SEED",
+      "quest_type": "Group Dungeon",
+      "chapter": "C4",
+      "summary": {
+        "key": "qst.b1.004.sum",
+        "fa": "کاوش در ویرانه‌ای داستانی، یافتن سه قطعه سند، حل پازل معماری و شکست نگهبان بی‌چهره.",
+        "en": "Explore a fictional ruin, find three document fragments, solve an architectural puzzle, defeat the Faceless Guardian."
+      },
+      "starting_npc_ref": null,
+      "location_ref": "LOC-DNG-RUIN01",
+      "stages": [
+        "explore ruin",
+        "find three document fragments",
+        "solve architectural puzzle",
+        "restore environmental symbols and defeat Faceless Guardian"
+      ],
+      "choices": [],
+      "rewards_summary": [
+        "crafting material",
+        "incomplete inscription",
+        "cosmetic"
+      ],
+      "prophecy_ref": null,
+      "item_refs": [
+        "ITM-FIC-003"
+      ],
+      "enemy_refs": [
+        "ENY-FIC-003",
+        "ENY-FIC-004",
+        "ENY-BOSS-001"
+      ],
+      "provenance": {
+        "source_document": "09_Quest_Design_Templates.txt",
+        "source_section": "QST-B1-004",
+        "truth_label": "FICTION",
+        "verification_status": "VERIFIED_FROM_SOURCE",
+        "missing_info_status": "TODO",
+        "missing_fields": [
+          "starting_npc_ref",
+          "puzzle_details"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "QST-B1-005",
+      "entity_type": "QUEST",
+      "name": {
+        "key": "qst.b1.005.name",
+        "fa": "نامه‌ای که هرگز نوشته نشد",
+        "en": "The Letter Never Written"
+      },
+      "canon_status": "CANON_SEED",
+      "quest_type": "Investigation / Faction",
+      "chapter": "C5",
+      "summary": {
+        "key": "qst.b1.005.sum",
+        "fa": "سندی مهر رسمی دارد اما کاتب نوشتن آن را انکار می‌کند.",
+        "en": "A document bears an official seal but the scribe denies writing it."
+      },
+      "starting_npc_ref": null,
+      "location_ref": "LOC-REG-PERSIS",
+      "stages": [
+        "investigate document",
+        "interview scribe",
+        "resolve forgery"
+      ],
+      "choices": [
+        "expose forgery",
+        "bargain with a faction",
+        "conceal document to prevent crisis"
+      ],
+      "rewards_summary": [
+        "faction reputation impact (TODO)"
+      ],
+      "prophecy_ref": null,
+      "item_refs": [
+        "ITM-FIC-005"
+      ],
+      "enemy_refs": [],
+      "provenance": {
+        "source_document": "09_Quest_Design_Templates.txt",
+        "source_section": "QST-B1-005",
+        "truth_label": "FICTION",
+        "verification_status": "PROVISIONAL_SOURCE",
+        "missing_info_status": "TODO",
+        "missing_fields": [
+          "starting_npc_ref",
+          "administrative_terms_research"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "QST-B1-006",
+      "entity_type": "QUEST",
+      "name": {
+        "key": "qst.b1.006.name",
+        "fa": "گذرگاه سرخ",
+        "en": "The Red Pass"
+      },
+      "canon_status": "CANON_SEED",
+      "quest_type": "World Event / Optional PvP",
+      "chapter": "C6",
+      "summary": {
+        "key": "qst.b1.006.sum",
+        "fa": "تأمین امنیت مسیر تدارکاتی، دیده‌بانی و دفاع از برج؛ وضعیت PvP باید شفاف اعلام شود و مسیر پشتیبانی PvE باقی بماند.",
+        "en": "Secure supply route, scout, transfer provisions, defend watchtower; PvP clearly announced with PvE support route preserved."
+      },
+      "starting_npc_ref": null,
+      "location_ref": "LOC-FRT-REDPASS",
+      "stages": [
+        "scout route",
+        "transfer provisions",
+        "defend watchtower"
+      ],
+      "choices": [
+        "optional PvP frontline",
+        "PvE support route"
+      ],
+      "rewards_summary": [
+        "world event standing (TODO)"
+      ],
+      "prophecy_ref": null,
+      "item_refs": [],
+      "enemy_refs": [
+        "ENY-FIC-005"
+      ],
+      "provenance": {
+        "source_document": "09_Quest_Design_Templates.txt",
+        "source_section": "QST-B1-006",
+        "truth_label": "DESIGN",
+        "verification_status": "PROVISIONAL_SOURCE",
+        "missing_info_status": "TODO",
+        "missing_fields": [
+          "starting_npc_ref",
+          "pvp_rules_tuning"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "QST-B1-007",
+      "entity_type": "QUEST",
+      "name": {
+        "key": "qst.b1.007.name",
+        "fa": "نامی از غرب",
+        "en": "A Name From the West"
+      },
+      "canon_status": "CANON_SEED",
+      "quest_type": "Main / Foreshadowing",
+      "chapter": "C7",
+      "summary": {
+        "key": "qst.b1.007.sum",
+        "fa": "گردآوری سه گزارش مستقل درباره فرمانده جوان غربی و تفکیک شایعه از خبر معتبر.",
+        "en": "Gather three independent reports about a young western commander; distinguish rumor from reliable news."
+      },
+      "starting_npc_ref": null,
+      "location_ref": "LOC-REG-PERSIS",
+      "stages": [
+        "gather three independent reports",
+        "distinguish rumor from reliable news",
+        "submit report"
+      ],
+      "choices": [],
+      "rewards_summary": [
+        "prophecy/chronicle update (TODO)"
+      ],
+      "prophecy_ref": "PROP-001",
+      "item_refs": [],
+      "enemy_refs": [],
+      "provenance": {
+        "source_document": "09_Quest_Design_Templates.txt",
+        "source_section": "QST-B1-007",
+        "truth_label": "HYPOTHESIS",
+        "verification_status": "NEEDS_RESEARCH",
+        "missing_info_status": "NEEDS_RESEARCH",
+        "missing_fields": [
+          "historical_timing_verification",
+          "starting_npc_ref"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "QST-B1-008",
+      "entity_type": "QUEST",
+      "name": {
+        "key": "qst.b1.008.name",
+        "fa": "آخرین نسخه",
+        "en": "The Last Copy"
+      },
+      "canon_status": "CANON_SEED",
+      "quest_type": "World Event / Finale",
+      "chapter": "C8",
+      "summary": {
+        "key": "qst.b1.008.sum",
+        "fa": "جابه‌جایی و محافظت از بایگانی داستانی در جریان گذار تاریخی ۳۳۰ ق.م؛ نتیجه تاریخی تغییر نمی‌کند.",
+        "en": "Move and protect a fictional archive during the 330 BCE historical transition; fixed historical outcome does not change."
+      },
+      "starting_npc_ref": null,
+      "location_ref": "LOC-FIN-ARCHIVE",
+      "stages": [
+        "evacuate/move fictional archive",
+        "protect civilians and records",
+        "record saved NPCs and records in Server Chronicle"
+      ],
+      "choices": [
+        "prioritize archive records",
+        "prioritize settlement evacuation",
+        "defend local fort"
+      ],
+      "rewards_summary": [
+        "Server Chronicle entry",
+        "Last Archive Copy record"
+      ],
+      "prophecy_ref": "PROP-001",
+      "item_refs": [
+        "ITM-FIC-006"
+      ],
+      "enemy_refs": [],
+      "provenance": {
+        "source_document": "09_Quest_Design_Templates.txt; 08_Book_I_First_Seal.txt",
+        "source_section": "QST-B1-008; Chapter 8",
+        "truth_label": "FICTION",
+        "verification_status": "VERIFIED_FROM_SOURCE",
+        "missing_info_status": "TODO",
+        "missing_fields": [
+          "starting_npc_ref",
+          "exact_finale_location"
+        ],
+        "revision": "1.0.0"
+      }
+    }
+  ]
+}

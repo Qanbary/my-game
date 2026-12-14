@@ -1,0 +1,128 @@
+{
+  "schema": "ssne.m17.combat_refinement.v1",
+  "milestone": "M17",
+  "title_fa": "پالایش حس نبرد، واکنش‌پذیری و هوش تاکتیکی (M17)",
+  "input_buffer": {
+    "window_sec": 0.18,
+    "single_slot": true,
+    "buffered_actions": ["melee", "heavy", "ranged", "dodge", "guard", "ability", "seal"],
+    "cancel_recovery_with": ["dodge", "guard"]
+  },
+  "combat_feel": {
+    "melee_lunge_speed": 155.0,
+    "heavy_lunge_speed": 195.0,
+    "soft_lock_cone_cos": 0.35,
+    "parry_counter_window_sec": 2.4,
+    "parry_counter_melee_mult": 1.65,
+    "parry_counter_heavy_mult": 1.45,
+    "hit_stop_crit_sec": 0.038,
+    "hit_stop_heavy_sec": 0.042,
+    "hit_stop_parry_sec": 0.052,
+    "hit_stop_counter_sec": 0.055,
+    "hit_stop_time_scale": 0.14
+  },
+  "status_effects": {
+    "BLEED": {
+      "name_fa": "خونریزی",
+      "dps": 6,
+      "boss_duration_mult": 0.85,
+      "color": "#d63b3b",
+      "role": "sustained_physical_dot"
+    },
+    "POISON": {
+      "name_fa": "زهر",
+      "dps": 5,
+      "outgoing_dmg_mult": 0.85,
+      "boss_duration_mult": 0.80,
+      "color": "#55b848",
+      "role": "dot_and_weaken"
+    },
+    "BURN": {
+      "name_fa": "سوختگی",
+      "dps": 8,
+      "boss_duration_mult": 0.85,
+      "color": "#f07a28",
+      "role": "high_dot_and_stagger_pressure"
+    },
+    "STAGGERED": {
+      "name_fa": "تلوتلو",
+      "interrupts_windup": true,
+      "boss_duration_mult": 0.55,
+      "color": "#e8c456",
+      "role": "interrupt_and_open_window"
+    },
+    "STUN": {
+      "name_fa": "گیجی کامل",
+      "interrupts_windup": true,
+      "boss_duration_mult": 0.45,
+      "boss_immunity_cd_sec": 6.0,
+      "color": "#f5df78",
+      "role": "hard_control_with_boss_resistance"
+    },
+    "ARMOR_BREAK": {
+      "name_fa": "شکستن زره",
+      "damage_taken_mult": 1.30,
+      "boss_duration_mult": 0.75,
+      "color": "#7ec4ff",
+      "role": "damage_amplification"
+    },
+    "SLOW": {
+      "name_fa": "کُندشدگی",
+      "move_speed_mult": 0.52,
+      "boss_duration_mult": 0.65,
+      "color": "#6aa8d6",
+      "role": "spacing_control"
+    }
+  },
+  "seven_seals_tactics": {
+    "SEAL-MEMORY": {
+      "role_fa": "پژواک و افشای نقطه ضعف",
+      "range": 195.0,
+      "effects": ["MEMORY_ECHO", "ARMOR_BREAK", "COUNTER_READY"],
+      "risk_fa": "تمرکز بالا؛ بهترین بازده در ضدحمله"
+    },
+    "SEAL-OATH": {
+      "role_fa": "سپر پیمان و مهار مهاجم",
+      "range": 175.0,
+      "effects": ["OATH_WARD", "GUARD", "SLOW_NEARBY"],
+      "risk_fa": "آسیب مستقیم کم؛ دفاعی و کنترل فضا"
+    },
+    "SEAL-FIRE": {
+      "role_fa": "مخروط آتش و شکستن آرایش",
+      "range": 205.0,
+      "effects": ["BURN", "STAGGERED"],
+      "risk_fa": "محدود به زاویه روبه‌رو؛ نیاز به موقعیت‌یابی"
+    },
+    "SEAL-BLOOD": {
+      "role_fa": "بهای خون و بازگشت سلامت",
+      "range": 180.0,
+      "effects": ["BLEED", "LIFESTEAL"],
+      "risk_fa": "مصرف سلامت؛ پرخطر اما نجات‌بخش در نبرد نزدیک"
+    },
+    "SEAL-WISDOM": {
+      "role_fa": "ادراک و شکستن دفاع دشمن",
+      "range": 230.0,
+      "effects": ["INSPIRED", "ARMOR_BREAK", "SLOW", "FOCUS_REFUND_ON_HIT"],
+      "risk_fa": "بدون آسیب انفجاری؛ زمینه‌ساز ضربه سنگین"
+    },
+    "SEAL-SHADOW": {
+      "role_fa": "گریز سایه‌ای و حمله از پهلو",
+      "range": 200.0,
+      "effects": ["INVULN_DASH", "POISON", "CRIT_READY"],
+      "risk_fa": "برد تک‌هدف؛ نیازمند زمان‌بندی دقیق"
+    },
+    "SEAL-FATE": {
+      "role_fa": "حکم سرنوشت و بازنشانی مهارت",
+      "range": 215.0,
+      "effects": ["STUN", "ARMOR_BREAK", "RESET_ABILITY_CD"],
+      "risk_fa": "بیشترین هزینه تمرکز و زمان بازیابی"
+    }
+  },
+  "enemy_telegraphs": {
+    "road_bandit": { "windup_sec": 0.30, "radius": 62.0, "role_fa": "مهاجم چابک جاده" },
+    "frontier_raider": { "windup_sec": 0.34, "radius": 76.0, "role_fa": "تازنده مرزی هماهنگ" },
+    "western_vanguard": { "windup_sec": 0.38, "radius": 102.0, "role_fa": "نیزه‌دار سنگین‌زره" },
+    "ruin_creature": { "windup_sec": 0.32, "radius": 68.0, "role_fa": "موجود ویرانه با ضربه زهری" },
+    "faceless_guardian_boss": { "slam_windup_sec": 0.42, "shockwave_windup_sec": 0.95, "punish_window_sec": 1.65, "role_fa": "رئیس دو‌فازی سنگ‌نگهبان" }
+  }
+}

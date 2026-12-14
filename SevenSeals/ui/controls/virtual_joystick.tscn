@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://ui/controls/virtual_joystick.gd" id="1"]
+
+[node name="VirtualJoystick" type="Control"]
+custom_minimum_size = Vector2(190, 190)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 190.0
+offset_bottom = 190.0
+script = ExtResource("1")

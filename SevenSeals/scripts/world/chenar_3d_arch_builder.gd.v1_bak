@@ -1,0 +1,657 @@
+class_name Chenar3DArchBuilder
+extends RefCounted
+## Seven Seals — Volumetric 3D Zagros Vernacular Architecture & Nature Kit for Chenar Village
+## Builds 100% true 3D multi-part structures (ZERO flat Sprite3D billboards for buildings/props/trees):
+## - 10 completely unique 3D houses (H01–H10) with limestone plinths, mudbrick walls, timber beams,
+##   courtyards, staircases, balconies, silos, ovens & distinct silhouettes.
+## - 14 distinct 3D workshops, civic hubs & story landmarks (W01–W11, C01, C02, L01) with animated
+##   waterwheel, glowing kilns/forges, dye vats, sheep corral, caravanserai & Nameless Stone spring.
+## - 3D arched stone bridge, timber bridge, retaining walls, Zagros oaks, walnuts, pomegranates & karst rocks.
+
+const ART_BIBLE = preload("res://scripts/world/ssne_art_bible.gd")
+
+
+static func _box(parent: Node3D, pos: Vector3, sz: Vector3, mat: String, col: bool = false, rot_y: float = 0.0, rot_x: float = 0.0, rot_z: float = 0.0) -> MeshInstance3D:
+	var mi := SSNE3DArchKit.add_box(parent, pos, sz, mat, col, rot_y)
+	if rot_x != 0.0:
+		mi.rotation_degrees.x = rot_x
+	if rot_z != 0.0:
+		mi.rotation_degrees.z = rot_z
+	return mi
+
+
+static func _cyl(parent: Node3D, pos: Vector3, rt: float, rb: float, h: float, mat: String, col: bool = false, segs: int = 10) -> MeshInstance3D:
+	return SSNE3DArchKit.add_cylinder(parent, pos, rt, rb, h, mat, col, segs)
+
+
+static func _sphere(parent: Node3D, pos: Vector3, radius: float, scale_v: Vector3, mat: String) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = radius
+	sm.height = radius * 2.0
+	sm.radial_segments = 10
+	sm.rings = 6
+	mi.mesh = sm
+	mi.material_override = SSNE3DPixelMaterials.get_material(mat)
+	mi.position = pos
+	mi.scale = scale_v
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	parent.add_child(mi)
+	return mi
+
+
+static func _add_collider(parent: Node3D, pos: Vector3, sz: Vector3) -> void:
+	var body := StaticBody3D.new()
+	body.position = pos
+	var col := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = sz
+	col.shape = shape
+	body.add_child(col)
+	parent.add_child(body)
+
+
+static func _add_label(parent: Node3D, text_fa: String, height_y: float) -> void:
+	if text_fa.is_empty():
+		return
+	var lbl := Label3D.new()
+	lbl.text = text_fa
+	lbl.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	lbl.font_size = 24
+	lbl.pixel_size = 0.0135
+	lbl.no_depth_test = true
+	lbl.render_priority = 4
+	lbl.modulate = Color(0.98, 0.94, 0.80, 0.96)
+	lbl.outline_modulate = Color(0.08, 0.06, 0.05, 0.94)
+	lbl.outline_size = 6
+	lbl.position = Vector3(0.0, height_y, 0.0)
+	parent.add_child(lbl)
+
+
+static func _add_fire_light(parent: Node3D, local_pos: Vector3, fire_lights: Array, color: Color, energy: float = 1.6, range_m: float = 9.0) -> void:
+	var light := OmniLight3D.new()
+	light.light_color = color
+	light.light_energy = energy
+	light.omni_range = range_m
+	light.omni_attenuation = 1.6
+	light.position = local_pos
+	parent.add_child(light)
+	fire_lights.append({"light": light, "base_e": energy, "phase": randf() * TAU, "flame": null})
+
+
+static func _add_rafters(parent: Node3D, y_pos: float, z_pos: float, span_x: float, count: int) -> void:
+	for i in range(count):
+		var t: float = float(i) / maxf(1.0, float(count - 1))
+		var rx: float = lerpf(-span_x * 0.45, span_x * 0.45, t)
+		_box(parent, Vector3(rx, y_pos, z_pos), Vector3(0.16, 0.16, 0.72), "cedar_timber")
+
+
+static func _add_doorway(parent: Node3D, pos: Vector3, w: float = 1.05, h: float = 1.85, rot_y: float = 0.0) -> void:
+	var d := Node3D.new()
+	d.position = pos
+	d.rotation_degrees.y = rot_y
+	parent.add_child(d)
+	_box(d, Vector3(0.0, h * 0.5, 0.0), Vector3(w, h, 0.24), "dark_basalt")
+	_box(d, Vector3(0.0, h + 0.12, 0.06), Vector3(w + 0.36, 0.22, 0.32), "cedar_timber")
+	_box(d, Vector3(-w * 0.5 - 0.10, h * 0.5, 0.04), Vector3(0.18, h, 0.28), "cedar_timber")
+	_box(d, Vector3(w * 0.5 + 0.10, h * 0.5, 0.04), Vector3(0.18, h, 0.28), "cedar_timber")
+
+
+static func _add_window(parent: Node3D, pos: Vector3, w: float = 0.72, h: float = 0.78, rot_y: float = 0.0) -> void:
+	var win := Node3D.new()
+	win.position = pos
+	win.rotation_degrees.y = rot_y
+	parent.add_child(win)
+	_box(win, Vector3.ZERO, Vector3(w, h, 0.18), "dark_basalt")
+	_box(win, Vector3(0.0, h * 0.5 + 0.08, 0.04), Vector3(w + 0.20, 0.14, 0.24), "cedar_timber")
+	_box(win, Vector3(0.0, -h * 0.5 - 0.06, 0.05), Vector3(w + 0.24, 0.12, 0.26), "carved_limestone")
+
+
+static func _add_parapet_roof(parent: Node3D, center_xz: Vector2, sz_xz: Vector2, roof_y: float, mat: String = "mudbrick_wall") -> void:
+	_box(parent, Vector3(center_xz.x, roof_y, center_xz.y), Vector3(sz_xz.x, 0.22, sz_xz.y), "limestone_worn_path")
+	var ph: float = 0.44
+	var pt: float = 0.26
+	_box(parent, Vector3(center_xz.x, roof_y + ph * 0.5, center_xz.y - sz_xz.y * 0.5 + pt * 0.5), Vector3(sz_xz.x, ph, pt), mat)
+	_box(parent, Vector3(center_xz.x, roof_y + ph * 0.5, center_xz.y + sz_xz.y * 0.5 - pt * 0.5), Vector3(sz_xz.x, ph, pt), mat)
+	_box(parent, Vector3(center_xz.x - sz_xz.x * 0.5 + pt * 0.5, roof_y + ph * 0.5, center_xz.y), Vector3(pt, ph, sz_xz.y), mat)
+	_box(parent, Vector3(center_xz.x + sz_xz.x * 0.5 - pt * 0.5, roof_y + ph * 0.5, center_xz.y), Vector3(pt, ph, sz_xz.y), mat)
+
+
+# ==============================================================================
+# MASTER DISPATCHER FOR ALL 24 UNIQUE BUILDINGS, WORKSHOPS & LANDMARKS
+# ==============================================================================
+static func build_structure(
+	parent: Node3D,
+	bid: String,
+	pos: Vector3,
+	name_fa: String,
+	fire_lights: Array,
+	embers: Array,
+	animated_wheels: Array
+) -> Node3D:
+	var root := Node3D.new()
+	root.name = "Bld_" + bid
+	root.position = pos
+	parent.add_child(root)
+
+	match bid:
+		"H01": _build_h01_mehrayin(root)
+		"H02": _build_h02_azarbod(root)
+		"H03": _build_h03_woodcutter(root)
+		"H04": _build_h04_baker(root)
+		"H05": _build_h05_smith(root)
+		"H06": _build_h06_farmer(root)
+		"H07": _build_h07_potter(root)
+		"H08": _build_h08_shepherd(root)
+		"H09": _build_h09_copper(root)
+		"H10": _build_h10_elder_cabin(root)
+		"W01": _build_w01_woodcutter_yard(root, fire_lights)
+		"W02": _build_w02_watermill(root, animated_wheels)
+		"W03": _build_w03_bakery(root, fire_lights)
+		"W04": _build_w04_blacksmith(root, fire_lights, embers)
+		"W05": _build_w05_pottery(root, fire_lights)
+		"W06": _build_w06_coppersmith(root, fire_lights)
+		"W07": _build_w07_carpenter(root)
+		"W08": _build_w08_weaver_dye(root)
+		"W09": _build_w09_livestock(root)
+		"W10": _build_w10_tannery(root)
+		"W11": _build_w11_herbalist(root)
+		"C01": _build_c01_chenar_square(root)
+		"C02": _build_c02_caravanserai(root, fire_lights, embers)
+		"L01": _build_l01_nameless_stone(root, fire_lights)
+		_:
+			SSNE3DArchKit.build_courtyard_house(root, Vector3.ZERO, 0.0, false)
+
+	if bid in ["C01", "C02", "L01"] or bid.begins_with("W"):
+		var lh: float = 6.2 if bid == "C01" else (5.6 if bid in ["C02", "L01", "H02"] else 4.6)
+		_add_label(root, name_fa, lh)
+	elif bid in ["H01", "H02"]:
+		_add_label(root, name_fa, 5.4)
+
+	return root
+
+
+# ==============================================================================
+# 10 COMPLETELY UNIQUE 3D ZAGROS HOUSES (H01–H10)
+# ==============================================================================
+static func _build_h01_mehrayin(r: Node3D) -> void:
+	# L-shaped Qanat-Keeper Courtyard Estate with private turquoise pool
+	_box(r, Vector3(0.0, 0.25, 0.0), Vector3(7.4, 0.50, 6.2), "carved_limestone")
+	_box(r, Vector3(-0.6, 1.85, -1.5), Vector3(5.8, 2.7, 2.6), "mudbrick_wall")
+	_box(r, Vector3(-2.3, 1.85, 0.8), Vector3(2.4, 2.7, 2.4), "mudbrick_wall")
+	_add_parapet_roof(r, Vector2(-0.6, -1.5), Vector2(5.9, 2.7), 3.25)
+	_add_parapet_roof(r, Vector2(-2.3, 0.8), Vector2(2.5, 2.5), 3.25)
+	_add_rafters(r, 3.05, -0.15, 5.2, 6)
+	_add_doorway(r, Vector3(0.2, 0.5, -0.2), 1.15, 1.9)
+	_add_window(r, Vector3(-1.4, 1.9, -0.2), 0.72, 0.76)
+	_add_window(r, Vector3(1.6, 1.9, -0.2), 0.72, 0.76)
+	# Courtyard wall & private turquoise qanat basin
+	_box(r, Vector3(1.1, 1.05, 2.6), Vector3(4.6, 1.1, 0.32), "carved_limestone")
+	_box(r, Vector3(3.2, 1.05, 0.5), Vector3(0.32, 1.1, 4.4), "carved_limestone")
+	_box(r, Vector3(0.9, 0.56, 1.1), Vector3(1.8, 0.24, 1.5), "turquoise_tile")
+	_box(r, Vector3(0.9, 0.66, 1.1), Vector3(1.4, 0.10, 1.1), "qanat_water")
+	_add_collider(r, Vector3(0.0, 1.6, -0.3), Vector3(7.0, 3.2, 5.6))
+
+
+static func _build_h02_azarbod(r: Node3D) -> void:
+	# Two-story Scribe Tower House with mashrabiya timber balcony & roof parchment canopy
+	_box(r, Vector3(0.0, 0.35, 0.0), Vector3(6.2, 0.70, 5.4), "carved_limestone")
+	_box(r, Vector3(-0.3, 2.0, -0.4), Vector3(4.6, 2.7, 3.8), "carved_limestone")
+	_box(r, Vector3(-0.3, 4.35, -0.4), Vector3(4.4, 2.1, 3.6), "mudbrick_wall")
+	_add_parapet_roof(r, Vector2(-0.3, -0.4), Vector2(4.5, 3.7), 5.45)
+	# Carved timber mashrabiya balcony on upper floor front
+	_box(r, Vector3(-0.3, 3.42, 1.65), Vector3(3.4, 0.18, 0.9), "cedar_timber")
+	_box(r, Vector3(-0.3, 4.25, 2.02), Vector3(3.4, 1.1, 0.16), "cedar_timber")
+	# External stone steps on right side
+	for s in range(5):
+		_box(r, Vector3(2.45, 0.7 + s * 0.52, 1.2 - s * 0.52), Vector3(0.95, 0.52, 0.65), "carved_limestone")
+	# Rooftop shaded reading canopy
+	for px in [-1.5, 0.9]:
+		for pz in [-1.4, 0.4]:
+			_box(r, Vector3(px, 6.2, pz), Vector3(0.14, 1.5, 0.14), "cedar_timber")
+	_box(r, Vector3(-0.3, 7.0, -0.5), Vector3(2.8, 0.12, 2.2), "ivory_cloth")
+	_add_doorway(r, Vector3(-0.3, 0.7, 1.5), 1.05, 1.85)
+	_add_collider(r, Vector3(0.0, 2.6, 0.0), Vector3(6.0, 5.2, 5.0))
+
+
+static func _build_h03_woodcutter(r: Node3D) -> void:
+	# Hillside Split-Level Timber & Stone House with cantilevered wooden veranda & log stack
+	_box(r, Vector3(0.0, 0.45, 0.0), Vector3(6.4, 0.90, 4.8), "carved_limestone")
+	_box(r, Vector3(0.0, 2.15, -0.5), Vector3(5.6, 2.5, 3.0), "weathered_mudbrick")
+	# Cantilevered timber veranda & posts
+	_box(r, Vector3(-0.4, 1.85, 1.45), Vector3(4.2, 0.18, 1.3), "cedar_timber")
+	for vx in [-2.3, -0.4, 1.5]:
+		_box(r, Vector3(vx, 1.65, 2.0), Vector3(0.18, 2.6, 0.18), "cedar_timber")
+	_box(r, Vector3(-0.4, 2.35, 2.0), Vector3(4.2, 0.14, 0.14), "cedar_timber")
+	# Sloped timber-beam eaves roof
+	_box(r, Vector3(0.0, 3.55, 0.1), Vector3(6.2, 0.24, 4.4), "cedar_timber", false, 0.0, 8.0)
+	_box(r, Vector3(1.8, 4.2, -1.0), Vector3(0.75, 1.4, 0.75), "carved_limestone")
+	# Stacked firewood logs under veranda
+	for ly in range(3):
+		_cyl(r, Vector3(-1.4, 1.05 + ly * 0.24, 1.5), 0.14, 0.14, 1.4, "cedar_timber")
+	_add_doorway(r, Vector3(1.6, 0.9, 1.02), 1.0, 1.8)
+	_add_collider(r, Vector3(0.0, 1.8, 0.0), Vector3(6.2, 3.6, 4.6))
+
+
+static func _build_h04_baker(r: Node3D) -> void:
+	# Warm Adobe Courtyard House with protruding domed home oven & drying rail
+	_box(r, Vector3(0.0, 0.20, 0.0), Vector3(6.4, 0.40, 5.2), "limestone_courtyard")
+	_box(r, Vector3(0.5, 1.65, -0.7), Vector3(4.8, 2.5, 3.2), "mudbrick_wall")
+	_add_parapet_roof(r, Vector2(0.5, -0.7), Vector2(4.9, 3.3), 2.95)
+	_add_rafters(r, 2.75, 0.92, 4.2, 5)
+	_add_doorway(r, Vector3(0.6, 0.4, 0.92), 1.05, 1.8)
+	# Domed clay oven in front-left yard
+	_cyl(r, Vector3(-2.3, 0.95, 0.6), 0.85, 1.05, 1.2, "terracotta_pot")
+	_sphere(r, Vector3(-2.3, 1.55, 0.6), 0.85, Vector3(1.0, 0.75, 1.0), "terracotta_pot")
+	_box(r, Vector3(-2.3, 0.85, 1.45), Vector3(0.62, 0.62, 0.35), "dark_basalt")
+	# Courtyard enclosure & flour jars
+	_box(r, Vector3(-0.2, 0.85, 2.2), Vector3(4.4, 0.9, 0.28), "weathered_mudbrick")
+	_cyl(r, Vector3(2.2, 0.85, 1.4), 0.24, 0.32, 0.78, "terracotta_pot")
+	_add_collider(r, Vector3(0.0, 1.5, 0.0), Vector3(6.2, 3.0, 4.8))
+
+
+static func _build_h05_smith(r: Node3D) -> void:
+	# Compact Heavy Limestone Masonry House with merlons & quenching trough
+	_box(r, Vector3(0.0, 0.28, 0.0), Vector3(5.8, 0.56, 4.8), "carved_limestone")
+	_box(r, Vector3(0.0, 1.85, -0.2), Vector3(5.2, 2.6, 3.8), "carved_limestone")
+	_add_parapet_roof(r, Vector2(0.0, -0.2), Vector2(5.3, 3.9), 3.18, "carved_limestone")
+	SSNE3DArchKit.add_merlon_row(r, Vector3(-2.2, 3.72, 1.65), Vector3(1.0, 0.0, 0.0), 5, 1.1, "carved_limestone")
+	_add_doorway(r, Vector3(-0.3, 0.56, 1.72), 1.1, 1.85)
+	_add_window(r, Vector3(1.4, 1.9, 1.72), 0.68, 0.72)
+	SSNE3DArchKit.build_water_trough(r, Vector3(2.0, 0.56, 2.2), 0.0)
+	_add_collider(r, Vector3(0.0, 1.7, 0.0), Vector3(5.6, 3.4, 4.6))
+
+
+static func _build_h06_farmer(r: Node3D) -> void:
+	# Farmhouse with tall domed grain silo & vine-covered timber pergola
+	_box(r, Vector3(0.0, 0.20, 0.0), Vector3(6.8, 0.40, 5.4), "zagros_earth")
+	_box(r, Vector3(0.2, 1.65, -0.8), Vector3(4.6, 2.5, 3.0), "mudbrick_wall")
+	_add_parapet_roof(r, Vector2(0.2, -0.8), Vector2(4.7, 3.1), 2.95)
+	# Cylindrical mudbrick grain silo on left
+	_cyl(r, Vector3(-2.6, 1.75, -0.5), 0.95, 1.15, 2.9, "weathered_mudbrick")
+	_sphere(r, Vector3(-2.6, 3.2, -0.5), 0.95, Vector3(1.0, 0.85, 1.0), "weathered_mudbrick")
+	# Grapevine timber pergola on front-right
+	for px in [0.4, 2.6]:
+		for pz in [0.8, 2.3]:
+			_box(r, Vector3(px, 1.4, pz), Vector3(0.16, 2.2, 0.16), "cedar_timber")
+	_box(r, Vector3(1.5, 2.55, 1.55), Vector3(2.6, 0.16, 1.9), "cedar_timber")
+	_sphere(r, Vector3(1.5, 2.72, 1.55), 0.95, Vector3(1.5, 0.35, 1.1), "pomegranate_foliage")
+	_add_doorway(r, Vector3(-0.6, 0.4, 0.72), 1.0, 1.8)
+	_add_collider(r, Vector3(0.0, 1.6, 0.0), Vector3(6.6, 3.2, 5.0))
+
+
+static func _build_h07_potter(r: Node3D) -> void:
+	# Cliffside Terraced House built into karst rock outcrop + drying shelves
+	_box(r, Vector3(-2.1, 1.6, -1.2), Vector3(2.6, 3.2, 2.8), "red_rock", false, 14.0)
+	_box(r, Vector3(0.6, 1.55, -0.6), Vector3(4.2, 2.7, 3.2), "mudbrick_wall")
+	_add_parapet_roof(r, Vector2(0.6, -0.6), Vector2(4.3, 3.3), 2.95)
+	# Awning over pottery drying racks
+	_box(r, Vector3(1.6, 2.25, 1.6), Vector3(2.8, 0.12, 1.6), "cedar_timber", false, 0.0, 10.0)
+	_box(r, Vector3(0.4, 1.2, 2.3), Vector3(0.14, 2.1, 0.14), "cedar_timber")
+	_box(r, Vector3(2.8, 1.2, 2.3), Vector3(0.14, 2.1, 0.14), "cedar_timber")
+	for i in range(4):
+		_cyl(r, Vector3(0.7 + i * 0.62, 0.42, 1.7), 0.18, 0.26, 0.64, "terracotta_pot")
+	_add_doorway(r, Vector3(-0.3, 0.2, 1.02), 0.98, 1.75)
+	_add_collider(r, Vector3(0.0, 1.6, 0.0), Vector3(6.4, 3.2, 4.8))
+
+
+static func _build_h08_shepherd(r: Node3D) -> void:
+	# Two-tier Stone Pastoral House with upper wooden hayloft & stone corral
+	_box(r, Vector3(0.0, 1.2, -0.6), Vector3(5.6, 2.4, 3.4), "carved_limestone")
+	_box(r, Vector3(0.9, 3.1, -0.6), Vector3(3.2, 1.5, 3.0), "cedar_timber")
+	_box(r, Vector3(0.9, 4.0, -0.6), Vector3(3.6, 0.22, 3.4), "weathered_mudbrick", false, 0.0, 9.0)
+	# Front stone sheep yard wall
+	_box(r, Vector3(0.0, 0.62, 2.3), Vector3(5.6, 1.24, 0.34), "carved_limestone")
+	_box(r, Vector3(-2.65, 0.62, 1.1), Vector3(0.34, 1.24, 2.4), "carved_limestone")
+	_box(r, Vector3(2.65, 0.62, 1.1), Vector3(0.34, 1.24, 2.4), "carved_limestone")
+	_add_doorway(r, Vector3(-1.1, 0.0, 1.12), 1.05, 1.8)
+	_add_collider(r, Vector3(0.0, 1.7, 0.2), Vector3(5.8, 3.4, 5.2))
+
+
+static func _build_h09_copper(r: Node3D) -> void:
+	# Warm Terracotta U-shaped Courtyard House with copper display ledge & pomegranate tree
+	_box(r, Vector3(0.0, 0.22, 0.0), Vector3(6.4, 0.44, 5.2), "limestone_courtyard")
+	_box(r, Vector3(0.0, 1.65, -1.2), Vector3(6.0, 2.5, 2.2), "weathered_mudbrick")
+	_box(r, Vector3(-2.1, 1.65, 0.7), Vector3(1.8, 2.5, 2.0), "weathered_mudbrick")
+	_box(r, Vector3(2.1, 1.65, 0.7), Vector3(1.8, 2.5, 2.0), "weathered_mudbrick")
+	_add_parapet_roof(r, Vector2(0.0, -1.2), Vector2(6.1, 2.3), 2.95, "red_rock")
+	_add_doorway(r, Vector3(0.0, 0.44, -0.08), 1.1, 1.85)
+	# Burnished copper trays in porch + courtyard pomegranate
+	for cx in [-0.7, 0.7]:
+		_cyl(r, Vector3(cx, 0.68, 0.55), 0.32, 0.28, 0.14, "aged_copper")
+	SSNE3DArchKit.build_pomegranate_shrub(r, Vector3(0.6, 0.44, 1.4))
+	_add_collider(r, Vector3(0.0, 1.5, 0.0), Vector3(6.2, 3.0, 4.8))
+
+
+static func _build_h10_elder_cabin(r: Node3D) -> void:
+	# High-slope Dry-Stone Zagros Mountain Cabin with stone hearth chimney & firewood lean-to
+	_box(r, Vector3(0.0, 0.25, 0.0), Vector3(5.6, 0.50, 4.4), "smoke_basalt")
+	_box(r, Vector3(-0.3, 1.55, -0.1), Vector3(4.6, 2.2, 3.4), "carved_limestone")
+	_box(r, Vector3(-0.3, 2.82, -0.1), Vector3(5.2, 0.34, 4.0), "cedar_timber")
+	_box(r, Vector3(-0.3, 3.05, -0.1), Vector3(4.8, 0.22, 3.6), "zagros_earth")
+	_box(r, Vector3(1.1, 3.55, -0.9), Vector3(0.85, 1.5, 0.85), "smoke_basalt")
+	# Side firewood lean-to
+	_box(r, Vector3(2.45, 1.75, 0.0), Vector3(1.2, 0.14, 2.6), "cedar_timber", false, 0.0, 0.0, -16.0)
+	_box(r, Vector3(2.4, 0.9, 0.0), Vector3(0.8, 0.8, 1.8), "cedar_timber")
+	_add_doorway(r, Vector3(-0.5, 0.5, 1.62), 0.95, 1.72)
+	_add_collider(r, Vector3(0.0, 1.5, 0.0), Vector3(5.8, 3.0, 4.2))
+
+
+# ==============================================================================
+# 14 DISTINCT 3D WORKSHOPS, CIVIC HUBS & LANDMARKS (W01–W11, C01, C02, L01)
+# ==============================================================================
+static func _build_w01_woodcutter_yard(r: Node3D, fire_lights: Array) -> void:
+	# Sawyard Timber Pavilion + Stacked Oak Logs + Smoking Domed Charcoal Kiln
+	for px in [-2.6, 0.8]:
+		for pz in [-1.8, 1.2]:
+			_box(r, Vector3(px, 1.5, pz), Vector3(0.22, 3.0, 0.22), "cedar_timber")
+	_box(r, Vector3(-0.9, 3.1, -0.3), Vector3(4.2, 0.20, 3.6), "cedar_timber", false, 0.0, 7.0)
+	# Stacked oak logs
+	for row in range(3):
+		for col_i in range(4 - row):
+			_cyl(r, Vector3(-2.0 + col_i * 0.42 + row * 0.21, 0.26 + row * 0.34, 1.7), 0.18, 0.18, 2.2, "cedar_timber")
+	# Domed earthen charcoal kiln with glowing ember vent
+	_cyl(r, Vector3(2.5, 0.75, -0.2), 1.1, 1.45, 1.3, "smoke_basalt")
+	_sphere(r, Vector3(2.5, 1.4, -0.2), 1.15, Vector3(1.0, 0.72, 1.0), "smoke_basalt")
+	_box(r, Vector3(2.5, 0.48, 1.12), Vector3(0.65, 0.52, 0.35), "ember_glow")
+	_add_fire_light(r, Vector3(2.5, 1.4, 1.4), fire_lights, Color(1.0, 0.48, 0.14), 1.4, 8.0)
+	_add_collider(r, Vector3(0.0, 1.5, 0.0), Vector3(7.4, 3.0, 4.6))
+
+
+static func _build_w02_watermill(r: Node3D, animated_wheels: Array) -> void:
+	# Stone Watermill + Wooden Flume Chute + Rotating 3D Spoked Waterwheel
+	_box(r, Vector3(-0.6, 1.7, -0.2), Vector3(4.8, 3.4, 4.0), "carved_limestone")
+	_add_parapet_roof(r, Vector2(-0.6, -0.2), Vector2(4.9, 4.1), 3.45, "carved_limestone")
+	_add_doorway(r, Vector3(-1.2, 0.0, 1.82), 1.1, 1.9)
+	# Wooden loading deck & flour sacks
+	_box(r, Vector3(-1.2, 0.28, 2.45), Vector3(3.4, 0.24, 1.4), "cedar_timber")
+	_cyl(r, Vector3(-2.2, 0.75, 2.4), 0.34, 0.38, 0.72, "ivory_cloth")
+	_cyl(r, Vector3(-1.5, 0.72, 2.55), 0.30, 0.36, 0.68, "ivory_cloth")
+	# Water flume chute pouring onto the rotating wheel
+	_box(r, Vector3(2.3, 2.45, -1.6), Vector3(0.75, 0.34, 3.2), "cedar_timber", false, 0.0, 12.0)
+	_box(r, Vector3(2.3, 2.56, -1.6), Vector3(0.48, 0.12, 3.1), "qanat_water", false, 0.0, 12.0)
+	# Rotating 3D Wooden Waterwheel
+	var wheel := Node3D.new()
+	wheel.position = Vector3(2.25, 1.45, 0.3)
+	r.add_child(wheel)
+	_cyl(wheel, Vector3.ZERO, 0.22, 0.22, 0.85, "cedar_timber")
+	for sp_i in range(6):
+		var spoke := _box(wheel, Vector3.ZERO, Vector3(0.45, 2.55, 0.16), "cedar_timber")
+		spoke.rotation_degrees.x = float(sp_i) * 30.0
+	animated_wheels.append(wheel)
+	_add_collider(r, Vector3(0.0, 1.7, 0.0), Vector3(6.2, 3.4, 4.8))
+
+
+static func _build_w03_bakery(r: Node3D, fire_lights: Array) -> void:
+	# Traditional Bakery Hall + Massive Domed Brick Oven + Bread Counter
+	_box(r, Vector3(0.5, 1.65, -0.4), Vector3(4.8, 3.1, 3.8), "mudbrick_wall")
+	_add_parapet_roof(r, Vector2(0.5, -0.4), Vector2(4.9, 3.9), 3.25)
+	_add_rafters(r, 3.0, 1.52, 4.2, 5)
+	# Massive domed brick oven protruding on left
+	_cyl(r, Vector3(-2.35, 1.05, 0.2), 1.15, 1.35, 1.7, "terracotta_pot")
+	_sphere(r, Vector3(-2.35, 1.9, 0.2), 1.18, Vector3(1.0, 0.82, 1.0), "terracotta_pot")
+	_box(r, Vector3(-2.35, 2.9, 0.2), Vector3(0.55, 1.1, 0.55), "terracotta_pot")
+	_box(r, Vector3(-2.35, 0.95, 1.38), Vector3(0.75, 0.72, 0.35), "flame_core")
+	# Timber front bread counter
+	_box(r, Vector3(0.6, 0.55, 2.05), Vector3(3.2, 0.92, 0.85), "cedar_timber")
+	_box(r, Vector3(0.6, 2.35, 2.05), Vector3(3.6, 0.14, 1.6), "ivory_cloth", false, 0.0, 12.0)
+	_add_fire_light(r, Vector3(-2.3, 1.4, 1.9), fire_lights, Color(1.0, 0.58, 0.20), 1.8, 9.5)
+	_add_collider(r, Vector3(-0.2, 1.6, 0.2), Vector3(7.0, 3.2, 5.2))
+
+
+static func _build_w04_blacksmith(r: Node3D, fire_lights: Array, embers: Array) -> void:
+	# Open-Sided Timber Forge Pavilion + Stone Furnace + Blazing Hearth + Anvil
+	_box(r, Vector3(0.0, 0.18, 0.0), Vector3(6.8, 0.36, 5.2), "smoke_basalt")
+	for px in [-2.9, 2.9]:
+		for pz in [-2.0, 2.0]:
+			_box(r, Vector3(px, 1.85, pz), Vector3(0.26, 3.4, 0.26), "cedar_timber")
+	_box(r, Vector3(0.0, 3.65, 0.0), Vector3(6.8, 0.24, 5.0), "cedar_timber", false, 0.0, 8.0)
+	# Heavy stone furnace & chimney in back-center
+	_box(r, Vector3(-0.4, 1.45, -1.2), Vector3(2.4, 2.5, 1.8), "smoke_basalt")
+	_box(r, Vector3(-0.4, 3.6, -1.4), Vector3(1.15, 2.6, 1.15), "terracotta_pot")
+	_box(r, Vector3(-0.4, 1.15, -0.22), Vector3(1.2, 0.85, 0.35), "flame_outer")
+	_box(r, Vector3(-0.4, 1.10, -0.10), Vector3(0.75, 0.52, 0.25), "flame_core")
+	# Heavy basalt anvil on tree stump + quenching barrel
+	_cyl(r, Vector3(0.6, 0.55, 0.9), 0.36, 0.42, 0.72, "cedar_timber")
+	_box(r, Vector3(0.6, 1.06, 0.9), Vector3(0.95, 0.34, 0.44), "dark_basalt")
+	_cyl(r, Vector3(-1.6, 0.65, 1.0), 0.44, 0.40, 0.92, "cedar_timber")
+	_cyl(r, Vector3(-1.6, 1.08, 1.0), 0.38, 0.38, 0.08, "qanat_water")
+	SSNE3DArchKit.build_fire_brazier(r, r, Vector3(2.1, 0.36, 1.2), fire_lights, embers, 1.6, 9.0)
+	_add_fire_light(r, Vector3(-0.4, 1.5, 0.6), fire_lights, Color(1.0, 0.46, 0.14), 2.1, 11.0)
+	_add_collider(r, Vector3(0.0, 1.8, 0.0), Vector3(6.6, 3.6, 4.8))
+
+
+static func _build_w05_pottery(r: Node3D, fire_lights: Array) -> void:
+	# Pottery Studio + Shaded Work Pergola + Tall Beehive Kiln + Amphora Rows
+	_box(r, Vector3(-1.1, 1.65, -0.4), Vector3(4.2, 3.1, 3.6), "mudbrick_wall")
+	_add_parapet_roof(r, Vector2(-1.1, -0.4), Vector2(4.3, 3.7), 3.25)
+	_box(r, Vector3(-1.1, 2.25, 2.0), Vector3(4.0, 0.12, 1.8), "cedar_timber", false, 0.0, 10.0)
+	# Tall beehive pottery kiln on right
+	_cyl(r, Vector3(2.4, 1.15, -0.1), 1.05, 1.38, 2.1, "terracotta_pot")
+	_sphere(r, Vector3(2.4, 2.2, -0.1), 1.08, Vector3(1.0, 0.95, 1.0), "terracotta_pot")
+	_box(r, Vector3(2.4, 0.72, 1.28), Vector3(0.68, 0.74, 0.34), "flame_mid")
+	# Drying amphorae
+	for i in range(5):
+		_cyl(r, Vector3(-2.6 + i * 0.72, 0.44, 2.1), 0.22, 0.30, 0.76, "terracotta_pot")
+	_add_fire_light(r, Vector3(2.4, 1.2, 1.7), fire_lights, Color(1.0, 0.54, 0.18), 1.7, 9.0)
+	_add_collider(r, Vector3(0.2, 1.6, 0.2), Vector3(7.0, 3.2, 5.2))
+
+
+static func _build_w06_coppersmith(r: Node3D, fire_lights: Array) -> void:
+	# Coppersmith Workshop + Shaded Portico + Gleaming Copper Trays & Brazing Pit
+	_box(r, Vector3(0.0, 1.65, -0.9), Vector3(5.4, 3.1, 3.0), "weathered_mudbrick")
+	_add_parapet_roof(r, Vector2(0.0, -0.9), Vector2(5.5, 3.1), 3.25)
+	for px in [-2.4, 0.0, 2.4]:
+		_box(r, Vector3(px, 1.3, 1.9), Vector3(0.18, 2.5, 0.18), "cedar_timber")
+	_box(r, Vector3(0.0, 2.6, 1.2), Vector3(5.6, 0.14, 2.2), "cedar_timber", false, 0.0, 10.0)
+	# Display workbench with burnished copper vessels
+	_box(r, Vector3(0.8, 0.52, 1.35), Vector3(2.8, 0.85, 0.9), "cedar_timber")
+	for cx in [-0.1, 0.75, 1.6]:
+		_cyl(r, Vector3(cx, 1.12, 1.35), 0.34, 0.24, 0.38, "aged_copper")
+	# Charcoal brazing pit
+	_cyl(r, Vector3(-1.5, 0.42, 1.3), 0.58, 0.68, 0.76, "smoke_basalt")
+	_cyl(r, Vector3(-1.5, 0.84, 1.3), 0.44, 0.44, 0.12, "ember_glow")
+	_add_fire_light(r, Vector3(-1.5, 1.3, 1.5), fire_lights, Color(1.0, 0.56, 0.22), 1.4, 8.0)
+	_add_collider(r, Vector3(0.0, 1.6, 0.2), Vector3(5.8, 3.2, 4.8))
+
+
+static func _build_w07_carpenter(r: Node3D) -> void:
+	# Open-Air Carpentry & Wheelwright Shed + Workbenches + Timber Planks
+	for px in [-3.0, 0.0, 3.0]:
+		for pz in [-1.6, 1.6]:
+			_box(r, Vector3(px, 1.55, pz), Vector3(0.22, 3.1, 0.22), "cedar_timber")
+	_box(r, Vector3(0.0, 3.2, 0.0), Vector3(6.8, 0.18, 4.0), "cedar_timber", false, 0.0, 7.0)
+	_box(r, Vector3(-1.1, 0.55, 0.0), Vector3(2.6, 0.88, 1.0), "cedar_timber")
+	_box(r, Vector3(1.8, 0.42, -0.4), Vector3(2.2, 0.65, 1.2), "cedar_timber")
+	SSNE3DArchKit.build_caravan_cart(r, Vector3(1.4, 0.0, 2.3), 18.0, false)
+	_add_collider(r, Vector3(0.0, 1.6, 0.0), Vector3(6.6, 3.2, 4.2))
+
+
+static func _build_w08_weaver_dye(r: Node3D) -> void:
+	# Weaver's House + 4 Colorful Sunken Dye Vats + Tall Dyed Cloth Drying Racks
+	_box(r, Vector3(0.6, 1.8, -1.0), Vector3(5.0, 3.4, 3.0), "mudbrick_wall")
+	_add_parapet_roof(r, Vector2(0.6, -1.0), Vector2(5.1, 3.1), 3.55)
+	_box(r, Vector3(-0.2, 0.16, 1.5), Vector3(6.4, 0.32, 3.0), "limestone_courtyard")
+	# 4 Colorful Dye Vats
+	var dye_mats: Array = ["lapis_frieze", "crimson_cloth", "turquoise_tile", "aged_copper"]
+	for i in range(4):
+		var vx: float = -2.1 + float(i) * 1.25
+		_cyl(r, Vector3(vx, 0.48, 1.35), 0.48, 0.54, 0.62, "carved_limestone")
+		_cyl(r, Vector3(vx, 0.78, 1.35), 0.38, 0.38, 0.08, str(dye_mats[i]))
+	# Tall wooden cloth drying frames draped in crimson & lapis fabric
+	_box(r, Vector3(-2.6, 1.4, -0.5), Vector3(0.14, 2.6, 0.14), "cedar_timber")
+	_box(r, Vector3(-2.6, 1.4, 1.2), Vector3(0.14, 2.6, 0.14), "cedar_timber")
+	_box(r, Vector3(-2.6, 2.6, 0.35), Vector3(0.14, 0.14, 1.9), "cedar_timber")
+	_box(r, Vector3(-2.6, 1.85, 0.0), Vector3(0.08, 1.4, 0.65), "crimson_cloth")
+	_box(r, Vector3(-2.6, 1.85, 0.75), Vector3(0.08, 1.4, 0.65), "lapis_cloth")
+	_add_collider(r, Vector3(0.0, 1.7, 0.2), Vector3(6.6, 3.4, 5.2))
+
+
+static func _build_w09_livestock(r: Node3D) -> void:
+	# Large Stone-Walled Corral + Shaded Feeding Shelter + Stylized 3D Sheep
+	_box(r, Vector3(0.0, 0.62, -2.8), Vector3(8.2, 1.24, 0.38), "carved_limestone")
+	_box(r, Vector3(0.0, 0.62, 2.8), Vector3(8.2, 1.24, 0.38), "carved_limestone")
+	_box(r, Vector3(-4.0, 0.62, 0.0), Vector3(0.38, 1.24, 5.6), "carved_limestone")
+	_box(r, Vector3(4.0, 0.62, 0.0), Vector3(0.38, 1.24, 5.6), "carved_limestone")
+	# Shaded timber shelter along north wall
+	for px in [-3.4, 0.0, 3.4]:
+		_box(r, Vector3(px, 1.35, -0.8), Vector3(0.20, 2.6, 0.20), "cedar_timber")
+	_box(r, Vector3(0.0, 2.65, -1.7), Vector3(7.6, 0.18, 2.4), "cedar_timber", false, 0.0, 10.0)
+	SSNE3DArchKit.build_water_trough(r, Vector3(-1.8, 0.0, 1.4), 0.0)
+	# 4 Stylized 3D Sheep inside corral
+	for sp in [Vector3(-1.6, 0.55, -0.2), Vector3(0.4, 0.55, 0.8), Vector3(2.1, 0.55, -0.4), Vector3(1.1, 0.55, 1.5)]:
+		_sphere(r, sp as Vector3, 0.42, Vector3(1.3, 0.9, 0.9), "ivory_cloth")
+		_sphere(r, (sp as Vector3) + Vector3(0.48, 0.14, 0.0), 0.20, Vector3(1.0, 1.0, 1.0), "smoke_basalt")
+	_add_collider(r, Vector3(0.0, 1.2, 0.0), Vector3(8.2, 2.4, 5.8))
+
+
+static func _build_w10_tannery(r: Node3D) -> void:
+	# Tannery Hut + 4 Sunken Stone Tanning Pits + Stretched Leather Hide Racks
+	_box(r, Vector3(1.4, 1.45, -1.1), Vector3(3.8, 2.7, 3.0), "weathered_mudbrick")
+	_add_parapet_roof(r, Vector2(1.4, -1.1), Vector2(3.9, 3.1), 2.85)
+	_box(r, Vector3(-1.4, 0.16, 0.5), Vector3(4.2, 0.32, 3.8), "carved_limestone")
+	for px in [-2.3, -0.5]:
+		for pz in [-0.4, 1.4]:
+			_box(r, Vector3(px, 0.34, pz), Vector3(1.35, 0.10, 1.35), "smoke_basalt")
+	# Hide drying frames
+	_box(r, Vector3(2.6, 1.25, 1.4), Vector3(1.5, 1.6, 0.12), "terracotta_pot", false, 18.0)
+	_add_collider(r, Vector3(0.0, 1.4, 0.0), Vector3(6.8, 2.8, 4.8))
+
+
+static func _build_w11_herbalist(r: Node3D) -> void:
+	# Colorful Striped Herbalist & Spice Bazaar Pavilion
+	for px in [-2.2, 2.2]:
+		for pz in [-1.5, 1.5]:
+			_box(r, Vector3(px, 1.45, pz), Vector3(0.18, 2.9, 0.18), "cedar_timber")
+	_box(r, Vector3(-1.45, 2.95, 0.0), Vector3(1.6, 0.12, 3.4), "crimson_cloth", false, 0.0, 8.0)
+	_box(r, Vector3(0.0, 2.95, 0.0), Vector3(1.4, 0.12, 3.4), "ivory_cloth", false, 0.0, 8.0)
+	_box(r, Vector3(1.45, 2.95, 0.0), Vector3(1.6, 0.12, 3.4), "lapis_cloth", false, 0.0, 8.0)
+	_box(r, Vector3(0.0, 0.52, -0.4), Vector3(3.8, 0.85, 1.0), "cedar_timber")
+	for bx in [-1.2, -0.4, 0.4, 1.2]:
+		_cyl(r, Vector3(bx, 1.10, -0.4), 0.24, 0.20, 0.34, "terracotta_pot")
+	_add_collider(r, Vector3(0.0, 1.4, 0.0), Vector3(4.6, 2.8, 3.2))
+
+
+static func _build_c01_chenar_square(r: Node3D) -> void:
+	# Stepped Octagonal Stone Pool + Monumental 3D Ancient Chenar (Plane) Tree!
+	_cyl(r, Vector3(0.0, 0.22, 0.0), 4.6, 4.9, 0.44, "carved_limestone", false, 8)
+	_cyl(r, Vector3(0.0, 0.52, 0.0), 3.9, 4.1, 0.46, "turquoise_tile", false, 8)
+	_cyl(r, Vector3(0.0, 0.66, 0.0), 3.45, 3.45, 0.18, "qanat_water", false, 8)
+	# Central stone island & massive gnarled Chenar tree trunk
+	_cyl(r, Vector3(0.0, 0.82, 0.0), 1.55, 1.75, 0.55, "carved_limestone", false, 8)
+	_cyl(r, Vector3(0.0, 2.55, 0.0), 0.68, 1.08, 3.3, "cedar_timber", false, 10)
+	# 5 Sweeping 3D main boughs
+	for b_i in range(5):
+		var ang: float = float(b_i) * (TAU / 5.0)
+		var bx: float = cos(ang) * 1.45
+		var bz: float = sin(ang) * 1.45
+		_box(r, Vector3(bx * 0.65, 4.1, bz * 0.65), Vector3(0.36, 2.2, 0.36), "cedar_timber", false, rad_to_deg(ang), 34.0)
+		_sphere(r, Vector3(bx * 1.35, 5.15, bz * 1.35), 1.75, Vector3(1.25, 0.78, 1.25), "pomegranate_foliage")
+	# Lush central upper canopy crown
+	_sphere(r, Vector3(0.0, 5.95, 0.0), 2.25, Vector3(1.35, 0.82, 1.35), "pomegranate_foliage")
+	_sphere(r, Vector3(0.8, 5.55, -0.7), 1.65, Vector3(1.15, 0.80, 1.15), "cypress_foliage")
+	_add_collider(r, Vector3(0.0, 1.6, 0.0), Vector3(5.6, 3.2, 5.6))
+
+
+static func _build_c02_caravanserai(r: Node3D, fire_lights: Array, embers: Array) -> void:
+	# Monumental Fortified Achaemenid Courtyard Caravanserai on the Royal Road
+	_box(r, Vector3(0.0, 0.24, 0.0), Vector3(11.6, 0.48, 9.6), "limestone_plaza")
+	# 4 Perimeter walls enclosing open caravan courtyard
+	_box(r, Vector3(0.0, 2.1, -4.2), Vector3(10.8, 3.6, 1.2), "mudbrick_wall")
+	_box(r, Vector3(-4.9, 2.1, 0.0), Vector3(1.2, 3.6, 8.8), "mudbrick_wall")
+	_box(r, Vector3(4.9, 2.1, 0.0), Vector3(1.2, 3.6, 8.8), "mudbrick_wall")
+	# Front wall with grand arched gate opening
+	_box(r, Vector3(-3.3, 2.1, 4.2), Vector3(4.2, 3.6, 1.2), "mudbrick_wall")
+	_box(r, Vector3(3.3, 2.1, 4.2), Vector3(4.2, 3.6, 1.2), "mudbrick_wall")
+	_box(r, Vector3(0.0, 3.85, 4.2), Vector3(3.4, 1.5, 1.4), "carved_limestone")
+	_box(r, Vector3(0.0, 4.72, 4.2), Vector3(3.6, 0.34, 1.5), "lapis_frieze")
+	# 4 Corner Watch Bastions
+	for cx in [-5.1, 5.1]:
+		for cz in [-4.3, 4.3]:
+			_box(r, Vector3(cx, 2.65, cz), Vector3(1.85, 4.7, 1.85), "carved_limestone")
+	SSNE3DArchKit.add_merlon_row(r, Vector3(-4.2, 4.05, 4.2), Vector3(1.0, 0.0, 0.0), 8, 1.2, "carved_limestone")
+	# Twin Gate Braziers
+	SSNE3DArchKit.build_fire_brazier(r, r, Vector3(-2.1, 0.48, 5.2), fire_lights, embers, 1.8, 11.0)
+	SSNE3DArchKit.build_fire_brazier(r, r, Vector3(2.1, 0.48, 5.2), fire_lights, embers, 1.8, 11.0)
+	_add_collider(r, Vector3(0.0, 2.2, -0.5), Vector3(11.2, 4.4, 8.4))
+
+
+static func _build_l01_nameless_stone(r: Node3D, fire_lights: Array) -> void:
+	# Stepped Karst Terrace + Vaulted Qanat Spring Arch + Towering Nameless Black Stone Monolith
+	_box(r, Vector3(0.0, 0.32, 0.0), Vector3(7.2, 0.64, 5.6), "carved_limestone")
+	_box(r, Vector3(0.0, 0.78, -0.6), Vector3(5.4, 0.44, 3.8), "carved_limestone")
+	# Vaulted Qanat Spring Arch on right pouring crystal water into stone basin
+	_box(r, Vector3(2.1, 1.7, -0.9), Vector3(2.4, 2.2, 1.8), "carved_limestone")
+	_box(r, Vector3(2.1, 1.35, -0.02), Vector3(1.15, 1.35, 0.42), "dark_basalt")
+	_box(r, Vector3(2.1, 0.85, 0.85), Vector3(1.9, 0.42, 1.8), "turquoise_tile")
+	_box(r, Vector3(2.1, 1.02, 0.85), Vector3(1.45, 0.16, 1.4), "qanat_water")
+	# Towering Nameless Black Stone Monolith etched with glowing lapis lines
+	_box(r, Vector3(-1.1, 2.75, -0.5), Vector3(1.35, 3.8, 1.05), "dark_basalt")
+	for ly in [1.8, 2.25, 2.7, 3.15, 3.6]:
+		_box(r, Vector3(-1.1, ly, 0.05), Vector3(0.95, 0.08, 0.08), "lapis_frieze")
+	_add_fire_light(r, Vector3(-1.1, 2.6, 0.9), fire_lights, Color(0.28, 0.58, 0.98), 1.9, 10.5)
+	_add_collider(r, Vector3(0.0, 1.8, -0.5), Vector3(6.2, 3.6, 4.2))
+
+
+# ==============================================================================
+# TRUE 3D BRIDGES, RETAINING WALLS & NATIVE ZAGROS FLORA / KARST GEOLOGY
+# ==============================================================================
+static func build_stone_bridge(parent: Node3D, pos: Vector3, yaw_deg: float = 0.0) -> void:
+	var b := Node3D.new()
+	b.position = pos
+	b.rotation_degrees.y = yaw_deg
+	parent.add_child(b)
+	_box(b, Vector3(0.0, 0.42, 0.0), Vector3(4.2, 0.34, 6.4), "limestone_plaza")
+	_box(b, Vector3(-1.95, 0.88, 0.0), Vector3(0.38, 0.72, 6.4), "carved_limestone", true)
+	_box(b, Vector3(1.95, 0.88, 0.0), Vector3(0.38, 0.72, 6.4), "carved_limestone", true)
+	_box(b, Vector3(0.0, 0.18, -3.5), Vector3(4.2, 0.24, 1.1), "limestone_worn_path", false, 0.0, 14.0)
+	_box(b, Vector3(0.0, 0.18, 3.5), Vector3(4.2, 0.24, 1.1), "limestone_worn_path", false, 0.0, -14.0)
+
+
+static func build_wood_bridge(parent: Node3D, pos: Vector3, yaw_deg: float = 0.0) -> void:
+	var b := Node3D.new()
+	b.position = pos
+	b.rotation_degrees.y = yaw_deg
+	parent.add_child(b)
+	_box(b, Vector3(0.0, 0.32, 0.0), Vector3(3.0, 0.20, 4.6), "cedar_timber")
+	for px in [-1.42, 1.42]:
+		_box(b, Vector3(px, 0.82, 0.0), Vector3(0.14, 0.14, 4.6), "cedar_timber")
+		for pz in [-2.0, 0.0, 2.0]:
+			_box(b, Vector3(px, 0.56, pz), Vector3(0.16, 0.88, 0.16), "cedar_timber", true)
+
+
+static func build_retaining_wall(parent: Node3D, pos: Vector3, length_m: float = 6.5, yaw_deg: float = 0.0) -> void:
+	var w := Node3D.new()
+	w.position = pos
+	w.rotation_degrees.y = yaw_deg
+	parent.add_child(w)
+	_box(w, Vector3(0.0, 0.65, 0.0), Vector3(length_m, 1.3, 1.1), "carved_limestone", true)
+	_box(w, Vector3(0.0, 1.35, 0.0), Vector3(length_m + 0.2, 0.18, 1.25), "limestone_worn_path")
+	for bx in [-length_m * 0.35, 0.0, length_m * 0.35]:
+		_box(w, Vector3(bx, 0.55, 0.65), Vector3(0.65, 1.1, 0.45), "carved_limestone")
+
+
+static func build_zagros_oak(parent: Node3D, pos: Vector3, sc: float = 1.0, is_shrub: bool = false) -> void:
+	var t := Node3D.new()
+	t.position = pos
+	t.scale = Vector3.ONE * sc
+	parent.add_child(t)
+	if is_shrub:
+		_cyl(t, Vector3(0.0, 0.75, 0.0), 0.16, 0.28, 1.5, "cedar_timber", true, 8)
+		_sphere(t, Vector3(-0.35, 1.65, 0.1), 0.88, Vector3(1.2, 0.75, 1.1), "pomegranate_foliage")
+		_sphere(t, Vector3(0.45, 1.45, -0.2), 0.72, Vector3(1.1, 0.72, 1.1), "cypress_foliage")
+	else:
+		_cyl(t, Vector3(0.0, 1.5, 0.0), 0.34, 0.56, 3.0, "cedar_timber", true, 8)
+		_sphere(t, Vector3(0.0, 3.45, 0.0), 1.65, Vector3(1.3, 0.82, 1.25), "pomegranate_foliage")
+		_sphere(t, Vector3(-1.15, 2.95, 0.55), 1.15, Vector3(1.15, 0.78, 1.1), "cypress_foliage")
+		_sphere(t, Vector3(1.1, 3.05, -0.45), 1.20, Vector3(1.15, 0.78, 1.15), "pomegranate_foliage")
+
+
+static func build_walnut_tree(parent: Node3D, pos: Vector3, sc: float = 1.0) -> void:
+	var t := Node3D.new()
+	t.position = pos
+	t.scale = Vector3.ONE * sc
+	parent.add_child(t)
+	_cyl(t, Vector3(0.0, 1.65, 0.0), 0.36, 0.54, 3.3, "cedar_timber", true, 8)
+	_sphere(t, Vector3(0.0, 3.75, 0.0), 1.75, Vector3(1.25, 0.92, 1.25), "cypress_foliage")
+	_sphere(t, Vector3(0.95, 3.25, 0.7), 1.15, Vector3(1.1, 0.85, 1.1), "pomegranate_foliage")

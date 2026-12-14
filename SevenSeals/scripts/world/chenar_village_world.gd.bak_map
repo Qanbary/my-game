@@ -1,0 +1,1212 @@
+extends "res://scripts/world/ssne_3d_region_base.gd"
+## Book I — روستای چنار (Chenar Village — Zagros Foothills, ~500 BCE)
+## Complete Living 3D Zagros Settlement:
+## - Dramatic 3D Zagros karst mountain ridge framing the North/NW horizon
+## - 24 High-Detail Volumetric 3D Buildings, Workshops & Landmarks + Animated Waterwheel + Rising Smoke
+## - 20 LIVING CHARACTERS (11 Named Story/Artisan Villagers + 9 Ambient Guards, Merchants, Porters & Townsfolk)
+##   continuously patrolling, working, and speaking atmospheric Persian ambient lines
+## - Interactive Workshop Stations (Drink Qanat Water, Fresh Bread, Forge, Pottery, Coppersmith, Herbalist, Watermill)
+## - Wandering 3D Village Animals (Chickens & Shepherd Dog) + Circling Mountain Swallows
+## - Live District Indicator + 6-District Quick-Tour Panel + 4-Phase Time-of-Day Controller.
+
+const ARCH3D = preload("res://scripts/world/chenar_3d_arch_builder.gd")
+const FX_KIT = preload("res://scripts/world/chenar_visual_fx_kit.gd")
+const LOWPOLY_RIG = preload("res://scripts/character/ssne_lowpoly_humanoid_rig.gd")
+const SELF_SCENE: String = "res://scenes/world/chenar_village.tscn"
+const PERSIS_SCENE: String = "res://scenes/world/persis_starting_settlement.tscn"
+const MASTER_PLAN_V2: String = "res://data/book1/chenar_village/chenar_village_master_plan_v2.json"
+const MASTER_PLAN_V1: String = "res://data/book1/chenar_village/chenar_village_master_plan.json"
+const TEX_DIR: String = "res://assets/environments/chenar_village/textures/"
+
+const PLAN_CENTER_X: float = 92.0
+const PLAN_CENTER_Y: float = 78.0
+const SCALE_XY: float = 0.92
+
+const VILLAGER_SPRITES: Dictionary = {
+	"NPC-01": "res://assets/characters/chr_mehrayin_ast_b1_002.png",
+	"NPC-02": "res://assets/characters/chr_azarbod_ast_b1_001.png",
+	"NPC-03": "res://assets/characters/chr_porter_ast_b1_016.png",
+	"NPC-04": "res://assets/characters/chr_water_farmer_ast_b1_011.png",
+	"NPC-05": "res://assets/characters/chr_baker_ast_b1_017.png",
+	"NPC-06": "res://assets/characters/chr_smith_ast_b1_019.png",
+	"NPC-07": "res://assets/characters/chr_potter_ast_b1_018.png",
+	"NPC-08": "res://assets/characters/chr_craftsperson_ast_b1_014.png",
+	"NPC-09": "res://assets/characters/chr_weaver_ast_b1_020.png",
+	"NPC-10": "res://assets/characters/chr_herding_family_ast_b1_021.png",
+	"NPC-11": "res://assets/characters/chr_threeshadow_ast_b1_003.png",
+}
+
+const AMBIENT_BARKS_FA: Array = [
+	"آب قنات امروز پربرکت و خنک است...",
+	"نان تازه تنور آماده شد!",
+	"کاروان جدیدی از راه شاهی رسیده است.",
+	"سنگ بی‌نام بالای تپه دوباره گرم شده...",
+	"الوارهای بلوط برای نجاری آماده است.",
+	"باد زاگرس بوی انار و هیزم می‌آورد.",
+	"آسیاب آبی امروز بی‌وقفه می‌چرخد!",
+	"مراقب غریبه‌های دروازه شرقی باشید.",
+]
+
+const SOCIAL_PAIRS_FA: Array = [
+	["نان تنور امروز عجب عطری دارد!", "آرد تازه آسیاب آبی است، نوش جان!"],
+	["شنیدی سنگ بی‌نام دیشب گرم شده بود؟", "آذربد گفته امشب مراقب مظهر قنات باشید..."],
+	["کاروان راه شاهی مس و پارچه آورده.", "پس بازار میدان چنار امروز شلوغ می‌شود!"],
+	["هوای شب زاگرس امشب خنک‌تر است.", "خوب شد فانوس‌های مسی معابر روشن شدند."],
+	["الوارهای بلوط از جنگل غرب رسید؟", "بله، نجار و آهنگر هر دو منتظرش بودند."],
+]
+
+const ARTISAN_IDS: Array = ["NPC-03", "NPC-05", "NPC-06", "NPC-07", "NPC-08", "NPC-09"]
+
+const TIME_PHASES: Array = ["dawn", "midday", "afternoon", "night"]
+const TIME_LABELS_FA: Dictionary = {
+	"dawn": "سپیده‌دم",
+	"midday": "نیمروز",
+	"afternoon": "عصرگاه",
+	"night": "شب‌هنگام",
+}
+
+var _plan_data: Dictionary = {}
+var _zone_world_pos: Dictionary = {}
+var _building_info: Dictionary = {}
+var _tex_cache: Dictionary = {}
+var _villager_agents: Array = []
+var _animal_agents: Array = []
+var _water_materials: Array = []
+var _animated_wheels: Array = []
+var _smoke_puffs: Array = []
+var _birds: Array = []
+var _phase_index: int = 2
+var _phase_btn: Button = null
+
+var _sky_fill: DirectionalLight3D = null
+var _night_fixtures: Array = []
+var _night_factor: float = 0.0
+var _target_night_factor: float = 0.0
+var _fireflies_fx: CPUParticles3D = null
+var _sunbeams: Array = []
+var _hero_lantern: Dictionary = {}
+var _char_shader_mats: Array = []
+var _water_ripples: Array = []
+var _mist_mats: Array = []
+var _starfield: MultiMeshInstance3D = null
+var _dust_motes_fx: CPUParticles3D = null
+var _grass_shader_mats: Array = []
+var _vignette_mat: ShaderMaterial = null
+var _cinematic_focus_t: float = 0.0
+var _cinematic_focus_timer: float = 0.0
+var _cinematic_origin_pos: Vector3 = Vector3.ZERO
+var _cullable_particles: Array = []
+var _perf_tick: float = 0.0
+var _light_budget_tick: float = 0.0
+var _active_omni_set: Dictionary = {}
+var _last_district_name: String = ""
+var _district_lbl: Label = null
+var _tour_panel: PanelContainer = null
+var _sun_light: DirectionalLight3D = null
+var _world_env: WorldEnvironment = null
+var _player_dust: CPUParticles3D = null
+var _last_player_pos: Vector3 = Vector3.ZERO
+
+
+func _get_region_config() -> Dictionary:
+	return {
+		"region_key": "persis",
+		"scene_path": SELF_SCENE,
+		"title_fa": "روستای چنار — دامنه‌های زاگرس (۵۰۰ پ.م)",
+		"lore_fa": "آبادی سه‌بعدی زنده چنار در پای کوهستان زاگرس: ۲۴ بنا و کارگاه یکتا، ۲۰ شخصیت زنده، ایستگاه‌های تعامل کارگاه‌ها، رشته‌کوه زاگرس و چرخه شبانه‌روز.",
+		"music": "persis",
+		"ambient": "settlement",
+		"spawn_pos": Vector3(0.0, 0.05, 10.6),
+		"cam_bounds_x": Vector2(-84.0, 84.0),
+		"cam_bounds_z": Vector2(-70.0, 70.0),
+	}
+
+
+func _plan_to_world(px: float, py: float, y_out: float = 0.0) -> Vector3:
+	return Vector3((px - PLAN_CENTER_X) * SCALE_XY, y_out, -(py - PLAN_CENTER_Y) * SCALE_XY)
+
+
+func _load_tex_safe(res_path: String) -> Texture2D:
+	if _tex_cache.has(res_path):
+		return _tex_cache[res_path] as Texture2D
+	var tex: Texture2D = null
+	if ResourceLoader.exists(res_path):
+		tex = load(res_path) as Texture2D
+	if tex == null:
+		var abs_path: String = ProjectSettings.globalize_path(res_path)
+		if FileAccess.file_exists(abs_path):
+			var img := Image.load_from_file(abs_path)
+			if img != null and not img.is_empty():
+				tex = ImageTexture.create_from_image(img)
+	if tex != null:
+		_tex_cache[res_path] = tex
+	return tex
+
+
+func _load_plan_json() -> Dictionary:
+	for p in [MASTER_PLAN_V2, MASTER_PLAN_V1]:
+		if FileAccess.file_exists(p):
+			var txt: String = FileAccess.get_file_as_string(p)
+			var parsed: Variant = JSON.parse_string(txt)
+			if typeof(parsed) == TYPE_DICTIONARY:
+				var d: Dictionary = parsed as Dictionary
+				if d.has("villagers_daily_routines") or p == MASTER_PLAN_V1:
+					return d
+	return {}
+
+
+func _make_tiled_material(tex_file: String, uv_scale: Vector2, roughness: float = 0.92, is_water: bool = false) -> StandardMaterial3D:
+	var mat := StandardMaterial3D.new()
+	var tex := _load_tex_safe(TEX_DIR + tex_file)
+	if tex != null:
+		mat.albedo_texture = tex
+	else:
+		mat.albedo_color = Color(0.22, 0.56, 0.68) if is_water else Color(0.66, 0.56, 0.42)
+	mat.uv1_scale = Vector3(uv_scale.x, uv_scale.y, 1.0)
+	mat.roughness = roughness
+	mat.metallic = 0.08 if is_water else 0.0
+	if is_water:
+		mat.albedo_color = Color(0.84, 0.96, 1.0, 0.92)
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		_water_materials.append(mat)
+	return mat
+
+
+func _add_textured_plane(pos: Vector3, size: Vector2, mat: Material, y_layer: float, yaw_deg: float = 0.0, subdiv: Vector2i = Vector2i.ZERO) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var pm := PlaneMesh.new()
+	pm.size = size
+	if subdiv.x > 0:
+		pm.subdivide_width = subdiv.x
+	if subdiv.y > 0:
+		pm.subdivide_depth = subdiv.y
+	mi.mesh = pm
+	mi.material_override = mat
+	mi.position = Vector3(pos.x, y_layer, pos.z)
+	mi.rotation_degrees.y = yaw_deg
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_world_root.add_child(mi)
+	return mi
+
+
+func _add_ribbon_path(points: Array, width_m: float, mat: Material, y_layer: float, add_stone_banks: bool = false, is_water_subdiv: bool = false) -> void:
+	if points.size() < 2:
+		return
+	for i in range(points.size() - 1):
+		var p0: Array = points[i]
+		var p1: Array = points[i + 1]
+		var a := _plan_to_world(float(p0[0]), float(p0[1]), 0.0)
+		var b := _plan_to_world(float(p1[0]), float(p1[1]), 0.0)
+		var diff := b - a
+		var seg_len: float = diff.length()
+		if seg_len < 0.2:
+			continue
+		var mid := (a + b) * 0.5
+		var yaw: float = rad_to_deg(atan2(diff.x, diff.z))
+		var w_world: float = width_m * SCALE_XY
+		var sub := Vector2i(4, maxi(4, int(seg_len * 0.7))) if is_water_subdiv else Vector2i.ZERO
+		_add_textured_plane(mid, Vector2(w_world, seg_len + w_world * 0.35), mat, y_layer, yaw, sub)
+		if add_stone_banks:
+			var perp := Vector3(-diff.z, 0.0, diff.x).normalized() * (w_world * 0.54)
+			SSNE3DArchKit.add_box(_world_root, mid + perp + Vector3(0.0, 0.14, 0.0), Vector3(0.30, 0.28, seg_len), "carved_limestone", false, yaw)
+			SSNE3DArchKit.add_box(_world_root, mid - perp + Vector3(0.0, 0.14, 0.0), Vector3(0.30, 0.28, seg_len), "carved_limestone", false, yaw)
+
+
+func _build_region_geometry() -> void:
+	_plan_data = _load_plan_json()
+
+	# 1. Base Zagros Foothill Soil Ground Plane (Macro-Detiled Procedural Shader + collider)
+	var base_mat := FX_KIT.make_zagros_terrain_material(_load_tex_safe(TEX_DIR + "tex_zagros_foothill_soil.png"), Vector2(42.0, 36.0), 0.95)
+	var base_box := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = Vector3(216.0, 1.0, 192.0)
+	base_box.mesh = bm
+	base_box.material_override = base_mat
+	base_box.position = Vector3(0.0, -0.5, 0.0)
+	base_box.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_world_root.add_child(base_box)
+
+	var ground_col := StaticBody3D.new()
+	var gcs := CollisionShape3D.new()
+	var gbox := BoxShape3D.new()
+	gbox.size = Vector3(216.0, 1.0, 192.0)
+	gcs.shape = gbox
+	ground_col.position = Vector3(0.0, -0.5, 0.0)
+	ground_col.add_child(gcs)
+	_world_root.add_child(ground_col)
+
+	# 1b. Dramatic 3D Zagros Karst Mountain Ridge Backdrop along North & NW horizon
+	ARCH3D.build_zagros_mountain_backdrop(_world_root)
+
+	# 2. Agricultural & Ecological Ground Zones
+	var pasture_mat := FX_KIT.make_zagros_terrain_material(_load_tex_safe(TEX_DIR + "tex_zagros_pasture_grass.png"), Vector2(14.0, 11.0), 0.94)
+	var wheat_mat := FX_KIT.make_zagros_terrain_material(_load_tex_safe(TEX_DIR + "tex_zagros_wheat_terrace.png"), Vector2(11.0, 8.0), 0.90)
+	var cobble_mat := _make_tiled_material("tex_zagros_cobble_plaza.png", Vector2(8.5, 7.5), 0.88)
+	var road_mat := _make_tiled_material("tex_zagros_packed_road.png", Vector2(2.4, 14.0), 0.92)
+	var water_mat := FX_KIT.make_stylized_water_material(false, 0.44)
+	_water_materials.append(water_mat)
+
+	_add_textured_plane(_plan_to_world(45.0, 128.0), Vector2(68.0, 32.0), pasture_mat, ART_BIBLE.GROUND_LAYER_ROAD_Y)
+	_add_textured_plane(_plan_to_world(154.0, 42.0), Vector2(38.0, 26.0), pasture_mat, ART_BIBLE.GROUND_LAYER_ROAD_Y)
+	_add_textured_plane(_plan_to_world(112.0, 22.0), Vector2(54.0, 30.0), wheat_mat, ART_BIBLE.GROUND_LAYER_ROAD_Y)
+	_add_textured_plane(_plan_to_world(92.0, 44.0), Vector2(32.0, 20.0), pasture_mat, ART_BIBLE.GROUND_LAYER_ROAD_Y)
+	_add_textured_plane(_plan_to_world(92.0, 78.0), Vector2(34.0, 27.0), cobble_mat, ART_BIBLE.GROUND_LAYER_PLAZA_Y)
+	_add_textured_plane(_plan_to_world(156.0, 84.0), Vector2(28.0, 23.0), cobble_mat, ART_BIBLE.GROUND_LAYER_COURT_Y)
+
+	SSNE3DArchKit.add_ground_wear_stones(_world_root, _plan_to_world(92.0, 78.0), 22, Vector2(15.0, 12.0), "carved_limestone", 307)
+	SSNE3DArchKit.add_ground_wear_stones(_world_root, _plan_to_world(136.0, 76.0), 16, Vector2(11.0, 6.0), "gravel_path", 419)
+	SSNE3DArchKit.build_garden_terrace(_world_root, _plan_to_world(94.0, 46.0), Vector2(9.5, 4.6))
+
+	# 3. Roads & Alleys from Master Plan JSON
+	var roads: Array = _plan_data.get("roads_and_alleys", _plan_data.get("roads_and_paths", []))
+	for r_var in roads:
+		var r: Dictionary = r_var
+		_add_ribbon_path(r.get("points", []), float(r.get("width_m", 3.5)), road_mat, ART_BIBLE.GROUND_LAYER_COURT_Y, false)
+
+	# 4. Water Systems with Dressed Stone Embankments
+	var ws: Dictionary = _plan_data.get("water_systems", {})
+	if ws.has("mountain_river"):
+		_add_ribbon_path(ws["mountain_river"].get("points", []), 7.2, water_mat, ART_BIBLE.GROUND_LAYER_MOSAIC_Y, false, true)
+	if ws.has("mill_race_canal"):
+		_add_ribbon_path(ws["mill_race_canal"].get("points", []), 2.8, water_mat, ART_BIBLE.GROUND_LAYER_MOSAIC_Y, true, true)
+	var q_obj: Dictionary = ws.get("qanat_surface_channel", ws.get("qanat_channel", {}))
+	if not q_obj.is_empty():
+		_add_ribbon_path(q_obj.get("points", []), 2.1, water_mat, ART_BIBLE.GROUND_LAYER_MOSAIC_Y, true, true)
+
+	# 5. All 24 High-Detail Volumetric 3D Buildings, Workshops & Landmarks
+	var buildings: Array = _plan_data.get("buildings_and_zones", [])
+	for b_var in buildings:
+		var b: Dictionary = b_var
+		var bid: String = str(b.get("id", ""))
+		var name_fa: String = str(b.get("name_fa", bid))
+		var wpos := _plan_to_world(float(b.get("x", 92.0)), float(b.get("y", 78.0)), 0.0)
+		_zone_world_pos[bid] = wpos
+		_building_info[bid] = b
+
+		ARCH3D.build_structure(_world_root, bid, wpos, name_fa, _fire_lights, _embers, _animated_wheels, _smoke_puffs, _water_materials, _night_fixtures)
+		if bid == "L01":
+			SSNE3DArchKit.build_contextual_beacon(_world_root, wpos + Vector3(0.0, 0.05, 3.4), ART_BIBLE.COL_PUZZLE_STATE, 1.05)
+
+	_zone_world_pos["AGR-WHEAT"] = _plan_to_world(112.0, 22.0)
+	_zone_world_pos["AGR-ORCHARD"] = _plan_to_world(94.0, 46.0)
+	_zone_world_pos["AGR-PASTURE"] = _plan_to_world(154.0, 42.0)
+	_zone_world_pos["FOREST"] = _plan_to_world(34.0, 128.0)
+
+	# 6. Bridges from Exact Master Plan JSON Coordinates
+	var bridges: Array = _plan_data.get("bridges", [])
+	for br_var in bridges:
+		var br: Dictionary = br_var
+		var bpos := _plan_to_world(float(br.get("x", 39.0)), float(br.get("y", 86.0)), 0.0)
+		var bang: float = float(br.get("angle", 0.0))
+		if str(br.get("id", "")) == "BR-01":
+			ARCH3D.build_stone_bridge(_world_root, bpos, bang)
+		else:
+			ARCH3D.build_wood_bridge(_world_root, bpos, bang)
+
+	# 7. Terraced Retaining Walls, Street Lanterns, Bazaar Carpets, Banners, Well & Wheat Sheaves
+	for rw in [
+		[Vector2(76.0, 114.0), 7.8, 4.0],
+		[Vector2(114.0, 112.0), 7.8, -5.0],
+		[Vector2(132.0, 106.0), 6.8, -8.0],
+		[Vector2(62.0, 102.0), 6.2, 6.0],
+		# Flanking low sandstone parapet walls framing the Chenar Square approach
+		[Vector2(84.5, 68.5), 4.6, 86.0],
+		[Vector2(99.5, 68.5), 4.6, -86.0],
+	]:
+		ARCH3D.build_retaining_wall(_world_root, _plan_to_world((rw[0] as Vector2).x, (rw[0] as Vector2).y), float(rw[1]), float(rw[2]))
+	for amp in [
+		[Vector2(85.6, 71.2), 18.0, 1.15],
+		[Vector2(98.4, 71.4), -26.0, 1.12],
+		[Vector2(86.2, 83.2), 42.0, 1.08],
+		[Vector2(97.8, 83.0), -14.0, 1.10],
+		[Vector2(104.2, 74.5), 115.0, 1.05],
+		[Vector2(79.5, 74.0), -64.0, 1.05],
+		[Vector2(122.0, 77.5), 32.0, 1.12],
+		[Vector2(47.2, 85.0), -48.0, 1.08],
+	]:
+		ARCH3D.build_amphora_cluster(_world_root, _plan_to_world((amp[0] as Vector2).x, (amp[0] as Vector2).y), float(amp[1]), float(amp[2]))
+
+	for lp in [Vector2(82, 82), Vector2(102, 82), Vector2(82, 72), Vector2(102, 72), Vector2(124, 76), Vector2(144, 76), Vector2(46, 86), Vector2(36, 86), Vector2(106, 68), Vector2(96, 118)]:
+		ARCH3D.build_street_lantern(_world_root, _plan_to_world(lp.x, lp.y), _night_fixtures)
+	_fireflies_fx = FX_KIT.add_night_fireflies(_world_root, _plan_to_world(92.0, 78.0, 1.4))
+	FX_KIT.add_valley_mist_layers(_world_root, _mist_mats)
+	_starfield = FX_KIT.add_night_starfield(_world_root, _rng)
+	_dust_motes_fx = FX_KIT.add_sunlit_dust_motes(_world_root, _plan_to_world(92.0, 78.0, 2.8))
+	for sb_spec in [
+		[Vector2(92.0, 78.0), 1.8, 5.4, 18.0],
+		[Vector2(102.0, 134.0), 1.6, 4.6, 17.0],
+		[Vector2(42.0, 86.0), 1.5, 4.2, 16.0],
+		[Vector2(156.0, 84.0), 1.8, 5.0, 18.0],
+		[Vector2(88.0, 62.0), 1.4, 3.8, 15.0],
+		[Vector2(112.0, 24.0), 2.0, 5.8, 17.0],
+	]:
+		FX_KIT.add_volumetric_sunbeam(_world_root, _plan_to_world((sb_spec[0] as Vector2).x, (sb_spec[0] as Vector2).y), float(sb_spec[1]), float(sb_spec[2]), float(sb_spec[3]), _sunbeams)
+
+	ARCH3D.build_bazaar_carpet_display(_world_root, _plan_to_world(101.0, 74.0), -18.0)
+	ARCH3D.build_bazaar_carpet_display(_world_root, _plan_to_world(83.0, 73.0), 14.0)
+	ARCH3D.build_royal_banner_post(_world_root, _plan_to_world(148.0, 72.0), true)
+	ARCH3D.build_royal_banner_post(_world_root, _plan_to_world(148.0, 80.0), false)
+	ARCH3D.build_royal_banner_post(_world_root, _plan_to_world(86.0, 85.0), true)
+	SSNE3DArchKit.build_stone_well(_world_root, _plan_to_world(118.0, 92.0))
+
+	for ws_pt in [Vector2(104.0, 26.0), Vector2(118.0, 20.0), Vector2(126.0, 28.0)]:
+		ARCH3D.build_wheat_sheaves_cluster(_world_root, _plan_to_world(ws_pt.x, ws_pt.y))
+
+	for reed_pt in [Vector2(36.0, 102.0), Vector2(31.0, 78.0), Vector2(40.0, 62.0), Vector2(54.0, 38.0)]:
+		ARCH3D.build_river_reeds(_world_root, _plan_to_world(reed_pt.x, reed_pt.y))
+
+	# Stage 4 Hydro-Architecture: Glossy Wet Riverbank Stones, Stepping-Stone Ford & Pool Ripples
+	for wr_pt in [Vector2(32.0, 114.0), Vector2(36.0, 96.0), Vector2(30.0, 74.0), Vector2(42.0, 56.0), Vector2(52.0, 36.0), Vector2(66.0, 22.0)]:
+		ARCH3D.build_wet_riverbank_cluster(_world_root, _plan_to_world(wr_pt.x, wr_pt.y), _rng)
+	ARCH3D.build_river_stepping_stones(_world_root, _plan_to_world(48.0, 46.0), -28.0)
+	FX_KIT.add_water_ripple_ring(_world_root, _plan_to_world(92.0, 78.0, 1.24), 4.6, _water_ripples)
+	FX_KIT.add_water_ripple_ring(_world_root, _plan_to_world(92.0, 78.0, 1.24), 4.6, _water_ripples)
+	FX_KIT.add_water_ripple_ring(_world_root, _plan_to_world(42.0, 86.0, 0.10), 2.4, _water_ripples)
+
+	SSNE3DArchKit.build_caravan_cart(_world_root, _plan_to_world(106.0, 32.0), 16.0, false)
+	SSNE3DArchKit.build_caravan_cart(_world_root, _plan_to_world(46.0, 90.0), -22.0, false)
+	SSNE3DArchKit.build_caravan_cart(_world_root, _plan_to_world(144.0, 72.0), 8.0, false)
+	SSNE3DArchKit.build_crate_amphora_cluster(_world_root, _plan_to_world(99.0, 74.0), 18.0)
+	SSNE3DArchKit.build_crate_amphora_cluster(_world_root, _plan_to_world(84.0, 82.0), -14.0)
+
+	# 8. True 3D Native Zagros Nature, Circling Birds & Village Animals
+	_populate_zagros_nature_3d()
+	_populate_multimesh_vegetation()
+	_spawn_circling_birds()
+	_spawn_village_animals()
+	add_perimeter_walls(86.0, 72.0)
+
+
+func _populate_zagros_nature_3d() -> void:
+	var oak_spots: Array = [
+		Vector2(18, 134), Vector2(30, 138), Vector2(44, 132), Vector2(58, 136), Vector2(74, 136),
+		Vector2(122, 136), Vector2(138, 134), Vector2(154, 130), Vector2(166, 122),
+		Vector2(22, 116), Vector2(36, 114), Vector2(148, 114), Vector2(162, 108),
+		Vector2(16, 96), Vector2(20, 74), Vector2(166, 66), Vector2(164, 24),
+	]
+	for i in range(oak_spots.size()):
+		var pt: Vector2 = oak_spots[i]
+		ARCH3D.build_zagros_oak(_world_root, _plan_to_world(pt.x, pt.y), _rng.randf_range(0.92, 1.24), i % 3 == 0)
+
+	for pom in [Vector2(86, 44), Vector2(98, 42), Vector2(92, 52), Vector2(104, 48), Vector2(76, 36)]:
+		SSNE3DArchKit.build_pomegranate_shrub(_world_root, _plan_to_world(pom.x, pom.y))
+
+	for wal in [Vector2(38, 76), Vector2(54, 42), Vector2(70, 26), Vector2(88, 18)]:
+		ARCH3D.build_walnut_tree(_world_root, _plan_to_world(wal.x, wal.y), _rng.randf_range(0.95, 1.18))
+
+	for cyp in [Vector2(96, 134), Vector2(114, 134), Vector2(80, 84), Vector2(104, 84), Vector2(144, 84)]:
+		SSNE3DArchKit.build_cypress(_world_root, _plan_to_world(cyp.x, cyp.y), _rng.randf_range(1.65, 2.05))
+
+	for rock in [Vector2(86, 138), Vector2(118, 138), Vector2(64, 128), Vector2(26, 62), Vector2(52, 22), Vector2(138, 20), Vector2(160, 96)]:
+		SSNE3DArchKit.build_zagros_boulder(_world_root, _plan_to_world(rock.x, rock.y), _rng.randf_range(1.55, 2.25))
+
+
+func _is_clear_of_buildings(wpos: Vector3, min_dist: float = 5.2) -> bool:
+	for bpos_var in _zone_world_pos.values():
+		var bp: Vector3 = bpos_var as Vector3
+		if Vector2(wpos.x - bp.x, wpos.z - bp.z).length() < min_dist:
+			return false
+	return true
+
+
+func _populate_multimesh_vegetation() -> void:
+	# Single-draw-call MultiMeshInstance3D Zagros Meadow Grass (~960 swaying blades)
+	var grass_pts: Array = []
+	var meadow_patches: Array = [
+		[Vector2(45.0, 128.0), Vector2(30.0, 14.0), 280],
+		[Vector2(152.0, 42.0), Vector2(18.0, 12.0), 220],
+		[Vector2(92.0, 44.0), Vector2(15.0, 9.5), 220],
+		[Vector2(136.0, 126.0), Vector2(23.0, 11.5), 240],
+	]
+	for mp in meadow_patches:
+		var ctr := _plan_to_world((mp[0] as Vector2).x, (mp[0] as Vector2).y)
+		var ext: Vector2 = mp[1] as Vector2
+		var cnt: int = int(mp[2])
+		for _i in range(cnt):
+			var p := ctr + Vector3(_rng.randf_range(-ext.x, ext.x), 0.02, _rng.randf_range(-ext.y, ext.y))
+			if _is_clear_of_buildings(p, 7.8):
+				grass_pts.append(p)
+	var gmmi := FX_KIT.build_grass_multimesh_field(_world_root, grass_pts, false, _rng)
+	if gmmi != null and gmmi.multimesh != null and gmmi.multimesh.mesh != null:
+		_grass_shader_mats.append((gmmi.multimesh.mesh as PrimitiveMesh).material)
+
+	# Single-draw-call MultiMeshInstance3D Golden Wheat Terraces (~1,100 swaying wheat stalks)
+	var wheat_pts: Array = []
+	var w_ctr := _plan_to_world(112.0, 22.0)
+	for _j in range(1100):
+		var wp := w_ctr + Vector3(_rng.randf_range(-24.0, 24.0), 0.02, _rng.randf_range(-13.0, 13.0))
+		if _is_clear_of_buildings(wp, 6.8):
+			wheat_pts.append(wp)
+	var wmmi := FX_KIT.build_grass_multimesh_field(_world_root, wheat_pts, true, _rng)
+	if wmmi != null and wmmi.multimesh != null and wmmi.multimesh.mesh != null:
+		_grass_shader_mats.append((wmmi.multimesh.mesh as PrimitiveMesh).material)
+
+	# Stage 8: 260 Native Zagros Wildflowers (Poppies, Chamomile & Sage) in 1 MultiMesh draw call
+	var flower_pts: Array = []
+	for fi in range(mini(260, grass_pts.size())):
+		flower_pts.append(grass_pts[(fi * 3) % grass_pts.size()])
+	FX_KIT.build_wildflowers_multimesh(_world_root, flower_pts, _rng)
+
+
+func _spawn_circling_birds() -> void:
+	var bmat := StandardMaterial3D.new()
+	bmat.albedo_color = Color(0.14, 0.12, 0.10)
+	for i in range(6):
+		var b := Node3D.new()
+		var wing := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = Vector3(0.55, 0.05, 0.16)
+		wing.mesh = bm
+		wing.material_override = bmat
+		b.add_child(wing)
+		_world_root.add_child(b)
+		_birds.append({
+			"node": b,
+			"center": Vector3(_rng.randf_range(-16.0, 16.0), _rng.randf_range(11.5, 15.5), _rng.randf_range(-14.0, 10.0)),
+			"radius": _rng.randf_range(9.0, 18.0),
+			"speed": _rng.randf_range(0.32, 0.55),
+			"phase": float(i) * 1.1,
+		})
+
+
+func _spawn_village_animals() -> void:
+	# Shepherd dog patrolling near Livestock Pen W09 + 5 chickens pecking near Bakery & Square
+	var w09: Vector3 = _zone_world_pos.get("W09", _plan_to_world(148.0, 52.0)) as Vector3
+	var dog := ARCH3D.build_village_animal(_world_root, w09 + Vector3(0.0, 0.0, 4.8), true)
+	_animal_agents.append({"node": dog, "anchor": w09 + Vector3(0.0, 0.0, 4.8), "target": w09 + Vector3(3.0, 0.0, 5.2), "speed": 2.4, "wait_t": 1.0, "is_dog": true})
+
+	for cp in [Vector2(86, 70), Vector2(88, 68), Vector2(96, 66), Vector2(106, 48), Vector2(108, 46)]:
+		var p3 := _plan_to_world(cp.x, cp.y)
+		var ch := ARCH3D.build_village_animal(_world_root, p3, false)
+		_animal_agents.append({"node": ch, "anchor": p3, "target": p3 + Vector3(1.5, 0.0, 1.0), "speed": 1.15, "wait_t": _rng.randf_range(0.5, 2.5), "is_dog": false})
+
+
+func _resolve_schedule_pos(schedule_str: String, fallback_id: String) -> Vector3:
+	for k in _zone_world_pos.keys():
+		if schedule_str.begins_with(str(k)):
+			var base: Vector3 = _zone_world_pos[k]
+			return base + Vector3(_rng.randf_range(-3.8, 3.8), 0.04, _rng.randf_range(6.4, 8.8))
+	if _zone_world_pos.has(fallback_id):
+		return (_zone_world_pos[fallback_id] as Vector3) + Vector3(0.0, 0.04, 7.2)
+	return Vector3(_rng.randf_range(-5.0, 5.0), 0.04, _rng.randf_range(3.5, 7.5))
+
+
+func _register_living_agent(vid: String, vdata: Dictionary, start_pos: Vector3, patrol_pts: Array, tex_path: String, label_fa: String, b_col: Color) -> void:
+	spawn_npc(start_pos, tex_path, label_fa, "villager:" + vid, b_col, 0.78)
+	var holder_node: Node3D = _world_root.get_child(_world_root.get_child_count() - 1) as Node3D
+	var inter_idx: int = player.interactables.size() - 1
+	if holder_node == null:
+		return
+	var bark := Label3D.new()
+	bark.text = ""
+	bark.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	bark.no_depth_test = true
+	bark.render_priority = 5
+	bark.font_size = 20
+	bark.outline_size = 5
+	bark.modulate = Color(1.0, 0.96, 0.78, 0.95)
+	bark.outline_modulate = Color(0.05, 0.04, 0.03, 0.92)
+	bark.pixel_size = 0.0082
+	bark.position = Vector3(0.0, 2.45, 0.0)
+	holder_node.add_child(bark)
+
+	# HD-2D Character-in-3D Polish: soft grounded contact shadow + CPUParticles3D footstep dust
+	FX_KIT.add_contact_shadow(holder_node, 0.48)
+	var dust := FX_KIT.create_footstep_dust_emitter(holder_node, 6)
+	var hand_lantern := FX_KIT.attach_villager_hand_lantern(holder_node)
+	var spr: Sprite3D = null
+	for ch in holder_node.get_children():
+		if ch is Sprite3D:
+			spr = ch as Sprite3D
+			spr.visible = false
+			break
+
+	# Sculptural Persian Low-Poly 3D Articulated Villager Rig
+	var v_palettes: Array = [
+		{"tunic": Color(0.84, 0.76, 0.62), "cloak": Color(0.62, 0.24, 0.18), "trim": Color(0.88, 0.72, 0.34), "hood": false},
+		{"tunic": Color(0.78, 0.68, 0.52), "cloak": Color(0.24, 0.38, 0.30), "trim": Color(0.82, 0.66, 0.32), "hood": true},
+		{"tunic": Color(0.86, 0.80, 0.68), "cloak": Color(0.20, 0.30, 0.52), "trim": Color(0.86, 0.70, 0.36), "hood": false},
+		{"tunic": Color(0.76, 0.56, 0.36), "cloak": Color(0.46, 0.24, 0.20), "trim": Color(0.90, 0.76, 0.40), "hood": true},
+		{"tunic": Color(0.82, 0.74, 0.58), "cloak": Color(0.68, 0.46, 0.20), "trim": Color(0.92, 0.82, 0.48), "hood": false},
+	]
+	var p_idx: int = abs(vid.hash()) % v_palettes.size()
+	var vp_cfg: Dictionary = v_palettes[p_idx]
+	var lp_rig := LOWPOLY_RIG.new()
+	lp_rig.name = "LowPolyVillager3D"
+	var h_sc: float = _rng.randf_range(0.94, 1.03)
+	lp_rig.scale = Vector3.ONE * h_sc
+	holder_node.add_child(lp_rig)
+	lp_rig.build_character({
+		"skin": Color(0.80, 0.61, 0.46),
+		"tunic": vp_cfg["tunic"],
+		"cloak": vp_cfg["cloak"],
+		"trim": vp_cfg["trim"],
+		"boot": Color(0.34, 0.22, 0.15),
+		"belt": Color(0.40, 0.24, 0.14),
+		"hair": Color(0.20, 0.14, 0.10),
+		"has_cloak": (p_idx % 2 == 0) or (vid in ["NPC-01", "NPC-02", "NPC-11"]),
+		"has_hood": bool(vp_cfg["hood"]),
+		"is_hero": false,
+		"seed": 300 + p_idx * 37 + _villager_agents.size() * 13,
+	})
+
+	_villager_agents.append({
+		"id": vid,
+		"data": vdata,
+		"holder": holder_node,
+		"sprite": spr,
+		"lp_rig": lp_rig,
+		"yaw": _rng.randf_range(-PI, PI),
+		"dust": dust,
+		"hand_lantern": hand_lantern,
+		"is_artisan": vid in ARTISAN_IDS,
+		"bark": bark,
+		"interact_idx": inter_idx,
+		"anchor": start_pos,
+		"target": start_pos,
+		"patrol": patrol_pts,
+		"patrol_i": 0,
+		"wait_t": _rng.randf_range(0.8, 3.5),
+		"bark_t": _rng.randf_range(4.0, 14.0),
+		"bark_show_t": 0.0,
+		"phase": _rng.randf_range(0.0, TAU),
+		"speed": _rng.randf_range(1.75, 2.45),
+	})
+
+
+func _populate_region_entities() -> void:
+	# 1. Spawn all 11 Named Story & Artisan Villagers from Master Plan v2 JSON
+	var villagers: Array = _plan_data.get("villagers_daily_routines", [])
+	for v_var in villagers:
+		var v: Dictionary = v_var
+		var vid: String = str(v.get("id", ""))
+		var name_fa: String = str(v.get("name_fa", vid))
+		var role_fa: String = str(v.get("role_fa", ""))
+		var home_id: String = str(v.get("home", "C01"))
+		var tex_path: String = str(VILLAGER_SPRITES.get(vid, "res://assets/characters/chr_craftsperson_ast_b1_014.png"))
+		var phase_key: String = str(TIME_PHASES[_phase_index])
+		var start_pos := _resolve_schedule_pos(str(v.get(phase_key, home_id)), home_id)
+
+		var b_col := ART_BIBLE.COL_FRIENDLY_NPC
+		if vid in ["NPC-01", "NPC-02"]:
+			b_col = ART_BIBLE.COL_QUEST_OBJECTIVE
+		elif vid == "NPC-11":
+			b_col = ART_BIBLE.COL_RARE_DISCOVERY
+
+		_register_living_agent(vid, v, start_pos, [], tex_path, name_fa + "\n(" + role_fa + ")", b_col)
+
+	# 2. Spawn 9 Ambient Living Townsfolk, Guards, Merchants & Supply-Chain Porters
+	var c01: Vector3 = _zone_world_pos.get("C01", Vector3.ZERO) as Vector3
+	var c02: Vector3 = _zone_world_pos.get("C02", Vector3(36.0, 0.0, -3.0)) as Vector3
+	var l01: Vector3 = _zone_world_pos.get("L01", Vector3(8.0, 0.0, -36.0)) as Vector3
+	var w02: Vector3 = _zone_world_pos.get("W02", Vector3(-24.0, 0.0, -8.0)) as Vector3
+	var w03: Vector3 = _zone_world_pos.get("W03", Vector3(-6.0, 0.0, 4.0)) as Vector3
+	var w11: Vector3 = _zone_world_pos.get("W11", Vector3(10.0, 0.0, 4.0)) as Vector3
+	var h02: Vector3 = _zone_world_pos.get("H02", Vector3(14.0, 0.0, -14.0)) as Vector3
+
+	var ambient_roster: Array = [
+		["AMB-01", "نگهبان دروازه چنار", "پاسبان کاروانسرا و راه شاهی", "res://assets/characters/chr_frontier_guard_ast_b1_012.png", [c02 + Vector3(-5.0, 0.04, 6.0), c02 + Vector3(5.0, 0.04, 6.0)]],
+		["AMB-02", "محافظ کاروان", "نگهبان بارهای راه شاهی", "res://assets/characters/chr_caravan_guard_ast_b1_009.png", [c02 + Vector3(-3.0, 0.04, 8.0), c01 + Vector3(14.0, 0.04, 2.0)]],
+		["AMB-03", "بازرگان غربی", "دادوستد مس و پارچه در بازار", "res://assets/characters/chr_west_merchant_ast_b1_013.png", [c01 + Vector3(6.5, 0.04, 4.0), w11 + Vector3(0.0, 0.04, 3.8), c02 + Vector3(-6.0, 0.04, 5.5)]],
+		["AMB-04", "مسافر راه شاهی", "رهگذر تازه وارد از پارس", "res://assets/characters/chr_caravan_traveler_ast_b1_006.png", [c02 + Vector3(-4.0, 0.04, 6.5), c01 + Vector3(3.0, 0.04, 6.0)]],
+		["AMB-05", "باربر آرد و گندم", "حمل بار بین آسیاب و نانوایی", "res://assets/characters/chr_porter_ast_b1_016.png", [w02 + Vector3(0.0, 0.04, 4.5), w03 + Vector3(0.0, 0.04, 4.5), c01 + Vector3(-6.0, 0.04, 3.0)]],
+		["AMB-06", "بانوی عطار", "داروساز گیاهان کوهی زاگرس", "res://assets/characters/chr_healer_ast_b1_015.png", [w11 + Vector3(0.0, 0.04, 3.6), c01 + Vector3(5.0, 0.04, -4.5)]],
+		["AMB-07", "دبیر جوان", "شاگرد بایگانی آذربد", "res://assets/characters/chr_court_scribe_ast_b1_010.png", [h02 + Vector3(0.0, 0.04, 4.5), l01 + Vector3(0.0, 0.04, 4.5)]],
+		["AMB-08", "رهگذر روستا", "ساکن محله چنار", "res://assets/characters/chr_wanderer_ast_b1_004.png", [c01 + Vector3(-7.0, 0.04, 5.0), c01 + Vector3(7.0, 0.04, -5.0), c01 + Vector3(0.0, 0.04, 8.5)]],
+		["AMB-09", "سفیدپوش قنات", "زائر سنگ بی‌نام و آب قنات", "res://assets/characters/chr_white_clad_ast_b1_005.png", [l01 + Vector3(-3.0, 0.04, 4.5), c01 + Vector3(0.0, 0.04, -6.5)]],
+	]
+	for amb in ambient_roster:
+		var pts: Array = amb[4]
+		var info := {"name_fa": amb[1], "role_fa": amb[2], "home": "C01", "dawn": amb[2], "midday": amb[2], "afternoon": amb[2], "night": amb[2]}
+		_register_living_agent(str(amb[0]), info, pts[0] as Vector3, pts, str(amb[3]), str(amb[1]), ART_BIBLE.COL_INTERACTIVE)
+
+	# 3. Interactive Workshop & Landmark Stations (Direct Gameplay Utility!)
+	var stations: Array = [
+		["C01", "station:C01", "نوشیدن از حوض قنات چنار (بازیابی نیرو)", Vector3(0.0, 0.05, 8.2)],
+		["W02", "station:W02", "بازرسی چرخ‌آسیاب و نهر آب", Vector3(0.0, 0.05, 6.0)],
+		["W03", "station:W03", "دریافت نان داغ تنور (+سلامتی)", Vector3(0.0, 0.05, 5.6)],
+		["W04", "station:W04", "بررسی کوره آهنگری و تیز کردن سلاح", Vector3(0.0, 0.05, 5.6)],
+		["W05", "station:W05", "بررسی کوره سفال و کوزه‌های رسی", Vector3(0.0, 0.05, 5.6)],
+		["W06", "station:W06", "بررسی ظروف و فانوس‌های مسگری (W06)", Vector3(0.0, 0.05, 5.4)],
+		["W11", "station:W11", "عطر گیاهان کوهی زاگرس (عطاری)", Vector3(0.0, 0.05, 4.4)],
+	]
+	for st in stations:
+		var sid: String = str(st[0])
+		if _zone_world_pos.has(sid):
+			var spos: Vector3 = (_zone_world_pos[sid] as Vector3) + (st[3] as Vector3)
+			player.interactables.append({"key": str(st[1]), "label": str(st[2]), "pos": spos, "radius": 3.4})
+
+	# 4. Interactive Story & Travel Portals
+	if _zone_world_pos.has("L01"):
+		spawn_portal_arch((_zone_world_pos["L01"] as Vector3) + Vector3(0.0, 0.0, 6.8), "inspect:L01", "بررسی سنگ بی‌نام و مظهر قنات", ART_BIBLE.COL_PUZZLE_STATE)
+	if _zone_world_pos.has("C02"):
+		spawn_portal_arch((_zone_world_pos["C02"] as Vector3) + Vector3(0.0, 0.0, 11.2), "portal:persis", "بازگشت به آبادی پارس (فصل ۱)", ART_BIBLE.COL_LANDMARK)
+
+
+func _on_region_ready() -> void:
+	_sun_light = get_node_or_null("ArtBibleKeyLight") as DirectionalLight3D
+	_world_env = get_node_or_null("ArtBibleWorldEnvironment") as WorldEnvironment
+	_sky_fill = FX_KIT.setup_architectural_lighting(self, _sun_light)
+	if player != null:
+		# Calibrate player visual rig to realistic ~1.77m human height relative to Zagros architecture
+		# (Preserves use_modular_base_rig = false and keeps feet planted on ground y = 0)
+		var rig := player.get_node_or_null("PaperDollRig3D") as Node3D
+		if rig != null:
+			rig.scale = Vector3.ONE * 0.68
+			rig.position.y = 0.86
+		_player_dust = FX_KIT.create_footstep_dust_emitter(player, 10)
+		_hero_lantern = FX_KIT.attach_player_night_lantern(player)
+		_last_player_pos = player.global_position
+		for gm_var in _grass_shader_mats:
+			if gm_var is ShaderMaterial:
+				(gm_var as ShaderMaterial).set_shader_parameter("player_world_pos", player.global_position)
+	_vignette_mat = FX_KIT.build_cinematic_vignette_overlay(self)
+	FX_KIT.apply_sculptural_lowpoly_world_style(_world_root)
+	_cullable_particles = FX_KIT.apply_android_lod_and_culling_pass(_world_root)
+	_build_village_hud_overlay()
+	_apply_time_phase(_phase_index)
+
+
+func _build_village_hud_overlay() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 25
+	add_child(layer)
+
+	var panel := PanelContainer.new()
+	panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	panel.offset_left = -246.0
+	panel.offset_right = -12.0
+	panel.offset_top = 84.0
+	panel.offset_bottom = 196.0
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.09, 0.07, 0.06, 0.86)
+	sb.border_color = Color(0.84, 0.70, 0.36, 0.88)
+	sb.set_border_width_all(2)
+	sb.set_corner_radius_all(10)
+	panel.add_theme_stylebox_override("panel", sb)
+	layer.add_child(panel)
+
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 5)
+	panel.add_child(vb)
+
+	_district_lbl = Label.new()
+	_district_lbl.text = "محله: میدان چنار کهن"
+	_district_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_district_lbl.add_theme_font_size_override("font_size", 13)
+	_district_lbl.add_theme_color_override("font_color", Color(1.0, 0.88, 0.54))
+	vb.add_child(_district_lbl)
+
+	_phase_btn = Button.new()
+	_phase_btn.text = "چرخه زمان: نیمروز ☀"
+	_phase_btn.pressed.connect(_on_cycle_time_pressed)
+	vb.add_child(_phase_btn)
+
+	var tour_btn := Button.new()
+	tour_btn.text = "نقشه و گشت سریع محله‌ها ▾"
+	tour_btn.pressed.connect(func() -> void:
+		if _tour_panel != null:
+			_tour_panel.visible = not _tour_panel.visible
+	)
+	vb.add_child(tour_btn)
+
+	# Collapsible 6-District Quick-Tour Panel
+	_tour_panel = PanelContainer.new()
+	_tour_panel.visible = false
+	_tour_panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_tour_panel.offset_left = -246.0
+	_tour_panel.offset_right = -12.0
+	_tour_panel.offset_top = 202.0
+	_tour_panel.offset_bottom = 434.0
+	_tour_panel.add_theme_stylebox_override("panel", sb)
+	layer.add_child(_tour_panel)
+
+	var tvb := VBoxContainer.new()
+	tvb.add_theme_constant_override("separation", 4)
+	_tour_panel.add_child(tvb)
+
+	var stops: Array = [
+		["میدان چنار کهن (مرکز)", "C01", Vector3(0.0, 0.05, 10.6)],
+		["سنگ بی‌نام و مظهر قنات (شمال)", "L01", Vector3(0.0, 0.05, 8.2)],
+		["آسیاب آبی و پل سنگی (غرب)", "W02", Vector3(0.0, 0.05, 7.6)],
+		["راسته آهنگری، نانوایی و سفال", "W04", Vector3(0.0, 0.05, 7.6)],
+		["کاروانسرای راه شاهی (شرق)", "C02", Vector3(0.0, 0.05, 12.6)],
+		["دامداری و مزارع گندم (جنوب)", "W09", Vector3(0.0, 0.05, 8.4)],
+	]
+	for st in stops:
+		var b := Button.new()
+		b.text = str(st[0])
+		var zid: String = str(st[1])
+		var off: Vector3 = st[2] as Vector3
+		b.pressed.connect(func() -> void:
+			if player != null and _zone_world_pos.has(zid):
+				player.global_position = (_zone_world_pos[zid] as Vector3) + off
+				_cinematic_focus_timer = 0.0
+				_snap_camera_to_player(1.0)
+				_tour_panel.visible = false
+		)
+		tvb.add_child(b)
+
+	var eco_btn := Button.new()
+	eco_btn.text = "چرخه اقتصاد و زنجیره تأمین روستا ✦"
+	eco_btn.pressed.connect(func() -> void:
+		_tour_panel.visible = false
+		show_quest_dlg({}, "زنجیره اقتصاد زنده روستای چنار", "۱. گندمزار جنوب ◄ آسیاب آبی (W02) ◄ نانوایی تنور (W03)\n۲. جنگل بلوط غرب ◄ زغال‌سوزی (W01) ◄ آهنگری (W04) و مسگری (W06)\n۳. خاک رس رودخانه ◄ سفالگری (W05) ◄ الواح بایگانی آذربد (H02)\n۴. گیاهان زاگرس و پشم دامداری (W09) ◄ عطاری و بافندگی ◄ کاروانسرا (C02)")
+	)
+	tvb.add_child(eco_btn)
+
+
+func _on_cycle_time_pressed() -> void:
+	_phase_index = (_phase_index + 1) % TIME_PHASES.size()
+	_apply_time_phase(_phase_index)
+
+
+func _apply_time_phase(idx: int) -> void:
+	var key: String = str(TIME_PHASES[idx])
+	var label_fa: String = str(TIME_LABELS_FA.get(key, key))
+	if _phase_btn != null:
+		_phase_btn.text = "چرخه زمان: " + label_fa + " ↻"
+
+	match key:
+		"dawn":
+			_target_night_factor = 0.42
+			if _sun_light != null:
+				_sun_light.light_color = Color(1.0, 0.76, 0.56)
+				_sun_light.light_energy = 0.80
+				_sun_light.rotation_degrees = Vector3(-24.0, 66.0, 0.0)
+		"midday":
+			_target_night_factor = 0.0
+			if _sun_light != null:
+				_sun_light.light_color = Color(1.0, 0.96, 0.86)
+				_sun_light.light_energy = 0.96
+				_sun_light.rotation_degrees = Vector3(-54.0, 32.0, 0.0)
+		"afternoon":
+			_target_night_factor = 0.56
+			if _sun_light != null:
+				_sun_light.light_color = Color(1.0, 0.68, 0.38)
+				_sun_light.light_energy = 1.04
+				_sun_light.rotation_degrees = Vector3(-26.0, -56.0, 0.0)
+		"night":
+			_target_night_factor = 1.0
+			if _sun_light != null:
+				_sun_light.light_color = Color(0.38, 0.52, 0.84)
+				_sun_light.light_energy = 0.30
+				_sun_light.rotation_degrees = Vector3(-42.0, -24.0, 0.0)
+
+	FX_KIT.apply_atmosphere_phase(_world_env, _water_materials, key, _sky_fill)
+	FX_KIT.update_sunbeams_for_phase(_sunbeams, key)
+	FX_KIT.update_hd2d_characters_for_phase(_char_shader_mats, key)
+	FX_KIT.update_valley_mist_for_phase(_mist_mats, key)
+	FX_KIT.update_vignette_for_phase(_vignette_mat, key)
+
+	for ag_var in _villager_agents:
+		var ag: Dictionary = ag_var
+		if (ag["patrol"] as Array).is_empty():
+			var v: Dictionary = ag["data"]
+			var home_id: String = str(v.get("home", "C01"))
+			var new_anchor := _resolve_schedule_pos(str(v.get(key, home_id)), home_id)
+			ag["anchor"] = new_anchor
+			ag["target"] = new_anchor
+
+
+func _update_district_indicator() -> void:
+	if player == null or _district_lbl == null:
+		return
+	var p := player.global_position
+	var dname: String = "میدان چنار کهن"
+	if p.z < -32.0:
+		dname = "دامنه شمالی و سنگ بی‌نام"
+	elif p.x > 36.0:
+		dname = "دروازه شرقی و کاروانسرا"
+	elif p.x < -28.0:
+		dname = "کرانه رودخانه و آسیاب آبی"
+	elif p.z > 28.0:
+		dname = "باغستان، گندمزار و دامداری"
+	elif p.x < -10.0 and p.z > 4.0:
+		dname = "راسته کارگاه‌ها (آهنگری و سفال)"
+	if dname != _last_district_name:
+		_last_district_name = dname
+		_district_lbl.text = "محله: " + dname
+
+
+
+func _update_night_lighting(delta: float) -> void:
+	_night_factor = lerpf(_night_factor, _target_night_factor, minf(1.0, delta * 2.4))
+	FX_KIT.update_night_window_material(_night_factor, _t)
+
+	if _fireflies_fx != null and is_instance_valid(_fireflies_fx):
+		_fireflies_fx.emitting = (_night_factor > 0.45)
+	if _starfield != null and is_instance_valid(_starfield):
+		_starfield.visible = (_night_factor > 0.60)
+	if _dust_motes_fx != null and is_instance_valid(_dust_motes_fx):
+		_dust_motes_fx.emitting = (_night_factor < 0.72)
+
+	var is_lit: bool = _night_factor > 0.03
+	var p_pos: Vector3 = player.global_position if player != null else Vector3.ZERO
+
+	# Android ES 3.0 Smart Light Budgeter (5 Hz throttled sort): activate OmniLight3D on 10 nearest fixtures within 40m
+	_light_budget_tick -= delta
+	if not is_lit:
+		if not _active_omni_set.is_empty():
+			_active_omni_set.clear()
+	elif _light_budget_tick <= 0.0:
+		_light_budget_tick = 0.20
+		var candidates: Array = []
+		for i in range(_night_fixtures.size()):
+			var fd: Dictionary = _night_fixtures[i]
+			var l: OmniLight3D = fd.get("light", null) as OmniLight3D
+			if l != null and is_instance_valid(l):
+				var d2: float = l.global_position.distance_squared_to(p_pos)
+				if d2 < 1600.0:
+					candidates.append([d2, i])
+		candidates.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
+		_active_omni_set.clear()
+		for ci in range(mini(10, candidates.size())):
+			_active_omni_set[int(candidates[ci][1])] = true
+
+	for i in range(_night_fixtures.size()):
+		var fd: Dictionary = _night_fixtures[i]
+		var ph: float = float(fd["phase"])
+		var flk: float = 0.86 + 0.14 * sin(_t * 6.8 + ph) * cos(_t * 3.9 + ph * 0.7)
+		var eff: float = _night_factor * flk
+
+		var flame: MeshInstance3D = fd.get("flame", null) as MeshInstance3D
+		if flame != null and is_instance_valid(flame):
+			flame.visible = is_lit
+			if is_lit:
+				var fs: float = lerpf(0.45, 1.0, _night_factor) * (0.90 + 0.16 * flk)
+				flame.scale = Vector3(fs, fs * 1.15, fs)
+
+		var halo: MeshInstance3D = fd.get("halo", null) as MeshInstance3D
+		var hmat: StandardMaterial3D = fd.get("halo_mat", null) as StandardMaterial3D
+		if halo != null and is_instance_valid(halo):
+			halo.visible = is_lit
+			if is_lit and hmat != null:
+				hmat.albedo_color.a = clampf(0.44 * eff, 0.0, 0.55)
+				var hs: float = 0.72 + 0.36 * eff
+				halo.scale = Vector3(hs, hs, hs)
+
+		var pool_mi: MeshInstance3D = fd.get("pool", null) as MeshInstance3D
+		if pool_mi != null and is_instance_valid(pool_mi):
+			pool_mi.visible = is_lit
+			if is_lit and pool_mi.material_override is StandardMaterial3D:
+				(pool_mi.material_override as StandardMaterial3D).albedo_color.a = clampf(0.28 * eff, 0.0, 0.34)
+
+		var omni: OmniLight3D = fd.get("light", null) as OmniLight3D
+		if omni != null and is_instance_valid(omni):
+			var allow: bool = is_lit and _active_omni_set.has(i)
+			omni.visible = allow
+			if allow:
+				omni.light_energy = float(fd["base_e"]) * eff
+				# Dynamic 2000K-2700K Kelvin firelight temperature shift
+				var kt: float = clampf((flk - 0.72) / 0.28, 0.0, 1.0)
+				omni.light_color = Color(1.0, 0.48, 0.14).lerp(Color(1.0, 0.74, 0.34), kt)
+
+	# Update Player Personal Night Hip-Lantern smoothly at dusk/night
+	if not _hero_lantern.is_empty():
+		var hl_flk: float = 0.90 + 0.10 * sin(_t * 7.4)
+		var hl_eff: float = _night_factor * hl_flk
+		var hl_omni: OmniLight3D = _hero_lantern.get("light", null) as OmniLight3D
+		var hl_halo: MeshInstance3D = _hero_lantern.get("halo", null) as MeshInstance3D
+		var hl_hmat: StandardMaterial3D = _hero_lantern.get("halo_mat", null) as StandardMaterial3D
+		var hl_pool: MeshInstance3D = _hero_lantern.get("pool", null) as MeshInstance3D
+		if hl_omni != null and is_instance_valid(hl_omni):
+			hl_omni.visible = is_lit
+			hl_omni.light_energy = 2.05 * hl_eff
+		if hl_halo != null and is_instance_valid(hl_halo):
+			hl_halo.visible = is_lit
+			if hl_hmat != null:
+				hl_hmat.albedo_color.a = 0.32 * hl_eff
+		if hl_pool != null and is_instance_valid(hl_pool):
+			hl_pool.visible = is_lit
+			if hl_pool.material_override is StandardMaterial3D:
+				(hl_pool.material_override as StandardMaterial3D).albedo_color.a = 0.20 * hl_eff
+
+
+func _process(delta: float) -> void:
+	super._process(delta)
+	if _cinematic_focus_timer > 0.0:
+		_cinematic_focus_timer = maxf(0.0, _cinematic_focus_timer - delta)
+		if _cinematic_focus_timer <= 0.0 and player != null:
+			player.is_talking = false
+		if player != null and player.global_position.distance_to(_cinematic_origin_pos) > 1.8:
+			_cinematic_focus_timer = 0.0
+	var target_focus: float = 1.0 if _cinematic_focus_timer > 0.0 else 0.0
+	_cinematic_focus_t = lerpf(_cinematic_focus_t, target_focus, minf(1.0, delta * 3.8))
+	if _vignette_mat != null:
+		_vignette_mat.set_shader_parameter("focus_boost", _cinematic_focus_t * 0.24)
+
+	set_cinematic_zoom_factor(_cinematic_focus_t)
+	_perf_tick -= delta
+	if _perf_tick <= 0.0:
+		_perf_tick = 0.25
+		_update_district_indicator()
+		if player != null:
+			var pp_cull := player.global_position
+			for cp_var in _cullable_particles:
+				var cp: CPUParticles3D = cp_var as CPUParticles3D
+				if cp != null and is_instance_valid(cp):
+					var near_cp: bool = cp.global_position.distance_squared_to(pp_cull) < 1764.0
+					if cp.emitting != near_cp:
+						cp.emitting = near_cp
+	_update_night_lighting(delta)
+
+	if player != null:
+		var p_move := Vector2(player.global_position.x - _last_player_pos.x, player.global_position.z - _last_player_pos.z).length()
+		if _player_dust != null and is_instance_valid(_player_dust):
+			_player_dust.emitting = (p_move > 0.012)
+		if p_move > 0.004:
+			for gm_var in _grass_shader_mats:
+				if gm_var is ShaderMaterial:
+					(gm_var as ShaderMaterial).set_shader_parameter("player_world_pos", player.global_position)
+		_last_player_pos = player.global_position
+
+	for m_var in _water_materials:
+		if m_var is StandardMaterial3D:
+			(m_var as StandardMaterial3D).uv1_offset.y += delta * 0.26
+
+	for w_var in _animated_wheels:
+		var wheel: Node3D = w_var as Node3D
+		if wheel != null and is_instance_valid(wheel):
+			wheel.rotation.x += delta * 1.2
+
+	for rp_var in _water_ripples:
+		var rd: Dictionary = rp_var
+		var ph: float = float(rd["phase"]) + delta * float(rd["speed"])
+		if ph > 1.0:
+			ph -= 1.0
+		rd["phase"] = ph
+		var rmi: MeshInstance3D = rd["mesh"] as MeshInstance3D
+		var rmat: StandardMaterial3D = rd["mat"] as StandardMaterial3D
+		if rmi != null and is_instance_valid(rmi):
+			var sc: float = 0.25 + ph * 0.85
+			rmi.scale = Vector3(sc, 1.0, sc)
+		if rmat != null:
+			rmat.albedo_color.a = sin(ph * PI) * 0.52
+
+	for sm_var in _smoke_puffs:
+		var sd: Dictionary = sm_var
+		var ph: float = float(sd["phase"]) + delta * float(sd["speed"])
+		if ph > 1.0:
+			ph -= 1.0
+		sd["phase"] = ph
+		var mi: MeshInstance3D = sd["mesh"] as MeshInstance3D
+		if mi != null and is_instance_valid(mi):
+			var orig: Vector3 = sd["origin"] as Vector3
+			mi.position = orig + Vector3(ph * 2.2 + sin(_t * 1.6 + ph * 6.0) * 0.22, ph * 3.6, ph * 0.9)
+			var sc: float = 0.55 + ph * 1.45
+			mi.scale = Vector3(sc, sc * 0.85, sc)
+
+	for b_var in _birds:
+		var bd: Dictionary = b_var
+		var bn: Node3D = bd["node"] as Node3D
+		if bn != null and is_instance_valid(bn):
+			var ang: float = _t * float(bd["speed"]) + float(bd["phase"])
+			var ctr: Vector3 = bd["center"] as Vector3
+			var rad: float = float(bd["radius"])
+			bn.position = ctr + Vector3(cos(ang) * rad, sin(ang * 2.0) * 0.8, sin(ang) * rad)
+			bn.rotation.y = -ang
+
+	# Wandering 3D Village Animals
+	for an_var in _animal_agents:
+		var an: Dictionary = an_var
+		var nd: Node3D = an["node"] as Node3D
+		if nd == null or not is_instance_valid(nd):
+			continue
+		var tgt: Vector3 = an["target"] as Vector3
+		var diff := Vector3(tgt.x - nd.position.x, 0.0, tgt.z - nd.position.z)
+		if diff.length() > 0.25:
+			nd.position += diff.normalized() * float(an["speed"]) * delta
+			nd.rotation.y = atan2(diff.x, diff.z)
+		else:
+			an["wait_t"] = float(an["wait_t"]) - delta
+			if float(an["wait_t"]) <= 0.0:
+				var anch: Vector3 = an["anchor"] as Vector3
+				var spread: float = 4.5 if bool(an["is_dog"]) else 2.4
+				an["target"] = anch + Vector3(_rng.randf_range(-spread, spread), 0.0, _rng.randf_range(-spread, spread))
+				an["wait_t"] = _rng.randf_range(1.2, 3.6)
+
+	# Autonomous Living Villagers
+	for ag_var in _villager_agents:
+		var ag: Dictionary = ag_var
+		var holder: Node3D = ag.get("holder", null) as Node3D
+		if holder == null or not is_instance_valid(holder):
+			continue
+
+		var tgt: Vector3 = ag["target"] as Vector3
+		var diff := Vector3(tgt.x - holder.position.x, 0.0, tgt.z - holder.position.z)
+		var spr: Sprite3D = ag.get("sprite", null) as Sprite3D
+		var dust: CPUParticles3D = ag.get("dust", null) as CPUParticles3D
+		var ph_v: float = float(ag.get("phase", 0.0))
+		var lp_v: Node3D = ag.get("lp_rig", null) as Node3D
+		if diff.length() > 0.35:
+			var dir_n := diff.normalized()
+			holder.position += dir_n * float(ag["speed"]) * delta
+			holder.position.y = 0.04
+			if lp_v != null and is_instance_valid(lp_v):
+				var tgt_y: float = atan2(-dir_n.x, -dir_n.z)
+				ag["yaw"] = lerp_angle(float(ag.get("yaw", 0.0)), tgt_y, minf(1.0, delta * 9.0))
+				lp_v.rotation.y = float(ag["yaw"])
+				lp_v.update_pose(delta, "walk", 0.56, 0.0, _t + ph_v)
+			if dust != null and is_instance_valid(dust):
+				dust.emitting = true
+			var idx: int = int(ag.get("interact_idx", -1))
+			if player != null and idx >= 0 and idx < player.interactables.size():
+				player.interactables[idx]["pos"] = holder.position
+		else:
+			holder.position.y = 0.04
+			if lp_v != null and is_instance_valid(lp_v):
+				var is_v_talking: bool = float(ag.get("bark_show_t", 0.0)) > 0.0
+				var v_state: String = "talk" if is_v_talking else ("work" if (bool(ag.get("is_artisan", false)) and _night_factor < 0.65) else "idle")
+				lp_v.update_pose(delta, v_state, 0.0, 0.0, _t + ph_v)
+			if dust != null and is_instance_valid(dust):
+				dust.emitting = false
+			ag["wait_t"] = float(ag["wait_t"]) - delta
+			if float(ag["wait_t"]) <= 0.0:
+				var patrol: Array = ag["patrol"] as Array
+				if patrol.size() > 1:
+					var nxt: int = (int(ag["patrol_i"]) + 1) % patrol.size()
+					ag["patrol_i"] = nxt
+					ag["target"] = patrol[nxt] as Vector3
+				else:
+					var anch: Vector3 = ag["anchor"] as Vector3
+					ag["target"] = anch + Vector3(_rng.randf_range(-4.2, 4.2), 0.04, _rng.randf_range(-3.2, 3.2))
+				ag["wait_t"] = _rng.randf_range(2.8, 6.0)
+
+		var bark_lbl: Label3D = ag.get("bark", null) as Label3D
+		if bark_lbl != null:
+			if float(ag["bark_show_t"]) > 0.0:
+				ag["bark_show_t"] = float(ag["bark_show_t"]) - delta
+				if float(ag["bark_show_t"]) <= 0.0:
+					bark_lbl.text = ""
+			else:
+				ag["bark_t"] = float(ag["bark_t"]) - delta
+				if float(ag["bark_t"]) <= 0.0:
+					var paired: bool = false
+					for other_var in _villager_agents:
+						var oth: Dictionary = other_var
+						if str(oth["id"]) == str(ag["id"]) or float(oth["bark_show_t"]) > 0.0:
+							continue
+						var oh: Node3D = oth.get("holder", null) as Node3D
+						if oh != null and is_instance_valid(oh) and oh.position.distance_to(holder.position) < 6.5:
+							var pair: Array = SOCIAL_PAIRS_FA[_rng.randi() % SOCIAL_PAIRS_FA.size()]
+							bark_lbl.text = str(pair[0])
+							ag["bark_show_t"] = 4.2
+							ag["bark_t"] = _rng.randf_range(14.0, 26.0)
+							var obark: Label3D = oth.get("bark", null) as Label3D
+							if obark != null:
+								obark.text = str(pair[1])
+								oth["bark_show_t"] = 4.2
+								oth["bark_t"] = _rng.randf_range(14.0, 26.0)
+							var to_o: Vector3 = oh.position - holder.position
+							if lp_v != null and is_instance_valid(lp_v):
+								ag["yaw"] = atan2(-to_o.x, -to_o.z)
+								lp_v.rotation.y = float(ag["yaw"])
+							var olp: Node3D = oth.get("lp_rig", null) as Node3D
+							if olp != null and is_instance_valid(olp):
+								oth["yaw"] = atan2(to_o.x, to_o.z)
+								olp.rotation.y = float(oth["yaw"])
+							paired = true
+							break
+					if not paired:
+						bark_lbl.text = str(AMBIENT_BARKS_FA[_rng.randi() % AMBIENT_BARKS_FA.size()])
+						ag["bark_show_t"] = 3.8
+						ag["bark_t"] = _rng.randf_range(12.0, 24.0)
+
+		# Night hand-carried copper lantern ignition & gentle walk sway
+		var hl_d: Dictionary = ag.get("hand_lantern", {})
+		var hl_r: Node3D = hl_d.get("root", null) as Node3D
+		if hl_r != null and is_instance_valid(hl_r):
+			var show_hl: bool = _night_factor > 0.35
+			hl_r.visible = show_hl
+			if show_hl:
+				var side_x: float = -0.40 if (spr != null and spr.flip_h) else 0.40
+				hl_r.position.x = side_x
+				hl_r.position.y = 0.88 + sin(_t * 5.2 + ph_v) * 0.04
+				var hlm: StandardMaterial3D = hl_d.get("halo_mat", null) as StandardMaterial3D
+				if hlm != null:
+					hlm.albedo_color.a = clampf(0.42 * _night_factor * (0.88 + 0.12 * sin(_t * 7.2 + ph_v)), 0.0, 0.50)
+
+
+func _trigger_cinematic_focus(duration: float = 5.5) -> void:
+	_cinematic_focus_timer = duration
+	if player != null:
+		_cinematic_origin_pos = player.global_position
+		player.is_talking = true
+
+
+func _handle_region_interact(key: String) -> void:
+	if key == "portal:persis":
+		SSNESceneFlow.change_scene(PERSIS_SCENE)
+		return
+	if key == "inspect:L01":
+		_trigger_cinematic_focus(6.0)
+		if _zone_world_pos.has("L01"): FX_KIT.spawn_interact_burst(_world_root, _zone_world_pos["L01"] as Vector3, "lapis")
+		var b: Dictionary = _building_info.get("L01", {})
+		var spaces_arr: Array = b.get("rooms_and_spaces", [])
+		var spaces_str := PackedStringArray()
+		for s in spaces_arr:
+			spaces_str.append(str(s))
+		var body_txt := "مظهر قنات کهن و ستون سنگ سیاه بی‌نام در بلندای شمالی روستا.\n" + " • ".join(spaces_str)
+		show_quest_dlg({}, "سنگ بی‌نام و مظهر قنات (L01)", body_txt)
+		return
+	if key == "station:C01":
+		_trigger_cinematic_focus(5.0)
+		if _zone_world_pos.has("C01"): FX_KIT.spawn_interact_burst(_world_root, _zone_world_pos["C01"] as Vector3, "water")
+		if SSNEPlayerState != null and SSNEPlayerState.has_method("heal"):
+			SSNEPlayerState.heal(30)
+		show_quest_dlg({}, "حوض هشت‌ضلعی میدان چنار", "جرعه‌ای از آب خنک قنات زاگرس نوشیدید. چنار کهن قرن‌هاست سایه بر قلب آبادی انداخته است.")
+		return
+	if key == "station:W03":
+		_trigger_cinematic_focus(5.0)
+		if _zone_world_pos.has("W03"): FX_KIT.spawn_interact_burst(_world_root, _zone_world_pos["W03"] as Vector3, "steam")
+		if SSNEPlayerState != null and SSNEPlayerState.has_method("heal"):
+			SSNEPlayerState.heal(25)
+		show_quest_dlg({}, "نانوایی سنتی چنار (W03)", "نان داغ تازه از تنور گلی بیرون آمده؛ بوی گندم آسیاب آبی سراسر میدان را پر کرده است.")
+		return
+	if key == "station:W02":
+		_trigger_cinematic_focus(5.0)
+		if _zone_world_pos.has("W02"): FX_KIT.spawn_interact_burst(_world_root, _zone_world_pos["W02"] as Vector3, "water")
+		show_quest_dlg({}, "آسیاب آبی چنار (W02)", "چرخ چوبی بلوط با نیروی نهر پرفشار رودخانه می‌چرخد و گندم مزارع پلکانی جنوب را آرد می‌کند.")
+		return
+	if key == "station:W04":
+		_trigger_cinematic_focus(5.0)
+		if _zone_world_pos.has("W04"): FX_KIT.spawn_interact_burst(_world_root, _zone_world_pos["W04"] as Vector3, "sparks")
+		show_quest_dlg({}, "آهنگری و کوره ذوب (W04)", "اخگرهای زغال بلوط در کوره می‌درخشد. استاد آهنگر تیغه‌های داس، نعل اسب و نیزه‌های نگهبانان دروازه را اینجا می‌کوبد.")
+		return
+	if key == "station:W05":
+		_trigger_cinematic_focus(5.0)
+		if _zone_world_pos.has("W05"): FX_KIT.spawn_interact_burst(_world_root, _zone_world_pos["W05"] as Vector3, "steam")
+		show_quest_dlg({}, "سفالگری و کوره گلی (W05)", "کوزه‌های آب و الواح گلی خام بایگانی آذربد از خاک رس ساحل رودخانه اینجا شکل می‌گیرند و پخته می‌شوند.")
+		return
+	if key == "station:W06":
+		_trigger_cinematic_focus(5.0)
+		if _zone_world_pos.has("W06"): FX_KIT.spawn_interact_burst(_world_root, _zone_world_pos["W06"] as Vector3, "sparks")
+		show_quest_dlg({}, "کارگاه مسگری چنار (W06)", "فانوس‌های مسی معابر، پیه‌سوزهای خانه‌ها و دیگ‌های چکش‌کاری‌شده روستا با مس زاگرس و زغال بلوط اینجا ساخته می‌شوند.")
+		return
+	if key == "station:W11":
+		_trigger_cinematic_focus(5.0)
+		if _zone_world_pos.has("W11"): FX_KIT.spawn_interact_burst(_world_root, _zone_world_pos["W11"] as Vector3, "herbs")
+		show_quest_dlg({}, "عطاری گیاهان زاگرس (W11)", "آویشن کوهی، شیرین‌بیان، گل‌گاوزبان و عصاره انار برای مسافران راه شاهی و اهالی روستا آماده است.")
+		return
+	if key.begins_with("villager:"):
+		var vid := key.substr(9)
+		var phase_key: String = str(TIME_PHASES[_phase_index])
+		var phase_fa: String = str(TIME_LABELS_FA.get(phase_key, phase_key))
+		for ag_var in _villager_agents:
+			var ag: Dictionary = ag_var
+			if str(ag["id"]) == vid:
+				_trigger_cinematic_focus(5.5)
+				var vh: Node3D = ag.get("holder", null) as Node3D
+				var vlp: Node3D = ag.get("lp_rig", null) as Node3D
+				if player != null and vh != null and is_instance_valid(vh) and vlp != null and is_instance_valid(vlp):
+					var to_p: Vector3 = player.global_position - vh.position
+					ag["yaw"] = atan2(-to_p.x, -to_p.z)
+					vlp.rotation.y = float(ag["yaw"])
+				var v: Dictionary = ag["data"]
+				var name_fa := str(v.get("name_fa", vid))
+				var role_fa := str(v.get("role_fa", ""))
+				var act_now := str(v.get(phase_key, role_fa))
+				var body_txt := "نقش: " + role_fa + "\nفعالیت در " + phase_fa + ": " + act_now
+				show_quest_dlg({}, name_fa, body_txt)
+				return

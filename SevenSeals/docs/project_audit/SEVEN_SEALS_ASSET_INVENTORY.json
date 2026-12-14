@@ -1,0 +1,62 @@
+{
+  "audit_date": "2026-12-14",
+  "verification_note": "Counts reflect directly verified files in Google Drive during this audit. Uninspected subfolders are marked UNKNOWN rather than guessed.",
+  "categories": {
+    "production_world_scenes": {
+      "verified_count": 8,
+      "integrated_count": 8,
+      "items": [
+        "scenes/world/persis_starting_settlement.tscn",
+        "scenes/world/royal_road_waystation.tscn",
+        "scenes/world/nameless_ruin_dungeon.tscn",
+        "scenes/world/persis_royal_court.tscn",
+        "scenes/world/red_pass_frontier.tscn",
+        "scenes/world/west_frontier_watchpost.tscn",
+        "scenes/world/crown_in_dust_finale.tscn",
+        "scenes/world/chenar_village.tscn"
+      ],
+      "relevance": "ACTIVE_PRODUCTION"
+    },
+    "isolated_dev_and_preview_scenes": {
+      "verified_count": 2,
+      "integrated_count": 0,
+      "items": [
+        "scenes/world/persis_3d_vertical_slice.tscn",
+        "scenes/world/phase02_test_courtyard.tscn"
+      ],
+      "relevance": "ISOLATED_BENCHMARK_AND_LEGACY_PREVIEW"
+    },
+    "character_rigs_and_controllers": {
+      "verified_count": 8,
+      "active_3d_count": 2,
+      "frozen_2d_modular_count": 6,
+      "backup_file_count": 12,
+      "relevance": "3D_ACTIVE_2D_FROZEN"
+    },
+    "modular_2d_16dir_sprite_sheets": {
+      "verified_sample_count": 32,
+      "total_count": "UNKNOWN \u2014 FULL SUBFOLDER NOT ENUMERATED",
+      "integrated_count": 0,
+      "relevance": "FROZEN_ARCHIVED_REFERENCE"
+    },
+    "world_3d_procedural_kits": {
+      "verified_count": 10,
+      "duplicate_active_files_detected": 5,
+      "duplicate_details": [
+        "3x chenar_village_world.gd in scripts/world/",
+        "2x ssne_terrain_zoning_kit.gd in scripts/world/",
+        "2x ssne_zagros_atmosphere_polish_kit.gd in scripts/world/",
+        "6x stray .tmp_gdoc_20261214 / .gdoc_unused Google Docs in scripts/world/"
+      ],
+      "relevance": "ACTIVE_NEEDS_DUPLICATE_CLEANUP"
+    },
+    "external_3d_models_glb_fbx": {
+      "verified_count": 0,
+      "relevance": "NONE_YET_100_PERCENT_PROCEDURAL"
+    },
+    "audio_and_ui_assets": {
+      "total_count": "UNKNOWN \u2014 SUBFOLDERS NOT ENUMERATED",
+      "relevance": "ACTIVE_VIA_SSNEAudio_AND_UI"
+    }
+  }
+}

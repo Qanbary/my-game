@@ -1,0 +1,454 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "PHASE_00",
+  "compatibility_note": "Extends existing 4-slot SSNEPlayerState.equipped (weapon, armor, shield, accessory) + 5-slot SSNEItemCatalog without breaking SAVE_VERSION 6 migration.",
+  "slots": [
+    {
+      "slot_id": "head_helm",
+      "category": "head_and_face",
+      "examples": [
+        "helmets",
+        "caps",
+        "headbands",
+        "crowns",
+        "hoods"
+      ],
+      "attachment_anchor": "head_crown",
+      "required_visual_layers": [
+        "head_gear_back",
+        "head_gear_front"
+      ],
+      "required_directions": 16,
+      "occlusion_rules": "Renders above hair/head; full helms set hide_hair_top=true and optionally hide_hair_back=true; headbands/crowns preserve full hair.",
+      "compatibility_rules": {
+        "conflicts_with": [],
+        "masks_layers": [
+          "hair_top (if full_helm)"
+        ]
+      },
+      "equip_unequip_anim": "equip_head_reach (6f: hand raises to crown -> place/remove -> return)",
+      "use_combat_anim": "passive (follows head_pivot bob & recoil)",
+      "inventory_representation": "64x64 icon + head_helm slot in equipment paper-doll",
+      "item_data_fields": [
+        "id",
+        "slot",
+        "sub_type",
+        "hide_hair_mode",
+        "sprite_set_id",
+        "tint",
+        "defense",
+        "weight",
+        "persian_name"
+      ]
+    },
+    {
+      "slot_id": "face_mask",
+      "category": "head_and_face",
+      "examples": [
+        "desert_scarf",
+        "face_veil",
+        "war_mask",
+        "cheek_guard"
+      ],
+      "attachment_anchor": "head_face",
+      "required_visual_layers": [
+        "face_gear_front"
+      ],
+      "required_directions": 16,
+      "occlusion_rules": "Renders above face/beard and below head_helm brow rim; hidden on pure back views (N, NNE, NNW).",
+      "compatibility_rules": {
+        "conflicts_with": [
+          "full_closed_helm"
+        ],
+        "masks_layers": [
+          "beard_lower (if full_veil)"
+        ]
+      },
+      "equip_unequip_anim": "equip_face_wrap (5f)",
+      "use_combat_anim": "passive",
+      "inventory_representation": "64x64 icon + face_mask sub-slot",
+      "item_data_fields": [
+        "id",
+        "slot",
+        "hide_beard",
+        "sprite_set_id",
+        "tint",
+        "resistance_dust",
+        "persian_name"
+      ]
+    },
+    {
+      "slot_id": "torso_under",
+      "category": "torso_and_clothing",
+      "examples": [
+        "linen_undergarment",
+        "persian_tunic",
+        "shirt",
+        "workwear"
+      ],
+      "attachment_anchor": "torso_core",
+      "required_visual_layers": [
+        "torso_under",
+        "arm_l_sleeve_under",
+        "arm_r_sleeve_under"
+      ],
+      "required_directions": 16,
+      "occlusion_rules": "Renders directly over base_body torso and under torso_outer/armor; sleeves render over upper/lower arms.",
+      "compatibility_rules": {
+        "conflicts_with": [],
+        "fallback_when_empty": "minimal_base_garment"
+      },
+      "equip_unequip_anim": "equip_torso_pullover (8f)",
+      "use_combat_anim": "tracks torso_core + shoulder/elbow anchors",
+      "inventory_representation": "64x64 icon + tunic/under slot",
+      "item_data_fields": [
+        "id",
+        "slot",
+        "sleeve_length",
+        "sprite_set_id",
+        "tint",
+        "warmth",
+        "persian_name"
+      ]
+    },
+    {
+      "slot_id": "torso_armor",
+      "category": "torso_and_clothing",
+      "examples": [
+        "linen_cuirass",
+        "leather_jerkin",
+        "bronze_lamellar",
+        "iron_scale",
+        "royal_coat",
+        "robe"
+      ],
+      "attachment_anchor": "torso_core",
+      "required_visual_layers": [
+        "torso_outer",
+        "pauldron_l",
+        "pauldron_r",
+        "tassets_front"
+      ],
+      "required_directions": 16,
+      "occlusion_rules": "Renders over torso_under and under waist_belt & cloak_front_clasp; pauldrons depth-sort per arm facing.",
+      "compatibility_rules": {
+        "conflicts_with": [],
+        "overrides_legacy_slot": "armor"
+      },
+      "equip_unequip_anim": "equip_armor_strap (10f: raise cuirass -> seat on chest -> fasten side straps)",
+      "use_combat_anim": "tracks torso_core twist, breathing, hit recoil",
+      "inventory_representation": "64x64 icon + primary armor slot",
+      "item_data_fields": [
+        "id",
+        "slot",
+        "armor_class",
+        "sprite_set_id",
+        "tint",
+        "defense",
+        "max_hp_bonus",
+        "stamina_penalty",
+        "persian_name"
+      ]
+    },
+    {
+      "slot_id": "cloak",
+      "category": "torso_and_clothing",
+      "examples": [
+        "travel_cloak",
+        "lapis_cape",
+        "crimson_mantle",
+        "desert_shawl"
+      ],
+      "attachment_anchor": "shoulder_back_clasp",
+      "required_visual_layers": [
+        "cloak_back",
+        "cloak_front_collar"
+      ],
+      "required_directions": 16,
+      "occlusion_rules": "cloak_back renders behind body on S/SE/SW views and in front of torso (behind back_pack/back_weapon) on N/NE/NW views; cloak_front_collar always over torso_armor.",
+      "compatibility_rules": {
+        "conflicts_with": [],
+        "interacts_with": [
+          "back_pack (tucks cloak underneath or parts straps)"
+        ]
+      },
+      "equip_unequip_anim": "equip_cloak_drape (7f: sweep over shoulders -> clasp at neck)",
+      "use_combat_anim": "secondary motion trail during run, dodge, attacks, seal_cast",
+      "inventory_representation": "64x64 icon + cloak/accessory slot",
+      "item_data_fields": [
+        "id",
+        "slot",
+        "length",
+        "sprite_set_id",
+        "tint",
+        "speed_bonus",
+        "persian_name"
+      ]
+    },
+    {
+      "slot_id": "arms_hands",
+      "category": "arms_and_hands",
+      "examples": [
+        "leather_gloves",
+        "bronze_bracers",
+        "wrist_guards",
+        "archer_bracer",
+        "signet_ring"
+      ],
+      "attachment_anchor": "forearm_and_hand_lr",
+      "required_visual_layers": [
+        "bracer_l",
+        "bracer_r",
+        "glove_l",
+        "glove_r"
+      ],
+      "required_directions": 16,
+      "occlusion_rules": "Renders over forearms/hands and under held weapon grip / shield strap; near-arm layer sorts above torso, far-arm sorts behind torso.",
+      "compatibility_rules": {
+        "conflicts_with": [],
+        "ring_subslot": "ring_finger (stat + subtle glint/UI icon)"
+      },
+      "equip_unequip_anim": "equip_gloves_pull (7f: pull left glove -> pull right glove)",
+      "use_combat_anim": "follows arm/hand anchors through all swings, blocks, bow draw",
+      "inventory_representation": "64x64 icon + hands/bracers slot (+ optional ring slot)",
+      "item_data_fields": [
+        "id",
+        "slot",
+        "sub_type",
+        "sprite_set_id",
+        "tint",
+        "parry_bonus",
+        "attack_speed_bonus",
+        "persian_name"
+      ]
+    },
+    {
+      "slot_id": "legs",
+      "category": "legs_and_feet",
+      "examples": [
+        "persian_trousers",
+        "travel_breeches",
+        "shorts",
+        "knee_guards",
+        "bronze_greaves"
+      ],
+      "attachment_anchor": "pelvis_and_legs_lr",
+      "required_visual_layers": [
+        "pelvis_garment",
+        "thigh_l",
+        "thigh_r",
+        "shin_l",
+        "shin_r"
+      ],
+      "required_directions": 16,
+      "occlusion_rules": "Renders over base legs, under torso_armor tassets and tucked under high boots (or over sandals).",
+      "compatibility_rules": {
+        "conflicts_with": []
+      },
+      "equip_unequip_anim": "equip_legs_step (8f)",
+      "use_combat_anim": "follows stride, crouch, dodge, knockdown",
+      "inventory_representation": "64x64 icon + legs slot",
+      "item_data_fields": [
+        "id",
+        "slot",
+        "greave_metal",
+        "sprite_set_id",
+        "tint",
+        "defense",
+        "persian_name"
+      ]
+    },
+    {
+      "slot_id": "feet",
+      "category": "legs_and_feet",
+      "examples": [
+        "leather_sandals",
+        "persian_shoes",
+        "frontier_boots",
+        "greaved_boots"
+      ],
+      "attachment_anchor": "foot_lr",
+      "required_visual_layers": [
+        "foot_l",
+        "foot_r"
+      ],
+      "required_directions": 16,
+      "occlusion_rules": "High boots render over lower trousers; sandals render cleanly on foot anchor above ground plane (y_pad=4px).",
+      "compatibility_rules": {
+        "conflicts_with": []
+      },
+      "equip_unequip_anim": "equip_boots_kneel (8f: crouch/lift foot -> lace/pull -> stand)",
+      "use_combat_anim": "tracks foot contact frames + triggers footstep dust/SFX per surface",
+      "inventory_representation": "64x64 icon + feet slot",
+      "item_data_fields": [
+        "id",
+        "slot",
+        "boot_height",
+        "sprite_set_id",
+        "tint",
+        "move_speed_bonus",
+        "footstep_sfx_profile",
+        "persian_name"
+      ]
+    },
+    {
+      "slot_id": "waist_belt",
+      "category": "waist_and_accessories",
+      "examples": [
+        "leather_belt",
+        "royal_sash",
+        "coin_pouch",
+        "rope_coil",
+        "smith_tool_belt",
+        "herb_pouch"
+      ],
+      "attachment_anchor": "waist_pelvis",
+      "required_visual_layers": [
+        "belt_wrap",
+        "hip_sheath_l",
+        "hip_pouch_r"
+      ],
+      "required_directions": 16,
+      "occlusion_rules": "Wraps around torso_under/torso_armor waist; left-hip sheath & right-hip pouch depth-sort by facing direction (near hip in front, far hip behind torso).",
+      "compatibility_rules": {
+        "enables_anchors": [
+          "hip_sheath_l",
+          "hip_tool_r"
+        ]
+      },
+      "equip_unequip_anim": "equip_belt_fasten (6f: wrap waist -> buckle front)",
+      "use_combat_anim": "hosts waist sheath during sword/dagger draw & sheathe",
+      "inventory_representation": "64x64 icon + waist slot (can expand pouch capacity)",
+      "item_data_fields": [
+        "id",
+        "slot",
+        "bag_slot_bonus",
+        "sheath_anchor",
+        "sprite_set_id",
+        "tint",
+        "persian_name"
+      ]
+    },
+    {
+      "slot_id": "back_carry",
+      "category": "back_and_carried",
+      "examples": [
+        "travel_backpack",
+        "arrow_quiver",
+        "stowed_shield",
+        "stowed_bow",
+        "stowed_spear",
+        "water_skin"
+      ],
+      "attachment_anchor": "back_upper_pack",
+      "required_visual_layers": [
+        "back_pack_body",
+        "back_straps_front",
+        "back_stowed_weapon",
+        "back_stowed_shield",
+        "quiver_arrows"
+      ],
+      "required_directions": 16,
+      "occlusion_rules": "Behind torso/cloak on S/SE/SW views (only shoulder straps visible on front); dominant silhouette on N/NE/NW views; stowed shield/bow/quiver stack in deterministic Z-order (torso < cloak < backpack < quiver < stowed_shield/bow).",
+      "compatibility_rules": {
+        "max_back_large_items": 2,
+        "straps_render_over": "torso_armor"
+      },
+      "equip_unequip_anim": "equip_backpack_sling (9f: swing off/onto shoulders -> adjust straps)",
+      "use_combat_anim": "quiver supplies arrows during bow reload; shield/weapon animate off back during draw",
+      "inventory_representation": "64x64 icon + back slot (increases carry capacity / arrow pool)",
+      "item_data_fields": [
+        "id",
+        "slot",
+        "carry_type",
+        "capacity_bonus",
+        "sprite_set_id",
+        "tint",
+        "persian_name"
+      ]
+    },
+    {
+      "slot_id": "main_hand_weapon",
+      "category": "weapons",
+      "examples": [
+        "akinakes_sword",
+        "shamshir",
+        "persian_khanjar",
+        "immortal_spear",
+        "sagaris_axe",
+        "war_mace_gorz",
+        "recurve_bow",
+        "craft_tools"
+      ],
+      "attachment_anchor": "hand_r_grip (active) / hip_sheath_l or back_diagonal (stowed)",
+      "required_visual_layers": [
+        "weapon_held",
+        "weapon_sheathed",
+        "weapon_smear_vfx"
+      ],
+      "required_directions": 16,
+      "occlusion_rules": "NEVER mirrored via flip_h — right hand stays right hand in all 16 directions. Depth-sorts with hand_r_grip; moves to sheath/back anchor when stowed.",
+      "compatibility_rules": {
+        "two_handed_types": [
+          "spear_heavy",
+          "bow",
+          "greathammer"
+        ],
+        "blocks_offhand_when_two_handed": true
+      },
+      "equip_unequip_anim": "draw_weapon_from_sheath (7f) / sheathe_weapon (7f) / sling_back_weapon (8f)",
+      "use_combat_anim": "light_combo_1_2_3, heavy_attack, weapon_special, parry_deflect, bow_nock_draw_release",
+      "inventory_representation": "64x64 icon + weapon slot (synced to SSNEPlayerState.equipped.weapon)",
+      "item_data_fields": [
+        "id",
+        "slot",
+        "weapon_type",
+        "handedness",
+        "stow_anchor",
+        "sprite_set_id",
+        "damage",
+        "reach",
+        "speed_mult",
+        "knockback",
+        "persian_name"
+      ]
+    },
+    {
+      "slot_id": "off_hand_shield",
+      "category": "weapons_and_defense",
+      "examples": [
+        "wicker_spara",
+        "bronze_buckler",
+        "lapis_shield",
+        "crimson_shield",
+        "gold_shield",
+        "torch_lantern"
+      ],
+      "attachment_anchor": "hand_l_forearm (active) / back_shield_mount (stowed)",
+      "required_visual_layers": [
+        "shield_held",
+        "shield_stowed_back"
+      ],
+      "required_directions": 16,
+      "occlusion_rules": "Left-arm bound in all 16 directions (zero flip_h handedness inversion). Snaps across chest front during BLOCK/PARRY; stows cleanly onto back_shield_mount in peaceful/exploration state or when two-handed weapon is drawn.",
+      "compatibility_rules": {
+        "auto_stows_on_back_when": [
+          "two_handed_weapon_active",
+          "peaceful_settlement_sheathed"
+        ]
+      },
+      "equip_unequip_anim": "retrieve_shield_from_back (8f) / stow_shield_to_back (8f)",
+      "use_combat_anim": "block_hold, block_impact, parry_deflect, shield_bash",
+      "inventory_representation": "64x64 icon + shield slot (synced to SSNEPlayerState.equipped.shield)",
+      "item_data_fields": [
+        "id",
+        "slot",
+        "shield_class",
+        "sprite_set_id",
+        "block_mitigation",
+        "parry_window",
+        "persian_name"
+      ]
+    }
+  ]
+}

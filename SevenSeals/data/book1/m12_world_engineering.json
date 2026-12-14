@@ -1,0 +1,296 @@
+{
+  "schema_version": "m12.extension.engineering.v2",
+  "benchmark_region": "persis",
+  "android_performance": {
+    "npc_activation_radius_px": 920.0,
+    "fog_grid_cols": 8,
+    "fog_grid_rows": 6,
+    "fog_update_interval_sec": 0.35,
+    "max_ambient_particles": 24
+  },
+  "weather_profiles": {
+    "persis": ["CLEAR", "BREEZE", "HIGHLAND_RAIN", "DUST_WIND"],
+    "royal_road": ["CLEAR", "BREEZE", "DUST_WIND"],
+    "nameless_ruin": ["ASH_DRIFT", "CLEAR"],
+    "royal_court": ["CLEAR", "BREEZE", "HIGHLAND_RAIN"],
+    "red_pass": ["DUST_WIND", "HIGHLAND_RAIN", "BREEZE"],
+    "west_watchpost": ["DUST_WIND", "CLEAR", "BREEZE"],
+    "crown_in_dust": ["ASH_DRIFT", "DUST_WIND"]
+  },
+  "weather_labels_fa": {
+    "CLEAR": "آفتابی صاف",
+    "BREEZE": "نسیم گرم فلات",
+    "DUST_WIND": "گردوغبار فلات",
+    "HIGHLAND_RAIN": "باران بهاری کوهستان",
+    "ASH_DRIFT": "غبار خاکستر"
+  },
+  "region_world_rects": {
+    "persis": [2200, 1500],
+    "royal_road": [2400, 1500],
+    "nameless_ruin": [2000, 1680],
+    "royal_court": [2300, 1500],
+    "red_pass": [2500, 1600],
+    "west_watchpost": [2400, 1500],
+    "crown_in_dust": [2600, 1650]
+  },
+  "regions_engineering": {
+    "persis": {
+      "terrain_features": [
+        {"kind": "terrace", "rect": [140, 120, 1920, 400], "fill": [0.72, 0.58, 0.39, 0.24], "border": [0.36, 0.26, 0.16, 0.58]},
+        {"kind": "plaza", "rect": [740, 560, 520, 260], "fill": [0.80, 0.66, 0.46, 0.28], "border": [0.55, 0.40, 0.20, 0.62]},
+        {"kind": "watershed", "rect": [1420, 460, 380, 340], "fill": [0.18, 0.56, 0.62, 0.16], "border": [0.22, 0.68, 0.76, 0.45]},
+        {"kind": "danger_edge", "rect": [140, 1140, 1920, 280], "fill": [0.42, 0.24, 0.14, 0.22], "border": [0.68, 0.34, 0.20, 0.45]}
+      ],
+      "modular_architecture": [
+        {"tex": "res://assets/environments/env_persis_arch_wall_m12e.png", "pos": [810, 480], "scale": 0.92, "col": [128, 34], "name": "دیوار خشتی و درگاه چوبی شمال"},
+        {"tex": "res://assets/environments/env_persis_stone_stairs_m12e.png", "pos": [1040, 520], "scale": 0.90, "col": [0, 0], "name": "پله سنگی تراس شمالی"},
+        {"tex": "res://assets/environments/env_persis_workshop_kiln_m12e.png", "pos": [440, 680], "scale": 0.96, "col": [120, 46], "name": "کارگاه سفال و کوره خشتی"},
+        {"tex": "res://assets/environments/env_persis_orchard_terrace_m12e.png", "pos": [1680, 670], "scale": 0.98, "col": [110, 40], "name": "باغچه پلکانی انار و قنات"}
+      ],
+      "functional_buildings": [
+        {
+          "id": "M12E-BLD-ORCHARD",
+          "label": "برداشت انار تازه از باغچه پلکانی",
+          "pos": [1680, 725],
+          "title_fa": "باغچه پلکانی انار پارس",
+          "body_fa": "انارهای تازه و آبدار قنات پارس نیروی شما را تجدید کرد (+30 سلامتی بازیابی شد).",
+          "action": "heal",
+          "value": 30
+        },
+        {
+          "id": "M12E-BLD-KILN",
+          "label": "بررسی کوره سفال و الواح خام",
+          "pos": [440, 735],
+          "title_fa": "کارگاه سفالگری پارس",
+          "body_fa": "حرارت کوره منظم است؛ استادکار یک لوح گلی پخته‌شده برای ثبت سرنخ‌ها در اختیار شما گذاشت.",
+          "action": "xp_once",
+          "value": 25
+        }
+      ],
+      "shortcut_vault": {
+        "requires_puzzle": "M12-PUZ-PERSIS-QANAT",
+        "id": "M12E-VAULT-PERSIS",
+        "pos": [1260, 415],
+        "locked_label": "دروازه مخفی سنگ‌آب (قفل — معمای قنات را حل کنید)",
+        "unlocked_label": "گشودن خزانه پنهان سنگ‌آب پارس",
+        "title_fa": "خزانه پنهان سنگ‌آب پارس",
+        "body_fa": "با بازگشت فشار آب قنات، قفل سنگی دروازه مخفی باز شد! درون طاقچه، لوحی برنزی با نقشه مسیرهای کهن زاگرس و کیسه‌ای سکه سیگلوس یافتید.",
+        "reward_xp": 60,
+        "reward_siglos": 35
+      },
+      "puzzle": {
+        "puzzle_id": "M12-PUZ-PERSIS-QANAT",
+        "title_fa": "معمای هیدرولیکی قنات پارس",
+        "reward_xp": 80,
+        "reward_siglos": 40,
+        "faction": "FACTION-PERSIS",
+        "steps": [
+          {"step": 1, "id": "M12-PUZ-Q1", "label": "دریچه ۱: سرچشمه شمالی قنات", "pos": [1040, 445], "hint_fa": "دریچه نخست در بالادست باز شد؛ آب به سوی حوضچه شرقی جاری شد."},
+          {"step": 2, "id": "M12-PUZ-Q2", "label": "دریچه ۲: حوضچه میانی قنات", "pos": [1490, 645], "hint_fa": "فشار آب در حوضچه شرقی تنظیم شد؛ به کانال باغچه پلکانی انار بروید."},
+          {"step": 3, "id": "M12-PUZ-Q3", "label": "دریچه ۳: کانال باغچه انار", "pos": [1680, 765], "hint_fa": "جریان قنات پارس احیا شد و دروازه مخفی سنگ‌آب در شمال باز گردید!"}
+        ]
+      },
+      "living_ecosystem_npcs": [
+        {
+          "id": "NPC-M12E-FARMER",
+          "role": "farmer",
+          "name_fa": "باغدار انارستان",
+          "tex": "res://assets/characters/chr_herding_family_ast_b1_021.png",
+          "waypoints": [[1620, 790], [1760, 790], [1700, 860]],
+          "shelter_pos": [1480, 680],
+          "speed": 36.0,
+          "line_default": "باغ‌های پلکانی پارس فقط با جریان منظم قنات زنده می‌مانند. سه دریچه آب را از بالا به پایین باز کنید.",
+          "line_puzzle_done": "آفرین! صدای آب در جوی انارستان پیچیده و دروازه مخفی سنگ‌آب در شمال باز شده است.",
+          "line_weather": "باد و گردوغبار فلات شروع شده؛ بهتر است کنار دیوارهای خشتی پناه بگیریم."
+        },
+        {
+          "id": "NPC-M12E-ARTISAN",
+          "role": "artisan",
+          "name_fa": "استادکار کوره سفال",
+          "tex": "res://assets/characters/chr_baker_ast_b1_017.png",
+          "waypoints": [[360, 770], [510, 770], [450, 840]],
+          "shelter_pos": [440, 720],
+          "speed": 34.0,
+          "line_default": "لوح‌های گلی دیوان شاهی را همین‌جا در کوره خشتی پارس می‌پزیم.",
+          "line_puzzle_done": "با بازگشت آب قنات، گل رس نرم‌تر و کار کوره روان‌تر شده است!",
+          "line_weather": "در این هوا باید روی خمره‌های خشک‌نشده را بپوشانیم تا ترک نخورند."
+        }
+      ],
+      "ambient_wildlife": [
+        {"name_fa": "بز کوهی اهلی", "home": [1740, 910], "radius": 95.0, "color": [0.76, 0.68, 0.56, 1.0]},
+        {"name_fa": "بز کوهی اهلی", "home": [1660, 950], "radius": 85.0, "color": [0.68, 0.60, 0.48, 1.0]},
+        {"name_fa": "کبوتر حیاط پارس", "home": [940, 620], "radius": 110.0, "color": [0.88, 0.90, 0.92, 1.0]}
+      ]
+    },
+    "royal_road": {
+      "terrain_features": [
+        {"kind": "plaza", "rect": [520, 520, 620, 260], "fill": [0.76, 0.64, 0.44, 0.25], "border": [0.52, 0.38, 0.20, 0.60]},
+        {"kind": "danger_edge", "rect": [1520, 740, 740, 320], "fill": [0.46, 0.28, 0.16, 0.22], "border": [0.70, 0.38, 0.22, 0.45]}
+      ],
+      "modular_architecture": [
+        {"tex": "res://assets/environments/env_royal_road_caravanserai_m12e.png", "pos": [820, 500], "scale": 0.98, "col": [146, 48], "name": "دروازه کاروانسرای جاده شاهی"}
+      ],
+      "functional_buildings": [
+        {
+          "id": "M12E-BLD-TROUGH",
+          "label": "استراحت کنار آبشخور چاپارخانه",
+          "pos": [820, 565],
+          "title_fa": "آبشخور سنگی چاپارخانه",
+          "body_fa": "آب خنک آب‌انبار چاپارخانه خستگی راه شاهی را از تنتان برد (+30 سلامتی).",
+          "action": "heal",
+          "value": 30
+        }
+      ],
+      "puzzle": {
+        "puzzle_id": "M12-PUZ-ROAD-CIPHER",
+        "title_fa": "رمز سنگ‌فرسنگ‌های راه شاهی",
+        "reward_xp": 75,
+        "reward_siglos": 35,
+        "faction": "FACTION-TRADE",
+        "steps": [
+          {"step": 1, "id": "M12-PUZ-R1", "label": "نشان ۱: چرخ شکسته کاروان", "pos": [1760, 990], "hint_fa": "نشان فرسنگ هفتم روی چرخ حک شده؛ اکنون سنگ‌فرسنگ شمالی را بررسی کنید."},
+          {"step": 2, "id": "M12-PUZ-R2", "label": "نشان ۲: سنگ‌فرسنگ دوراهی شمال", "pos": [1210, 440], "hint_fa": "مخفیگاه پیک شاهی پشت سنگ‌فرسنگ پیدا شد!"}
+        ]
+      },
+      "living_ecosystem_npcs": [
+        {
+          "id": "NPC-M12E-GUARD-ROAD",
+          "role": "guard",
+          "name_fa": "سوار نگهبان جاده",
+          "tex": "res://assets/characters/chr_baker_ast_b1_017.png",
+          "waypoints": [[620, 830], [1080, 830], [880, 740]],
+          "shelter_pos": [790, 570],
+          "speed": 48.0,
+          "line_default": "کاروانسرای شاهی امن است، اما از فرسنگ شرقی به بعد راهزنان کمین کرده‌اند.",
+          "line_puzzle_done": "با رمزگشایی سنگ‌فرسنگ‌ها مسیر کاروان‌ها دوباره امن‌تر شد.",
+          "line_weather": "توفان گردوغبار دید جاده را کم کرده؛ مراقب کمین باشید."
+        }
+      ],
+      "ambient_wildlife": [
+        {"name_fa": "استر کاروانی", "home": [740, 620], "radius": 55.0, "color": [0.54, 0.42, 0.30, 1.0]}
+      ]
+    },
+    "nameless_ruin": {
+      "terrain_features": [
+        {"kind": "terrace", "rect": [620, 420, 760, 460], "fill": [0.16, 0.24, 0.30, 0.26], "border": [0.34, 0.68, 0.78, 0.50]}
+      ],
+      "modular_architecture": [],
+      "functional_buildings": [],
+      "puzzle": {
+        "puzzle_id": "M12-PUZ-RUIN-SHADOW",
+        "title_fa": "هم‌ترازی دو آتشدان بی‌نام",
+        "reward_xp": 85,
+        "reward_siglos": 40,
+        "faction": "FACTION-SCHOLARS",
+        "steps": [
+          {"step": 1, "id": "M12-PUZ-N1", "label": "آتشدان سایه غرب", "pos": [760, 680], "hint_fa": "شعله غربی بر خطوط بازالت افتاد؛ اکنون آتشدان شرق را روشن کنید."},
+          {"step": 2, "id": "M12-PUZ-N2", "label": "آتشدان سایه شرق", "pos": [1220, 680], "hint_fa": "دو سایه روی سنگ‌افراشت هم‌تراز شدند و پژواک کهن مهر اول آشکار شد!"}
+        ]
+      },
+      "living_ecosystem_npcs": [],
+      "ambient_wildlife": []
+    },
+    "royal_court": {
+      "terrain_features": [
+        {"kind": "plaza", "rect": [780, 320, 860, 480], "fill": [0.22, 0.38, 0.64, 0.20], "border": [0.88, 0.72, 0.28, 0.62]}
+      ],
+      "modular_architecture": [
+        {"tex": "res://assets/environments/env_royal_court_archive_m12e.png", "pos": [1340, 440], "scale": 1.0, "col": [146, 48], "name": "رواق بایگانی الواح شاهی"}
+      ],
+      "functional_buildings": [
+        {
+          "id": "M12E-BLD-ARCHIVE",
+          "label": "مطالعه قفسه الواح میخی بارو",
+          "pos": [1340, 505],
+          "title_fa": "بایگانی الواح باروی پارسه [FACT]",
+          "body_fa": "الواح گلی جیره‌بندی کارگران و پیک‌های شاهنشاهی نظم اداری شگفت‌انگیز دیوان پارس را نشان می‌دهد.",
+          "action": "xp_once",
+          "value": 30
+        }
+      ],
+      "puzzle": {
+        "puzzle_id": "M12-PUZ-COURT-AUDIT",
+        "title_fa": "ممیزی مهر جعلی دیوان",
+        "reward_xp": 90,
+        "reward_siglos": 45,
+        "faction": "FACTION-COURT",
+        "steps": [
+          {"step": 1, "id": "M12-PUZ-C1", "label": "سند ۱: فهرست انبار در رواق بایگانی", "pos": [1420, 535], "hint_fa": "اختلاف آمار تدارکات گردنه سرخ ثبت شد؛ اکنون مهر حوضچه جنوبی را تطبیق دهید."},
+          {"step": 2, "id": "M12-PUZ-C2", "label": "سند ۲: مهر تراشیده حوضچه دیوان", "pos": [680, 990], "hint_fa": "مهر جعلی افشا شد و اعتبار شما نزد دیوان شاهی افزایش یافت!"}
+        ]
+      },
+      "living_ecosystem_npcs": [],
+      "ambient_wildlife": [
+        {"name_fa": "کبوتر صفه شاهی", "home": [1120, 680], "radius": 115.0, "color": [0.92, 0.92, 0.94, 1.0]}
+      ]
+    },
+    "red_pass": {
+      "terrain_features": [
+        {"kind": "terrace", "rect": [420, 380, 560, 360], "fill": [0.64, 0.28, 0.20, 0.24], "border": [0.88, 0.44, 0.28, 0.56]}
+      ],
+      "modular_architecture": [
+        {"tex": "res://assets/environments/env_red_pass_barricade_m12e.png", "pos": [940, 620], "scale": 0.96, "col": [132, 46], "name": "استحکامات سنگی و مشعل گردنه سرخ"}
+      ],
+      "functional_buildings": [],
+      "puzzle": {
+        "puzzle_id": "M12-PUZ-REDPASS-SIGNAL",
+        "title_fa": "زنجیره مشعل‌های هشدار زاگرس",
+        "reward_xp": 95,
+        "reward_siglos": 45,
+        "faction": "FACTION-GARRISON",
+        "steps": [
+          {"step": 1, "id": "M12-PUZ-P1", "label": "مشعل ۱: استحکامات میانی گردنه", "pos": [940, 685], "hint_fa": "شعله نخست برافروخته شد؛ به برج دیده‌بانی شمال‌غرب بروید."},
+          {"step": 2, "id": "M12-PUZ-P2", "label": "مشعل ۲: برج دیده‌بانی شمال‌غرب", "pos": [620, 585], "hint_fa": "پیام هشدار به پاسگاه مرز غربی رسید و دژبانان تقویت شدند!"}
+        ]
+      },
+      "living_ecosystem_npcs": [],
+      "ambient_wildlife": [
+        {"name_fa": "کل کوهی زاگرس", "home": [1260, 420], "radius": 90.0, "color": [0.68, 0.46, 0.34, 1.0]}
+      ]
+    },
+    "west_watchpost": {
+      "terrain_features": [
+        {"kind": "terrace", "rect": [1320, 360, 560, 380], "fill": [0.46, 0.44, 0.38, 0.24], "border": [0.78, 0.72, 0.54, 0.54]}
+      ],
+      "modular_architecture": [
+        {"tex": "res://assets/environments/env_red_pass_barricade_m12e.png", "pos": [1220, 640], "scale": 0.92, "col": [126, 44], "name": "سنگربندی جاده سارد"}
+      ],
+      "functional_buildings": [],
+      "puzzle": {
+        "puzzle_id": "M12-PUZ-WEST-BEACON",
+        "title_fa": "تنظیم آینه و دیده‌بانی جاده سارد",
+        "reward_xp": 95,
+        "reward_siglos": 50,
+        "faction": "FACTION-GARRISON",
+        "steps": [
+          {"step": 1, "id": "M12-PUZ-W1", "label": "بررسی سنگربندی جاده سارد", "pos": [1220, 705], "hint_fa": "مسیر دید جاده سارد باز شد؛ اکنون گزارش برج غربی را تکمیل کنید."},
+          {"step": 2, "id": "M12-PUZ-W2", "label": "تأیید آینه پیام‌رسان برج غربی", "pos": [1620, 545], "hint_fa": "هشدار نهایی به صفه پارسه ارسال شد!"}
+        ]
+      },
+      "living_ecosystem_npcs": [],
+      "ambient_wildlife": []
+    },
+    "crown_in_dust": {
+      "terrain_features": [
+        {"kind": "plaza", "rect": [960, 440, 680, 440], "fill": [0.74, 0.34, 0.16, 0.22], "border": [0.98, 0.62, 0.24, 0.62]}
+      ],
+      "modular_architecture": [
+        {"tex": "res://assets/environments/env_crown_altar_m12e.png", "pos": [1320, 660], "scale": 1.04, "col": [140, 48], "name": "محراب مرمر سوخته مهر اول"}
+      ],
+      "functional_buildings": [],
+      "puzzle": {
+        "puzzle_id": "M12-PUZ-CROWN-ARCHIVE",
+        "title_fa": "نجات الواح بازمانده پارسه",
+        "reward_xp": 120,
+        "reward_siglos": 60,
+        "faction": "FACTION-PERSIS",
+        "steps": [
+          {"step": 1, "id": "M12-PUZ-F1", "label": "نجات لوح ۱: پای سرستون غربی", "pos": [760, 735], "hint_fa": "نخستین لوح از میان خاکستر نجات یافت؛ آن را به محراب مرمر سوخته برسانید."},
+          {"step": 2, "id": "M12-PUZ-F2", "label": "ثبت لوح ۲: محراب مرمر سوخته مهر اول", "pos": [1320, 730], "hint_fa": "حافظه مهر اول در محراب پارسه تثبیت شد؛ راه کتاب دوم گشوده است!"}
+        ]
+      },
+      "living_ecosystem_npcs": [],
+      "ambient_wildlife": []
+    }
+  }
+}

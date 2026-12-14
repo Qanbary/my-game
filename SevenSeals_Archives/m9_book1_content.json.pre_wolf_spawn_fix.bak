@@ -1,0 +1,499 @@
+{
+  "schema_version": "1.0.0-m9",
+  "book_scope": "Book I — The First Seal (Persis ~500–330 BCE)",
+  "tile_scale_reconciliation": {
+    "status": "PRESERVED_EXISTING_128PX_BASELINE",
+    "note": "Existing Book I environment tiles and character sprites use 128x128 (4x nearest-neighbor from 32x32), landmarks 192x192, icons 64x64, cinematics 1024x576. M9 preserves this scale without silently altering locked dimensions."
+  },
+  "region_buildings": {
+    "persis": [
+      {
+        "asset_id": "AST-B1-051",
+        "sprite": "res://assets/environments/env_bakery_oven_ast_b1_051.png",
+        "title_fa": "نانوایی تنور خشتی پارس [FACT]",
+        "pos": [
+          420,
+          560
+        ],
+        "desc_fa": "تنور گلی روستای پارس؛ بوی نان جو تازه و گزارش‌های روزانه اهالی درباره قنات."
+      },
+      {
+        "asset_id": "AST-B1-052",
+        "sprite": "res://assets/environments/env_pottery_workshop_ast_b1_052.png",
+        "title_fa": "کارگاه سفالگری و کوره [FACT]",
+        "pos": [
+          1520,
+          560
+        ],
+        "desc_fa": "کوره سفال و خمره‌های آب؛ سفالگران لوح‌های خام گلی برای کاتبان می‌سازند."
+      },
+      {
+        "asset_id": "AST-B1-054",
+        "sprite": "res://assets/environments/env_weaving_workshop_ast_b1_054.png",
+        "title_fa": "کارگاه بافندگی کتان و زعفران [FACT]",
+        "pos": [
+          1520,
+          960
+        ],
+        "desc_fa": "دارهای بافندگی کتان و پشم رنگرزی‌شده با زعفران و نیل."
+      }
+    ],
+    "royal_road": [
+      {
+        "asset_id": "AST-B1-050",
+        "sprite": "res://assets/environments/env_prosperous_dwelling_ast_b1_050.png",
+        "title_fa": "سرای مرفه کاروان‌سالار [FACT]",
+        "pos": [
+          520,
+          480
+        ],
+        "desc_fa": "اقامتگاه امن کاروان‌سالاران راه شاهی با سایه‌بان چوبی و آب‌انبار."
+      },
+      {
+        "asset_id": "AST-B1-053",
+        "sprite": "res://assets/environments/env_metal_workshop_ast_b1_053.png",
+        "title_fa": "کارگاه فلزکاری و نعل‌بندی راه شاهی [FACT]",
+        "pos": [
+          1460,
+          480
+        ],
+        "desc_fa": "کوره برنز و آهن برای تعمیر ارابه‌ها، نعل اسب‌های چاپار و تیز کردن نیزه‌ها."
+      }
+    ],
+    "royal_court": [
+      {
+        "asset_id": "AST-B1-050",
+        "sprite": "res://assets/environments/env_prosperous_dwelling_ast_b1_050.png",
+        "title_fa": "خانه کاتبان دیوانی [FACT]",
+        "pos": [
+          460,
+          500
+        ],
+        "desc_fa": "محل نگهداری پیش‌نویس الواح مالیاتی و فهرست انبارهای شاهی."
+      }
+    ],
+    "red_pass": [
+      {
+        "asset_id": "AST-B1-053",
+        "sprite": "res://assets/environments/env_metal_workshop_ast_b1_053.png",
+        "title_fa": "آهنگری مرزی گذرگاه سرخ [DESIGN]",
+        "pos": [
+          480,
+          540
+        ],
+        "desc_fa": "تعمیر سپرهای چرمی و پیکان‌های برنزی دیده‌بانان تنگه."
+      }
+    ]
+  },
+  "region_npcs": {
+    "persis": [
+      {
+        "id": "NPC-M9-BAKER",
+        "asset_id": "AST-B1-017",
+        "sprite": "res://assets/characters/chr_baker_ast_b1_017.png",
+        "name_fa": "فرهاد نانوا",
+        "role_fa": "نانوای روستا [FICTION]",
+        "pos": [
+          490,
+          650
+        ],
+        "quest_id": "QST-M9-PERSIS-BREAD",
+        "dialogue_fa": "آرد جو امروز کم آمده؛ راهزنان بخشی از بار کاروان را در حاشیه راه شاهی متوقف کرده‌اند. اگر گزارش کاروان را بیاوری، آذوقه سفر برایت می‌پزم.",
+        "reward_xp": 35,
+        "reward_siglos": 18,
+        "reward_item": "MAT-MOUNTAIN-HERB"
+      },
+      {
+        "id": "NPC-M9-POTTER",
+        "asset_id": "AST-B1-018",
+        "sprite": "res://assets/characters/chr_potter_ast_b1_018.png",
+        "name_fa": "رستم سفالگر",
+        "role_fa": "سفالگر پارس [FICTION]",
+        "pos": [
+          1450,
+          650
+        ],
+        "quest_id": "QST-M9-PERSIS-CLAY",
+        "dialogue_fa": "خاک رس نزدیک قنات دیروز نقش عجیبی داشت؛ هفت خط موازی که با هیچ خط میخی دیوانی نمی‌خواند [FICTION]. یک لوح خام برایت کنار گذاشته‌ام.",
+        "reward_xp": 30,
+        "reward_siglos": 12,
+        "reward_item": "MAT-CLAY-TABLET"
+      },
+      {
+        "id": "NPC-M9-WEAVER",
+        "asset_id": "AST-B1-020",
+        "sprite": "res://assets/characters/chr_weaver_ast_b1_020.png",
+        "name_fa": "ناهید بافنده",
+        "role_fa": "بافنده کتان [FICTION]",
+        "pos": [
+          1440,
+          1020
+        ],
+        "quest_id": "QST-M9-AZARBOD",
+        "dialogue_fa": "آذربد (CHR-FIC-001) پیش از رفتن این پارچه مهرشده را سپرد و گفت تنها به کسی بده که ردّ پیمان آب را دنبال می‌کند.",
+        "reward_xp": 45,
+        "reward_siglos": 20,
+        "reward_item": "MAT-LINEN-CLOTH"
+      },
+      {
+        "id": "NPC-M9-HERDER",
+        "asset_id": "AST-B1-021",
+        "sprite": "res://assets/characters/chr_herding_family_ast_b1_021.png",
+        "name_fa": "خانواده دامدار کوهپایه",
+        "role_fa": "دامداران زاگرس [FACT]",
+        "pos": [
+          760,
+          1080
+        ],
+        "quest_id": "QST-M9-WOLF-HUNT",
+        "dialogue_fa": "گرگ کوهستان زاگرس دیشب به گله نزدیک شد. اگر حاشیه روستا را امن کنی، چرم دباغی‌شده به تو می‌دهیم.",
+        "reward_xp": 40,
+        "reward_siglos": 22,
+        "reward_item": "MAT-LEATHER-STRAP"
+      }
+    ],
+    "royal_road": [
+      {
+        "id": "NPC-M9-PORTER",
+        "asset_id": "AST-B1-016",
+        "sprite": "res://assets/characters/chr_porter_ast_b1_016.png",
+        "name_fa": "باربر کاروان راه شاهی",
+        "role_fa": "باربر چاپارخانه [FACT]",
+        "pos": [
+          610,
+          560
+        ],
+        "quest_id": "QST-M9-ROAD-MANIFEST",
+        "dialogue_fa": "سرکرده راهزنان مهر بارنامه ما را دزدیده است. بدون آن نمی‌توانیم از ایستگاه بعدی عبور کنیم.",
+        "reward_xp": 50,
+        "reward_siglos": 28,
+        "reward_item": "MAT-POMEGRANATE-OIL"
+      },
+      {
+        "id": "NPC-M9-HEALER-ROAD",
+        "asset_id": "AST-B1-015",
+        "sprite": "res://assets/characters/chr_healer_ast_b1_015.png",
+        "name_fa": "بانو آناهید درمانگر",
+        "role_fa": "درمانگر جاده [FICTION]",
+        "pos": [
+          1380,
+          560
+        ],
+        "quest_id": "QST-M9-MEHRAYIN",
+        "dialogue_fa": "مهرآیین (CHR-FIC-002) از اینجا گذشت؛ زخمی بود اما همچنان به دنبال تکه گمشده مُهر نخست می‌گشت. بگذار زخم‌هایت را ببندم.",
+        "reward_xp": 45,
+        "reward_siglos": 15,
+        "reward_item": "MAT-MOUNTAIN-HERB",
+        "heals_player": true
+      }
+    ],
+    "nameless_ruin": [
+      {
+        "id": "NPC-M9-THREESHADOW",
+        "asset_id": "AST-B1-003",
+        "sprite": "res://assets/characters/chr_threeshadow_ast_b1_003.png",
+        "name_fa": "پژواک مرد سه‌سایه",
+        "role_fa": "شخصیت کلیدی [FICTION]",
+        "pos": [
+          540,
+          520
+        ],
+        "quest_id": "QST-M9-THREESHADOW",
+        "dialogue_fa": "سه سایه بر یک سنگ می‌افتد، اما تنها یک نام باقی می‌ماند. نگهبان سنگی ویرانه را بیازمای تا معنای خط نخست برایت روشن شود — پیش از آنکه فراموشی همه را ببلعد.",
+        "reward_xp": 65,
+        "reward_siglos": 30,
+        "reward_item": "MAT-ASH-RESIN"
+      }
+    ],
+    "royal_court": [
+      {
+        "id": "NPC-M9-SMITH-COURT",
+        "asset_id": "AST-B1-019",
+        "sprite": "res://assets/characters/chr_smith_ast_b1_019.png",
+        "name_fa": "بهمن فلزکار دیوان",
+        "role_fa": "فلزکار برنز و مهر [FACT]",
+        "pos": [
+          560,
+          580
+        ],
+        "quest_id": "QST-M9-NOTFORGOTTEN",
+        "dialogue_fa": "«مردی که فراموش نمی‌شود» (CHR-MEM-001) دفتری از مهرهای استوانه‌ای برنزی در بایگانی گذاشته است [FICTION]. اگر شمش برنز بیاوری، نگین آن را بازسازی می‌کنم.",
+        "reward_xp": 60,
+        "reward_siglos": 35,
+        "reward_item": "MAT-BRONZE-INGOT"
+      }
+    ],
+    "red_pass": [
+      {
+        "id": "NPC-M9-HEALER-PASS",
+        "asset_id": "AST-B1-015",
+        "sprite": "res://assets/characters/chr_healer_ast_b1_015.png",
+        "name_fa": "درمانگر پادگان تنگه سرخ",
+        "role_fa": "پزشک مرزی [FICTION]",
+        "pos": [
+          560,
+          620
+        ],
+        "quest_id": "QST-M9-PASS-SUPPLY",
+        "dialogue_fa": "باد سرخ تنگه و زهر کژدم‌های دشت، سربازان را از پا درآورده است. اگر گیاه کوهی و صمغ بیاوری، پادزهر برای کل پادگان می‌سازم.",
+        "reward_xp": 65,
+        "reward_siglos": 38,
+        "reward_item": "MAT-IRON-ORE",
+        "heals_player": true
+      }
+    ],
+    "west_watchpost": [
+      {
+        "id": "NPC-M9-SMITH-WEST",
+        "asset_id": "AST-B1-019",
+        "sprite": "res://assets/characters/chr_smith_ast_b1_019.png",
+        "name_fa": "استاد آهنگر دیده‌بانی غرب",
+        "role_fa": "سلاح‌ساز مرز سارد [FACT]",
+        "pos": [
+          540,
+          640
+        ],
+        "quest_id": "QST-M9-WEST-CHAMPION",
+        "dialogue_fa": "پهلوان پیشقراول غربی با سپر برنزی سنگین در دشت کمین کرده است. ضربه سنگین یا تیر فلاخن دفاعش را می‌شکند.",
+        "reward_xp": 75,
+        "reward_siglos": 45,
+        "reward_item": "MAT-IRON-ORE"
+      }
+    ],
+    "crown_in_dust": [
+      {
+        "id": "NPC-M9-PORTER-FINALE",
+        "asset_id": "AST-B1-016",
+        "sprite": "res://assets/characters/chr_porter_ast_b1_016.png",
+        "name_fa": "نگهبان الواح خزانه",
+        "role_fa": "بازمانده بایگانی تخت‌جمشید [FICTION]",
+        "pos": [
+          520,
+          560
+        ],
+        "quest_id": "QST-M9-FINALE-TABLETS",
+        "dialogue_fa": "آتش به تالار رسیده (۳۳۰ ق.م [FACT])، اما هنوز سه جعبه لوح گِلی سالم مانده است. این آخرین نسخه حافظه این سرزمین است؛ آن را با خود ببر.",
+        "reward_xp": 90,
+        "reward_siglos": 60,
+        "reward_item": "MAT-CLAY-TABLET"
+      }
+    ]
+  },
+  "region_enemies": {
+    "persis": [
+      {
+        "id": "ENY-M9-WOLF",
+        "name_fa": "گرگ کوهستان زاگرس",
+        "archetype": "pack_stalker",
+        "sprite": "res://assets/enemies/eny_zagros_wolf_m9.png",
+        "pos": [
+          940,
+          1080
+        ],
+        "max_hp": 72,
+        "damage": 11,
+        "speed": 118.0,
+        "xp": 38,
+        "siglos": 16,
+        "loot": "MAT-LEATHER-STRAP"
+      }
+    ],
+    "royal_road": [
+      {
+        "id": "ENY-M9-ROAD-CAPTAIN",
+        "name_fa": "سرکرده راهزنان شاهی (نخبه)",
+        "archetype": "elite_captain",
+        "sprite": "res://assets/enemies/eny_road_captain_m9.png",
+        "pos": [
+          1120,
+          680
+        ],
+        "max_hp": 155,
+        "damage": 16,
+        "speed": 96.0,
+        "xp": 85,
+        "siglos": 42,
+        "loot": "MAT-BRONZE-INGOT"
+      }
+    ],
+    "nameless_ruin": [
+      {
+        "id": "ENY-M9-RUIN-SENTINEL",
+        "name_fa": "نگهبان سنگی ویرانه (باس فرعی)",
+        "archetype": "stone_sentinel",
+        "sprite": "res://assets/enemies/eny_ruin_sentinel_m9.png",
+        "pos": [
+          1040,
+          620
+        ],
+        "max_hp": 210,
+        "damage": 20,
+        "speed": 74.0,
+        "xp": 120,
+        "siglos": 55,
+        "loot": "MAT-ASH-RESIN"
+      }
+    ],
+    "red_pass": [
+      {
+        "id": "ENY-M9-SCORPION",
+        "name_fa": "کژدم سرخ دشت",
+        "archetype": "venom_ambusher",
+        "sprite": "res://assets/enemies/eny_desert_scorpion_m9.png",
+        "pos": [
+          1060,
+          740
+        ],
+        "max_hp": 96,
+        "damage": 15,
+        "speed": 106.0,
+        "xp": 58,
+        "siglos": 26,
+        "loot": "MAT-MOUNTAIN-HERB"
+      }
+    ],
+    "west_watchpost": [
+      {
+        "id": "ENY-M9-IRON-CHAMPION",
+        "name_fa": "پهلوان پیشقراول غربی (باس مرزی)",
+        "archetype": "iron_champion",
+        "sprite": "res://assets/enemies/eny_iron_champion_m9.png",
+        "pos": [
+          1160,
+          600
+        ],
+        "max_hp": 240,
+        "damage": 22,
+        "speed": 88.0,
+        "xp": 145,
+        "siglos": 70,
+        "loot": "MAT-IRON-ORE"
+      }
+    ]
+  },
+  "atlas_maps": [
+    {
+      "asset_id": "AST-B1-387",
+      "title_fa": "اطلس دیوان و بایگانی شاهی",
+      "path": "res://assets/environments/map_royal_court_tileset_ast_b1_387.png"
+    },
+    {
+      "asset_id": "AST-B1-388",
+      "title_fa": "نقشه آبادی آغازین پارس",
+      "path": "res://assets/environments/map_persis_settlement_tileset_ast_b1_388.png"
+    },
+    {
+      "asset_id": "AST-B1-389",
+      "title_fa": "نقشه مسیر راه شاهی",
+      "path": "res://assets/environments/map_royal_road_tileset_ast_b1_389.png"
+    },
+    {
+      "asset_id": "AST-B1-390",
+      "title_fa": "نقشه سیاه‌چال ویرانه بی‌نام",
+      "path": "res://assets/environments/map_nameless_ruin_tileset_ast_b1_390.png"
+    },
+    {
+      "asset_id": "AST-B1-391",
+      "title_fa": "نقشه تاکتیکی گذرگاه سرخ",
+      "path": "res://assets/environments/map_red_pass_tileset_ast_b1_391.png"
+    },
+    {
+      "asset_id": "AST-B1-392",
+      "title_fa": "نقشه رویداد پایانی تاج در غبار",
+      "path": "res://assets/environments/map_finale_persepolis_ast_b1_392.png"
+    }
+  ],
+  "cinematics": [
+    {
+      "asset_id": "AST-B1-393",
+      "title_fa": "استوری‌بورد آغاز: غروب فلات پارس [FICTION]",
+      "path": "res://assets/environments/cin_opening_storyboard_ast_b1_393.png",
+      "caption_fa": "در روزگار ثبات راه شاهی (پارس، سده پنجم پیش از میلاد [FACT])، آتش خاموش‌نشدنی خاطره‌ای کهن هنوز در دل کوه‌های زاگرس می‌تپد [FICTION]."
+    },
+    {
+      "asset_id": "AST-B1-394",
+      "title_fa": "استوری‌بورد آشکارشدن هفت خط [FICTION]",
+      "path": "res://assets/environments/cin_seven_lines_reveal_ast_b1_394.png",
+      "caption_fa": "بر سنگ سیاه ویرانه بی‌نام، هفت خط هندسی می‌درخشند — نشانه‌ای از پیمانی فراموش‌شده که راز کاملش فراتر از کتاب اول است [FICTION]."
+    }
+  ],
+  "player_layers": [
+    {
+      "asset_id": "AST-B1-022",
+      "label_fa": "پایه کاراکتر",
+      "path": "res://assets/characters/chr_player_base_ast_b1_022.png"
+    },
+    {
+      "asset_id": "AST-B1-023",
+      "label_fa": "چهره بازیکن",
+      "path": "res://assets/characters/chr_player_heads_ast_b1_023.png"
+    },
+    {
+      "asset_id": "AST-B1-024",
+      "label_fa": "مو و سربند",
+      "path": "res://assets/characters/chr_player_hair_headwear_ast_b1_024.png"
+    },
+    {
+      "asset_id": "AST-B1-025",
+      "label_fa": "لباس پارسی",
+      "path": "res://assets/characters/chr_player_clothing_ast_b1_025.png"
+    },
+    {
+      "asset_id": "AST-B1-026",
+      "label_fa": "تجهیزات پوشیدنی",
+      "path": "res://assets/characters/chr_player_gear_ast_b1_026.png"
+    }
+  ],
+  "ui_screen_banners": {
+    "splash": "res://assets/ui/ui_splash_loading_ast_b1_343.png",
+    "login": "res://assets/ui/ui_login_account_ast_b1_344.png",
+    "char_select": "res://assets/ui/ui_char_select_ast_b1_345.png",
+    "char_create": "res://assets/ui/ui_char_create_ast_b1_346.png",
+    "origin": "res://assets/ui/ui_origin_select_ast_b1_347.png",
+    "minimap": "res://assets/ui/ui_minimap_ast_b1_355.png",
+    "prophecy": "res://assets/ui/ui_prophecy_ledger_ast_b1_357.png",
+    "dialogue": "res://assets/ui/ui_dialogue_choices_ast_b1_359.png",
+    "party": "res://assets/ui/ui_party_screen_ast_b1_362.png",
+    "guild": "res://assets/ui/ui_guild_screen_ast_b1_363.png",
+    "chat": "res://assets/ui/ui_chat_social_ast_b1_364.png",
+    "pvp": "res://assets/ui/ui_pvp_warning_ast_b1_366.png",
+    "settings": "res://assets/ui/ui_settings_access_ast_b1_367.png",
+    "reconnect": "res://assets/ui/ui_reconnect_error_ast_b1_368.png",
+    "tutorial": "res://assets/ui/ui_tutorial_overlay_ast_b1_369.png",
+    "reward": "res://assets/ui/ui_reward_chronicle_ast_b1_370.png"
+  },
+  "m10_gameplay_icons": {
+    "AST-B1-107": "res://assets/ui/ico_skill_heavy_strike_ast_b1_107.png",
+    "AST-B1-108": "res://assets/ui/ico_skill_rally_horn_ast_b1_108.png",
+    "AST-B1-109": "res://assets/ui/ico_skill_seal_focus_ast_b1_109.png",
+    "AST-B1-129": "res://assets/ui/ico_wpn_spear_ast_b1_129.png",
+    "AST-B1-130": "res://assets/ui/ico_wpn_sword_ast_b1_130.png",
+    "AST-B1-131": "res://assets/ui/ico_wpn_sling_ast_b1_131.png",
+    "AST-B1-132": "res://assets/ui/ico_wpn_dagger_ast_b1_132.png",
+    "AST-B1-149": "res://assets/ui/ico_arm_linen_tunic_ast_b1_149.png",
+    "AST-B1-150": "res://assets/ui/ico_arm_leather_ast_b1_150.png",
+    "AST-B1-151": "res://assets/ui/ico_arm_bronze_scale_ast_b1_151.png",
+    "AST-B1-152": "res://assets/ui/ico_arm_shield_ast_b1_152.png",
+    "AST-B1-223": "res://assets/ui/ico_qst_available_ast_b1_223.png",
+    "AST-B1-224": "res://assets/ui/ico_qst_active_ast_b1_224.png",
+    "AST-B1-225": "res://assets/ui/ico_qst_complete_ast_b1_225.png",
+    "AST-B1-235": "res://assets/ui/ico_stat_bleed_ast_b1_235.png",
+    "AST-B1-236": "res://assets/ui/ico_stat_slow_ast_b1_236.png",
+    "AST-B1-237": "res://assets/ui/ico_stat_guard_ast_b1_237.png",
+    "AST-B1-238": "res://assets/ui/ico_stat_stagger_ast_b1_238.png",
+    "AST-B1-259": "res://assets/ui/ico_map_settlement_ast_b1_259.png",
+    "AST-B1-260": "res://assets/ui/ico_map_ruin_boss_ast_b1_260.png",
+    "AST-B1-261": "res://assets/ui/ico_map_trade_ast_b1_261.png",
+    "AST-B1-283": "res://assets/ui/ico_soc_party_ast_b1_283.png",
+    "AST-B1-284": "res://assets/ui/ico_soc_guild_ast_b1_284.png",
+    "AST-B1-285": "res://assets/ui/ico_soc_chat_ast_b1_285.png",
+    "AST-B1-286": "res://assets/ui/ico_soc_trade_pvp_ast_b1_286.png",
+    "AST-B1-303": "res://assets/ui/ico_sys_save_ast_b1_303.png",
+    "AST-B1-304": "res://assets/ui/ico_sys_settings_ast_b1_304.png",
+    "AST-B1-305": "res://assets/ui/ico_sys_online_ast_b1_305.png",
+    "AST-B1-327": "res://assets/ui/ico_prof_smith_ast_b1_327.png",
+    "AST-B1-328": "res://assets/ui/ico_prof_pottery_ast_b1_328.png",
+    "AST-B1-329": "res://assets/ui/ico_prof_weaving_ast_b1_329.png",
+    "AST-B1-330": "res://assets/ui/ico_prof_foraging_ast_b1_330.png"
+  }
+}

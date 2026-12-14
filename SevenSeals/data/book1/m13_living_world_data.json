@@ -1,0 +1,1167 @@
+{
+  "schema_version": "1.0.0",
+  "milestone": "M13",
+  "book_scope": "Book I — The First Seal (~500-330 BCE)",
+  "simulation_clock": {
+    "phase_duration_sec": 95.0,
+    "phases_fa": [
+      "بامداد",
+      "نیمروز",
+      "غروب",
+      "شب"
+    ],
+    "calendar_epoch_fa": "سال نخست سفر — فلات پارس",
+    "max_offline_catchup_days": 3,
+    "lod_intervals_sec": {
+      "lod0_immediate": 0.5,
+      "lod1_nearby_region": 4.0,
+      "lod2_remote_regions": 15.0,
+      "lod3_long_term_world": 45.0
+    },
+    "android_budgets": {
+      "max_active_lod0_npcs": 8,
+      "npc_activation_radius_px": 920.0,
+      "max_chronicle_entries": 60,
+      "max_npc_memories_per_npc": 12
+    }
+  },
+  "reputation_tiers": [
+    {
+      "id": "HOSTILE",
+      "min": -100,
+      "max": -40,
+      "label_fa": "متخاصم",
+      "price_mod": 1.28,
+      "access": "BLOCKED"
+    },
+    {
+      "id": "DISLIKED",
+      "min": -39,
+      "max": -20,
+      "label_fa": "نامحبوب",
+      "price_mod": 1.15,
+      "access": "LIMITED"
+    },
+    {
+      "id": "SUSPECTED",
+      "min": -19,
+      "max": -6,
+      "label_fa": "مظنون",
+      "price_mod": 1.07,
+      "access": "CAUTIOUS"
+    },
+    {
+      "id": "UNKNOWN",
+      "min": -5,
+      "max": 9,
+      "label_fa": "ناشناخته",
+      "price_mod": 1.0,
+      "access": "STANDARD"
+    },
+    {
+      "id": "RECOGNIZED",
+      "min": 10,
+      "max": 24,
+      "label_fa": "شناخته‌شده",
+      "price_mod": 0.95,
+      "access": "STANDARD"
+    },
+    {
+      "id": "TRUSTED",
+      "min": 25,
+      "max": 49,
+      "label_fa": "مورد اعتماد",
+      "price_mod": 0.9,
+      "access": "PRIVILEGED"
+    },
+    {
+      "id": "RESPECTED",
+      "min": 50,
+      "max": 100,
+      "label_fa": "محترم و ارجمند",
+      "price_mod": 0.84,
+      "access": "FULL"
+    }
+  ],
+  "settlement_conditions": {
+    "STABLE": {
+      "label_fa": "پایدار",
+      "prod_mult": 1.0,
+      "price_mod": 0.96,
+      "guard_mult": 1.0
+    },
+    "GROWING": {
+      "label_fa": "رو به رونق",
+      "prod_mult": 1.25,
+      "price_mod": 0.9,
+      "guard_mult": 1.0
+    },
+    "SHORTAGE": {
+      "label_fa": "کمبود تدارکات",
+      "prod_mult": 0.65,
+      "price_mod": 1.18,
+      "guard_mult": 1.1
+    },
+    "THREATENED": {
+      "label_fa": "تحت تهدید",
+      "prod_mult": 0.8,
+      "price_mod": 1.12,
+      "guard_mult": 1.35
+    },
+    "DISRUPTED": {
+      "label_fa": "مختل / زیر یورش",
+      "prod_mult": 0.45,
+      "price_mod": 1.24,
+      "guard_mult": 1.55
+    },
+    "DAMAGED": {
+      "label_fa": "آسیب‌دیده",
+      "prod_mult": 0.5,
+      "price_mod": 1.22,
+      "guard_mult": 1.3
+    },
+    "RECOVERING": {
+      "label_fa": "در حال بازسازی",
+      "prod_mult": 0.85,
+      "price_mod": 1.04,
+      "guard_mult": 1.15
+    }
+  },
+  "settlements": {
+    "persis": {
+      "id": "STL-PERSIS",
+      "name_fa": "آبادی پارس",
+      "population": 185,
+      "occupations": {
+        "farmers": 72,
+        "artisans": 34,
+        "scribes": 14,
+        "guards": 20,
+        "merchants": 15,
+        "families": 30
+      },
+      "initial_condition": "THREATENED",
+      "initial_security": 58,
+      "initial_trade": 64,
+      "facilities": [
+        "قنات پارس",
+        "کارگاه سفال و لوح",
+        "باغ انار و جو",
+        "کارگاه بافندگی کتان"
+      ],
+      "storage": {
+        "CON-DATE-BREAD": 12,
+        "MAT-CLAY-TABLET": 10,
+        "MAT-LINEN-CLOTH": 8,
+        "MAT-POMEGRANATE-OIL": 6
+      }
+    },
+    "royal_road": {
+      "id": "STL-ROYAL-ROAD",
+      "name_fa": "ایستگاه راه شاهی",
+      "population": 120,
+      "occupations": {
+        "merchants": 32,
+        "caravaneers": 38,
+        "guards": 26,
+        "artisans": 14,
+        "travelers": 10
+      },
+      "initial_condition": "THREATENED",
+      "initial_security": 52,
+      "initial_trade": 76,
+      "facilities": [
+        "کاروانسرای شاهی",
+        "اصطبل چاپار",
+        "کارگاه چرم‌دوزی",
+        "برج دیده‌بانی جاده"
+      ],
+      "storage": {
+        "MAT-LEATHER-STRAP": 11,
+        "MAT-POMEGRANATE-OIL": 9,
+        "CON-HERB-INFUSION": 7,
+        "CON-DATE-BREAD": 6
+      }
+    },
+    "nameless_ruin": {
+      "id": "STL-NAMELESS-RUIN",
+      "name_fa": "اردوگاه حاشیه ویرانه بی‌نام",
+      "population": 18,
+      "occupations": {
+        "scholars": 6,
+        "scouts": 8,
+        "guards": 4
+      },
+      "initial_condition": "DISRUPTED",
+      "initial_security": 24,
+      "initial_trade": 22,
+      "facilities": [
+        "پناهگاه پژوهشگران",
+        "کوره تصفیه صمغ"
+      ],
+      "storage": {
+        "MAT-ASH-RESIN": 8,
+        "MAT-BRONZE-INGOT": 6,
+        "CON-HERB-INFUSION": 2
+      }
+    },
+    "royal_court": {
+      "id": "STL-ROYAL-COURT",
+      "name_fa": "دیوان اداری و بایگانی پارس",
+      "population": 260,
+      "occupations": {
+        "scribes": 85,
+        "officials": 40,
+        "guards": 65,
+        "artisans": 35,
+        "servants": 35
+      },
+      "initial_condition": "STABLE",
+      "initial_security": 84,
+      "initial_trade": 78,
+      "facilities": [
+        "تالار بایگانی لوح‌ها",
+        "ضرابخانه و ریخته‌گری برنز",
+        "دیوان ثبت کاروان‌ها"
+      ],
+      "storage": {
+        "MAT-CLAY-TABLET": 16,
+        "MAT-BRONZE-INGOT": 12,
+        "MAT-LINEN-CLOTH": 10,
+        "CON-HERB-INFUSION": 8
+      }
+    },
+    "red_pass": {
+      "id": "STL-RED-PASS",
+      "name_fa": "دژ و پادگان گذرگاه سرخ",
+      "population": 140,
+      "occupations": {
+        "guards": 78,
+        "scouts": 24,
+        "smiths": 18,
+        "healers": 10,
+        "quartermasters": 10
+      },
+      "initial_condition": "DISRUPTED",
+      "initial_security": 36,
+      "initial_trade": 40,
+      "facilities": [
+        "برج آتش هشدار",
+        "کوره آهنگری مرزی",
+        "انبار تدارکات پادگان"
+      ],
+      "storage": {
+        "MAT-IRON-ORE": 12,
+        "MAT-MOUNTAIN-HERB": 10,
+        "CON-FRONTIER-SALVE": 4,
+        "CON-DATE-BREAD": 3
+      }
+    },
+    "west_watchpost": {
+      "id": "STL-WEST-WATCHPOST",
+      "name_fa": "پاسگاه دیده‌بانی غرب",
+      "population": 74,
+      "occupations": {
+        "scouts": 32,
+        "guards": 24,
+        "couriers": 10,
+        "merchants": 8
+      },
+      "initial_condition": "THREATENED",
+      "initial_security": 46,
+      "initial_trade": 50,
+      "facilities": [
+        "پست چاپار سارد",
+        "برج رصد غربی",
+        "انبار تسمه و زین"
+      ],
+      "storage": {
+        "MAT-LEATHER-STRAP": 9,
+        "MAT-IRON-ORE": 8,
+        "CON-FRONTIER-SALVE": 5
+      }
+    },
+    "crown_in_dust": {
+      "id": "STL-CROWN-IN-DUST",
+      "name_fa": "صفه پارسه (تخلیه ۳۳۰ ق.م)",
+      "population": 95,
+      "occupations": {
+        "civilians": 50,
+        "scribes": 20,
+        "guards": 25
+      },
+      "initial_condition": "DAMAGED",
+      "initial_security": 20,
+      "initial_trade": 18,
+      "facilities": [
+        "خزانه در حال تخلیه",
+        "پناهگاه بازماندگان"
+      ],
+      "storage": {
+        "MAT-ASH-RESIN": 7,
+        "MAT-BRONZE-INGOT": 5,
+        "CON-FRONTIER-SALVE": 2
+      }
+    }
+  },
+  "production_chains": [
+    {
+      "id": "PRD-PERSIS-BREAD",
+      "region": "persis",
+      "name_fa": "آسیاب و پخت نان جو و خرما",
+      "facility": "باغ انار و جو",
+      "occupation": "farmers",
+      "inputs": {},
+      "output": {
+        "item_id": "CON-DATE-BREAD",
+        "qty": 2
+      },
+      "cycle_phases": 2,
+      "source_label": "[FACT]"
+    },
+    {
+      "id": "PRD-PERSIS-TABLET",
+      "region": "persis",
+      "name_fa": "قالب‌گیری و پخت لوح گِلی",
+      "facility": "کارگاه سفال و لوح",
+      "occupation": "artisans",
+      "inputs": {},
+      "output": {
+        "item_id": "MAT-CLAY-TABLET",
+        "qty": 2
+      },
+      "cycle_phases": 2,
+      "source_label": "[FACT]"
+    },
+    {
+      "id": "PRD-PERSIS-LINEN",
+      "region": "persis",
+      "name_fa": "ریسندگی و بافت پارچه کتان",
+      "facility": "کارگاه بافندگی کتان",
+      "occupation": "artisans",
+      "inputs": {},
+      "output": {
+        "item_id": "MAT-LINEN-CLOTH",
+        "qty": 2
+      },
+      "cycle_phases": 3,
+      "source_label": "[FACT]"
+    },
+    {
+      "id": "PRD-ROAD-LEATHER",
+      "region": "royal_road",
+      "name_fa": "دباغی و تسمه‌سازی کاروانسرا",
+      "facility": "کارگاه چرم‌دوزی",
+      "occupation": "artisans",
+      "inputs": {
+        "MAT-POMEGRANATE-OIL": 1
+      },
+      "output": {
+        "item_id": "MAT-LEATHER-STRAP",
+        "qty": 2
+      },
+      "cycle_phases": 2,
+      "source_label": "[FACT]"
+    },
+    {
+      "id": "PRD-COURT-BRONZE",
+      "region": "royal_court",
+      "name_fa": "ریخته‌گری شمش برنز دیوان",
+      "facility": "ضرابخانه و ریخته‌گری برنز",
+      "occupation": "artisans",
+      "inputs": {
+        "MAT-CLAY-TABLET": 1
+      },
+      "output": {
+        "item_id": "MAT-BRONZE-INGOT",
+        "qty": 2
+      },
+      "cycle_phases": 3,
+      "source_label": "[FACT]"
+    },
+    {
+      "id": "PRD-REDPASS-SALVE",
+      "region": "red_pass",
+      "name_fa": "ساخت مرهم رزمی دژبانان",
+      "facility": "انبار تدارکات پادگان",
+      "occupation": "healers",
+      "inputs": {
+        "MAT-MOUNTAIN-HERB": 1
+      },
+      "output": {
+        "item_id": "CON-FRONTIER-SALVE",
+        "qty": 1
+      },
+      "cycle_phases": 2,
+      "source_label": "[FACT]"
+    },
+    {
+      "id": "PRD-RUIN-RESIN",
+      "region": "nameless_ruin",
+      "name_fa": "جمع‌آوری و پالایش صمغ خاکستر",
+      "facility": "کوره تصفیه صمغ",
+      "occupation": "scholars",
+      "inputs": {},
+      "output": {
+        "item_id": "MAT-ASH-RESIN",
+        "qty": 1
+      },
+      "cycle_phases": 4,
+      "source_label": "[FICTION]"
+    }
+  ],
+  "caravans": [
+    {
+      "id": "CAR-01",
+      "name_fa": "کاروان تدارکات پارس به شاهراه",
+      "origin": "persis",
+      "destination": "royal_road",
+      "route": [
+        "persis",
+        "royal_road"
+      ],
+      "faction": "FACTION-TRADE",
+      "escort_strength": 62,
+      "initial_state": "DELAYED",
+      "cargo": {
+        "CON-DATE-BREAD": 4,
+        "MAT-LINEN-CLOTH": 3,
+        "MAT-CLAY-TABLET": 2
+      },
+      "associated_event": "EVT-M13-CARAVAN-01"
+    },
+    {
+      "id": "CAR-02",
+      "name_fa": "کاروان لوح‌های دیوان شاهی",
+      "origin": "royal_road",
+      "destination": "royal_court",
+      "route": [
+        "royal_road",
+        "royal_court"
+      ],
+      "faction": "FACTION-ROYAL",
+      "escort_strength": 80,
+      "initial_state": "TRAVELING",
+      "cargo": {
+        "MAT-CLAY-TABLET": 4,
+        "MAT-POMEGRANATE-OIL": 3
+      },
+      "associated_event": ""
+    },
+    {
+      "id": "CAR-03",
+      "name_fa": "کاروان تدارکات دژ گذرگاه سرخ",
+      "origin": "royal_road",
+      "destination": "red_pass",
+      "route": [
+        "royal_road",
+        "red_pass"
+      ],
+      "faction": "FACTION-ROYAL",
+      "escort_strength": 55,
+      "initial_state": "WAITING",
+      "cargo": {
+        "CON-DATE-BREAD": 4,
+        "CON-HERB-INFUSION": 3,
+        "MAT-BRONZE-INGOT": 2
+      },
+      "associated_event": "EVT-M13-FRONTIER-01"
+    },
+    {
+      "id": "CAR-04",
+      "name_fa": "کاروان چاپار و پوست دیده‌بانی غرب",
+      "origin": "red_pass",
+      "destination": "west_watchpost",
+      "route": [
+        "red_pass",
+        "west_watchpost"
+      ],
+      "faction": "FACTION-NOMAD",
+      "escort_strength": 68,
+      "initial_state": "TRAVELING",
+      "cargo": {
+        "MAT-IRON-ORE": 3,
+        "MAT-LEATHER-STRAP": 4
+      },
+      "associated_event": ""
+    }
+  ],
+  "npc_profiles": [
+    {
+      "npc_id": "NPC-M13-PERSIS-AZARBOD",
+      "character_ref": "CHR-FIC-001",
+      "name_fa": "آذربد (سنگ‌خوان)",
+      "tier": "MAJOR_STORY",
+      "region": "persis",
+      "occupation": "scribe",
+      "faction": "FACTION-ARCHIVE",
+      "home_pos": [
+        440,
+        740
+      ],
+      "work_pos": [
+        760,
+        740
+      ],
+      "social_pos": [
+        620,
+        820
+      ],
+      "schedule": {
+        "0": "WORKING",
+        "1": "WORKING",
+        "2": "SOCIALIZING",
+        "3": "RESTING"
+      },
+      "threat_reaction": "INVESTIGATING",
+      "dialogue_default_fa": "لوح‌های پارس هنوز از تغییر مسیر کاروان‌ها و لرزش‌های زیرزمینی خبر می‌دهند.",
+      "dialogue_trusted_fa": "تو اعتماد مردم پارس را به دست آوردی؛ هر نشانه تازه‌ای از مهر نخست بیابم با تو در میان می‌گذارم."
+    },
+    {
+      "npc_id": "NPC-M13-PERSIS-POTTER",
+      "character_ref": "",
+      "name_fa": "استاد سفالگر کوره پارس",
+      "tier": "SERVICE",
+      "region": "persis",
+      "occupation": "artisan",
+      "faction": "FACTION-LOCAL",
+      "home_pos": [
+        380,
+        960
+      ],
+      "work_pos": [
+        520,
+        960
+      ],
+      "social_pos": [
+        620,
+        900
+      ],
+      "schedule": {
+        "0": "WORKING",
+        "1": "WORKING",
+        "2": "WORKING",
+        "3": "RESTING"
+      },
+      "threat_reaction": "FLEEING",
+      "dialogue_default_fa": "خاک رس مرغوب و کتان بسته‌بندی تمام شده؛ اگر تدارکات برسد کوره دوباره روشن می‌شود.",
+      "dialogue_trusted_fa": "با کمک تو کارگاه جان تازه گرفت! لوح‌های تازه به دست کاتبان دیوان می‌رسد."
+    },
+    {
+      "npc_id": "NPC-M13-PERSIS-GUARD",
+      "character_ref": "",
+      "name_fa": "نگهبان قنات و دروازه پارس",
+      "tier": "RESIDENT",
+      "region": "persis",
+      "occupation": "guard",
+      "faction": "FACTION-LOCAL",
+      "home_pos": [
+        1120,
+        760
+      ],
+      "work_pos": [
+        1260,
+        860
+      ],
+      "social_pos": [
+        980,
+        840
+      ],
+      "schedule": {
+        "0": "GUARDING",
+        "1": "GUARDING",
+        "2": "GUARDING",
+        "3": "GUARDING"
+      },
+      "threat_reaction": "COMBAT",
+      "dialogue_default_fa": "گله گرگ‌های کوهستان زاگرس به باغ‌های حاشیه نزدیک شده‌اند؛ شب‌ها مسیر جنوبی ناامن است.",
+      "dialogue_trusted_fa": "پس از دفع تهدید حاشیه باغ، کشاورزان دوباره با خیال آسوده سر قنات می‌روند."
+    },
+    {
+      "npc_id": "NPC-M13-ROAD-MERCHANT",
+      "character_ref": "",
+      "name_fa": "بازرگان کاروانسرای شاهراه",
+      "tier": "SERVICE",
+      "region": "royal_road",
+      "occupation": "merchant",
+      "faction": "FACTION-TRADE",
+      "home_pos": [
+        460,
+        740
+      ],
+      "work_pos": [
+        660,
+        780
+      ],
+      "social_pos": [
+        580,
+        860
+      ],
+      "schedule": {
+        "0": "WORKING",
+        "1": "WORKING",
+        "2": "WORKING",
+        "3": "RESTING"
+      },
+      "threat_reaction": "FLEEING",
+      "dialogue_default_fa": "تاخیر کاروان پارس باعث کمبود نان و کتان شده و قیمت‌ها بالا رفته است.",
+      "dialogue_trusted_fa": "جاده باز شد و کاروان سالم رسید؛ برای یاران شبکه کاروانی تخفیف ویژه داریم."
+    },
+    {
+      "npc_id": "NPC-M13-ROAD-ESCORT",
+      "character_ref": "CHR-FIC-003",
+      "name_fa": "دیده‌بان کاروان (ردپای سه‌سایه)",
+      "tier": "MAJOR_STORY",
+      "region": "royal_road",
+      "occupation": "scout",
+      "faction": "FACTION-VEIL",
+      "home_pos": [
+        960,
+        720
+      ],
+      "work_pos": [
+        1120,
+        840
+      ],
+      "social_pos": [
+        860,
+        840
+      ],
+      "schedule": {
+        "0": "GUARDING",
+        "1": "INVESTIGATING",
+        "2": "GUARDING",
+        "3": "INVESTIGATING"
+      },
+      "threat_reaction": "INVESTIGATING",
+      "dialogue_default_fa": "راهزنان عادی نیستند؛ کسی مسیر کاروان‌ها را به عمد به سمت گردنه منحرف می‌کند.",
+      "dialogue_trusted_fa": "تو الگوی کمین‌ها را کشف کردی؛ این نشانه‌ها به ویرانه بی‌نام ختم می‌شود."
+    },
+    {
+      "npc_id": "NPC-M13-RUIN-SCHOLAR",
+      "character_ref": "CHR-FIC-002",
+      "name_fa": "مهرآیین (پژوهشگر ویرانه)",
+      "tier": "MAJOR_STORY",
+      "region": "nameless_ruin",
+      "occupation": "scholar",
+      "faction": "FACTION-ARCHIVE",
+      "home_pos": [
+        840,
+        1340
+      ],
+      "work_pos": [
+        1000,
+        1240
+      ],
+      "social_pos": [
+        920,
+        1380
+      ],
+      "schedule": {
+        "0": "INVESTIGATING",
+        "1": "WORKING",
+        "2": "INVESTIGATING",
+        "3": "RESTING"
+      },
+      "threat_reaction": "FLEEING",
+      "dialogue_default_fa": "صمغ خاکستر در تالارهای فروخفته تنها زمانی قابل برداشت است که نگهبانان آرام باشند.",
+      "dialogue_trusted_fa": "یادداشت‌هایت درباره مهر نخست در حافظه پژوهشگران ثبت شده است."
+    },
+    {
+      "npc_id": "NPC-M13-COURT-SCRIBE",
+      "character_ref": "",
+      "name_fa": "سردبیر بایگانی دیوان پارس",
+      "tier": "SERVICE",
+      "region": "royal_court",
+      "occupation": "scribe",
+      "faction": "FACTION-ROYAL",
+      "home_pos": [
+        480,
+        740
+      ],
+      "work_pos": [
+        740,
+        760
+      ],
+      "social_pos": [
+        600,
+        860
+      ],
+      "schedule": {
+        "0": "WORKING",
+        "1": "WORKING",
+        "2": "SOCIALIZING",
+        "3": "RESTING"
+      },
+      "threat_reaction": "GUARDING",
+      "dialogue_default_fa": "هر فرمان، بارنامه کاروان و تغییر مرزی باید با مهر رسمی در بایگانی ثبت شود.",
+      "dialogue_trusted_fa": "اعتبار تو در دیوان پارس بالا رفته؛ اکنون دسترسی کامل به بایگانی و سفارش‌های ویژه داری."
+    },
+    {
+      "npc_id": "NPC-M13-REDPASS-CMD",
+      "character_ref": "",
+      "name_fa": "فرمانده پادگان گذرگاه سرخ",
+      "tier": "SERVICE",
+      "region": "red_pass",
+      "occupation": "guard",
+      "faction": "FACTION-ROYAL",
+      "home_pos": [
+        520,
+        760
+      ],
+      "work_pos": [
+        820,
+        820
+      ],
+      "social_pos": [
+        680,
+        880
+      ],
+      "schedule": {
+        "0": "GUARDING",
+        "1": "GUARDING",
+        "2": "GUARDING",
+        "3": "GUARDING"
+      },
+      "threat_reaction": "COMBAT",
+      "dialogue_default_fa": "یورش‌های اخیر جاده تدارکات را قطع کرده و ذخایر مرهم پادگان رو به پایان است.",
+      "dialogue_trusted_fa": "پایداری تو در گردنه، مسیر کاروان‌های غرب را دوباره امن کرد."
+    },
+    {
+      "npc_id": "NPC-M13-WEST-SCOUT",
+      "character_ref": "",
+      "name_fa": "چاپار و دیده‌بان جاده سارد",
+      "tier": "SERVICE",
+      "region": "west_watchpost",
+      "occupation": "scout",
+      "faction": "FACTION-NOMAD",
+      "home_pos": [
+        440,
+        780
+      ],
+      "work_pos": [
+        760,
+        820
+      ],
+      "social_pos": [
+        600,
+        860
+      ],
+      "schedule": {
+        "0": "TRAVELING",
+        "1": "GUARDING",
+        "2": "INVESTIGATING",
+        "3": "GUARDING"
+      },
+      "threat_reaction": "INVESTIGATING",
+      "dialogue_default_fa": "تحرکات سپاه غربی در افق دیده می‌شود؛ نامه‌های هشدار باید بی‌وقفه به پارس برسند.",
+      "dialogue_trusted_fa": "کوچ‌نشینان مرز گزارش‌های محرمانه خود را فقط به معتمدان می‌سپارند."
+    },
+    {
+      "npc_id": "NPC-M13-CROWN-WHITECLAD",
+      "character_ref": "CHR-FIC-004",
+      "name_fa": "زن سپیدپوش (نگهبان حافظه)",
+      "tier": "MAJOR_STORY",
+      "region": "crown_in_dust",
+      "occupation": "guardian",
+      "faction": "FACTION-VEIL",
+      "home_pos": [
+        520,
+        820
+      ],
+      "work_pos": [
+        740,
+        820
+      ],
+      "social_pos": [
+        620,
+        880
+      ],
+      "schedule": {
+        "0": "EVENT_RESPONSE",
+        "1": "EVENT_RESPONSE",
+        "2": "GUARDING",
+        "3": "GUARDING"
+      },
+      "threat_reaction": "EVENT_RESPONSE",
+      "dialogue_default_fa": "تاریخ پارسه در ۳۳۰ ق.م دگرگون نمی‌شود، اما آنچه از حافظه و جان مردم نجات می‌دهی در تاریخچه جهان می‌ماند.",
+      "dialogue_trusted_fa": "همه انتخاب‌های تو از آبادی پارس تا این صفه سوخته، در طومار حافظه ثبت شده است."
+    }
+  ],
+  "wildlife_ecology": {
+    "persis": {
+      "species_id": "WLD-ZAGROS-WOLF",
+      "name_fa": "گرگ کوهستان زاگرس و آهوی دشت پارس",
+      "category": "PREDATOR_AND_PREY",
+      "source_label": "[FACT]",
+      "habitat_fa": "دامنه‌های سنگی و حاشیه باغ‌های قنات",
+      "activity_phases": [
+        2,
+        3
+      ],
+      "population_index": 65,
+      "threat_active_if_security_below": 60
+    },
+    "royal_road": {
+      "species_id": "WLD-PLATEAU-GAZELLE",
+      "name_fa": "غزال فلات و کرکس جاده",
+      "category": "PASSIVE_AND_SCAVENGER",
+      "source_label": "[FACT]",
+      "habitat_fa": "دشت‌های نیمه‌خشک پیرامون شاهراه",
+      "activity_phases": [
+        0,
+        1
+      ],
+      "population_index": 72,
+      "threat_active_if_security_below": 35
+    },
+    "nameless_ruin": {
+      "species_id": "WLD-RUIN-ECHO",
+      "name_fa": "خفاش غارنشین و سایه‌های خاکستر",
+      "category": "SUPERNATURAL_AND_CAVE",
+      "source_label": "[FICTION]",
+      "habitat_fa": "تالارهای تاریک و شکاف‌های سنگ سیاه",
+      "activity_phases": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "population_index": 50,
+      "threat_active_if_security_below": 75
+    },
+    "royal_court": {
+      "species_id": "WLD-GARDEN-DOVE",
+      "name_fa": "کبوتر باغ‌های شاهی و پرستو",
+      "category": "PASSIVE",
+      "source_label": "[FACT]",
+      "habitat_fa": "ایوان‌ها و باغ‌های دیوان پارس",
+      "activity_phases": [
+        0,
+        1,
+        2
+      ],
+      "population_index": 88,
+      "threat_active_if_security_below": 10
+    },
+    "red_pass": {
+      "species_id": "WLD-ZAGROS-IBEX",
+      "name_fa": "کل و بز کوهی زاگرس و عقاب طلایی",
+      "category": "TERRITORIAL",
+      "source_label": "[FACT]",
+      "habitat_fa": "صخره‌های مرتفع گذرگاه سرخ",
+      "activity_phases": [
+        0,
+        1,
+        2
+      ],
+      "population_index": 60,
+      "threat_active_if_security_below": 45
+    },
+    "west_watchpost": {
+      "species_id": "WLD-STEPPE-FOX",
+      "name_fa": "روباه شنی و شاهین دشت غربی",
+      "category": "PASSIVE_AND_TERRITORIAL",
+      "source_label": "[FACT]",
+      "habitat_fa": "تپه‌های شنی مسیر سارد",
+      "activity_phases": [
+        0,
+        2,
+        3
+      ],
+      "population_index": 68,
+      "threat_active_if_security_below": 30
+    },
+    "crown_in_dust": {
+      "species_id": "WLD-ASH-RAVEN",
+      "name_fa": "کلاغ خاکستر و بازتاب‌های مهر",
+      "category": "SCAVENGER_AND_SUPERNATURAL",
+      "source_label": "[FICTION]",
+      "habitat_fa": "ستون‌های شکسته و صفه سوخته",
+      "activity_phases": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "population_index": 40,
+      "threat_active_if_security_below": 80
+    }
+  },
+  "faction_strategies": {
+    "FACTION-ROYAL": {
+      "goal_fa": "حفظ امنیت شاهراه، گردنه‌های مرزی و نظم بایگانی شاهنشاهی",
+      "strongholds": [
+        "royal_court",
+        "red_pass"
+      ],
+      "initial_influence": {
+        "persis": 55,
+        "royal_road": 70,
+        "royal_court": 95,
+        "red_pass": 75,
+        "west_watchpost": 60
+      },
+      "historical_guardrail": "Fixed Book I canon (500–330 BCE); no ahistorical civil war."
+    },
+    "FACTION-LOCAL": {
+      "goal_fa": "حفظ خودکفایی آبادی پارس، قنات‌ها و کارگاه‌های محلی",
+      "strongholds": [
+        "persis"
+      ],
+      "initial_influence": {
+        "persis": 82,
+        "royal_road": 40,
+        "royal_court": 30
+      },
+      "historical_guardrail": "Local autonomy bounded by Achaemenid satrapy order."
+    },
+    "FACTION-TRADE": {
+      "goal_fa": "تداوم جریان کاروان‌ها، ثبات قیمت‌ها و ایمنی کاروانسراها",
+      "strongholds": [
+        "royal_road"
+      ],
+      "initial_influence": {
+        "persis": 50,
+        "royal_road": 88,
+        "royal_court": 60,
+        "west_watchpost": 55
+      },
+      "historical_guardrail": "Historically grounded Royal Road caravan trade."
+    },
+    "FACTION-ARCHIVE": {
+      "goal_fa": "حفظ لوح‌های گلی، کشف معنای سنگ سیاه و نجات اسناد در ۳۳۰ ق.م",
+      "strongholds": [
+        "royal_court",
+        "persis"
+      ],
+      "initial_influence": {
+        "persis": 60,
+        "nameless_ruin": 45,
+        "royal_court": 85,
+        "crown_in_dust": 70
+      },
+      "historical_guardrail": "Preserves Persepolis archive memory without altering 330 BCE outcome."
+    },
+    "FACTION-VEIL": {
+      "goal_fa": "پایش نشانه‌های هفت مهر در سکوت بدون افشای انگیزه بی‌نام",
+      "strongholds": [
+        "nameless_ruin",
+        "crown_in_dust"
+      ],
+      "initial_influence": {
+        "nameless_ruin": 75,
+        "royal_road": 35,
+        "crown_in_dust": 80
+      },
+      "historical_guardrail": "Nameless true motive remains concealed throughout Book I."
+    },
+    "FACTION-NOMAD": {
+      "goal_fa": "دیده‌بانی گذرگاه‌های کوهستانی و هشدار به کاروان‌ها و مرزها",
+      "strongholds": [
+        "west_watchpost",
+        "red_pass"
+      ],
+      "initial_influence": {
+        "red_pass": 68,
+        "west_watchpost": 80,
+        "royal_road": 42
+      },
+      "historical_guardrail": "Zagros pastoralist & frontier scout networks."
+    },
+    "FACTION-PLAYER": {
+      "goal_fa": "ایجاد پیوند میان مردم، کاروان‌ها و حافظه تاریخی در کتاب اول",
+      "strongholds": [
+        "persis"
+      ],
+      "initial_influence": {
+        "persis": 20,
+        "royal_road": 15
+      },
+      "historical_guardrail": "Player choices shape local survival and memory."
+    }
+  },
+  "integrated_scenarios": [
+    {
+      "event_id": "EVT-M13-CARAVAN-01",
+      "scenario_code": "A",
+      "category": "ECONOMIC",
+      "region": "royal_road",
+      "title_fa": "کاروان متوقف‌شده شاهراه",
+      "cause_fa": "تهدید جاده و کمین راهزنان حرکت کاروان تدارکات پارس (CAR-01) را مختل کرده و باعث کمبود کالا و افزایش قیمت در کاروانسرا شده است.",
+      "action_label_fa": "اسکورت کاروان و پاکسازی مسیر شاهراه",
+      "world_pos": [
+        760,
+        860
+      ],
+      "required_item_id": "",
+      "required_item_qty": 0,
+      "consequences_on_resolve": {
+        "security_delta": 18,
+        "trade_delta": 22,
+        "settlement_condition": "RECOVERING",
+        "caravan_id": "CAR-01",
+        "caravan_state": "ARRIVED",
+        "storage_add": {
+          "CON-DATE-BREAD": 4,
+          "MAT-LINEN-CLOTH": 3
+        },
+        "faction_id": "FACTION-TRADE",
+        "faction_delta": 14,
+        "region_rep_delta": 15,
+        "reward_xp": 65,
+        "reward_siglos": 30,
+        "chain_next_event": "EVT-M13-REP-01"
+      },
+      "chronicle_fa": "کاروان تدارکات پارس با اسکورت مسافر سالم به ایستگاه راه شاهی رسید؛ کمبود بازار برطرف و قیمت‌ها متعادل شد."
+    },
+    {
+      "event_id": "EVT-M13-WORKSHOP-01",
+      "scenario_code": "B",
+      "category": "ECONOMIC",
+      "region": "persis",
+      "title_fa": "احیای کارگاه سفال و کتان پارس",
+      "cause_fa": "کمبود مواد اولیه باعث کند شدن تولید لوح گلی و کتان در کارگاه پارس شده و صنعتگران درخواست کمک داده‌اند.",
+      "action_label_fa": "تأمین تدارکات و راه‌اندازی دوباره کوره پارس",
+      "world_pos": [
+        540,
+        940
+      ],
+      "required_item_id": "",
+      "required_item_qty": 0,
+      "consequences_on_resolve": {
+        "security_delta": 8,
+        "trade_delta": 18,
+        "settlement_condition": "GROWING",
+        "caravan_id": "",
+        "caravan_state": "",
+        "storage_add": {
+          "MAT-CLAY-TABLET": 5,
+          "MAT-LINEN-CLOTH": 4
+        },
+        "faction_id": "FACTION-LOCAL",
+        "faction_delta": 15,
+        "region_rep_delta": 18,
+        "reward_xp": 60,
+        "reward_siglos": 25,
+        "chain_next_event": "EVT-M13-REP-01"
+      },
+      "chronicle_fa": "کارگاه سفال و کتان آبادی پارس با همکاری مسافر احیا شد و زنجیره تولید لوح‌های گلی به چرخه عادی بازگشت."
+    },
+    {
+      "event_id": "EVT-M13-WILDLIFE-01",
+      "scenario_code": "C",
+      "category": "ECOLOGICAL",
+      "region": "persis",
+      "title_fa": "تهدید گرگ‌های زاگرس در حاشیه باغ",
+      "cause_fa": "کاهش امنیت دامنه باعث نزدیک شدن گله گرگ‌های کوهستان زاگرس به باغ‌های قنات و تغییر مسیر روزانه کشاورزان شده است.",
+      "action_label_fa": "دفع گله گرگ و ایمن‌سازی حاشیه قنات",
+      "world_pos": [
+        1220,
+        880
+      ],
+      "required_item_id": "",
+      "required_item_qty": 0,
+      "consequences_on_resolve": {
+        "security_delta": 16,
+        "trade_delta": 8,
+        "settlement_condition": "STABLE",
+        "caravan_id": "",
+        "caravan_state": "",
+        "storage_add": {
+          "CON-DATE-BREAD": 3
+        },
+        "faction_id": "FACTION-LOCAL",
+        "faction_delta": 12,
+        "region_rep_delta": 14,
+        "reward_xp": 55,
+        "reward_siglos": 20,
+        "chain_next_event": ""
+      },
+      "chronicle_fa": "تهدید گرگ‌های زاگرس از حاشیه قنات پارس دور شد و کشاورزان به برنامه روزانه آبیاری و برداشت بازگشتند."
+    },
+    {
+      "event_id": "EVT-M13-FRONTIER-01",
+      "scenario_code": "D",
+      "category": "SECURITY",
+      "region": "red_pass",
+      "title_fa": "یورش مرزی و گشایش گردنه سرخ",
+      "cause_fa": "یورش مهاجمان مرزی امنیت گذرگاه سرخ را کاهش داده، کاروان تدارکات (CAR-03) را متوقف کرده و گشت نگهبانان را دوچندان کرده است.",
+      "action_label_fa": "تقویت خط دفاعی گردنه و گشایش مسیر کاروان",
+      "world_pos": [
+        840,
+        860
+      ],
+      "required_item_id": "",
+      "required_item_qty": 0,
+      "consequences_on_resolve": {
+        "security_delta": 26,
+        "trade_delta": 20,
+        "settlement_condition": "RECOVERING",
+        "caravan_id": "CAR-03",
+        "caravan_state": "TRAVELING",
+        "storage_add": {
+          "CON-FRONTIER-SALVE": 3,
+          "MAT-IRON-ORE": 4
+        },
+        "faction_id": "FACTION-ROYAL",
+        "faction_delta": 16,
+        "region_rep_delta": 20,
+        "reward_xp": 80,
+        "reward_siglos": 40,
+        "chain_next_event": ""
+      },
+      "chronicle_fa": "دفاع از گذرگاه سرخ با موفقیت انجام شد؛ کاروان تدارکات به حرکت درآمد و پادگان وارد مرحله بازسازی شد."
+    },
+    {
+      "event_id": "EVT-M13-REP-01",
+      "scenario_code": "E",
+      "category": "SOCIAL",
+      "region": "royal_court",
+      "title_fa": "ثبت اعتبار و دسترسی ویژه بایگانی پارس",
+      "cause_fa": "گزارش کمک‌های پیوسته مسافر به آبادی‌ها و کاروان‌ها به دیوان پارس رسیده و کاتبان آماده ثبت اعتبار رسمی هستند.",
+      "action_label_fa": "ارائه گزارش خدمات و دریافت حکم اعتماد دیوان",
+      "world_pos": [
+        760,
+        820
+      ],
+      "required_item_id": "",
+      "required_item_qty": 0,
+      "consequences_on_resolve": {
+        "security_delta": 10,
+        "trade_delta": 14,
+        "settlement_condition": "GROWING",
+        "caravan_id": "",
+        "caravan_state": "",
+        "storage_add": {
+          "MAT-CLAY-TABLET": 4
+        },
+        "faction_id": "FACTION-ARCHIVE",
+        "faction_delta": 18,
+        "region_rep_delta": 22,
+        "reward_xp": 75,
+        "reward_siglos": 35,
+        "chain_next_event": ""
+      },
+      "chronicle_fa": "نام مسافر به عنوان معتمد کاروان‌ها و کارگاه‌ها در بایگانی دیوان پارس ثبت شد و گفت‌وگوها و خدمات ویژه گشوده شد."
+    }
+  ],
+  "historical_canon_anchors": [
+    {
+      "id": "CANON-500BCE-ROAD",
+      "world_time_fa": "~۵۰۰ ق.م [FACT]",
+      "region": "royal_road",
+      "title_fa": "شبکه راه شاهی و ایستگاه‌های چاپار",
+      "summary_fa": "راه شاهی هخامنشی پیوندگاه اداری و بازرگانی میان پارس، شوش و سارد بود.",
+      "origin": "HISTORICAL_CANON"
+    },
+    {
+      "id": "CANON-330BCE-PERSEPOLIS",
+      "world_time_fa": "۳۳۰ ق.م [FACT]",
+      "region": "crown_in_dust",
+      "title_fa": "آتش‌سوزی و سقوط صفه پارسه",
+      "summary_fa": "لنگر تاریخی ثابت کتاب اول: سرنوشت پارسه تغییر نمی‌کند، اما نجات انسان‌ها و حافظه آرشیوی در تاریخچه بازیکن ماندگار می‌شود.",
+      "origin": "HISTORICAL_CANON"
+    }
+  ]
+}

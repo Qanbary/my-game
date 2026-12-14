@@ -1,0 +1,45 @@
+{
+  "milestone": "M14",
+  "version": "1.0.0",
+  "status": "IMPLEMENTED_INTEGRATED_VERIFIED_SANDBOX",
+  "android_device_runtime_status": "NOT_VERIFIED_AWAITING_USER_DEVICE_RUN",
+  "save_version": 5,
+  "client_files_added_or_updated": [
+    "Game/Client/data/book1/m14_rpg_master_data.json",
+    "Game/Client/ssne_core/player_state/player_state_service.gd",
+    "Game/Client/scripts/player/player_controller.gd",
+    "Game/Client/scripts/economy/crafting_service.gd",
+    "Game/Client/scripts/world/m14_rpg_hub_runtime.gd",
+    "Game/Client/scripts/world/m12_world_master.gd"
+  ],
+  "server_files_added_or_updated": [
+    "Server/database.py",
+    "Server/main.py",
+    "Server/tests/test_m14_rpg_systems.py"
+  ],
+  "deliverable_docs_count": 15,
+  "deliverable_docs": [
+    "M14_ATTRIBUTES_AND_STATS_SPEC.md",
+    "M14_BUILD_PRESETS_AND_PLAYSTYLES.md",
+    "M14_COMBAT_SYSTEM_SPEC.md",
+    "M14_CRAFTING_AND_IMPROVEMENT_SPEC.md",
+    "M14_ENEMY_COMBAT_AND_STATUS_SPEC.md",
+    "M14_EXPLORATION_AND_SURVIVAL_SPEC.md",
+    "M14_IMPLEMENTATION_MANIFEST.json",
+    "M14_MOBILE_UX_AND_CONTROLS_SPEC.md",
+    "M14_PROGRESSION_AND_RESPEC_SPEC.md",
+    "M14_RPG_MASTER_ARCHITECTURE.md",
+    "M14_SAVE_MIGRATION_AND_ONLINE_SYNC_SPEC.md",
+    "M14_SEVEN_SEALS_ABILITY_FRAMEWORK.md",
+    "M14_SKILLS_AND_SPECIALIZATIONS_SPEC.md",
+    "M14_VERIFICATION_AND_TEST_REPORT.md",
+    "M14_WEAPONS_AND_EQUIPMENT_SPEC.md"
+  ],
+  "verification_summary": {
+    "m14_server_tests": "6/6 PASS",
+    "m13_regression_tests": "6/6 PASS",
+    "m8_regression_tests": "7/7 PASS",
+    "json_integrity": "21/21 VALID",
+    "gdscript_symbol_scan": "0 ERRORS"
+  }
+}

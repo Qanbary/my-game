@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: seven-seals-online-server
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: SSNE_SECRET_KEY
+        generateValue: true
+      - key: SSNE_PORT
+        value: "8765"
+      - key: SSNE_DB_PATH
+        value: "/app/data/seven_seals_online.db"

@@ -1,0 +1,153 @@
+{
+  "operation_id": "D-01",
+  "operation_name": "Safe Project File Reconciliation (Critical Drive Hygiene)",
+  "date": "2026-12-14",
+  "status": "SAFE",
+  "backup_archive_path": "docs/project_audit/d01_backup_archive_20261214/",
+  "summary": {
+    "duplicate_groups_discovered": 4,
+    "active_duplicate_files_examined": 9,
+    "stray_temp_gdocs_examined": 6,
+    "total_files_examined": 15,
+    "byte_identical_duplicates": 1,
+    "conflicting_versions_resolved": 4,
+    "safely_reconciled_groups": 4,
+    "unresolved_groups": 0,
+    "files_deleted": 0,
+    "files_backed_up": 4,
+    "files_archived_out_of_active_dir": 11
+  },
+  "duplicate_groups": [
+    {
+      "group_id": "DUP-01",
+      "filename": "chenar_village_world.gd",
+      "active_directory": "scripts/world/",
+      "referenced_by": [
+        "res://scenes/world/chenar_village.tscn"
+      ],
+      "resolution": "SAFELY_RECONCILED",
+      "candidates": [
+        {
+          "role": "AUTHORITATIVE_PRODUCTION",
+          "path_before": "scripts/world/chenar_village_world.gd",
+          "path_after": "scripts/world/chenar_village_world.gd",
+          "backup_path": "docs/project_audit/d01_backup_archive_20261214/AUTH_BACKUP_chenar_village_world.gd.20261214",
+          "size_bytes": 87726,
+          "sha256": "8338cba910f3c130ff6fb9152e8cad8e6d4f892521c800407a1928a5bb6467d7",
+          "modified_utc": "2026-12-14T18:59:04.384Z",
+          "evidence": "Latest s8 production build: preloads VILLAGE_DENSITY_KIT, VILLAGE_LIFE_KIT, LANDMARKS_STORY_KIT, ARCH_PRESENTATION_KIT; disables protruding qanat stone banks; includes s8 pool ripple radius (3.3m) and afternoon/dawn sky-fill lift (0.58)."
+        },
+        {
+          "role": "OBSOLETE_SUPERSEDED",
+          "path_before": "scripts/world/chenar_village_world.gd",
+          "path_after": "docs/project_audit/d01_backup_archive_20261214/chenar_village_world.gd.d01_archived_obsolete_pre_fix2",
+          "size_bytes": 85687,
+          "sha256": "DRIVE_TEXT_VERIFIED_DIFF_PRE_FIX2",
+          "modified_utc": "2026-12-14T18:12:38.007Z",
+          "evidence": "Stage 4 snapshot missing Stages 5-7 kits, Fix Pack 2 continuous river/infill houses, and s8 polish; uses legacy flat river ribbon and 3-arg LIVING_DETAILS_KIT call."
+        },
+        {
+          "role": "OBSOLETE_EXPERIMENTAL",
+          "path_before": "scripts/world/chenar_village_world.gd",
+          "path_after": "docs/project_audit/d01_backup_archive_20261214/chenar_village_world.gd.d01_archived_obsolete_surfacetool_exp",
+          "size_bytes": 86738,
+          "sha256": "DRIVE_TEXT_VERIFIED_DIFF_SURFACETOOL_EXP",
+          "modified_utc": "2026-12-14T18:12:29.662Z",
+          "evidence": "Pre-Fix2 Stage 4 SurfaceTool river ribbon experiment; superseded by dedicated SSNEZagrosVillageDensityKit._build_continuous_river()."
+        }
+      ]
+    },
+    {
+      "group_id": "DUP-02",
+      "filename": "ssne_terrain_zoning_kit.gd",
+      "active_directory": "scripts/world/",
+      "referenced_by": [
+        "res://scripts/world/chenar_village_world.gd"
+      ],
+      "resolution": "SAFELY_RECONCILED_BYTE_IDENTICAL",
+      "candidates": [
+        {
+          "role": "AUTHORITATIVE_PRODUCTION",
+          "path_before": "scripts/world/ssne_terrain_zoning_kit.gd",
+          "path_after": "scripts/world/ssne_terrain_zoning_kit.gd",
+          "backup_path": "docs/project_audit/d01_backup_archive_20261214/AUTH_BACKUP_ssne_terrain_zoning_kit.gd.20261214",
+          "size_bytes": 19862,
+          "modified_utc": "2026-12-14T18:12:37.921Z",
+          "evidence": "Master Plan v3 ES 3.0 safe terrain splatmap & seasonal/weather shader with repeat_disable clamp."
+        },
+        {
+          "role": "BYTE_IDENTICAL_DUPLICATE",
+          "path_before": "scripts/world/ssne_terrain_zoning_kit.gd",
+          "path_after": "docs/project_audit/d01_backup_archive_20261214/ssne_terrain_zoning_kit.gd.d01_archived_byte_identical_dup",
+          "size_bytes": 19862,
+          "modified_utc": "2026-12-14T18:12:29.411Z",
+          "evidence": "Exact byte-identical duplicate (19,862 bytes, identical line-for-line content). Archived outside active directory without deletion."
+        }
+      ]
+    },
+    {
+      "group_id": "DUP-03",
+      "filename": "ssne_zagros_atmosphere_polish_kit.gd",
+      "active_directory": "scripts/world/",
+      "referenced_by": [
+        "res://scripts/world/chenar_village_world.gd"
+      ],
+      "resolution": "SAFELY_RECONCILED",
+      "candidates": [
+        {
+          "role": "AUTHORITATIVE_PRODUCTION",
+          "path_before": "scripts/world/ssne_zagros_atmosphere_polish_kit.gd",
+          "path_after": "scripts/world/ssne_zagros_atmosphere_polish_kit.gd",
+          "backup_path": "docs/project_audit/d01_backup_archive_20261214/AUTH_BACKUP_ssne_zagros_atmosphere_polish_kit.gd.20261214",
+          "size_bytes": 10475,
+          "modified_utc": "2026-12-14T18:15:09.392Z",
+          "evidence": "Device-verified Fix Pack 1 version with scale-preserving _make_radial_halo_shader() (eliminates square lantern halos) and soft radial billboard smoke wisps."
+        },
+        {
+          "role": "OBSOLETE_SUPERSEDED",
+          "path_before": "scripts/world/ssne_zagros_atmosphere_polish_kit.gd",
+          "path_after": "docs/project_audit/d01_backup_archive_20261214/ssne_zagros_atmosphere_polish_kit.gd.d01_archived_obsolete_pre_fix1",
+          "size_bytes": 10365,
+          "modified_utc": "2026-12-14T18:12:29.470Z",
+          "evidence": "Pre-Fix1 version with broken billboard matrix scaling (square lantern halos) and hard SphereMesh smoke puffs."
+        }
+      ]
+    },
+    {
+      "group_id": "DUP-04",
+      "filename": "ssne_zagros_ground_details_kit.gd",
+      "active_directory": "scripts/world/",
+      "referenced_by": [
+        "res://scripts/world/chenar_village_world.gd"
+      ],
+      "resolution": "SAFELY_RECONCILED",
+      "candidates": [
+        {
+          "role": "AUTHORITATIVE_PRODUCTION",
+          "path_before": "scripts/world/ssne_zagros_ground_details_kit.gd",
+          "path_after": "scripts/world/ssne_zagros_ground_details_kit.gd",
+          "backup_path": "docs/project_audit/d01_backup_archive_20261214/AUTH_BACKUP_ssne_zagros_ground_details_kit.gd.20261214",
+          "size_bytes": 29982,
+          "modified_utc": "2026-12-14T17:45:37.332Z",
+          "evidence": "Master Plan v3 terraced-terrain version: preloads TERRACE_TERRAIN, uses PLAN_CENTER=(110,90) SCALE_XY=1.0, samples get_height(wx,wz), and syncs scrolling cloud shadows."
+        },
+        {
+          "role": "OBSOLETE_INCOMPATIBLE_V2_FLAT",
+          "path_before": "scripts/world/ssne_zagros_ground_details_kit.gd",
+          "path_after": "docs/project_audit/d01_backup_archive_20261214/ssne_zagros_ground_details_kit.gd.d01_archived_obsolete_flat_v2",
+          "size_bytes": 35731,
+          "modified_utc": "2026-12-14T15:32:15.754Z",
+          "evidence": "Legacy v2 flat-terrain version: does not preload TERRACE_TERRAIN, hardcodes y=0.0 and old PLAN_CENTER=(92,78) SCALE_XY=0.92; incompatible with 6-tier terraced terrain."
+        }
+      ]
+    }
+  ],
+  "stray_temporary_google_docs_archived": [
+    "chenar_village_world.gd.tmp_gdoc_20261214",
+    "ssne_3d_region_base.gd.tmp_gdoc_20261214",
+    "ssne_3d_diablo_hud.gd.tmp_gdoc_20261214",
+    "ssne_3d_player.gd.tmp_gdoc_20261214",
+    "chenar_3d_arch_builder.gdoc_unused",
+    "chenar_visual_fx_kit.gdoc_unused"
+  ]
+}

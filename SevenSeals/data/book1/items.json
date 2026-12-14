@@ -1,0 +1,218 @@
+{
+  "schema_version": "1.0.0",
+  "book_scope": "Book I: The First Seal (~500-330 BCE)",
+  "records": [
+    {
+      "id": "ITM-FIC-001",
+      "entity_type": "ITEM",
+      "name": {
+        "key": "itm.blackstone.name",
+        "fa": "تکه سنگ سیاه",
+        "en": "Black Stone Fragment"
+      },
+      "canon_status": "CANON",
+      "category": "FICTIONAL_NARRATIVE_ARTIFACT",
+      "chapters": [
+        "C1",
+        "C4"
+      ],
+      "function_summary": {
+        "key": "itm.blackstone.func",
+        "fa": "سرنخ داستانی مأموریت؛ خطوطی زیر نور خاص نشان می‌دهد. سلاح یا آیتم افزاینده آمار نیست و نباید به‌عنوان شیء باستانی واقعی معرفی شود.",
+        "en": "Fictional quest clue showing lines under particular light. Not a weapon or stat item; must not be marketed as real archaeology."
+      },
+      "is_weapon": false,
+      "grants_stat_bonus": false,
+      "marketable_as_real_artifact": false,
+      "economic_value": null,
+      "provenance": {
+        "source_document": "10_Items_Equipment_Economy.txt; 02_ASSET_MASTER_REGISTER.csv",
+        "source_section": "SAMPLE ITM-FIC-001",
+        "truth_label": "FICTION",
+        "verification_status": "VERIFIED_FROM_SOURCE",
+        "missing_info_status": "COMPLETE_FOR_SCHEMA",
+        "missing_fields": [],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "ITM-FIC-002",
+      "entity_type": "ITEM",
+      "name": {
+        "key": "itm.clueledger.name",
+        "fa": "دفتر سرنخ‌ها",
+        "en": "Clue Ledger"
+      },
+      "canon_status": "CANON",
+      "category": "TOOL",
+      "chapters": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8"
+      ],
+      "function_summary": {
+        "key": "itm.clueledger.func",
+        "fa": "ابزار پیشرفت روایی برای ثبت پیشگویی‌ها، سرنخ‌ها، مکان‌ها، تاریخ‌ها و وضعیت کشف.",
+        "en": "Narrative progression tool recording prophecies, clues, places, dates and discovery status."
+      },
+      "is_weapon": false,
+      "grants_stat_bonus": false,
+      "marketable_as_real_artifact": false,
+      "economic_value": null,
+      "provenance": {
+        "source_document": "10_Items_Equipment_Economy.txt; 02_ASSET_MASTER_REGISTER.csv",
+        "source_section": "SAMPLE ITM-FIC-002",
+        "truth_label": "DESIGN",
+        "verification_status": "VERIFIED_FROM_SOURCE",
+        "missing_info_status": "COMPLETE_FOR_SCHEMA",
+        "missing_fields": [],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "ITM-FIC-003",
+      "entity_type": "ITEM",
+      "name": {
+        "key": "itm.inscriptioncopy.name",
+        "fa": "رونوشت نقش",
+        "en": "Inscription Copy"
+      },
+      "canon_status": "PROPOSED",
+      "category": "DOCUMENT",
+      "chapters": [
+        "C1",
+        "C4"
+      ],
+      "function_summary": {
+        "key": "itm.inscriptioncopy.func",
+        "fa": "رونوشت بخشی از نقش سنگ سیاه که پیش از ناپدیدشدن ثبت شده است.",
+        "en": "Copy of the strange stone inscription recorded before it vanished."
+      },
+      "is_weapon": false,
+      "grants_stat_bonus": false,
+      "marketable_as_real_artifact": false,
+      "economic_value": null,
+      "provenance": {
+        "source_document": "07_Characters_Factions.txt; 02_ASSET_MASTER_REGISTER.csv",
+        "source_section": "CHR-FIC-001; Items: ITM-FIC-003",
+        "truth_label": "FICTION",
+        "verification_status": "PROVISIONAL_SOURCE",
+        "missing_info_status": "TODO",
+        "missing_fields": [
+          "material",
+          "acquisition_rules"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "ITM-FIC-004",
+      "entity_type": "ITEM",
+      "name": {
+        "key": "itm.codedmsg.name",
+        "fa": "پیام رمزگذاری‌شده",
+        "en": "Coded Message"
+      },
+      "canon_status": "PROPOSED",
+      "category": "DOCUMENT",
+      "chapters": [
+        "C3",
+        "C5"
+      ],
+      "function_summary": {
+        "key": "itm.codedmsg.func",
+        "fa": "پیام دستکاری‌شده یا رمزگذاری‌شده کشف‌شده در مسیر راه شاهی و دربار.",
+        "en": "Tampered or coded message discovered along the Royal Road and court intrigue."
+      },
+      "is_weapon": false,
+      "grants_stat_bonus": false,
+      "marketable_as_real_artifact": false,
+      "economic_value": null,
+      "provenance": {
+        "source_document": "08_Book_I_First_Seal.txt; 09_Quest_Design_Templates.txt; 02_ASSET_MASTER_REGISTER.csv",
+        "source_section": "Chapter 3; QST-B1-003; ITM-FIC-004",
+        "truth_label": "FICTION",
+        "verification_status": "PROVISIONAL_SOURCE",
+        "missing_info_status": "TODO",
+        "missing_fields": [
+          "exact_text",
+          "cipher_mechanic"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "ITM-FIC-005",
+      "entity_type": "ITEM",
+      "name": {
+        "key": "itm.forgeddoc.name",
+        "fa": "سند جعلی",
+        "en": "Forged Document"
+      },
+      "canon_status": "PROPOSED",
+      "category": "DOCUMENT",
+      "chapters": [
+        "C5"
+      ],
+      "function_summary": {
+        "key": "itm.forgeddoc.func",
+        "fa": "سندی با مهر رسمی که کاتب نوشتن آن را انکار می‌کند.",
+        "en": "Document bearing an official seal whose authorship the scribe denies."
+      },
+      "is_weapon": false,
+      "grants_stat_bonus": false,
+      "marketable_as_real_artifact": false,
+      "economic_value": null,
+      "provenance": {
+        "source_document": "09_Quest_Design_Templates.txt; 02_ASSET_MASTER_REGISTER.csv",
+        "source_section": "QST-B1-005; ITM-FIC-005",
+        "truth_label": "FICTION",
+        "verification_status": "PROVISIONAL_SOURCE",
+        "missing_info_status": "TODO",
+        "missing_fields": [
+          "seal_terminology_research"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "ITM-FIC-006",
+      "entity_type": "ITEM",
+      "name": {
+        "key": "itm.lastarchive.name",
+        "fa": "آخرین نسخه آرشیو",
+        "en": "Last Archive Copy"
+      },
+      "canon_status": "PROPOSED",
+      "category": "DOCUMENT",
+      "chapters": [
+        "C8"
+      ],
+      "function_summary": {
+        "key": "itm.lastarchive.func",
+        "fa": "نسخه بایگانی داستانی که بازیکنان در جریان گذار تاریخی ۳۳۰ ق.م محافظت و جابه‌جا می‌کنند.",
+        "en": "Fictional archive copy moved and protected by players during the 330 BCE historical transition."
+      },
+      "is_weapon": false,
+      "grants_stat_bonus": false,
+      "marketable_as_real_artifact": false,
+      "economic_value": null,
+      "provenance": {
+        "source_document": "09_Quest_Design_Templates.txt; 02_ASSET_MASTER_REGISTER.csv",
+        "source_section": "QST-B1-008; ITM-FIC-006",
+        "truth_label": "FICTION",
+        "verification_status": "PROVISIONAL_SOURCE",
+        "missing_info_status": "TODO",
+        "missing_fields": [
+          "chronicle_record_schema"
+        ],
+        "revision": "1.0.0"
+      }
+    }
+  ]
+}

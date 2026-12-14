@@ -1,0 +1,322 @@
+{
+  "schema_version": "1.0.0",
+  "book_scope": "Book I: The First Seal (~500-330 BCE)",
+  "records": [
+    {
+      "id": "CHR-FIC-001",
+      "entity_type": "CHARACTER",
+      "name": {
+        "key": "chr.azarbod.name",
+        "fa": "آذربد",
+        "en": "Azarbod"
+      },
+      "canon_status": "PROVISIONAL",
+      "character_type": "FICTIONAL",
+      "chapters": [
+        "C1"
+      ],
+      "role_summary": {
+        "key": "chr.azarbod.role",
+        "fa": "پژوهشگر و سنگ‌خوان سالخورده، دقیق و محتاط؛ بخشی از نقش سنگ سیاه را پیش از ناپدیدشدن کپی کرده و می‌تواند اشتباه کند.",
+        "en": "Elderly stone-reader/researcher; copied part of the black stone inscription before it vanished; fallible."
+      },
+      "region_ref": "LOC-REG-PERSIS",
+      "signature_item_ref": "ITM-FIC-003",
+      "historical_dates": null,
+      "guardrails": {
+        "never_identify_with_real_sacred_figure": true,
+        "dialogue_is_historical_quote": false,
+        "notes": "Original fictional NPC; not omniscient."
+      },
+      "provenance": {
+        "source_document": "07_Characters_Factions.txt; 03_SEASON1_CONTENT_BIBLE.md",
+        "source_section": "STARTER PROFILES: CHR-FIC-001",
+        "truth_label": "FICTION",
+        "verification_status": "PROVISIONAL_SOURCE",
+        "missing_info_status": "TODO",
+        "missing_fields": [
+          "full_biography",
+          "exact_dialogue",
+          "possible_fates"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "CHR-FIC-002",
+      "entity_type": "CHARACTER",
+      "name": {
+        "key": "chr.mehrayin.name",
+        "fa": "مهرآیین",
+        "en": "Mehrayin"
+      },
+      "canon_status": "PROVISIONAL",
+      "character_type": "FICTIONAL",
+      "chapters": [
+        "C1",
+        "C2"
+      ],
+      "role_summary": {
+        "key": "chr.mehrayin.role",
+        "fa": "پیشگوی نابینا در نزدیکی پارس؛ آرام و خویشتن‌دار که پاره‌خاطراتی دریافت می‌کند که شاید متعلق به خودش نباشد.",
+        "en": "Blind seer near Persis; quiet and restrained; receives memory fragments that may not belong to him."
+      },
+      "region_ref": "LOC-REG-PERSIS",
+      "signature_item_ref": null,
+      "historical_dates": null,
+      "guardrails": {
+        "never_identify_with_real_sacred_figure": true,
+        "dialogue_is_historical_quote": false,
+        "notes": "Original fictional seer."
+      },
+      "provenance": {
+        "source_document": "07_Characters_Factions.txt; 03_SEASON1_CONTENT_BIBLE.md",
+        "source_section": "STARTER PROFILES: CHR-FIC-002",
+        "truth_label": "FICTION",
+        "verification_status": "PROVISIONAL_SOURCE",
+        "missing_info_status": "TODO",
+        "missing_fields": [
+          "full_biography",
+          "exact_prophecy_lines"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "CHR-FIC-003",
+      "entity_type": "CHARACTER",
+      "name": {
+        "key": "chr.threeshadow.name",
+        "fa": "مرد سه‌سایه",
+        "en": "The Three-Shadow Man"
+      },
+      "canon_status": "PROVISIONAL",
+      "character_type": "FICTIONAL",
+      "chapters": [
+        "C3"
+      ],
+      "role_summary": {
+        "key": "chr.threeshadow.role",
+        "fa": "مسافر و پیشگوی چندزبانه جاده شاهی؛ داستان‌گو و همیشه آماده رفتن.",
+        "en": "Multilingual road wanderer and seer in the Royal Road chapter; storyteller always preparing to leave."
+      },
+      "region_ref": "LOC-RTE-ROYAL",
+      "signature_item_ref": null,
+      "historical_dates": null,
+      "guardrails": {
+        "never_identify_with_real_sacred_figure": true,
+        "dialogue_is_historical_quote": false,
+        "notes": "Original fictional seer."
+      },
+      "provenance": {
+        "source_document": "07_Characters_Factions.txt; 08_Book_I_First_Seal.txt",
+        "source_section": "STARTER PROFILES: CHR-FIC-003; Chapter 3",
+        "truth_label": "FICTION",
+        "verification_status": "PROVISIONAL_SOURCE",
+        "missing_info_status": "TODO",
+        "missing_fields": [
+          "full_biography",
+          "hidden_motive"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "CHR-MEM-001",
+      "entity_type": "CHARACTER",
+      "name": {
+        "key": "chr.notforgotten.name",
+        "fa": "مردی که فراموش نمی‌شود",
+        "en": "The Man Who Is Not Forgotten"
+      },
+      "canon_status": "SECRET",
+      "character_type": "MYSTERY",
+      "chapters": [
+        "C1",
+        "C8"
+      ],
+      "role_summary": {
+        "key": "chr.notforgotten.role",
+        "fa": "چهره رازآلود پیونددهنده دوره‌ها؛ حافظه‌اش ناقص یا گزینشی است و هرگز ادعای پیامبری یا الوهیت نمی‌کند.",
+        "en": "Mystery figure bridging eras; selective/incomplete memory; never claims to be a prophet or deity."
+      },
+      "region_ref": null,
+      "signature_item_ref": null,
+      "historical_dates": null,
+      "guardrails": {
+        "never_identify_with_real_sacred_figure": true,
+        "dialogue_is_historical_quote": false,
+        "notes": "DEC-008: Never identify with Zoroaster or any real prophet; true nature undecided."
+      },
+      "provenance": {
+        "source_document": "03_Seven_Seals_Cosmology.txt; 07_Characters_Factions.txt",
+        "source_section": "THE MAN WHO IS NOT FORGOTTEN; DEC-008",
+        "truth_label": "FICTION",
+        "verification_status": "VERIFIED_FROM_SOURCE",
+        "missing_info_status": "NEEDS_OWNER_DECISION",
+        "missing_fields": [
+          "true_nature",
+          "exact_appearances_book1"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "CHR-FIC-004",
+      "entity_type": "CHARACTER",
+      "name": {
+        "key": "chr.whiteclad.name",
+        "fa": "زن سپیدپوش",
+        "en": "White-Clad Woman"
+      },
+      "canon_status": "PROVISIONAL",
+      "character_type": "FICTIONAL",
+      "chapters": [
+        "C1"
+      ],
+      "role_summary": {
+        "key": "chr.whiteclad.role",
+        "fa": "چهره رؤیایی که در فصل اول در خواب ظاهر می‌شود؛ پدیده داستانی است نه ادعای تاریخی.",
+        "en": "Dream apparition appearing in Chapter 1; original game fiction."
+      },
+      "region_ref": "LOC-SET-START",
+      "signature_item_ref": null,
+      "historical_dates": null,
+      "guardrails": {
+        "never_identify_with_real_sacred_figure": true,
+        "dialogue_is_historical_quote": false,
+        "notes": "Fictional dream apparition."
+      },
+      "provenance": {
+        "source_document": "08_Book_I_First_Seal.txt; canon_ids.json",
+        "source_section": "CHAPTER 1 — THE STONE WITHOUT A NAME",
+        "truth_label": "FICTION",
+        "verification_status": "PROVISIONAL_SOURCE",
+        "missing_info_status": "TODO",
+        "missing_fields": [
+          "identity",
+          "dialogue"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "CHR-HIST-CAND-001",
+      "entity_type": "CHARACTER",
+      "name": {
+        "key": "chr.hist.darius1.name",
+        "fa": "داریوش یکم (نامزد تاریخی)",
+        "en": "Darius I (Historical Candidate)"
+      },
+      "canon_status": "PROVISIONAL",
+      "character_type": "HISTORICAL",
+      "chapters": [
+        "C1",
+        "C5"
+      ],
+      "role_summary": {
+        "key": "chr.hist.darius1.role",
+        "fa": "پادشاه هخامنشی؛ صرفاً در تاریخ و نقش راستی‌آزمایی‌شده مجاز به حضور است.",
+        "en": "Achaemenid ruler candidate; may appear only at verified dates and roles."
+      },
+      "region_ref": "LOC-REG-PERSIS",
+      "signature_item_ref": null,
+      "historical_dates": "NEEDS_RESEARCH (reign placement within Book I ~500-330 BCE)",
+      "guardrails": {
+        "never_identify_with_real_sacred_figure": true,
+        "dialogue_is_historical_quote": false,
+        "notes": "Invented dialogue must never be presented as historical quotation."
+      },
+      "provenance": {
+        "source_document": "07_Characters_Factions.txt; 04_Historical_Timeline_Research.txt",
+        "source_section": "HISTORICAL NPC CANDIDATES FOR BOOK I",
+        "truth_label": "FACT",
+        "verification_status": "NEEDS_RESEARCH",
+        "missing_info_status": "NEEDS_RESEARCH",
+        "missing_fields": [
+          "exact_chapter_date",
+          "verified_role_in_scene"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "CHR-HIST-CAND-002",
+      "entity_type": "CHARACTER",
+      "name": {
+        "key": "chr.hist.xerxes1.name",
+        "fa": "خشایارشا یکم (نامزد تاریخی)",
+        "en": "Xerxes I (Historical Candidate)"
+      },
+      "canon_status": "PROVISIONAL",
+      "character_type": "HISTORICAL",
+      "chapters": [
+        "C5"
+      ],
+      "role_summary": {
+        "key": "chr.hist.xerxes1.role",
+        "fa": "پادشاه هخامنشی؛ نیازمند تطبیق دقیق سالشمار پیش از حضور در فصل.",
+        "en": "Achaemenid ruler candidate; requires exact chronological verification before placement."
+      },
+      "region_ref": "LOC-REG-PERSIS",
+      "signature_item_ref": null,
+      "historical_dates": "NEEDS_RESEARCH",
+      "guardrails": {
+        "never_identify_with_real_sacred_figure": true,
+        "dialogue_is_historical_quote": false,
+        "notes": "Invented dialogue is not a real quotation."
+      },
+      "provenance": {
+        "source_document": "07_Characters_Factions.txt",
+        "source_section": "HISTORICAL NPC CANDIDATES FOR BOOK I",
+        "truth_label": "FACT",
+        "verification_status": "NEEDS_RESEARCH",
+        "missing_info_status": "NEEDS_RESEARCH",
+        "missing_fields": [
+          "exact_chapter_date",
+          "verified_role_in_scene"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "CHR-HIST-CAND-003",
+      "entity_type": "CHARACTER",
+      "name": {
+        "key": "chr.hist.artaxerxes1.name",
+        "fa": "اردشیر یکم (نامزد تاریخی)",
+        "en": "Artaxerxes I (Historical Candidate)"
+      },
+      "canon_status": "PROVISIONAL",
+      "character_type": "HISTORICAL",
+      "chapters": [
+        "C5"
+      ],
+      "role_summary": {
+        "key": "chr.hist.artaxerxes1.role",
+        "fa": "پادشاه هخامنشی؛ نیازمند تطبیق دقیق سالشمار پیش از حضور در فصل.",
+        "en": "Achaemenid ruler candidate; requires exact chronological verification before placement."
+      },
+      "region_ref": "LOC-REG-PERSIS",
+      "signature_item_ref": null,
+      "historical_dates": "NEEDS_RESEARCH",
+      "guardrails": {
+        "never_identify_with_real_sacred_figure": true,
+        "dialogue_is_historical_quote": false,
+        "notes": "Invented dialogue is not a real quotation."
+      },
+      "provenance": {
+        "source_document": "07_Characters_Factions.txt",
+        "source_section": "HISTORICAL NPC CANDIDATES FOR BOOK I",
+        "truth_label": "FACT",
+        "verification_status": "NEEDS_RESEARCH",
+        "missing_info_status": "NEEDS_RESEARCH",
+        "missing_fields": [
+          "exact_chapter_date",
+          "verified_role_in_scene"
+        ],
+        "revision": "1.0.0"
+      }
+    }
+  ]
+}

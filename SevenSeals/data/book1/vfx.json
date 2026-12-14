@@ -1,0 +1,272 @@
+{
+  "schema_version": "1.0.0",
+  "book_scope": "Book I: The First Seal (~500-330 BCE)",
+  "records": [
+    {
+      "id": "VFX-001",
+      "entity_type": "VFX",
+      "name": {
+        "key": "vfx.001.name",
+        "fa": "آشکارشدن هفت خط",
+        "en": "Seven Lines Reveal"
+      },
+      "canon_status": "PROPOSED",
+      "chapters": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8"
+      ],
+      "visual_distinct_from_historical_craft": true,
+      "asset_production_state": "REGISTERED",
+      "provenance": {
+        "source_document": "02_ASSET_MASTER_REGISTER.csv; 08_AUDIO_VFX_CINEMATICS_SPEC.md",
+        "source_section": "VFX: VFX-001",
+        "truth_label": "FICTION",
+        "verification_status": "VERIFIED_FROM_SOURCE",
+        "missing_info_status": "TODO",
+        "missing_fields": [
+          "frame_timing",
+          "shader_spec"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "VFX-002",
+      "entity_type": "VFX",
+      "name": {
+        "key": "vfx.002.name",
+        "fa": "اختلال حافظه",
+        "en": "Memory Distortion"
+      },
+      "canon_status": "PROPOSED",
+      "chapters": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8"
+      ],
+      "visual_distinct_from_historical_craft": true,
+      "asset_production_state": "REGISTERED",
+      "provenance": {
+        "source_document": "02_ASSET_MASTER_REGISTER.csv; 08_AUDIO_VFX_CINEMATICS_SPEC.md",
+        "source_section": "VFX: VFX-002",
+        "truth_label": "FICTION",
+        "verification_status": "VERIFIED_FROM_SOURCE",
+        "missing_info_status": "TODO",
+        "missing_fields": [
+          "frame_timing",
+          "shader_spec"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "VFX-003",
+      "entity_type": "VFX",
+      "name": {
+        "key": "vfx.003.name",
+        "fa": "ظهور رؤیایی",
+        "en": "Dream Apparition"
+      },
+      "canon_status": "PROPOSED",
+      "chapters": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8"
+      ],
+      "visual_distinct_from_historical_craft": true,
+      "asset_production_state": "REGISTERED",
+      "provenance": {
+        "source_document": "02_ASSET_MASTER_REGISTER.csv; 08_AUDIO_VFX_CINEMATICS_SPEC.md",
+        "source_section": "VFX: VFX-003",
+        "truth_label": "FICTION",
+        "verification_status": "VERIFIED_FROM_SOURCE",
+        "missing_info_status": "TODO",
+        "missing_fields": [
+          "frame_timing"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "VFX-004",
+      "entity_type": "VFX",
+      "name": {
+        "key": "vfx.004.name",
+        "fa": "تندباد خاک",
+        "en": "Dust Gust"
+      },
+      "canon_status": "PROPOSED",
+      "chapters": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8"
+      ],
+      "visual_distinct_from_historical_craft": true,
+      "asset_production_state": "REGISTERED",
+      "provenance": {
+        "source_document": "02_ASSET_MASTER_REGISTER.csv; 08_AUDIO_VFX_CINEMATICS_SPEC.md",
+        "source_section": "VFX: VFX-004",
+        "truth_label": "FICTION",
+        "verification_status": "VERIFIED_FROM_SOURCE",
+        "missing_info_status": "TODO",
+        "missing_fields": [
+          "particle_budget"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "VFX-005",
+      "entity_type": "VFX",
+      "name": {
+        "key": "vfx.005.name",
+        "fa": "موج آب",
+        "en": "Water Ripple"
+      },
+      "canon_status": "PROPOSED",
+      "chapters": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8"
+      ],
+      "visual_distinct_from_historical_craft": true,
+      "asset_production_state": "REGISTERED",
+      "provenance": {
+        "source_document": "02_ASSET_MASTER_REGISTER.csv; 08_AUDIO_VFX_CINEMATICS_SPEC.md",
+        "source_section": "VFX: VFX-005",
+        "truth_label": "FICTION",
+        "verification_status": "VERIFIED_FROM_SOURCE",
+        "missing_info_status": "TODO",
+        "missing_fields": [
+          "frame_timing"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "VFX-006",
+      "entity_type": "VFX",
+      "name": {
+        "key": "vfx.006.name",
+        "fa": "هشدار حمله باس",
+        "en": "Boss Telegraph"
+      },
+      "canon_status": "PROPOSED",
+      "chapters": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8"
+      ],
+      "visual_distinct_from_historical_craft": true,
+      "asset_production_state": "REGISTERED",
+      "provenance": {
+        "source_document": "02_ASSET_MASTER_REGISTER.csv; 08_AUDIO_VFX_CINEMATICS_SPEC.md",
+        "source_section": "VFX: VFX-006",
+        "truth_label": "FICTION",
+        "verification_status": "VERIFIED_FROM_SOURCE",
+        "missing_info_status": "TODO",
+        "missing_fields": [
+          "color_independent_cue"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "VFX-007",
+      "entity_type": "VFX",
+      "name": {
+        "key": "vfx.007.name",
+        "fa": "بازسازی نماد پازل",
+        "en": "Puzzle Symbol Restore"
+      },
+      "canon_status": "PROPOSED",
+      "chapters": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8"
+      ],
+      "visual_distinct_from_historical_craft": true,
+      "asset_production_state": "REGISTERED",
+      "provenance": {
+        "source_document": "02_ASSET_MASTER_REGISTER.csv; 08_AUDIO_VFX_CINEMATICS_SPEC.md",
+        "source_section": "VFX: VFX-007",
+        "truth_label": "FICTION",
+        "verification_status": "VERIFIED_FROM_SOURCE",
+        "missing_info_status": "TODO",
+        "missing_fields": [
+          "frame_timing"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "VFX-008",
+      "entity_type": "VFX",
+      "name": {
+        "key": "vfx.008.name",
+        "fa": "تپش مُهر دوم",
+        "en": "Second Seal Pulse"
+      },
+      "canon_status": "PROPOSED",
+      "chapters": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8"
+      ],
+      "visual_distinct_from_historical_craft": true,
+      "asset_production_state": "REGISTERED",
+      "provenance": {
+        "source_document": "02_ASSET_MASTER_REGISTER.csv; 08_AUDIO_VFX_CINEMATICS_SPEC.md",
+        "source_section": "VFX: VFX-008",
+        "truth_label": "FICTION",
+        "verification_status": "VERIFIED_FROM_SOURCE",
+        "missing_info_status": "TODO",
+        "missing_fields": [
+          "audio_silence_sync"
+        ],
+        "revision": "1.0.0"
+      }
+    }
+  ]
+}

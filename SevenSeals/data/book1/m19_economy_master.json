@@ -1,0 +1,437 @@
+{
+  "schema": "ssne.m19.economy_master.v1",
+  "milestone": "M19",
+  "title_fa": "زیست‌بوم اقتصادی، زنجیره تولید، بازرگانی و کاروان‌های کتاب اول",
+  "economic_rules": {
+    "surplus_buy_mod": 0.84,
+    "surplus_sell_mod": 0.82,
+    "demand_buy_mod": 1.22,
+    "demand_sell_mod": 1.24,
+    "shortage_extra_mod": 1.12,
+    "same_region_sell_cap_ratio": 0.78,
+    "confirm_threshold_siglos": 40
+  },
+  "production_chains": [
+    {
+      "id": "CHAIN-CERAMIC",
+      "title_fa": "زنجیره سفالگری و بایگانی پارس",
+      "origin_region": "persis",
+      "steps_fa": "خاک رس پارس ← لوح گلی آماده ← ظرف سفالی لعاب‌دار پارس",
+      "recipes": ["RCP-CLAY-PREP", "RCP-PERSIS-CERAMIC"]
+    },
+    {
+      "id": "CHAIN-LEATHER",
+      "title_fa": "زنجیره چرم‌سازی و تدارکات راه شاهی",
+      "origin_region": "royal_road",
+      "steps_fa": "پوست خام دامی ← تسمه چرمی دباغی‌شده ← سپر اسپارا یا توشه کاروانی",
+      "recipes": ["RCP-HIDE-TREAT", "RCP-CARAVAN-PROVISIONS", "RCP-WICKER-SPARA"]
+    },
+    {
+      "id": "CHAIN-BRONZE",
+      "title_fa": "زنجیره فلزکاری و یراق زاگرس",
+      "origin_region": "red_pass",
+      "steps_fa": "سنگ آهن و شمش برنز ← برنز تصفیه‌شده ← ظرف و یراق برنزی یا تقویت تجهیزات",
+      "recipes": ["RCP-REFINED-BRONZE", "RCP-ZAGROS-WARE", "RCP-REPAIR-KIT"]
+    },
+    {
+      "id": "CHAIN-SCRIBE",
+      "title_fa": "زنجیره نساجی و طومار دیوانی",
+      "origin_region": "royal_court",
+      "steps_fa": "پارچه کتانی + لوح گلی ← طومار ممهور دیوانی یا ردای راه شاهی",
+      "recipes": ["RCP-ROYAL-SCROLL", "RCP-TRAVEL-CLOAK"]
+    },
+    {
+      "id": "CHAIN-HERBAL",
+      "title_fa": "زنجیره داروسازی کوهستانی",
+      "origin_region": "red_pass",
+      "steps_fa": "گیاه کوهستانی + روغن انار ← ضماد گیاهی ← مرهم زخم دژبانان",
+      "recipes": ["RCP-HERB-POULTICE", "RCP-FRONTIER-SALVE"]
+    }
+  ],
+  "regions": {
+    "persis": {
+      "name_fa": "پارس — سکونتگاه و کارگاه‌های محلی",
+      "price_index": 1.0,
+      "produces": ["MAT-RAW-CLAY", "MAT-CLAY-TABLET", "MAT-LINEN-CLOTH", "TRD-PERSIS-CERAMIC", "CON-DATE-BREAD"],
+      "demands": ["MAT-IRON-ORE", "MAT-REFINED-BRONZE", "TRD-ZAGROS-COPPER-WARE", "CON-REPAIR-KIT"],
+      "initial_shortage": "MAT-REFINED-BRONZE",
+      "shortage_reason_fa": "تأخیر کاروان فلزات زاگرس باعث کمبود برنز تصفیه‌شده در کارگاه ابزارآلات پارس شده است.",
+      "merchant": {
+        "id": "MRC-M19-PERSIS",
+        "name_fa": "بهمن کوزه‌گر و سوداگر پارس",
+        "profession_fa": "سفالگر و بازرگان سکونتگاه",
+        "capital": 240,
+        "pos": [760, 620],
+        "sprite": "res://assets/characters/chr_craftsperson_ast_b1_014.png",
+        "scale": 0.56,
+        "preferred_buy": ["MAT-REFINED-BRONZE", "MAT-IRON-ORE", "TRD-ZAGROS-COPPER-WARE"],
+        "stock": {
+          "MAT-RAW-CLAY": 6,
+          "MAT-CLAY-TABLET": 4,
+          "MAT-LINEN-CLOTH": 5,
+          "TRD-PERSIS-CERAMIC": 3,
+          "CON-DATE-BREAD": 5,
+          "CON-REPAIR-KIT": 2,
+          "EQP-WPN-AKINAKES": 1
+        }
+      },
+      "workshop": {
+        "id": "WRK-M19-PERSIS",
+        "name_fa": "کوره و کارگاه سفال و آهنگری پارس",
+        "craftsman_fa": "استاد اردوان (سفالگر و مرمت‌کار)",
+        "pos": [680, 560],
+        "sprite": "res://assets/environments/prp_craft_station_ast_b1_078.png",
+        "scale": 0.54,
+        "featured_recipes": ["RCP-CLAY-PREP", "RCP-PERSIS-CERAMIC", "RCP-REFINED-BRONZE", "RCP-REPAIR-KIT", "RCP-HERB-POULTICE"]
+      },
+      "caravan": {
+        "id": "CRV-M19-PERSIS-ROAD",
+        "name_fa": "کاروان سفال و کتان پارس ← راه شاهی",
+        "route_fa": "پارس ← ایستگاه کاروانی راه شاهی",
+        "cargo_fa": "ظروف سفالی پارس و کتان در برابر برنز و چرم",
+        "risk_fa": "متوسط (کمین راهزنان در پیچ جنوبی)",
+        "assist_cost_siglos": 15,
+        "assist_reward_xp": 60,
+        "assist_reward_rep": 10
+      },
+      "supply_contract": {
+        "id": "CNT-M19-PERSIS-BRONZE",
+        "title_fa": "تأمین برنز تصفیه‌شده برای کارگاه کشاورزی پارس",
+        "desc_fa": "کشاورزان پارس برای تعمیر گاوآهن‌ها پیش از فصل آبیاری به ۲ عدد برنز تصفیه‌شده نیاز دارند.",
+        "req_item": "MAT-REFINED-BRONZE",
+        "req_qty": 2,
+        "deliver_reward": {"xp": 110, "siglos": 55, "faction": "FAC-PERSIS", "rep": 16},
+        "negotiate_cost_siglos": 25,
+        "negotiate_label_fa": "🤝 پرداخت ۲۵ سیگلوس برای اعزام پیک فوری به کاروان راه شاهی",
+        "negotiate_reward": {"xp": 80, "siglos": 15, "faction": "FAC-MERCHANTS", "rep": 14}
+      }
+    },
+    "royal_road": {
+      "name_fa": "راه شاهی — بارانداز و کاروانسرا",
+      "price_index": 1.04,
+      "produces": ["MAT-RAW-HIDE", "MAT-LEATHER-STRAP", "MAT-POMEGRANATE-OIL", "TRD-CARAVAN-PROVISIONS"],
+      "demands": ["TRD-PERSIS-CERAMIC", "TRD-ROYAL-SILK-SCROLL", "CON-HERB-POULTICE", "CON-REPAIR-KIT"],
+      "initial_shortage": "TRD-PERSIS-CERAMIC",
+      "shortage_reason_fa": "کاروان‌های عبوری برای حمل آب و روغن به ظروف سفالی سالم پارس نیاز فوری دارند.",
+      "merchant": {
+        "id": "MRC-M19-ROAD",
+        "name_fa": "میترا کاروان‌دار راه شاهی",
+        "profession_fa": "تاجر ترابری و تدارکات راه",
+        "capital": 320,
+        "pos": [780, 610],
+        "sprite": "res://assets/characters/chr_west_merchant_ast_b1_013.png",
+        "scale": 0.56,
+        "preferred_buy": ["TRD-PERSIS-CERAMIC", "TRD-ROYAL-SILK-SCROLL", "CON-HERB-POULTICE"],
+        "stock": {
+          "MAT-RAW-HIDE": 6,
+          "MAT-LEATHER-STRAP": 5,
+          "MAT-POMEGRANATE-OIL": 4,
+          "TRD-CARAVAN-PROVISIONS": 4,
+          "CON-HERB-INFUSION": 3,
+          "EQP-ARM-TRAVEL-CLOAK": 1
+        }
+      },
+      "workshop": {
+        "id": "WRK-M19-ROAD",
+        "name_fa": "کارگاه چرم‌دوزی و باربندی کاروانسرا",
+        "craftsman_fa": "استاد فرهاد (چرم‌دوز و سراج)",
+        "pos": [700, 560],
+        "sprite": "res://assets/environments/prp_craft_station_ast_b1_078.png",
+        "scale": 0.54,
+        "featured_recipes": ["RCP-HIDE-TREAT", "RCP-CARAVAN-PROVISIONS", "RCP-TRAVEL-CLOAK", "RCP-REPAIR-KIT"]
+      },
+      "caravan": {
+        "id": "CRV-M19-ROAD-COURT",
+        "name_fa": "کاروان تدارکات راه شاهی ← دربار",
+        "route_fa": "راه شاهی ← ایوان دبیران دربار",
+        "cargo_fa": "توشه کاروانی و چرم دباغی‌شده در برابر طومارهای دیوانی",
+        "risk_fa": "کم تا متوسط (بازرسی مالیاتی دروازه)",
+        "assist_cost_siglos": 18,
+        "assist_reward_xp": 65,
+        "assist_reward_rep": 12
+      },
+      "supply_contract": {
+        "id": "CNT-M19-ROAD-CERAMIC",
+        "title_fa": "تأمین ظروف سفالی برای کاروان‌های عبوری",
+        "desc_fa": "کاروانسرای راه شاهی به ۲ عدد ظرف سفالی لعاب‌دار پارس برای ذخیره‌سازی روغن و آب نیاز دارد.",
+        "req_item": "TRD-PERSIS-CERAMIC",
+        "req_qty": 2,
+        "deliver_reward": {"xp": 120, "siglos": 68, "faction": "FAC-MERCHANTS", "rep": 18},
+        "negotiate_cost_siglos": 30,
+        "negotiate_label_fa": "🤝 عقد قرارداد مستقیم با کاروان پارس (۳۰ سیگلوس)",
+        "negotiate_reward": {"xp": 85, "siglos": 20, "faction": "FAC-PERSIS", "rep": 14}
+      }
+    },
+    "nameless_ruin": {
+      "name_fa": "ویرانه بی‌نام — اردوگاه کاوشگران",
+      "price_index": 1.12,
+      "produces": ["MAT-ASH-RESIN", "MAT-BRONZE-INGOT"],
+      "demands": ["TRD-CARAVAN-PROVISIONS", "CON-HERB-POULTICE", "CON-REPAIR-KIT", "MAT-PREPARED-TIMBER"],
+      "initial_shortage": "TRD-CARAVAN-PROVISIONS",
+      "shortage_reason_fa": "دوری از جاده اصلی باعث کمبود توشه کاروانی و ضماد در میان کاوشگران شده است.",
+      "merchant": {
+        "id": "MRC-M19-RUIN",
+        "name_fa": "دیاکو کاوشگر و عتیقه‌شناس",
+        "profession_fa": "مبادله‌گر صمغ خاکستر و تجهیزات کاوش",
+        "capital": 220,
+        "pos": [760, 610],
+        "sprite": "res://assets/characters/chr_west_merchant_ast_b1_013.png",
+        "scale": 0.56,
+        "preferred_buy": ["TRD-CARAVAN-PROVISIONS", "CON-HERB-POULTICE", "CON-REPAIR-KIT"],
+        "stock": {
+          "MAT-ASH-RESIN": 3,
+          "MAT-BRONZE-INGOT": 4,
+          "CON-REPAIR-KIT": 2,
+          "EQP-ARM-BRONZE-SCALE": 1
+        }
+      },
+      "workshop": {
+        "id": "WRK-M19-RUIN",
+        "name_fa": "میز مرمت و ثبت آثار ویرانه",
+        "craftsman_fa": "پژوهشگر سارا (مرمت‌کار آثار کهن)",
+        "pos": [690, 560],
+        "sprite": "res://assets/environments/prp_craft_station_ast_b1_078.png",
+        "scale": 0.54,
+        "featured_recipes": ["RCP-REFINED-BRONZE", "RCP-FRONTIER-SALVE", "RCP-REPAIR-KIT"]
+      },
+      "caravan": {
+        "id": "CRV-M19-RUIN-PERSIS",
+        "name_fa": "کاروان تدارکاتی اردوگاه ویرانه",
+        "route_fa": "ویرانه بی‌نام ← پارس",
+        "cargo_fa": "صمغ خاکستر و شمش برنز کهن در برابر توشه و ضماد",
+        "risk_fa": "زیاد (موجودات ویرانه و طوفان شن)",
+        "assist_cost_siglos": 20,
+        "assist_reward_xp": 75,
+        "assist_reward_rep": 14
+      },
+      "supply_contract": {
+        "id": "CNT-M19-RUIN-PROVISIONS",
+        "title_fa": "رساندن توشه کاروانی به اردوگاه کاوشگران",
+        "desc_fa": "گروه کتیبه‌خوانی ویرانه برای ادامه کار به ۲ بسته توشه کاروانی نیاز دارد.",
+        "req_item": "TRD-CARAVAN-PROVISIONS",
+        "req_qty": 2,
+        "deliver_reward": {"xp": 130, "siglos": 72, "faction": "FAC-KEEPERS", "rep": 18},
+        "negotiate_cost_siglos": 30,
+        "negotiate_label_fa": "🤝 تأمین سهمیه مشترک با کاروان‌سالار راه شاهی (۳۰ سیگلوس)",
+        "negotiate_reward": {"xp": 90, "siglos": 20, "faction": "FAC-MERCHANTS", "rep": 14}
+      }
+    },
+    "royal_court": {
+      "name_fa": "دربار شاهی — بازار اشراف و دبیران",
+      "price_index": 0.98,
+      "produces": ["TRD-ROYAL-SILK-SCROLL", "MAT-CLAY-TABLET", "MAT-LINEN-CLOTH"],
+      "demands": ["TRD-PERSIS-CERAMIC", "TRD-ZAGROS-COPPER-WARE", "MAT-ASH-RESIN"],
+      "initial_shortage": "TRD-ZAGROS-COPPER-WARE",
+      "shortage_reason_fa": "تالارهای پذیرایی دیوان به ظروف و یراق برنزی مرغوب زاگرس نیاز دارند.",
+      "merchant": {
+        "id": "MRC-M19-COURT",
+        "name_fa": "آرتاباز تأمین‌کننده دیوان شاهی",
+        "profession_fa": "بازرگان کالاهای فاخر و اسناد",
+        "capital": 420,
+        "pos": [770, 620],
+        "sprite": "res://assets/characters/chr_west_merchant_ast_b1_013.png",
+        "scale": 0.56,
+        "preferred_buy": ["TRD-ZAGROS-COPPER-WARE", "TRD-PERSIS-CERAMIC", "MAT-ASH-RESIN"],
+        "stock": {
+          "TRD-ROYAL-SILK-SCROLL": 4,
+          "MAT-CLAY-TABLET": 6,
+          "MAT-BRONZE-INGOT": 4,
+          "EQP-WPN-ROYAL-SPEAR": 1,
+          "EQP-ACC-SMITH-KIT": 1
+        }
+      },
+      "workshop": {
+        "id": "WRK-M19-COURT",
+        "name_fa": "کارگاه مُهرسازی و صحافی دیوان",
+        "craftsman_fa": "استاد بغابوخش (دبیر و زرگر)",
+        "pos": [700, 560],
+        "sprite": "res://assets/environments/prp_craft_station_ast_b1_078.png",
+        "scale": 0.54,
+        "featured_recipes": ["RCP-ROYAL-SCROLL", "RCP-PERSIS-CERAMIC", "RCP-TRAVELER-CLASP"]
+      },
+      "caravan": {
+        "id": "CRV-M19-COURT-WEST",
+        "name_fa": "کاروان خزانه و احکام دربار ← مرز غرب",
+        "route_fa": "دربار شاهی ← دیده‌بانی غرب",
+        "cargo_fa": "طومارهای دیوانی و سیگلوس در برابر فلزات و گزارش‌های مرزی",
+        "risk_fa": "متوسط (گماشتگان رقیب در مسیر)",
+        "assist_cost_siglos": 22,
+        "assist_reward_xp": 80,
+        "assist_reward_rep": 15
+      },
+      "supply_contract": {
+        "id": "CNT-M19-COURT-WARE",
+        "title_fa": "تأمین ظروف و یراق برنزی برای تالار دبیران",
+        "desc_fa": "خزانه‌دار دربار ۲ عدد ظرف و یراق برنزی زاگرس با کیفیت بالا سفارش داده است.",
+        "req_item": "TRD-ZAGROS-COPPER-WARE",
+        "req_qty": 2,
+        "deliver_reward": {"xp": 140, "siglos": 85, "faction": "FAC-SCRIBES", "rep": 20},
+        "negotiate_cost_siglos": 35,
+        "negotiate_label_fa": "🤝 گشایش خط خرید رسمی با صنعتگران گردنه سرخ (۳۵ سیگلوس)",
+        "negotiate_reward": {"xp": 95, "siglos": 25, "faction": "FAC-FRONTIER", "rep": 15}
+      }
+    },
+    "red_pass": {
+      "name_fa": "گردنه سرخ — معدن و گذرگاه کوهستانی",
+      "price_index": 1.10,
+      "produces": ["MAT-IRON-ORE", "MAT-MOUNTAIN-HERB", "MAT-PREPARED-TIMBER", "TRD-ZAGROS-COPPER-WARE"],
+      "demands": ["TRD-CARAVAN-PROVISIONS", "MAT-LINEN-CLOTH", "TRD-ROYAL-SILK-SCROLL"],
+      "initial_shortage": "MAT-LINEN-CLOTH",
+      "shortage_reason_fa": "سرمای شبانه گذرگاه سرخ باعث کمبود پارچه کتانی و پوشاک برای دیده‌بانان شده است.",
+      "merchant": {
+        "id": "MRC-M19-REDPASS",
+        "name_fa": "کاوه معدن‌چی و بازرگان زاگرس",
+        "profession_fa": "فلزکار کوهستان و فروشنده کانی",
+        "capital": 290,
+        "pos": [760, 610],
+        "sprite": "res://assets/characters/chr_craftsperson_ast_b1_014.png",
+        "scale": 0.56,
+        "preferred_buy": ["MAT-LINEN-CLOTH", "TRD-CARAVAN-PROVISIONS", "TRD-ROYAL-SILK-SCROLL"],
+        "stock": {
+          "MAT-IRON-ORE": 6,
+          "MAT-MOUNTAIN-HERB": 6,
+          "MAT-PREPARED-TIMBER": 4,
+          "TRD-ZAGROS-COPPER-WARE": 3,
+          "CON-FRONTIER-SALVE": 2
+        }
+      },
+      "workshop": {
+        "id": "WRK-M19-REDPASS",
+        "name_fa": "کوره ذوب و آهنگری گردنه سرخ",
+        "craftsman_fa": "استاد تیرانداز (آهنگر مرزی)",
+        "pos": [690, 560],
+        "sprite": "res://assets/environments/prp_craft_station_ast_b1_078.png",
+        "scale": 0.54,
+        "featured_recipes": ["RCP-REFINED-BRONZE", "RCP-ZAGROS-WARE", "RCP-FRONTIER-PIKE", "RCP-HERB-POULTICE"]
+      },
+      "caravan": {
+        "id": "CRV-M19-REDPASS-PERSIS",
+        "name_fa": "کاروان کانی و گیاهان زاگرس ← پارس",
+        "route_fa": "گردنه سرخ ← پارس",
+        "cargo_fa": "سنگ آهن، برنز و گیاهان کوهستانی در برابر کتان و نان",
+        "risk_fa": "زیاد (کمین مزدوران تنگه)",
+        "assist_cost_siglos": 20,
+        "assist_reward_xp": 80,
+        "assist_reward_rep": 15
+      },
+      "supply_contract": {
+        "id": "CNT-M19-REDPASS-LINEN",
+        "title_fa": "تأمین پارچه کتانی برای پوشش دیده‌بانان گردنه",
+        "desc_fa": "پادگان گردنه سرخ به ۳ طاقه پارچه کتانی برای تن‌پوش و پانسمان نیاز دارد.",
+        "req_item": "MAT-LINEN-CLOTH",
+        "req_qty": 3,
+        "deliver_reward": {"xp": 135, "siglos": 70, "faction": "FAC-FRONTIER", "rep": 18},
+        "negotiate_cost_siglos": 30,
+        "negotiate_label_fa": "🤝 تهاتر سنگ آهن با کاروان پارچه پارس (۳۰ سیگلوس)",
+        "negotiate_reward": {"xp": 95, "siglos": 20, "faction": "FAC-PERSIS", "rep": 14}
+      }
+    },
+    "west_watchpost": {
+      "name_fa": "دیده‌بانی غرب — تدارکات خط مرزی",
+      "price_index": 1.15,
+      "produces": ["MAT-LEATHER-STRAP", "CON-REPAIR-KIT"],
+      "demands": ["CON-HERB-POULTICE", "MAT-REFINED-BRONZE", "TRD-CARAVAN-PROVISIONS", "TRD-ZAGROS-COPPER-WARE"],
+      "initial_shortage": "CON-HERB-POULTICE",
+      "shortage_reason_fa": "درگیری‌های مرزی ذخیره ضماد گیاهی پادگان غرب را به سطح بحرانی رسانده است.",
+      "merchant": {
+        "id": "MRC-M19-WEST",
+        "name_fa": "سورن تدارکات‌چی مرز غرب",
+        "profession_fa": "مسئول تدارکات نظامی و مرمت",
+        "capital": 310,
+        "pos": [770, 610],
+        "sprite": "res://assets/characters/chr_craftsperson_ast_b1_014.png",
+        "scale": 0.56,
+        "preferred_buy": ["CON-HERB-POULTICE", "MAT-REFINED-BRONZE", "TRD-CARAVAN-PROVISIONS"],
+        "stock": {
+          "CON-REPAIR-KIT": 5,
+          "MAT-LEATHER-STRAP": 5,
+          "CON-FRONTIER-SALVE": 3,
+          "EQP-WPN-FRONTIER-PIKE": 1
+        }
+      },
+      "workshop": {
+        "id": "WRK-M19-WEST",
+        "name_fa": "ایستگاه مرمت سلاح و سپر مرزی",
+        "craftsman_fa": "استاد رستم (سلاح‌ساز پادگان)",
+        "pos": [700, 560],
+        "sprite": "res://assets/environments/prp_craft_station_ast_b1_078.png",
+        "scale": 0.54,
+        "featured_recipes": ["RCP-REPAIR-KIT", "RCP-HERB-POULTICE", "RCP-FRONTIER-SALVE", "RCP-BRONZE-BUCKLER"]
+      },
+      "caravan": {
+        "id": "CRV-M19-WEST-ROAD",
+        "name_fa": "کاروان تدارکات خط مقدم غرب",
+        "route_fa": "راه شاهی ← دیده‌بانی غرب",
+        "cargo_fa": "ضماد، توشه و برنز تصفیه‌شده برای پادگان مرزی",
+        "risk_fa": "بسیار زیاد (پیشاهنگان دشمن در جاده)",
+        "assist_cost_siglos": 22,
+        "assist_reward_xp": 85,
+        "assist_reward_rep": 16
+      },
+      "supply_contract": {
+        "id": "CNT-M19-WEST-POULTICE",
+        "title_fa": "تأمین فوری ضماد گیاهی برای مجروحان مرز غرب",
+        "desc_fa": "پزشک پادگان غرب به ۳ عدد ضماد گیاهی برای مداوای دیده‌بانان زخمی نیاز دارد.",
+        "req_item": "CON-HERB-POULTICE",
+        "req_qty": 3,
+        "deliver_reward": {"xp": 150, "siglos": 80, "faction": "FAC-FRONTIER", "rep": 22},
+        "negotiate_cost_siglos": 35,
+        "negotiate_label_fa": "🤝 اعزام کاروان دارویی از گردنه سرخ (۳۵ سیگلوس)",
+        "negotiate_reward": {"xp": 100, "siglos": 25, "faction": "FAC-KEEPERS", "rep": 15}
+      }
+    },
+    "crown_in_dust": {
+      "name_fa": "تاج در غبار — مبادله اضطراری ۳۳۰ پ.م.",
+      "price_index": 1.24,
+      "produces": ["MAT-ASH-RESIN", "MAT-REFINED-BRONZE"],
+      "demands": ["CON-HERB-POULTICE", "TRD-CARAVAN-PROVISIONS", "CON-REPAIR-KIT", "TRD-ROYAL-SILK-SCROLL"],
+      "initial_shortage": "CON-REPAIR-KIT",
+      "shortage_reason_fa": "در میان خاکستر تختگاه، ابزار مرمت و تدارکات بقا نایاب‌ترین دارایی‌ها هستند.",
+      "merchant": {
+        "id": "MRC-M19-CROWN",
+        "name_fa": "آناهیتا نگه‌دارنده تدارکات بازماندگان",
+        "profession_fa": "مبادله اضطراری و بازیابی منابع",
+        "capital": 260,
+        "pos": [760, 610],
+        "sprite": "res://assets/characters/chr_west_merchant_ast_b1_013.png",
+        "scale": 0.56,
+        "preferred_buy": ["CON-REPAIR-KIT", "CON-HERB-POULTICE", "TRD-CARAVAN-PROVISIONS"],
+        "stock": {
+          "MAT-ASH-RESIN": 4,
+          "MAT-REFINED-BRONZE": 3,
+          "CON-FRONTIER-SALVE": 2
+        }
+      },
+      "workshop": {
+        "id": "WRK-M19-CROWN",
+        "name_fa": "آتشدان بازیافت و مرمت بازماندگان",
+        "craftsman_fa": "استاد کیان (آهنگر بازمانده)",
+        "pos": [690, 560],
+        "sprite": "res://assets/environments/prp_craft_station_ast_b1_078.png",
+        "scale": 0.54,
+        "featured_recipes": ["RCP-REPAIR-KIT", "RCP-REFINED-BRONZE", "RCP-FRONTIER-SALVE"]
+      },
+      "caravan": {
+        "id": "CRV-M19-CROWN-RESCUE",
+        "name_fa": "کاروان نجات و تخلیه بازماندگان",
+        "route_fa": "تختگاه ۳۳۰ پ.م. ← پارس",
+        "cargo_fa": "بازیافت برنز و اسناد در برابر کیت مرمت و توشه بقا",
+        "risk_fa": "بحرانی (آتش‌سوزی و غارتگران)",
+        "assist_cost_siglos": 25,
+        "assist_reward_xp": 100,
+        "assist_reward_rep": 20
+      },
+      "supply_contract": {
+        "id": "CNT-M19-CROWN-REPAIR",
+        "title_fa": "تأمین کیت مرمت برای ارابه‌های نجات بازماندگان",
+        "desc_fa": "برای حرکت کاروان تخلیه بازماندگان به ۲ عدد کیت مرمت برنز و چرم نیاز است.",
+        "req_item": "CON-REPAIR-KIT",
+        "req_qty": 2,
+        "deliver_reward": {"xp": 180, "siglos": 95, "faction": "FAC-KEEPERS", "rep": 24},
+        "negotiate_cost_siglos": 40,
+        "negotiate_label_fa": "🤝 واگذاری تدارکات ذخیره شخصی برای بازسازی ارابه‌ها (۴۰ سیگلوس)",
+        "negotiate_reward": {"xp": 120, "siglos": 25, "faction": "FAC-PERSIS", "rep": 18}
+      }
+    }
+  }
+}

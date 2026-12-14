@@ -1,0 +1,633 @@
+{
+  "schema_version": "1.0.0",
+  "book_scope": "Book I: The First Seal (~500-330 BCE)",
+  "records": [
+    {
+      "id": "CHP-B1-001",
+      "entity_type": "NARRATIVE_REFERENCE",
+      "name": {
+        "key": "chp.b1.001",
+        "fa": "فصل ۱ — سنگ بی‌نام",
+        "en": "Chapter 1 — The Stone Without a Name"
+      },
+      "canon_status": "PROVISIONAL",
+      "sub_type": "CHAPTER",
+      "summary": {
+        "key": "chp.b1.001.sum",
+        "fa": "حدود ۵۰۰ ق.م در پارس؛ یافتن سنگ سیاه با هفت خط، فراموشی نام مسافر، خواب زن سپیدپوش و ناپدیدشدن سنگ.",
+        "en": "Approx. 500 BCE Persis; black stone with seven lines, traveler loses name, white-clad woman dream, stone vanishes."
+      },
+      "target_chapters": [
+        "C1"
+      ],
+      "speaker_npc_ref": null,
+      "guardrails": {
+        "fictional_event_not_historical_claim": true
+      },
+      "provenance": {
+        "source_document": "08_Book_I_First_Seal.txt",
+        "source_section": "CHAPTER 1",
+        "truth_label": "FICTION",
+        "verification_status": "VERIFIED_FROM_SOURCE",
+        "missing_info_status": "NEEDS_RESEARCH",
+        "missing_fields": [
+          "exact_chapter_date"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "CHP-B1-002",
+      "entity_type": "NARRATIVE_REFERENCE",
+      "name": {
+        "key": "chp.b1.002",
+        "fa": "فصل ۲ — وارثان خاک",
+        "en": "Chapter 2 — Heirs of the Soil"
+      },
+      "canon_status": "PROVISIONAL",
+      "sub_type": "CHAPTER",
+      "summary": {
+        "key": "chp.b1.002.sum",
+        "fa": "ساخت شخصیت، خاستگاه منطقه‌ای، مهارت‌های محلی و گزارش‌های اولیه فراموشی از چند منطقه.",
+        "en": "Character origin, local environment, learned skills, and multi-region reports of memory loss."
+      },
+      "target_chapters": [
+        "C2"
+      ],
+      "speaker_npc_ref": null,
+      "guardrails": {},
+      "provenance": {
+        "source_document": "08_Book_I_First_Seal.txt",
+        "source_section": "CHAPTER 2",
+        "truth_label": "DESIGN",
+        "verification_status": "VERIFIED_FROM_SOURCE",
+        "missing_info_status": "NEEDS_RESEARCH",
+        "missing_fields": [
+          "exact_chapter_date"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "CHP-B1-003",
+      "entity_type": "NARRATIVE_REFERENCE",
+      "name": {
+        "key": "chp.b1.003",
+        "fa": "فصل ۳ — راه شاهی",
+        "en": "Chapter 3 — The Royal Road"
+      },
+      "canon_status": "PROVISIONAL",
+      "sub_type": "CHAPTER",
+      "summary": {
+        "key": "chp.b1.003.sum",
+        "fa": "کاروان‌ها، پیک‌ها، پیام‌های رمزگذاری‌شده و پیشگویی مرد سه‌سایه درباره راهی که کوه و دشت را پیوند می‌دهد.",
+        "en": "Caravans, messengers, coded messages, and Three-Shadow Man prophecy."
+      },
+      "target_chapters": [
+        "C3"
+      ],
+      "speaker_npc_ref": "CHR-FIC-003",
+      "guardrails": {
+        "requires_route_date_research": true
+      },
+      "provenance": {
+        "source_document": "08_Book_I_First_Seal.txt",
+        "source_section": "CHAPTER 3",
+        "truth_label": "FICTION",
+        "verification_status": "NEEDS_RESEARCH",
+        "missing_info_status": "NEEDS_RESEARCH",
+        "missing_fields": [
+          "exact_road_project_date"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "CHP-B1-004",
+      "entity_type": "NARRATIVE_REFERENCE",
+      "name": {
+        "key": "chp.b1.004",
+        "fa": "فصل ۴ — آتش زیر خاکستر",
+        "en": "Chapter 4 — Fire Under Ash"
+      },
+      "canon_status": "PROVISIONAL",
+      "sub_type": "CHAPTER",
+      "summary": {
+        "key": "chp.b1.004.sum",
+        "fa": "کاوش ویرانه‌ها و نخستین شواهد جدی از بی‌نام بدون افشای هویت یا انگیزه آن.",
+        "en": "Ruins exploration and first strong evidence of the Nameless without revealing its identity or motive."
+      },
+      "target_chapters": [
+        "C4"
+      ],
+      "speaker_npc_ref": null,
+      "guardrails": {
+        "do_not_reveal_nameless_identity_or_motive": true
+      },
+      "provenance": {
+        "source_document": "08_Book_I_First_Seal.txt",
+        "source_section": "CHAPTER 4",
+        "truth_label": "FICTION",
+        "verification_status": "VERIFIED_FROM_SOURCE",
+        "missing_info_status": "TODO",
+        "missing_fields": [
+          "creature_ecology"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "CHP-B1-005",
+      "entity_type": "NARRATIVE_REFERENCE",
+      "name": {
+        "key": "chp.b1.005",
+        "fa": "فصل ۵ — شاه و سایه",
+        "en": "Chapter 5 — King and Shadow"
+      },
+      "canon_status": "PROVISIONAL",
+      "sub_type": "CHAPTER",
+      "summary": {
+        "key": "chp.b1.005.sum",
+        "fa": "سیاست درباری، خاندان‌ها، اسناد و مهرهای جعلی با اصطلاحات اداری متناسب با دوره.",
+        "en": "Court politics, forged seals, and faction conflict using historically appropriate administrative terms."
+      },
+      "target_chapters": [
+        "C5"
+      ],
+      "speaker_npc_ref": null,
+      "guardrails": {
+        "requires_period_administrative_terms": true
+      },
+      "provenance": {
+        "source_document": "08_Book_I_First_Seal.txt",
+        "source_section": "CHAPTER 5",
+        "truth_label": "FICTION",
+        "verification_status": "NEEDS_RESEARCH",
+        "missing_info_status": "NEEDS_RESEARCH",
+        "missing_fields": [
+          "administrative_terminology"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "CHP-B1-006",
+      "entity_type": "NARRATIVE_REFERENCE",
+      "name": {
+        "key": "chp.b1.006",
+        "fa": "فصل ۶ — خون در مرز",
+        "en": "Chapter 6 — Blood at the Frontier"
+      },
+      "canon_status": "PROVISIONAL",
+      "sub_type": "CHAPTER",
+      "summary": {
+        "key": "chp.b1.006.sum",
+        "fa": "نبرد گروهی، لجستیک، دفاع و تهدیدهای مرزی محلی/داستانی.",
+        "en": "Group combat, logistics, defense, and local/fictional frontier threats."
+      },
+      "target_chapters": [
+        "C6"
+      ],
+      "speaker_npc_ref": null,
+      "guardrails": {},
+      "provenance": {
+        "source_document": "08_Book_I_First_Seal.txt",
+        "source_section": "CHAPTER 6",
+        "truth_label": "FICTION",
+        "verification_status": "PROVISIONAL_SOURCE",
+        "missing_info_status": "NEEDS_RESEARCH",
+        "missing_fields": [
+          "frontier_location_and_date"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "CHP-B1-007",
+      "entity_type": "NARRATIVE_REFERENCE",
+      "name": {
+        "key": "chp.b1.007",
+        "fa": "فصل ۷ — مردی از غرب",
+        "en": "Chapter 7 — The Man From the West"
+      },
+      "canon_status": "PROVISIONAL",
+      "sub_type": "CHAPTER",
+      "summary": {
+        "key": "chp.b1.007.sum",
+        "fa": "گزارش بازرگانان از قدرت‌گیری مقدونیه و فرمانده جوان؛ پیشگویی‌ها صریح‌تر می‌شوند.",
+        "en": "Merchants report rising Macedonian power; prophecies sharpen; historical characters only at verified times."
+      },
+      "target_chapters": [
+        "C7"
+      ],
+      "speaker_npc_ref": null,
+      "guardrails": {
+        "historical_characters_verified_timing_only": true
+      },
+      "provenance": {
+        "source_document": "08_Book_I_First_Seal.txt",
+        "source_section": "CHAPTER 7",
+        "truth_label": "HYPOTHESIS",
+        "verification_status": "NEEDS_RESEARCH",
+        "missing_info_status": "NEEDS_RESEARCH",
+        "missing_fields": [
+          "exact_chronology"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "CHP-B1-008",
+      "entity_type": "NARRATIVE_REFERENCE",
+      "name": {
+        "key": "chp.b1.008",
+        "fa": "فصل ۸ — تاجی در خاک",
+        "en": "Chapter 8 — A Crown in the Dust"
+      },
+      "canon_status": "PROVISIONAL",
+      "sub_type": "CHAPTER",
+      "summary": {
+        "key": "chp.b1.008.sum",
+        "fa": "گذار تاریخی سقوط هخامنشیان در ۳۳۰ ق.م؛ لنگر تاریخی ثابت می‌ماند، پیامدهای محلی متفاوت است و مهر دوم به صدا درمی‌آید.",
+        "en": "Server-wide 330 BCE Achaemenid fall transition; fixed anchor, branching local outcomes, Second Seal sounds."
+      },
+      "target_chapters": [
+        "C8"
+      ],
+      "speaker_npc_ref": null,
+      "guardrails": {
+        "historical_anchor_fixed": true
+      },
+      "provenance": {
+        "source_document": "08_Book_I_First_Seal.txt",
+        "source_section": "CHAPTER 8",
+        "truth_label": "FICTION",
+        "verification_status": "VERIFIED_FROM_SOURCE",
+        "missing_info_status": "TODO",
+        "missing_fields": [
+          "finale_site_selection"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "SEAL-001",
+      "entity_type": "NARRATIVE_REFERENCE",
+      "name": {
+        "key": "seal.001",
+        "fa": "مهر اول — حافظه",
+        "en": "Seal 1 — Memory"
+      },
+      "canon_status": "PROVISIONAL",
+      "sub_type": "COSMOLOGY_SEAL",
+      "summary": {
+        "key": "seal.001.sum",
+        "fa": "نام‌ها، یادآوری و هویت.",
+        "en": "Names, recollection and identity."
+      },
+      "target_chapters": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8"
+      ],
+      "speaker_npc_ref": null,
+      "guardrails": {
+        "is_historical_zoroastrian_doctrine": false
+      },
+      "provenance": {
+        "source_document": "03_Seven_Seals_Cosmology.txt",
+        "source_section": "SEVEN SEALS — PROVISIONAL #1",
+        "truth_label": "FICTION",
+        "verification_status": "VERIFIED_FROM_SOURCE",
+        "missing_info_status": "COMPLETE_FOR_SCHEMA",
+        "missing_fields": [],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "SEAL-002",
+      "entity_type": "NARRATIVE_REFERENCE",
+      "name": {
+        "key": "seal.002",
+        "fa": "مهر دوم — پیمان",
+        "en": "Seal 2 — Oath"
+      },
+      "canon_status": "PROVISIONAL",
+      "sub_type": "COSMOLOGY_SEAL",
+      "summary": {
+        "key": "seal.002.sum",
+        "fa": "قول‌ها، اتحادها و تعهدات.",
+        "en": "Promises, alliances and obligations."
+      },
+      "target_chapters": [
+        "C8"
+      ],
+      "speaker_npc_ref": null,
+      "guardrails": {
+        "is_historical_zoroastrian_doctrine": false
+      },
+      "provenance": {
+        "source_document": "03_Seven_Seals_Cosmology.txt",
+        "source_section": "SEVEN SEALS — PROVISIONAL #2",
+        "truth_label": "FICTION",
+        "verification_status": "VERIFIED_FROM_SOURCE",
+        "missing_info_status": "COMPLETE_FOR_SCHEMA",
+        "missing_fields": [],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "SEAL-003",
+      "entity_type": "NARRATIVE_REFERENCE",
+      "name": {
+        "key": "seal.003",
+        "fa": "مهر سوم — آتش",
+        "en": "Seal 3 — Fire"
+      },
+      "canon_status": "PROVISIONAL",
+      "sub_type": "COSMOLOGY_SEAL",
+      "summary": {
+        "key": "seal.003.sum",
+        "fa": "تداوم خانه، پیشه، زندگی و روشنایی.",
+        "en": "Continuity of home, craft, life and illumination."
+      },
+      "target_chapters": [],
+      "speaker_npc_ref": null,
+      "guardrails": {
+        "is_historical_zoroastrian_doctrine": false
+      },
+      "provenance": {
+        "source_document": "03_Seven_Seals_Cosmology.txt",
+        "source_section": "SEVEN SEALS — PROVISIONAL #3",
+        "truth_label": "FICTION",
+        "verification_status": "VERIFIED_FROM_SOURCE",
+        "missing_info_status": "COMPLETE_FOR_SCHEMA",
+        "missing_fields": [],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "SEAL-004",
+      "entity_type": "NARRATIVE_REFERENCE",
+      "name": {
+        "key": "seal.004",
+        "fa": "مهر چهارم — خون",
+        "en": "Seal 4 — Blood"
+      },
+      "canon_status": "PROVISIONAL",
+      "sub_type": "COSMOLOGY_SEAL",
+      "summary": {
+        "key": "seal.004.sum",
+        "fa": "خویشاوندی، تبار، فداکاری و بهای خشونت.",
+        "en": "Kinship, lineage, sacrifice and cost of violence."
+      },
+      "target_chapters": [],
+      "speaker_npc_ref": null,
+      "guardrails": {
+        "is_historical_zoroastrian_doctrine": false
+      },
+      "provenance": {
+        "source_document": "03_Seven_Seals_Cosmology.txt",
+        "source_section": "SEVEN SEALS — PROVISIONAL #4",
+        "truth_label": "FICTION",
+        "verification_status": "VERIFIED_FROM_SOURCE",
+        "missing_info_status": "COMPLETE_FOR_SCHEMA",
+        "missing_fields": [],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "SEAL-005",
+      "entity_type": "NARRATIVE_REFERENCE",
+      "name": {
+        "key": "seal.005",
+        "fa": "مهر پنجم — خرد",
+        "en": "Seal 5 — Wisdom"
+      },
+      "canon_status": "PROVISIONAL",
+      "sub_type": "COSMOLOGY_SEAL",
+      "summary": {
+        "key": "seal.005.sum",
+        "fa": "دانش، نوشتار و انتقال تجربه.",
+        "en": "Knowledge, writing and transmission of experience."
+      },
+      "target_chapters": [],
+      "speaker_npc_ref": null,
+      "guardrails": {
+        "is_historical_zoroastrian_doctrine": false
+      },
+      "provenance": {
+        "source_document": "03_Seven_Seals_Cosmology.txt",
+        "source_section": "SEVEN SEALS — PROVISIONAL #5",
+        "truth_label": "FICTION",
+        "verification_status": "VERIFIED_FROM_SOURCE",
+        "missing_info_status": "COMPLETE_FOR_SCHEMA",
+        "missing_fields": [],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "SEAL-006",
+      "entity_type": "NARRATIVE_REFERENCE",
+      "name": {
+        "key": "seal.006",
+        "fa": "مهر ششم — سایه",
+        "en": "Seal 6 — Shadow"
+      },
+      "canon_status": "PROVISIONAL",
+      "sub_type": "COSMOLOGY_SEAL",
+      "summary": {
+        "key": "seal.006.sum",
+        "fa": "پنهان‌کاری، ترس و نادیده.",
+        "en": "Secrecy, fear and the unseen."
+      },
+      "target_chapters": [],
+      "speaker_npc_ref": null,
+      "guardrails": {
+        "is_historical_zoroastrian_doctrine": false
+      },
+      "provenance": {
+        "source_document": "03_Seven_Seals_Cosmology.txt",
+        "source_section": "SEVEN SEALS — PROVISIONAL #6",
+        "truth_label": "FICTION",
+        "verification_status": "VERIFIED_FROM_SOURCE",
+        "missing_info_status": "COMPLETE_FOR_SCHEMA",
+        "missing_fields": [],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "SEAL-007",
+      "entity_type": "NARRATIVE_REFERENCE",
+      "name": {
+        "key": "seal.007",
+        "fa": "مهر هفتم — سرنوشت",
+        "en": "Seal 7 — Fate"
+      },
+      "canon_status": "PROVISIONAL",
+      "sub_type": "COSMOLOGY_SEAL",
+      "summary": {
+        "key": "seal.007.sum",
+        "fa": "امکان، انتخاب و پیامد.",
+        "en": "Possibility, choice and consequence."
+      },
+      "target_chapters": [],
+      "speaker_npc_ref": null,
+      "guardrails": {
+        "is_historical_zoroastrian_doctrine": false
+      },
+      "provenance": {
+        "source_document": "03_Seven_Seals_Cosmology.txt",
+        "source_section": "SEVEN SEALS — PROVISIONAL #7",
+        "truth_label": "FICTION",
+        "verification_status": "VERIFIED_FROM_SOURCE",
+        "missing_info_status": "COMPLETE_FOR_SCHEMA",
+        "missing_fields": [],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "NAMELESS-001",
+      "entity_type": "NARRATIVE_REFERENCE",
+      "name": {
+        "key": "nameless.001",
+        "fa": "بی‌نام",
+        "en": "The Nameless"
+      },
+      "canon_status": "SECRET",
+      "sub_type": "NAMELESS_ENTITY",
+      "summary": {
+        "key": "nameless.001.sum",
+        "fa": "نیروی داستانی که از فراموشی پس از فقدان تغذیه می‌کند؛ هویت و انگیزه واقعی آن در کتاب اول افشا نمی‌شود.",
+        "en": "Original fictional force feeding on forgetting after loss; true identity and motive MUST NOT be revealed in Book I."
+      },
+      "target_chapters": [
+        "C4",
+        "C8"
+      ],
+      "speaker_npc_ref": null,
+      "guardrails": {
+        "true_motive_revealed_in_book1": false,
+        "is_historical_zoroastrian_doctrine": false
+      },
+      "provenance": {
+        "source_document": "03_Seven_Seals_Cosmology.txt",
+        "source_section": "THE NAMELESS",
+        "truth_label": "FICTION",
+        "verification_status": "VERIFIED_FROM_SOURCE",
+        "missing_info_status": "NEEDS_OWNER_DECISION",
+        "missing_fields": [
+          "true_motive_choice_A_to_D"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "PROP-001",
+      "entity_type": "NARRATIVE_REFERENCE",
+      "name": {
+        "key": "prop.001",
+        "fa": "سایه‌ای از غرب",
+        "en": "A Shadow From the West"
+      },
+      "canon_status": "PROVISIONAL",
+      "sub_type": "PROPHECY",
+      "summary": {
+        "key": "prop.001.sum",
+        "fa": "از آن‌سوی کوه‌ها مردی می‌آید که زبانش با شمشیر سخن می‌گوید؛ او در پی پاک‌کردن نام شاهان از سنگ است.",
+        "en": "From beyond the mountains a man will come whose tongue speaks with the sword; seeks to erase the names of kings from stone."
+      },
+      "target_chapters": [
+        "C7",
+        "C8"
+      ],
+      "speaker_npc_ref": "CHR-FIC-002",
+      "guardrails": {
+        "has_planned_payoff": true
+      },
+      "provenance": {
+        "source_document": "12_Prophecy_Ledger.txt",
+        "source_section": "PROP-001",
+        "truth_label": "FICTION",
+        "verification_status": "VERIFIED_FROM_SOURCE",
+        "missing_info_status": "TODO",
+        "missing_fields": [
+          "exact_activation_date"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "PROP-002",
+      "entity_type": "NARRATIVE_REFERENCE",
+      "name": {
+        "key": "prop.002",
+        "fa": "سه اسب",
+        "en": "Three Horses"
+      },
+      "canon_status": "PROVISIONAL",
+      "sub_type": "PROPHECY",
+      "summary": {
+        "key": "prop.002.sum",
+        "fa": "سه اسب از شرق خواهند آمد؛ معنای نهایی هنوز نامشخص است و تا طراحی payoff نباید منتشر شود.",
+        "en": "Three horses will come from the east; meaning undecided — do not publish until payoff is designed."
+      },
+      "target_chapters": [],
+      "speaker_npc_ref": null,
+      "guardrails": {
+        "do_not_publish_until_payoff_designed": true
+      },
+      "provenance": {
+        "source_document": "12_Prophecy_Ledger.txt",
+        "source_section": "PROP-002",
+        "truth_label": "TODO",
+        "verification_status": "NEEDS_OWNER_DECISION",
+        "missing_info_status": "NEEDS_OWNER_DECISION",
+        "missing_fields": [
+          "internal_true_meaning",
+          "target_event"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "PROP-003",
+      "entity_type": "NARRATIVE_REFERENCE",
+      "name": {
+        "key": "prop.003",
+        "fa": "راهی بی‌مالک",
+        "en": "The Road With No Owner"
+      },
+      "canon_status": "PROVISIONAL",
+      "sub_type": "PROPHECY",
+      "summary": {
+        "key": "prop.003.sum",
+        "fa": "راهی روزی کوه و دشت را زیر یک فرمان پیوند می‌دهد اما هیچ‌کس مالکش نخواهد بود.",
+        "en": "A road will one day bind mountain and plain beneath one command, yet no one will own it."
+      },
+      "target_chapters": [
+        "C3"
+      ],
+      "speaker_npc_ref": "CHR-FIC-003",
+      "guardrails": {
+        "requires_historical_route_dating": true
+      },
+      "provenance": {
+        "source_document": "12_Prophecy_Ledger.txt",
+        "source_section": "PROP-003",
+        "truth_label": "FICTION",
+        "verification_status": "NEEDS_RESEARCH",
+        "missing_info_status": "NEEDS_RESEARCH",
+        "missing_fields": [
+          "exact_historical_route_date"
+        ],
+        "revision": "1.0.0"
+      }
+    }
+  ]
+}

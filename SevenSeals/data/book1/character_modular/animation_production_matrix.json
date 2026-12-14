@@ -1,0 +1,1346 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "PHASE_05",
+  "directions": [
+    "S",
+    "SSW",
+    "SW",
+    "WSW",
+    "W",
+    "WNW",
+    "NW",
+    "NNW",
+    "N",
+    "NNE",
+    "NE",
+    "ENE",
+    "E",
+    "ESE",
+    "SE",
+    "SSE"
+  ],
+  "atlas_layout": {
+    "base_atlas_pattern": "res://assets/characters/modular/base_hero/sheets/base_hero_{layer}_phase03_move_16dir.png",
+    "equip_atlas_pattern": "res://assets/characters/modular/equipment/pilot/pilot_{layer}_phase03_move_16dir.png",
+    "atlas_dims": [
+      3072,
+      2048
+    ],
+    "hframes": 24,
+    "vframes": 16,
+    "cell_size": [
+      128,
+      128
+    ]
+  },
+  "states": {
+    "IDLE": {
+      "priority": 10,
+      "loop": true,
+      "anim_source": "idle",
+      "hframes": 4,
+      "col_offset": 0,
+      "frame_count": 4,
+      "frame_durations": [
+        0.24,
+        0.22,
+        0.24,
+        0.2
+      ],
+      "root_motion": "none",
+      "foot_contact_frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "interruptible_by": [
+        "START_MOVING",
+        "WALK",
+        "RUN",
+        "SPRINT",
+        "DIRECTION_CHANGE",
+        "DODGE",
+        "ROLL",
+        "BACKSTEP",
+        "HIT_REACTION",
+        "EQUIP_PREPARE",
+        "UNEQUIP_PREPARE",
+        "WEAPON_DRAW",
+        "WEAPON_SHEATH",
+        "LIGHT_ATTACK",
+        "HEAVY_ATTACK",
+        "THRUST_ATTACK",
+        "BLOCK",
+        "PARRY",
+        "SHIELD_DRAW",
+        "SHIELD_RETURN",
+        "BOW_DRAW",
+        "SEAL_PREPARE",
+        "TOOL_ACTION"
+      ],
+      "next_state_on_complete": "IDLE"
+    },
+    "START_MOVING": {
+      "priority": 22,
+      "loop": false,
+      "anim_source": "phase03_move",
+      "hframes": 24,
+      "col_offset": 0,
+      "frame_sequence": [
+        0,
+        1
+      ],
+      "frame_durations": [
+        0.065,
+        0.065
+      ],
+      "root_motion": "accelerate",
+      "foot_contact_frames": [
+        0
+      ],
+      "interruptible_by": [
+        "DODGE",
+        "ROLL",
+        "BACKSTEP",
+        "HIT_REACTION",
+        "STOPPING"
+      ],
+      "next_state_on_complete": "WALK",
+      "note": "Anticipation lean-in transition from idle into locomotion using run[0..1] start frames."
+    },
+    "WALK": {
+      "priority": 20,
+      "loop": true,
+      "anim_source": "walk",
+      "hframes": 4,
+      "col_offset": 0,
+      "frame_count": 4,
+      "frame_durations": [
+        0.15,
+        0.14,
+        0.15,
+        0.14
+      ],
+      "root_motion": "walk_speed",
+      "foot_contact_frames": [
+        0,
+        2
+      ],
+      "interruptible_by": [
+        "RUN",
+        "SPRINT",
+        "STOPPING",
+        "DIRECTION_CHANGE",
+        "DODGE",
+        "ROLL",
+        "BACKSTEP",
+        "HIT_REACTION",
+        "EQUIP_PREPARE",
+        "UNEQUIP_PREPARE",
+        "WEAPON_DRAW",
+        "WEAPON_SHEATH",
+        "LIGHT_ATTACK",
+        "HEAVY_ATTACK",
+        "THRUST_ATTACK",
+        "BLOCK",
+        "PARRY",
+        "SHIELD_DRAW",
+        "SHIELD_RETURN",
+        "BOW_DRAW",
+        "SEAL_PREPARE",
+        "TOOL_ACTION"
+      ],
+      "next_state_on_complete": "WALK"
+    },
+    "RUN": {
+      "priority": 25,
+      "loop": true,
+      "anim_source": "phase03_move",
+      "hframes": 24,
+      "col_offset": 0,
+      "frame_count": 4,
+      "frame_durations": [
+        0.105,
+        0.095,
+        0.105,
+        0.095
+      ],
+      "root_motion": "run_speed",
+      "foot_contact_frames": [
+        0,
+        2
+      ],
+      "interruptible_by": [
+        "WALK",
+        "SPRINT",
+        "STOPPING",
+        "DIRECTION_CHANGE",
+        "DODGE",
+        "ROLL",
+        "BACKSTEP",
+        "HIT_REACTION",
+        "WEAPON_DRAW",
+        "WEAPON_SHEATH",
+        "LIGHT_ATTACK",
+        "HEAVY_ATTACK",
+        "THRUST_ATTACK",
+        "BLOCK",
+        "PARRY",
+        "SHIELD_DRAW",
+        "SHIELD_RETURN",
+        "BOW_DRAW",
+        "SEAL_PREPARE",
+        "TOOL_ACTION"
+      ],
+      "next_state_on_complete": "RUN"
+    },
+    "SPRINT": {
+      "priority": 30,
+      "loop": true,
+      "anim_source": "phase03_move",
+      "hframes": 24,
+      "col_offset": 4,
+      "frame_count": 4,
+      "frame_durations": [
+        0.082,
+        0.075,
+        0.082,
+        0.075
+      ],
+      "root_motion": "sprint_speed",
+      "foot_contact_frames": [
+        0,
+        2
+      ],
+      "interruptible_by": [
+        "RUN",
+        "WALK",
+        "STOPPING",
+        "DIRECTION_CHANGE",
+        "DODGE",
+        "ROLL",
+        "BACKSTEP",
+        "HIT_REACTION",
+        "WEAPON_DRAW",
+        "WEAPON_SHEATH",
+        "LIGHT_ATTACK",
+        "HEAVY_ATTACK",
+        "THRUST_ATTACK",
+        "BLOCK",
+        "PARRY",
+        "SHIELD_DRAW",
+        "SHIELD_RETURN",
+        "BOW_DRAW",
+        "SEAL_PREPARE",
+        "TOOL_ACTION"
+      ],
+      "next_state_on_complete": "SPRINT"
+    },
+    "STOPPING": {
+      "priority": 24,
+      "loop": false,
+      "anim_source": "walk",
+      "hframes": 4,
+      "col_offset": 0,
+      "frame_sequence": [
+        2,
+        3
+      ],
+      "frame_durations": [
+        0.075,
+        0.085
+      ],
+      "root_motion": "decelerate",
+      "foot_contact_frames": [
+        0,
+        1
+      ],
+      "interruptible_by": [
+        "START_MOVING",
+        "WALK",
+        "RUN",
+        "DODGE",
+        "ROLL",
+        "BACKSTEP",
+        "HIT_REACTION",
+        "EQUIP_PREPARE",
+        "UNEQUIP_PREPARE"
+      ],
+      "next_state_on_complete": "IDLE",
+      "note": "Heel-plant deceleration settling smoothly into idle without snapping."
+    },
+    "DIRECTION_CHANGE": {
+      "priority": 28,
+      "loop": false,
+      "anim_source": "phase03_move",
+      "hframes": 24,
+      "col_offset": 0,
+      "frame_sequence": [
+        1,
+        3
+      ],
+      "frame_durations": [
+        0.06,
+        0.06
+      ],
+      "root_motion": "pivot",
+      "foot_contact_frames": [
+        0,
+        1
+      ],
+      "interruptible_by": [
+        "DODGE",
+        "ROLL",
+        "BACKSTEP",
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "RUN",
+      "note": "Smooth stepped 16-dir pivot transition coordinated with SSNEDirectionResolver hysteresis."
+    },
+    "DODGE": {
+      "priority": 60,
+      "loop": false,
+      "anim_source": "phase03_move",
+      "hframes": 24,
+      "col_offset": 8,
+      "frame_count": 4,
+      "frame_durations": [
+        0.055,
+        0.075,
+        0.075,
+        0.07
+      ],
+      "root_motion": "dodge_burst",
+      "foot_contact_frames": [
+        0,
+        3
+      ],
+      "interruptible_by": [
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "RECOVERY"
+    },
+    "ROLL": {
+      "priority": 65,
+      "loop": false,
+      "anim_source": "phase03_move",
+      "hframes": 24,
+      "col_offset": 12,
+      "frame_count": 4,
+      "frame_durations": [
+        0.075,
+        0.095,
+        0.095,
+        0.085
+      ],
+      "root_motion": "roll_burst",
+      "foot_contact_frames": [
+        0,
+        3
+      ],
+      "interruptible_by": [
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "RECOVERY"
+    },
+    "BACKSTEP": {
+      "priority": 58,
+      "loop": false,
+      "anim_source": "phase03_move",
+      "hframes": 24,
+      "col_offset": 16,
+      "frame_count": 4,
+      "frame_durations": [
+        0.06,
+        0.085,
+        0.08,
+        0.075
+      ],
+      "root_motion": "backstep_hop",
+      "foot_contact_frames": [
+        0,
+        3
+      ],
+      "interruptible_by": [
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "RECOVERY"
+    },
+    "HIT_REACTION": {
+      "priority": 90,
+      "loop": false,
+      "anim_source": "phase03_move",
+      "hframes": 24,
+      "col_offset": 20,
+      "frame_count": 4,
+      "frame_durations": [
+        0.07,
+        0.095,
+        0.085,
+        0.08
+      ],
+      "root_motion": "knockback",
+      "foot_contact_frames": [
+        2,
+        3
+      ],
+      "interruptible_by": [],
+      "next_state_on_complete": "RECOVERY"
+    },
+    "RECOVERY": {
+      "priority": 50,
+      "loop": false,
+      "anim_source": "phase03_move",
+      "hframes": 24,
+      "col_offset": 20,
+      "frame_sequence": [
+        3
+      ],
+      "frame_durations": [
+        0.095
+      ],
+      "root_motion": "settle",
+      "foot_contact_frames": [
+        0
+      ],
+      "interruptible_by": [
+        "DODGE",
+        "ROLL",
+        "BACKSTEP",
+        "HIT_REACTION",
+        "WALK",
+        "RUN",
+        "SPRINT",
+        "EQUIP_PREPARE",
+        "UNEQUIP_PREPARE",
+        "WEAPON_DRAW",
+        "WEAPON_SHEATH",
+        "LIGHT_ATTACK",
+        "HEAVY_ATTACK",
+        "THRUST_ATTACK",
+        "BLOCK",
+        "PARRY",
+        "SHIELD_DRAW",
+        "SHIELD_RETURN",
+        "BOW_DRAW",
+        "SEAL_PREPARE",
+        "TOOL_ACTION"
+      ],
+      "next_state_on_complete": "IDLE",
+      "note": "Controlled balance recovery bridge after dodge, roll, backstep, or hit reaction."
+    },
+    "EQUIP_PREPARE": {
+      "priority": 45,
+      "loop": false,
+      "anim_source": "phase04_dress",
+      "hframes": 32,
+      "col_offset": 0,
+      "frame_sequence": [
+        0
+      ],
+      "frame_durations": [
+        0.16
+      ],
+      "root_motion": "none",
+      "interruptible_by": [
+        "DODGE",
+        "ROLL",
+        "BACKSTEP",
+        "HIT_REACTION",
+        "INTERACTION_CANCEL"
+      ],
+      "next_state_on_complete": "EQUIP_HOLD_ITEM",
+      "event_on_enter": "on_grab_item"
+    },
+    "EQUIP_HOLD_ITEM": {
+      "priority": 45,
+      "loop": false,
+      "anim_source": "phase04_dress",
+      "hframes": 32,
+      "col_offset": 0,
+      "frame_sequence": [
+        1
+      ],
+      "frame_durations": [
+        0.22
+      ],
+      "root_motion": "none",
+      "interruptible_by": [
+        "DODGE",
+        "ROLL",
+        "BACKSTEP",
+        "HIT_REACTION",
+        "INTERACTION_CANCEL"
+      ],
+      "next_state_on_complete": "EQUIP_APPLY",
+      "event_on_enter": ""
+    },
+    "EQUIP_APPLY": {
+      "priority": 46,
+      "loop": false,
+      "anim_source": "phase04_dress",
+      "hframes": 32,
+      "col_offset": 0,
+      "frame_sequence": [
+        2
+      ],
+      "frame_durations": [
+        0.24
+      ],
+      "root_motion": "none",
+      "interruptible_by": [
+        "DODGE",
+        "ROLL",
+        "BACKSTEP",
+        "HIT_REACTION",
+        "INTERACTION_CANCEL"
+      ],
+      "next_state_on_complete": "EQUIP_ADJUST",
+      "event_on_enter": "on_attach_item"
+    },
+    "EQUIP_ADJUST": {
+      "priority": 46,
+      "loop": false,
+      "anim_source": "phase04_dress",
+      "hframes": 32,
+      "col_offset": 0,
+      "frame_sequence": [
+        3
+      ],
+      "frame_durations": [
+        0.2
+      ],
+      "root_motion": "none",
+      "interruptible_by": [
+        "DODGE",
+        "ROLL",
+        "BACKSTEP",
+        "HIT_REACTION",
+        "INTERACTION_CANCEL"
+      ],
+      "next_state_on_complete": "EQUIP_COMPLETE",
+      "event_on_enter": "on_adjust_fit"
+    },
+    "EQUIP_COMPLETE": {
+      "priority": 44,
+      "loop": false,
+      "anim_source": "phase04_dress",
+      "hframes": 32,
+      "col_offset": 0,
+      "frame_sequence": [
+        3
+      ],
+      "frame_durations": [
+        0.1
+      ],
+      "root_motion": "none",
+      "interruptible_by": [
+        "IDLE",
+        "WALK",
+        "RUN",
+        "DODGE",
+        "ROLL",
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "IDLE",
+      "event_on_enter": "on_transaction_commit"
+    },
+    "UNEQUIP_PREPARE": {
+      "priority": 45,
+      "loop": false,
+      "anim_source": "phase04_dress",
+      "hframes": 32,
+      "col_offset": 0,
+      "frame_sequence": [
+        3
+      ],
+      "frame_durations": [
+        0.16
+      ],
+      "root_motion": "none",
+      "interruptible_by": [
+        "DODGE",
+        "ROLL",
+        "BACKSTEP",
+        "HIT_REACTION",
+        "INTERACTION_CANCEL"
+      ],
+      "next_state_on_complete": "UNEQUIP_REMOVE",
+      "event_on_enter": ""
+    },
+    "UNEQUIP_REMOVE": {
+      "priority": 46,
+      "loop": false,
+      "anim_source": "phase04_dress",
+      "hframes": 32,
+      "col_offset": 0,
+      "frame_sequence": [
+        1
+      ],
+      "frame_durations": [
+        0.24
+      ],
+      "root_motion": "none",
+      "interruptible_by": [
+        "DODGE",
+        "ROLL",
+        "BACKSTEP",
+        "HIT_REACTION",
+        "INTERACTION_CANCEL"
+      ],
+      "next_state_on_complete": "UNEQUIP_HOLD_ITEM",
+      "event_on_enter": "on_detach_item"
+    },
+    "UNEQUIP_HOLD_ITEM": {
+      "priority": 45,
+      "loop": false,
+      "anim_source": "phase04_dress",
+      "hframes": 32,
+      "col_offset": 0,
+      "frame_sequence": [
+        0
+      ],
+      "frame_durations": [
+        0.2
+      ],
+      "root_motion": "none",
+      "interruptible_by": [
+        "DODGE",
+        "ROLL",
+        "BACKSTEP",
+        "HIT_REACTION",
+        "INTERACTION_CANCEL"
+      ],
+      "next_state_on_complete": "UNEQUIP_COMPLETE",
+      "event_on_enter": "on_store_item"
+    },
+    "UNEQUIP_COMPLETE": {
+      "priority": 44,
+      "loop": false,
+      "anim_source": "phase04_dress",
+      "hframes": 32,
+      "col_offset": 0,
+      "frame_sequence": [
+        0
+      ],
+      "frame_durations": [
+        0.1
+      ],
+      "root_motion": "none",
+      "interruptible_by": [
+        "IDLE",
+        "WALK",
+        "RUN",
+        "DODGE",
+        "ROLL",
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "IDLE",
+      "event_on_enter": "on_transaction_commit"
+    },
+    "INTERACTION_CANCEL": {
+      "priority": 55,
+      "loop": false,
+      "anim_source": "phase04_dress",
+      "hframes": 32,
+      "col_offset": 0,
+      "frame_sequence": [
+        0
+      ],
+      "frame_durations": [
+        0.12
+      ],
+      "root_motion": "none",
+      "interruptible_by": [
+        "DODGE",
+        "ROLL",
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "INTERACTION_RECOVERY",
+      "event_on_enter": "on_transaction_rollback"
+    },
+    "INTERACTION_RECOVERY": {
+      "priority": 48,
+      "loop": false,
+      "anim_source": "idle",
+      "hframes": 4,
+      "col_offset": 0,
+      "frame_sequence": [
+        0
+      ],
+      "frame_durations": [
+        0.12
+      ],
+      "root_motion": "settle",
+      "interruptible_by": [
+        "IDLE",
+        "WALK",
+        "RUN",
+        "SPRINT",
+        "DODGE",
+        "ROLL",
+        "BACKSTEP",
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "IDLE",
+      "event_on_enter": ""
+    },
+    "WEAPON_DRAW": {
+      "priority": 52,
+      "loop": false,
+      "anim_source": "phase05_combat_a",
+      "hframes": 32,
+      "col_offset": 0,
+      "frame_sequence": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "frame_durations": [
+        0.09,
+        0.1,
+        0.1,
+        0.08
+      ],
+      "interruptible_by": [
+        "DODGE",
+        "ROLL",
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "WEAPON_READY",
+      "frame_events": {
+        "1": "on_weapon_draw_grip"
+      }
+    },
+    "WEAPON_READY": {
+      "priority": 18,
+      "loop": true,
+      "anim_source": "phase05_combat_b",
+      "hframes": 32,
+      "col_offset": 28,
+      "frame_sequence": [
+        0,
+        1
+      ],
+      "frame_durations": [
+        0.24,
+        0.24
+      ],
+      "interruptible_by": [
+        "IDLE",
+        "WALK",
+        "RUN",
+        "SPRINT",
+        "WEAPON_SHEATH",
+        "LIGHT_ATTACK",
+        "HEAVY_ATTACK",
+        "THRUST_ATTACK",
+        "BLOCK",
+        "PARRY",
+        "SHIELD_DRAW",
+        "SHIELD_RETURN",
+        "BOW_DRAW",
+        "SEAL_PREPARE",
+        "TOOL_ACTION",
+        "DODGE",
+        "ROLL",
+        "BACKSTEP",
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "WEAPON_READY"
+    },
+    "WEAPON_SHEATH": {
+      "priority": 52,
+      "loop": false,
+      "anim_source": "phase05_combat_a",
+      "hframes": 32,
+      "col_offset": 0,
+      "frame_sequence": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "frame_durations": [
+        0.08,
+        0.1,
+        0.1,
+        0.09
+      ],
+      "interruptible_by": [
+        "DODGE",
+        "ROLL",
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "IDLE",
+      "frame_events": {
+        "2": "on_weapon_sheath_store"
+      }
+    },
+    "LIGHT_ATTACK": {
+      "priority": 70,
+      "loop": false,
+      "anim_source": "phase05_combat_a",
+      "hframes": 32,
+      "col_offset": 4,
+      "frame_sequence": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "frame_durations": [
+        0.07,
+        0.08,
+        0.09,
+        0.09
+      ],
+      "interruptible_by": [
+        "DODGE",
+        "ROLL",
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "ATTACK_RECOVERY",
+      "frame_events": {
+        "0": "on_attack_startup",
+        "1": "on_attack_active",
+        "3": "on_attack_recovery"
+      }
+    },
+    "HEAVY_ATTACK": {
+      "priority": 74,
+      "loop": false,
+      "anim_source": "phase05_combat_a",
+      "hframes": 32,
+      "col_offset": 8,
+      "frame_sequence": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "frame_durations": [
+        0.14,
+        0.11,
+        0.12,
+        0.13
+      ],
+      "interruptible_by": [
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "ATTACK_RECOVERY",
+      "frame_events": {
+        "0": "on_attack_startup",
+        "1": "on_attack_active",
+        "3": "on_attack_recovery"
+      }
+    },
+    "THRUST_ATTACK": {
+      "priority": 72,
+      "loop": false,
+      "anim_source": "phase05_combat_a",
+      "hframes": 32,
+      "col_offset": 12,
+      "frame_sequence": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "frame_durations": [
+        0.09,
+        0.08,
+        0.1,
+        0.1
+      ],
+      "interruptible_by": [
+        "DODGE",
+        "ROLL",
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "ATTACK_RECOVERY",
+      "frame_events": {
+        "0": "on_attack_startup",
+        "1": "on_attack_active",
+        "3": "on_attack_recovery"
+      }
+    },
+    "ATTACK_RECOVERY": {
+      "priority": 54,
+      "loop": false,
+      "anim_source": "phase05_combat_b",
+      "hframes": 32,
+      "col_offset": 28,
+      "frame_sequence": [
+        1
+      ],
+      "frame_durations": [
+        0.11
+      ],
+      "interruptible_by": [
+        "IDLE",
+        "WALK",
+        "RUN",
+        "LIGHT_ATTACK",
+        "HEAVY_ATTACK",
+        "THRUST_ATTACK",
+        "BLOCK",
+        "PARRY",
+        "DODGE",
+        "ROLL",
+        "BACKSTEP",
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "WEAPON_READY",
+      "frame_events": {
+        "0": "on_recovery_complete"
+      }
+    },
+    "SHIELD_DRAW": {
+      "priority": 52,
+      "loop": false,
+      "anim_source": "phase05_combat_a",
+      "hframes": 32,
+      "col_offset": 16,
+      "frame_sequence": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "frame_durations": [
+        0.09,
+        0.1,
+        0.1,
+        0.09
+      ],
+      "interruptible_by": [
+        "DODGE",
+        "ROLL",
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "WEAPON_READY",
+      "frame_events": {
+        "1": "on_shield_draw_grip"
+      }
+    },
+    "SHIELD_RETURN": {
+      "priority": 52,
+      "loop": false,
+      "anim_source": "phase05_combat_a",
+      "hframes": 32,
+      "col_offset": 16,
+      "frame_sequence": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "frame_durations": [
+        0.09,
+        0.1,
+        0.1,
+        0.09
+      ],
+      "interruptible_by": [
+        "DODGE",
+        "ROLL",
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "IDLE",
+      "frame_events": {
+        "2": "on_shield_return_back"
+      }
+    },
+    "BLOCK": {
+      "priority": 66,
+      "loop": false,
+      "anim_source": "phase05_combat_a",
+      "hframes": 32,
+      "col_offset": 20,
+      "frame_sequence": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "frame_durations": [
+        0.08,
+        0.14,
+        0.12,
+        0.1
+      ],
+      "interruptible_by": [
+        "PARRY",
+        "GUARD_BREAK",
+        "DODGE",
+        "ROLL",
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "WEAPON_READY",
+      "frame_events": {
+        "0": "on_block_active",
+        "2": "on_shield_impact"
+      }
+    },
+    "PARRY": {
+      "priority": 75,
+      "loop": false,
+      "anim_source": "phase05_combat_a",
+      "hframes": 32,
+      "col_offset": 24,
+      "frame_sequence": [
+        0,
+        1
+      ],
+      "frame_durations": [
+        0.06,
+        0.16
+      ],
+      "interruptible_by": [
+        "PARRY_SUCCESS",
+        "PARRY_FAILURE",
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "PARRY_FAILURE",
+      "frame_events": {
+        "1": "on_parry_window_open"
+      }
+    },
+    "PARRY_SUCCESS": {
+      "priority": 82,
+      "loop": false,
+      "anim_source": "phase05_combat_a",
+      "hframes": 32,
+      "col_offset": 24,
+      "frame_sequence": [
+        1,
+        2,
+        3
+      ],
+      "frame_durations": [
+        0.09,
+        0.15,
+        0.11
+      ],
+      "interruptible_by": [
+        "LIGHT_ATTACK",
+        "HEAVY_ATTACK",
+        "THRUST_ATTACK",
+        "DODGE"
+      ],
+      "next_state_on_complete": "WEAPON_READY",
+      "frame_events": {
+        "0": "on_parry_success",
+        "2": "on_recovery_complete"
+      }
+    },
+    "PARRY_FAILURE": {
+      "priority": 68,
+      "loop": false,
+      "anim_source": "phase05_combat_a",
+      "hframes": 32,
+      "col_offset": 24,
+      "frame_sequence": [
+        3,
+        3
+      ],
+      "frame_durations": [
+        0.14,
+        0.14
+      ],
+      "interruptible_by": [
+        "HIT_REACTION",
+        "GUARD_BREAK"
+      ],
+      "next_state_on_complete": "RECOVERY",
+      "frame_events": {
+        "0": "on_parry_failure"
+      }
+    },
+    "GUARD_BREAK": {
+      "priority": 85,
+      "loop": false,
+      "anim_source": "phase05_combat_a",
+      "hframes": 32,
+      "col_offset": 28,
+      "frame_sequence": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "frame_durations": [
+        0.1,
+        0.16,
+        0.16,
+        0.14
+      ],
+      "interruptible_by": [
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "RECOVERY",
+      "frame_events": {
+        "0": "on_guard_break"
+      }
+    },
+    "BOW_DRAW": {
+      "priority": 64,
+      "loop": false,
+      "anim_source": "phase05_combat_b",
+      "hframes": 32,
+      "col_offset": 0,
+      "frame_sequence": [
+        0,
+        1,
+        2
+      ],
+      "frame_durations": [
+        0.11,
+        0.12,
+        0.13
+      ],
+      "interruptible_by": [
+        "BOW_AIM",
+        "DODGE",
+        "ROLL",
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "BOW_AIM",
+      "frame_events": {
+        "0": "on_bow_nock"
+      }
+    },
+    "BOW_AIM": {
+      "priority": 64,
+      "loop": false,
+      "anim_source": "phase05_combat_b",
+      "hframes": 32,
+      "col_offset": 0,
+      "frame_sequence": [
+        2,
+        3
+      ],
+      "frame_durations": [
+        0.14,
+        0.18
+      ],
+      "interruptible_by": [
+        "BOW_RELEASE",
+        "DODGE",
+        "ROLL",
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "BOW_RELEASE"
+    },
+    "BOW_RELEASE": {
+      "priority": 72,
+      "loop": false,
+      "anim_source": "phase05_combat_b",
+      "hframes": 32,
+      "col_offset": 4,
+      "frame_sequence": [
+        0,
+        1,
+        2
+      ],
+      "frame_durations": [
+        0.06,
+        0.1,
+        0.12
+      ],
+      "interruptible_by": [
+        "DODGE",
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "BOW_RECOVERY",
+      "frame_events": {
+        "1": "on_projectile_release"
+      }
+    },
+    "BOW_RECOVERY": {
+      "priority": 54,
+      "loop": false,
+      "anim_source": "phase05_combat_b",
+      "hframes": 32,
+      "col_offset": 4,
+      "frame_sequence": [
+        3
+      ],
+      "frame_durations": [
+        0.14
+      ],
+      "interruptible_by": [
+        "IDLE",
+        "WALK",
+        "RUN",
+        "BOW_DRAW",
+        "DODGE",
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "IDLE",
+      "frame_events": {
+        "0": "on_recovery_complete"
+      }
+    },
+    "SEAL_PREPARE": {
+      "priority": 78,
+      "loop": false,
+      "anim_source": "phase05_combat_b",
+      "hframes": 32,
+      "col_offset": 8,
+      "frame_sequence": [
+        0
+      ],
+      "frame_durations": [
+        0.14
+      ],
+      "interruptible_by": [
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "SEAL_ACTIVATE",
+      "frame_events": {
+        "0": "on_seal_prepare"
+      }
+    },
+    "SEAL_ACTIVATE": {
+      "priority": 80,
+      "loop": false,
+      "anim_source": "phase05_combat_b",
+      "hframes": 32,
+      "col_offset": 8,
+      "frame_sequence": [
+        1
+      ],
+      "frame_durations": [
+        0.18
+      ],
+      "interruptible_by": [
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "SEAL_RELEASE",
+      "frame_events": {
+        "0": "on_seal_activate"
+      }
+    },
+    "SEAL_RELEASE": {
+      "priority": 82,
+      "loop": false,
+      "anim_source": "phase05_combat_b",
+      "hframes": 32,
+      "col_offset": 8,
+      "frame_sequence": [
+        2,
+        3
+      ],
+      "frame_durations": [
+        0.18,
+        0.14
+      ],
+      "interruptible_by": [
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "RECOVERY",
+      "frame_events": {
+        "0": "on_seal_release",
+        "1": "on_recovery_complete"
+      }
+    },
+    "TOOL_ACTION": {
+      "priority": 56,
+      "loop": false,
+      "anim_source": "phase05_combat_b",
+      "hframes": 32,
+      "col_offset": 20,
+      "frame_sequence": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "frame_durations": [
+        0.13,
+        0.14,
+        0.16,
+        0.12
+      ],
+      "interruptible_by": [
+        "DODGE",
+        "ROLL",
+        "HIT_REACTION"
+      ],
+      "next_state_on_complete": "IDLE",
+      "frame_events": {
+        "2": "on_tool_use",
+        "3": "on_recovery_complete"
+      }
+    }
+  },
+  "phase04_dress_layout": {
+    "base_atlas_pattern": "res://assets/characters/modular/base_hero/sheets/base_hero_{layer}_phase04_dress_16dir.png",
+    "equip_atlas_pattern": "res://assets/characters/modular/equipment/pilot/pilot_{layer}_phase04_dress_16dir.png",
+    "atlas_dims": [
+      4096,
+      2048
+    ],
+    "hframes": 32,
+    "vframes": 16,
+    "cell_size": [
+      128,
+      128
+    ]
+  },
+  "phase05_combat_layouts": {
+    "phase05_combat_a": {
+      "base_pattern": "res://assets/characters/modular/base_hero/sheets/base_hero_{layer}_phase05_combat_a_16dir.png",
+      "equip_pattern": "res://assets/characters/modular/equipment/pilot/pilot_{layer}_phase05_combat_a_16dir.png",
+      "dims": [
+        4096,
+        2048
+      ],
+      "hframes": 32,
+      "vframes": 16,
+      "families": {
+        "weapon_draw_sheath": 0,
+        "light_slash": 4,
+        "heavy_overhead": 8,
+        "thrust_attack": 12,
+        "shield_draw_return": 16,
+        "block_guard": 20,
+        "parry_riposte": 24,
+        "guard_break": 28
+      }
+    },
+    "phase05_combat_b": {
+      "base_pattern": "res://assets/characters/modular/base_hero/sheets/base_hero_{layer}_phase05_combat_b_16dir.png",
+      "equip_pattern": "res://assets/characters/modular/equipment/pilot/pilot_{layer}_phase05_combat_b_16dir.png",
+      "dims": [
+        4096,
+        2048
+      ],
+      "hframes": 32,
+      "vframes": 16,
+      "families": {
+        "bow_draw_aim": 0,
+        "bow_release": 4,
+        "seal_channel_a": 8,
+        "seal_channel_b": 12,
+        "seal_channel_c": 16,
+        "tool_pickup_use": 20,
+        "tool_interact": 24,
+        "armed_ready_finisher": 28
+      }
+    },
+    "combat_props_sheet": {
+      "path": "res://assets/characters/modular/equipment/pilot/pilot_combat_props_phase05.png",
+      "dims": [
+        1536,
+        128
+      ],
+      "hframes": 12,
+      "vframes": 1
+    }
+  }
+}

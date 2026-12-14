@@ -1,0 +1,46 @@
+{
+  "milestone": "M13",
+  "schema_version": "1.0.0",
+  "save_version": 4,
+  "status_summary": {
+    "IMPLEMENTED": [
+      "Game/Client/data/book1/m13_living_world_data.json",
+      "Game/Client/scripts/world/world_simulation_service.gd",
+      "Game/Client/scripts/world/m13_living_world_runtime.gd",
+      "Game/Client/scripts/world/m12_world_master.gd",
+      "Game/Client/scripts/enemies/road_bandit_ai.gd",
+      "Game/Client/ssne_core/player_state/player_state_service.gd",
+      "Server/database.py",
+      "Server/main.py",
+      "Server/tests/test_m13_living_world.py"
+    ],
+    "INTEGRATED": [
+      "SSNEWorldSim <-> SSNEMerchantCatalog dynamic bounded pricing",
+      "SSNEM12WorldMaster -> SSNEM13LivingWorldRuntime safe loader across all 7 regions",
+      "SSNEPlayerState SAVE_VERSION 3 -> 4 migration",
+      "FastAPI /api/v1/m13/* <-> SQLite WAL tables"
+    ],
+    "VERIFIED": [
+      "m13_living_world_data.json referential integrity (0 errors)",
+      "GDScript autoload/symbol static verification (0 errors)",
+      "Server/tests/test_m13_living_world.py (6/6 PASS)",
+      "Server/tests/test_m8_persistent_world.py (7/7 PASS)"
+    ],
+    "NOT_VERIFIED": [
+      "On-device Android runtime & UI verification in Godot 4.7.2-stable after FolderSync",
+      "Public cloud deployment of SevenSeals_Server"
+    ],
+    "BLOCKED": []
+  },
+  "deliverables": [
+    "M13_WORLD_SIMULATION_ARCHITECTURE.md",
+    "M13_SYSTEM_INTEGRATION_MAP.md",
+    "M13_NPC_INTELLIGENCE_SPEC.md",
+    "M13_ECONOMY_AND_SETTLEMENT_SPEC.md",
+    "M13_DYNAMIC_EVENTS_SPEC.md",
+    "M13_OFFLINE_ONLINE_CONTRACT.md",
+    "M13_PERFORMANCE_STRATEGY.md",
+    "M13_RELEASE_AND_MIGRATION_REPORT.md",
+    "M13_IMPLEMENTATION_MANIFEST.json"
+  ]
+}

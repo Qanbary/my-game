@@ -1,0 +1,327 @@
+extends Node
+## Canonical Book I Quest, Chapter & Narrative Engine (M1 + M2).
+## Drives playable QST-B1-001, QST-B1-002 (LOC-SET-START), QST-B1-003 (LOC-RTE-ROYAL),
+## and QST-B1-004 (LOC-DNG-RUIN01) while indexing all 8 Book I chapters.
+
+signal quest_updated(quest_id: String, new_state: String)
+
+const NARRATIVE_PATH: String = "res://data/book1/book1_chapters_narrative.json"
+
+var narrative_data: Dictionary = {}
+var quest_states: Dictionary = {}
+var objectives: Dictionary = {}
+
+
+func initialize_narrative() -> void:
+	if FileAccess.file_exists(NARRATIVE_PATH):
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(NARRATIVE_PATH))
+		if typeof(parsed) == TYPE_DICTIONARY:
+			narrative_data = parsed
+	reset_quests()
+
+
+func reset_quests() -> void:
+	quest_states = {
+		"QST-B1-001": "ACTIVE",
+		"QST-B1-002": "AVAILABLE",
+		"QST-B1-003": "AVAILABLE",
+		"QST-B1-004": "LOCKED",
+		"QST-B1-005": "LOCKED",
+		"QST-B1-006": "LOCKED",
+		"QST-B1-007": "LOCKED",
+		"QST-B1-008": "LOCKED",
+	}
+	objectives = {
+		"q1_talked_azarbod": false,
+		"q1_inspected_stone": false,
+		"q1_talked_mehrayin": false,
+		"q2_inspected_qanat": false,
+		"q2_bandits_defeated": 0,
+		"q2_bandits_target": 2,
+		"q3_talked_threeshadow": false,
+		"q3_found_coded_msg": false,
+		"q3_road_bandits_defeated": 0,
+		"q3_road_bandits_target": 2,
+		"q3_choice": "",
+		"q4_entered_ruin": false,
+		"q4_inspected_altar": false,
+		"q4_ruin_creatures_defeated": 0,
+		"q4_ruin_creatures_target": 3,
+		"q4_boss_defeated": false,
+	}
+	quest_updated.emit("QST-B1-001", "ACTIVE")
+
+
+func get_chapters() -> Array:
+	return narrative_data.get("chapters", [])
+
+
+func get_dialogue(chr_id: String) -> Dictionary:
+	var dlgs: Dictionary = narrative_data.get("dialogues", {})
+	return dlgs.get(chr_id, {})
+
+
+# --- CHAPTER 1: LOC-SET-START (QST-B1-001 & QST-B1-002) ---
+
+func on_talk_azarbod() -> Dictionary:
+	var dlg := get_dialogue("CHR-FIC-001")
+	objectives["q1_talked_azarbod"] = true
+	if quest_states.get("QST-B1-001") == "ACTIVE" and objectives.get("q1_inspected_stone", false) and objectives.get("q1_talked_mehrayin", false):
+		quest_states["QST-B1-001"] = "COMPLETED"
+		quest_states["QST-B1-002"] = "ACTIVE"
+		SSNEPlayerState.add_item("ITM-FIC-002", 1)
+		SSNEPlayerState.add_xp(65)
+		SSNEPlayerState.add_siglos(20)
+		SSNEPlayerState.change_reputation("FACTION-ARCHIVE", 15)
+		if SSNEAudio != null:
+			SSNEAudio.play_sfx("quest_complete")
+		quest_updated.emit("QST-B1-001", "COMPLETED")
+		quest_updated.emit("QST-B1-002", "ACTIVE")
+		return {
+			"speaker": dlg.get("speaker_fa", "آذربد"),
+			"text": dlg.get("complete_q1_fa", ""),
+			"reward_note": "مأموریت QST-B1-001 تکمیل شد! +۶۵ XP | +۲۰ سکه | دفتر سرنخ‌ها (ITM-FIC-002)"
+		}
+	quest_updated.emit("QST-B1-001", quest_states.get("QST-B1-001", "ACTIVE"))
+	return {
+		"speaker": dlg.get("speaker_fa", "آذربد"),
+		"text": dlg.get("intro_fa", ""),
+		"reward_note": "هدف فعلی: بررسی سنگ سیاه (ITM-FIC-001) و گفت‌وگو با مهرآیین (CHR-FIC-002)"
+	}
+
+
+func on_inspect_black_stone() -> Dictionary:
+	objectives["q1_inspected_stone"] = true
+	if not SSNEPlayerState.has_item("ITM-FIC-001"):
+		SSNEPlayerState.add_item("ITM-FIC-001", 1)
+		SSNEPlayerState.add_xp(25)
+	quest_updated.emit("QST-B1-001", quest_states.get("QST-B1-001", "ACTIVE"))
+	return {
+		"speaker": "سنگ سیاه (ITM-FIC-001)",
+		"text": "هفت خط راست و فرسوده روی بازالت تیره حک شده است [FICTION]. نه سلاح است و نه جادوی درخشان؛ یادگار نامی است که از خاطرها پاک شده. اکنون با مهرآیین و آذربد گفت‌وگو کنید.",
+		"reward_note": "تکه سنگ سیاه (ITM-FIC-001) به کیف اضافه شد (+۲۵ XP)"
+	}
+
+
+func on_talk_mehrayin() -> Dictionary:
+	var dlg := get_dialogue("CHR-FIC-002")
+	objectives["q1_talked_mehrayin"] = true
+	SSNEPlayerState.change_reputation("FACTION-VEIL", 5)
+	quest_updated.emit("QST-B1-001", quest_states.get("QST-B1-001", "ACTIVE"))
+	return {
+		"speaker": dlg.get("speaker_fa", "مهرآیین"),
+		"text": dlg.get("intro_fa", ""),
+		"reward_note": "سرنخ مهرآیین ثبت شد — نزد آذربد برگردید."
+	}
+
+
+func on_inspect_qanat() -> Dictionary:
+	objectives["q2_inspected_qanat"] = true
+	if quest_states.get("QST-B1-002") == "AVAILABLE":
+		quest_states["QST-B1-002"] = "ACTIVE"
+	_check_q2_completion()
+	quest_updated.emit("QST-B1-002", quest_states.get("QST-B1-002", "ACTIVE"))
+	return {
+		"speaker": "کانال قنات پارس (QST-B1-002)",
+		"text": "جریان آب قنات توسط سنگ‌چین راهزنان کم شده است. راهزنان جاده (ENY-FIC-001) در شرق آبادی کمین کرده‌اند.",
+		"reward_note": "هدف پیمان آب: شکست ۲ راهزن جاده در شرق آبادی (%d/%d)" % [
+			int(objectives.get("q2_bandits_defeated", 0)),
+			int(objectives.get("q2_bandits_target", 2))
+		]
+	}
+
+
+# --- CHAPTER 3: LOC-RTE-ROYAL (QST-B1-003 — Three Shadows on the Road) ---
+
+func on_talk_threeshadow() -> Dictionary:
+	var dlg := get_dialogue("CHR-FIC-003")
+	objectives["q3_talked_threeshadow"] = true
+	if quest_states.get("QST-B1-003") == "AVAILABLE" or quest_states.get("QST-B1-003") == "LOCKED":
+		quest_states["QST-B1-003"] = "ACTIVE"
+		quest_updated.emit("QST-B1-003", "ACTIVE")
+
+	if quest_states.get("QST-B1-003") == "ACTIVE" and objectives.get("q3_found_coded_msg", false):
+		return {
+			"speaker": dlg.get("speaker_fa", "مرد سه‌سایه (CHR-FIC-003)"),
+			"text": dlg.get("choice_fa", ""),
+			"reward_note": "انتخاب سرنوشت پیام رمزگذاری‌شده (ITM-FIC-004): تحویل به پیک شاهی یا سپردن به مرد سه‌سایه",
+			"choices": [
+				{"id": "q3_royal", "label": "تحویل به پیک راه شاهی (+۲۰ شاهی / +۲۵ سکه)"},
+				{"id": "q3_veil", "label": "سپردن به مرد سه‌سایه (+۲۰ پرده‌داران / +۹۵ XP)"}
+			]
+		}
+
+	if quest_states.get("QST-B1-003") == "COMPLETED":
+		return {
+			"speaker": dlg.get("speaker_fa", "مرد سه‌سایه (CHR-FIC-003)"),
+			"text": dlg.get("post_q3_fa", ""),
+			"reward_note": "مسیر شمالی به ویرانه بی‌نام (LOC-DNG-RUIN01) باز است."
+		}
+
+	return {
+		"speaker": dlg.get("speaker_fa", "مرد سه‌سایه (CHR-FIC-003)"),
+		"text": dlg.get("intro_fa", ""),
+		"reward_note": "هدف QST-B1-003: بررسی کاروان غارت‌شده در شرق ایستگاه و یافتن پیام رمزگذاری‌شده (ITM-FIC-004)"
+	}
+
+
+func on_inspect_ambushed_caravan() -> Dictionary:
+	if quest_states.get("QST-B1-003") != "COMPLETED":
+		quest_states["QST-B1-003"] = "ACTIVE"
+	objectives["q3_found_coded_msg"] = true
+	if not SSNEPlayerState.has_item("ITM-FIC-004"):
+		SSNEPlayerState.add_item("ITM-FIC-004", 1)
+		SSNEPlayerState.add_xp(35)
+	quest_updated.emit("QST-B1-003", quest_states.get("QST-B1-003", "ACTIVE"))
+	var dlg := get_dialogue("CARAVAN_CLUE")
+	return {
+		"speaker": dlg.get("speaker_fa", "کاروان کمین‌خورده (ITM-FIC-004)"),
+		"text": dlg.get("text_fa", ""),
+		"reward_note": "پیام رمزگذاری‌شده (ITM-FIC-004) به کیف اضافه شد (+۳۵ XP). نزد مرد سه‌سایه برگردید."
+	}
+
+
+func resolve_q3_choice(choice_id: String) -> Dictionary:
+	if quest_states.get("QST-B1-003") == "COMPLETED":
+		return {}
+	objectives["q3_choice"] = choice_id
+	quest_states["QST-B1-003"] = "COMPLETED"
+	if quest_states.get("QST-B1-004") == "LOCKED":
+		quest_states["QST-B1-004"] = "ACTIVE"
+	if SSNEAudio != null:
+		SSNEAudio.play_sfx("quest_complete")
+
+	var note := ""
+	if choice_id == "q3_royal":
+		SSNEPlayerState.change_reputation("FACTION-ROYAL", 20)
+		SSNEPlayerState.change_reputation("FACTION-VEIL", -5)
+		SSNEPlayerState.add_siglos(45)
+		SSNEPlayerState.add_xp(75)
+		note = "مأموریت QST-B1-003 تکمیل شد (مسیر شاهی)! +۲۰ اعتبار شاهی | +۴۵ سکه | +۷۵ XP | ویرانه بی‌نام باز شد."
+	else:
+		SSNEPlayerState.change_reputation("FACTION-VEIL", 20)
+		SSNEPlayerState.change_reputation("FACTION-ARCHIVE", 10)
+		SSNEPlayerState.add_siglos(20)
+		SSNEPlayerState.add_xp(100)
+		note = "مأموریت QST-B1-003 تکمیل شد (مسیر سایه‌ها)! +۲۰ پرده‌داران | +۱۰ بایگانی | +۱۰۰ XP | ویرانه بی‌نام باز شد."
+
+	quest_updated.emit("QST-B1-003", "COMPLETED")
+	quest_updated.emit("QST-B1-004", quest_states.get("QST-B1-004", "ACTIVE"))
+	return {
+		"speaker": "مرد سه‌سایه (CHR-FIC-003)",
+		"text": "انتخابت ثبت شد [FICTION]. حال دروازه شمالی راه‌کاروان به سوی ویرانه بی‌نام (LOC-DNG-RUIN01) گشوده است؛ اما به یاد بسپار: آنچه در خاکستر می‌جنبد، هنوز نام خود را آشکار نمی‌کند.",
+		"reward_note": note
+	}
+
+
+# --- CHAPTER 4: LOC-DNG-RUIN01 (QST-B1-004 — Ashes Without a Name) ---
+
+func on_enter_nameless_ruin() -> void:
+	objectives["q4_entered_ruin"] = true
+	if quest_states.get("QST-B1-004") == "LOCKED" or quest_states.get("QST-B1-004") == "AVAILABLE":
+		quest_states["QST-B1-004"] = "ACTIVE"
+	quest_updated.emit("QST-B1-004", quest_states.get("QST-B1-004", "ACTIVE"))
+
+
+func on_inspect_ruin_altar() -> Dictionary:
+	objectives["q4_inspected_altar"] = true
+	if quest_states.get("QST-B1-004") != "COMPLETED":
+		quest_states["QST-B1-004"] = "ACTIVE"
+	if not SSNEPlayerState.has_item("ITM-FIC-003"):
+		SSNEPlayerState.add_item("ITM-FIC-003", 1)
+		SSNEPlayerState.add_xp(45)
+	_check_q4_completion()
+	quest_updated.emit("QST-B1-004", quest_states.get("QST-B1-004", "ACTIVE"))
+	var dlg := get_dialogue("RUIN_ALTAR")
+	return {
+		"speaker": dlg.get("speaker_fa", "محراب کتیبه پاک‌شده (ITM-FIC-003)"),
+		"text": dlg.get("text_fa", ""),
+		"reward_note": "رونوشت نقش (ITM-FIC-003) ثبت شد (+۴۵ XP). اکنون با نگهبان بی‌چهره (ENY-BOSS-001) روبه‌رو شوید."
+	}
+
+
+func notify_enemy_defeated(enemy_id: String) -> void:
+	if enemy_id == "ENY-FIC-001":
+		objectives["q2_bandits_defeated"] = int(objectives.get("q2_bandits_defeated", 0)) + 1
+		objectives["q3_road_bandits_defeated"] = int(objectives.get("q3_road_bandits_defeated", 0)) + 1
+		if quest_states.get("QST-B1-002") == "AVAILABLE":
+			quest_states["QST-B1-002"] = "ACTIVE"
+		_check_q2_completion()
+		quest_updated.emit("QST-B1-002", quest_states.get("QST-B1-002", "ACTIVE"))
+	elif enemy_id == "ENY-FIC-003" or enemy_id == "ENY-FIC-004":
+		objectives["q4_ruin_creatures_defeated"] = int(objectives.get("q4_ruin_creatures_defeated", 0)) + 1
+		SSNEPlayerState.add_item("LOOT-ASH-SHARD", 1)
+		quest_updated.emit("QST-B1-004", quest_states.get("QST-B1-004", "ACTIVE"))
+	elif enemy_id == "ENY-BOSS-001":
+		objectives["q4_boss_defeated"] = true
+		_check_q4_completion()
+		quest_updated.emit("QST-B1-004", quest_states.get("QST-B1-004", "ACTIVE"))
+
+
+func _check_q2_completion() -> void:
+	if quest_states.get("QST-B1-002") == "ACTIVE":
+		if int(objectives.get("q2_bandits_defeated", 0)) >= int(objectives.get("q2_bandits_target", 2)):
+			quest_states["QST-B1-002"] = "COMPLETED"
+			SSNEPlayerState.add_xp(80)
+			SSNEPlayerState.add_siglos(35)
+			SSNEPlayerState.change_reputation("FACTION-LOCAL", 20)
+			SSNEPlayerState.change_reputation("FACTION-TRADE", 10)
+			if SSNEAudio != null:
+				SSNEAudio.play_sfx("quest_complete")
+			SSNEDiagnostics.log_info("Quests", "QST-B1-002 (The Water Covenant) COMPLETED!")
+
+
+func _check_q4_completion() -> void:
+	if quest_states.get("QST-B1-004") == "ACTIVE":
+		if objectives.get("q4_boss_defeated", false):
+			quest_states["QST-B1-004"] = "COMPLETED"
+			SSNEPlayerState.add_xp(180)
+			SSNEPlayerState.add_siglos(85)
+			SSNEPlayerState.change_reputation("FACTION-ARCHIVE", 25)
+			SSNEPlayerState.change_reputation("FACTION-VEIL", 15)
+			if SSNEAudio != null:
+				SSNEAudio.play_sfx("quest_complete")
+			SSNEDiagnostics.log_info("Quests", "QST-B1-004 (Ashes Without a Name) COMPLETED!")
+
+
+func get_active_objective_text_fa() -> String:
+	if quest_states.get("QST-B1-004") == "ACTIVE":
+		if not objectives.get("q4_inspected_altar", false):
+			return "مأموریت ۴ (خاکسترهای بی‌نام): محراب کتیبه پاک‌شده در ویرانه بی‌نام را بررسی کنید."
+		if not objectives.get("q4_boss_defeated", false):
+			return "مأموریت ۴ (خاکسترهای بی‌نام): نگهبان بی‌چهره (ENY-BOSS-001) را در تالار شمالی شکست دهید."
+	if quest_states.get("QST-B1-003") == "ACTIVE":
+		if not objectives.get("q3_found_coded_msg", false):
+			return "مأموریت ۳ (سه سایه در جاده): کاروان کمین‌خورده در شرق راه شاهی را بررسی کنید."
+		return "مأموریت ۳: نزد مرد سه‌سایه (CHR-FIC-003) در ایستگاه راه شاهی برگردید."
+	if quest_states.get("QST-B1-001") == "ACTIVE":
+		if not objectives.get("q1_inspected_stone", false):
+			return "مأموریت ۱ (نامی که از زبان افتاد): سنگ سیاه شمال حیاط را بررسی کنید."
+		if not objectives.get("q1_talked_mehrayin", false):
+			return "مأموریت ۱: با مهرآیین (کنار درخت سرو) گفت‌وگو کنید."
+		return "مأموریت ۱: نزد آذربد (سنگ‌خوان) برگردید."
+	if quest_states.get("QST-B1-002") == "ACTIVE":
+		return "مأموریت ۲ (پیمان آب): راهزنان شرق آبادی را شکست دهید (%d/%d)." % [
+			int(objectives.get("q2_bandits_defeated", 0)),
+			int(objectives.get("q2_bandits_target", 2))
+		]
+	if quest_states.get("QST-B1-004") == "COMPLETED":
+		return "فصل‌های ۱ تا ۴ تکمیل شدند! (نگهبان بی‌چهره شکست خورد — آماده فصل ۵: شاه و سایه)"
+	return "به شرق آبادی بروید و از دروازه راه شاهی (LOC-RTE-ROYAL) عبور کنید."
+
+
+func serialize_state() -> Dictionary:
+	return {
+		"quest_states": quest_states.duplicate(true),
+		"objectives": objectives.duplicate(true),
+	}
+
+
+func deserialize_state(data: Dictionary) -> void:
+	if data.has("quest_states"):
+		for k in data["quest_states"].keys():
+			quest_states[k] = data["quest_states"][k]
+	if data.has("objectives"):
+		for k in data["objectives"].keys():
+			objectives[k] = data["objectives"][k]
+	quest_updated.emit("QST-B1-001", quest_states.get("QST-B1-001", "ACTIVE"))

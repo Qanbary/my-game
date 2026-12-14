@@ -1,0 +1,1358 @@
+{
+  "schema": "ssne.m18.world_exploration.v1",
+  "milestone": "M18",
+  "title_fa": "اکتشاف جهان باز، تعامل محیطی، معماها و فعالیت‌های منطقه‌ای (M18)",
+  "regions": {
+    "persis": {
+      "name_fa": "پارس — سکونتگاه آغازین",
+      "landmark_guide_fa": "به سمت شمال‌شرق در امتداد جوی قنات، کارگاه سفالگری غرب میدان، و سنگ‌نوشته مرزی جنوب باغ‌ها جستجو کنید.",
+      "revisit_note_fa": "پس از گشودن دریچه قنات پارس، آب در باغ‌های جنوبی جاری شده و کشاورزان و سفالگران منابع تازه‌ای برای دادوستد دارند.",
+      "discoveries": [
+        {
+          "id": "M18-PRS-QANAT-CACHE",
+          "title_fa": "خمره پنهان سرچشمه قنات",
+          "verb_fa": "گشودن",
+          "pos": [
+            1210,
+            470
+          ],
+          "sprite": "res://assets/environments/prp_water_vessel_ast_b1_073.png",
+          "scale": 0.62,
+          "clue_fa": "در سایه دیواره قنات، خمره‌ای مهروموم‌شده با گل رس سرخ پنهان شده است.",
+          "discovery_text_fa": "درون خمره، مهر گلی آب‌سالار قدیم و چند قطعه چرم و مس آماده کار یافتید. این نشانه اختلاف بر سر حق‌آبه باغ‌هاست.",
+          "seal_bonus_id": "SEAL-MEMORY",
+          "seal_bonus_fa": "پژواک مُهر حافظه نشان می‌دهد این خمره شب پیش از خشک شدن قنات توسط میراب پنهان شده است.",
+          "reward": {
+            "xp": 35,
+            "siglos": 22,
+            "item_id": "MAT-LEATHER-STRAP",
+            "item_qty": 2,
+            "faction": "FACTION-PERSIS",
+            "rep": 6,
+            "codex_id": "CDX-M18-PERSIS-QANAT"
+          }
+        },
+        {
+          "id": "M18-PRS-KILN-LEDGER",
+          "title_fa": "دفترچه گلی کوره سفالگری",
+          "verb_fa": "خواندن",
+          "pos": [
+            690,
+            560
+          ],
+          "sprite": "res://assets/environments/env_persis_workshop_kiln_m12e.png",
+          "scale": 0.62,
+          "clue_fa": "کنار کوره خاموش، لوح‌های حسابرسی ناتمام روی هم چیده شده‌اند.",
+          "discovery_text_fa": "سفالگران به‌دلیل کمبود چوب و بسته شدن جاده کاروانی، سفارش‌های دربار را عقب انداخته‌اند. این سرنخ در مذاکره با بازرگانان به کار می‌آید.",
+          "reward": {
+            "xp": 30,
+            "siglos": 15,
+            "item_id": "MAT-REFINED-BRONZE",
+            "item_qty": 1,
+            "faction": "FACTION-TRADE",
+            "rep": 5,
+            "codex_id": "CDX-M18-PERSIS-KILN"
+          }
+        },
+        {
+          "id": "M18-PRS-BOUNDARY-STELE",
+          "title_fa": "سنگ‌نشان کهن مرز باغستان",
+          "verb_fa": "بررسی",
+          "pos": [
+            1280,
+            910
+          ],
+          "sprite": "res://assets/environments/env_milestone_pillar.png",
+          "scale": 0.65,
+          "clue_fa": "ستون سنگی فرسوده‌ای بیرون از مسیر اصلی و میان سنگلاخ‌های جنوب ایستاده است.",
+          "discovery_text_fa": "حکاکی میخی روی سنگ، مسیر فرعی امن کاروان‌ها به سوی راه شاهی را بدون عبور از کمینگاه راهزنان نشان می‌دهد.",
+          "reward": {
+            "xp": 40,
+            "siglos": 18,
+            "faction": "FACTION-PERSIS",
+            "rep": 5,
+            "codex_id": "CDX-M18-PERSIS-STELE"
+          }
+        },
+        {
+          "id": "M18-PRS-ORCHARD-WELL",
+          "title_fa": "چاه خشک‌شده باغ انار",
+          "verb_fa": "مرمت",
+          "pos": [
+            640,
+            880
+          ],
+          "sprite": "res://assets/environments/env_qanat_well_m12.png",
+          "scale": 0.64,
+          "clue_fa": "سنگ‌های دهانه چاه فرو ریخته اما رطوبت در عمق آن هنوز باقی است.",
+          "discovery_text_fa": "با کنار زدن سنگ‌های ریزشی، جریان فرعی آب باز شد و گیاهان دارویی تازه‌ای از حاشیه چاه گردآوری کردید.",
+          "reward": {
+            "xp": 35,
+            "siglos": 16,
+            "item_id": "CON-HERB-POULTICE",
+            "item_qty": 2,
+            "faction": "FACTION-PERSIS",
+            "rep": 8
+          }
+        }
+      ],
+      "puzzle": {
+        "id": "PUZ-M18-PERSIS-QANAT",
+        "title_fa": "معمای قنات مسدودشده پارس",
+        "category_fa": "معمای فیزیکی و محیطی",
+        "pos": [
+          1080,
+          620
+        ],
+        "sprite": "res://assets/environments/env_qanat_channel.png",
+        "scale": 0.72,
+        "prompt_fa": "سه سنگ دریچه قنات به‌هم ریخته‌اند: آب ورودی تند است، حوضچه ته‌نشینی پر از گل‌ولای است و جوی باغستان خشک مانده. کدام ترتیب تنظیم، جریان آب را بدون تخریب دیوارها بازمی‌گرداند؟",
+        "hint_fa": "راهنمایی میراب: پیش از باز کردن کامل آب به سوی باغ، نخست باید گل‌ولای حوضچه میانی تخلیه شود و ورودی نیمه‌باز بماند.",
+        "options": [
+          {
+            "id": "A",
+            "label_fa": "باز کردن کامل ورودی و بستن حوضچه میانی",
+            "correct": false,
+            "feedback_fa": "فشار آب گل‌ولای را وارد جوی باغ کرد و مسیر دوباره گرفته شد. دوباره بررسی کنید."
+          },
+          {
+            "id": "B",
+            "label_fa": "ورودی نیمه‌باز ← تخلیه حوضچه میانی ← گشودن جوی باغستان",
+            "correct": true,
+            "feedback_fa": "درست است! گل‌ولای تخلیه شد و آب زلال دوباره به باغ‌های پارس رسید."
+          },
+          {
+            "id": "C",
+            "label_fa": "بستن کامل ورودی و شکستن دیواره سنگی باغ",
+            "correct": false,
+            "feedback_fa": "دیواره سنگی آسیب می‌بیند و آب به بیراهه می‌رود. ترتیب منطقی‌تری انتخاب کنید."
+          }
+        ],
+        "reward": {
+          "xp": 85,
+          "siglos": 55,
+          "item_id": "MAT-REFINED-BRONZE",
+          "item_qty": 2,
+          "faction": "FACTION-PERSIS",
+          "rep": 15,
+          "codex_id": "CDX-M18-QANAT-RESTORED"
+        }
+      },
+      "regional_activity": {
+        "id": "ACT-M18-PERSIS-WORKSHOP",
+        "title_fa": "میانجیگری کارگاه و مرمت ابزار روستاییان",
+        "verb_fa": "گفتگو و همکاری",
+        "pos": [
+          820,
+          680
+        ],
+        "sprite": "res://assets/environments/env_market_stall_m12.png",
+        "scale": 0.66,
+        "desc_fa": "استادکار پارس در تقسیم مس و چرم میان سفالگران و کشاورزان دچار اختلاف شده است. می‌توانید با هزینه زمان و ابزار، کارگاه را سامان دهید و اعتبار محلی به‌دست آورید.",
+        "reward": {
+          "xp": 45,
+          "siglos": 35,
+          "faction": "FACTION-PERSIS",
+          "rep": 10
+        }
+      },
+      "scene_path": "res://scenes/world/persis_starting_settlement.tscn",
+      "physical_sequence": {
+        "id": "SEQ-M18-PERSIS-SLUICE",
+        "title_fa": "تنظیم میدانی سه سنگ دریچه قنات",
+        "order": [
+          "VALVE-1",
+          "VALVE-2",
+          "VALVE-3"
+        ],
+        "water_ripple_pos": [
+          1080,
+          740
+        ],
+        "nodes": [
+          {
+            "step_id": "VALVE-1",
+            "title_fa": "سنگ ورودی قنات",
+            "verb_fa": "چرخاندن دریچه",
+            "pos": [
+              1120,
+              520
+            ],
+            "sprite": "res://assets/environments/env_qanat_well_m12.png",
+            "scale": 0.54
+          },
+          {
+            "step_id": "VALVE-2",
+            "title_fa": "حوضچه ته‌نشینی گل‌ولای",
+            "verb_fa": "تخلیه حوضچه",
+            "pos": [
+              1040,
+              580
+            ],
+            "sprite": "res://assets/environments/env_qanat_channel.png",
+            "scale": 0.58
+          },
+          {
+            "step_id": "VALVE-3",
+            "title_fa": "دریچه جوی باغستان",
+            "verb_fa": "گشودن آبراه",
+            "pos": [
+              980,
+              660
+            ],
+            "sprite": "res://assets/environments/env_persis_orchard_terrace_m12e.png",
+            "scale": 0.56
+          }
+        ],
+        "wrong_order_fa": "ترتیب آبراه درست نیست! نخست «سنگ ورودی»، سپس «تخلیه حوضچه» و در پایان «جوی باغستان» را فعال کنید.",
+        "solved_fa": "آب زلال قنات دوباره در باغ‌های پارس جاری شد! (+۶۵ تجربه | +۴۵ سیگلوس | جریان آب فعال)",
+        "reward": {
+          "xp": 65,
+          "siglos": 45,
+          "item_id": "CON-HERB-POULTICE",
+          "item_qty": 2,
+          "faction": "FACTION-PERSIS",
+          "rep": 12
+        }
+      },
+      "gather_nodes": [
+        {
+          "id": "GTH-PRS-HERBS",
+          "title_fa": "بوته‌های دارویی کنار قنات",
+          "verb_fa": "برداشت گیاه",
+          "pos": [
+            1160,
+            760
+          ],
+          "sprite": "res://assets/environments/env_cypress_tree.png",
+          "scale": 0.54,
+          "item_id": "CON-HERB-POULTICE",
+          "qty": 1
+        },
+        {
+          "id": "GTH-PRS-LEATHER",
+          "title_fa": "تسمه‌های دباغی کارگاه",
+          "verb_fa": "برداشت چرم",
+          "pos": [
+            620,
+            690
+          ],
+          "sprite": "res://assets/environments/env_pottery_workshop_ast_b1_052.png",
+          "scale": 0.52,
+          "item_id": "MAT-LEATHER-STRAP",
+          "qty": 2
+        }
+      ],
+      "reactive_npc": {
+        "id": "NPC-M18-MIRAB",
+        "name_fa": "میراب پارس (سرپرست قنات)",
+        "pos": [
+          1010,
+          520
+        ],
+        "sprite": "res://assets/environments/env_persis_stone_stairs_m12e.png",
+        "scale": 0.54,
+        "before_fa": "مسافر، آب باغ‌های جنوبی قطع شده! اگر سه دریچه قنات را به ترتیب (ورودی ← حوضچه گل‌ولای ← باغستان) باز کنی، کل روستا نفس می‌کشد.",
+        "after_fa": "دستت درد نکند! صدای آب دوباره در باغ انار پیچیده است. این بسته گیاه و برنز سهم تو از برداشت تازه روستاست.",
+        "thank_reward": {
+          "xp": 30,
+          "siglos": 25,
+          "item_id": "MAT-REFINED-BRONZE",
+          "item_qty": 1
+        }
+      }
+    },
+    "royal_road": {
+      "name_fa": "راه شاهی — ایستگاه کاروانی",
+      "landmark_guide_fa": "کنار ارابه شکسته در پیچ شرقی، ستون فرسنگ‌شمار شمالی، و انبار سایه‌دار کاروانسرا سرنخ‌هایی پنهان است.",
+      "revisit_note_fa": "پس از افشای مُهر جعلی راه شاهی، کاروان‌ها با امنیت بیشتری رفت‌وآمد می‌کنند و قیمت کالاهای راه کاهش یافته است.",
+      "discoveries": [
+        {
+          "id": "M18-RRD-BROKEN-CART",
+          "title_fa": "ارابه واژگون‌شده کاروان",
+          "verb_fa": "بازرسی",
+          "pos": [
+            1190,
+            610
+          ],
+          "sprite": "res://assets/environments/env_broken_cart_m12.png",
+          "scale": 0.68,
+          "clue_fa": "چرخ ارابه نه از سنگلاخ، بلکه با تبر شکسته شده است.",
+          "discovery_text_fa": "زیر تخته کف ارابه، بسته مهروموم‌شده ادویه و چرم سالم مانده؛ همراه با یادداشتی که زمان حرکت کاروان بعدی را لو داده بود.",
+          "reward": {
+            "xp": 40,
+            "siglos": 28,
+            "item_id": "MAT-LEATHER-STRAP",
+            "item_qty": 2,
+            "faction": "FACTION-TRADE",
+            "rep": 8,
+            "codex_id": "CDX-M18-CARAVAN-SABOTAGE"
+          }
+        },
+        {
+          "id": "M18-RRD-MILESTONE",
+          "title_fa": "ستون فرسنگ‌شمار هخامنشی",
+          "verb_fa": "خواندن",
+          "pos": [
+            710,
+            520
+          ],
+          "sprite": "res://assets/environments/env_milestone_pillar.png",
+          "scale": 0.66,
+          "clue_fa": "علائم حک‌شده پشت ستون، با خط رسمی راه شاهی متفاوت است.",
+          "discovery_text_fa": "علائم مخفی پیک‌های جاده نشان می‌دهد کدام آب‌انبارهای میان‌راه امن و کدام‌ها تحت نظر راهزنان هستند.",
+          "reward": {
+            "xp": 35,
+            "siglos": 20,
+            "faction": "FACTION-TRADE",
+            "rep": 6
+          }
+        },
+        {
+          "id": "M18-RRD-HIDDEN-CACHE",
+          "title_fa": "انبارک اضطراری پیک‌های شاهی",
+          "verb_fa": "گشودن",
+          "pos": [
+            1260,
+            860
+          ],
+          "sprite": "res://assets/environments/prp_water_vessel_ast_b1_073.png",
+          "scale": 0.6,
+          "clue_fa": "خمره‌ای میان بوته‌های خشک حاشیه جاده دفن شده است.",
+          "discovery_text_fa": "مقداری داروی سفر و سنگ فلاخن صیقل‌خورده مخصوص پیک‌های تندرو یافتید.",
+          "reward": {
+            "xp": 35,
+            "siglos": 24,
+            "item_id": "CON-HERB-POULTICE",
+            "item_qty": 2
+          }
+        }
+      ],
+      "puzzle": {
+        "id": "PUZ-M18-ROYAL-ROAD-SEAL",
+        "title_fa": "تحقیق درباره مُهر جعلی کاروان",
+        "category_fa": "معمای مشاهده و استنتاج",
+        "pos": [
+          980,
+          540
+        ],
+        "sprite": "res://assets/environments/env_caravan_stall.png",
+        "scale": 0.66,
+        "prompt_fa": "سه سند بارنامه روی میز ایستگاه است. سند نخست تاریخِ پیش از بارندگی دیروز را دارد اما گلِ مُهر آن هنوز خیس است؛ سند دوم مُهر شکسته دارد؛ سند سوم با خط دبیر ایستگاه قبلی هم‌خوان است. کدام بارنامه جعلی است؟",
+        "hint_fa": "راهنمایی: گل رس در هوای خشک راه شاهی ظرف چند ساعت سخت می‌شود؛ مُهر خیس روی سندی با تاریخ دیروز غیرممکن است.",
+        "options": [
+          {
+            "id": "A",
+            "label_fa": "سند نخست (تاریخ دیروز با مُهر گلیِ تازه و خیس)",
+            "correct": true,
+            "feedback_fa": "دقیقاً! بارنامه نخست همین امروز جعل شده تا محموله برنز به انبار راهزنان منحرف شود."
+          },
+          {
+            "id": "B",
+            "label_fa": "سند دوم (دارای مُهر ترک‌خورده از تکان جاده)",
+            "correct": false,
+            "feedback_fa": "ترک‌خوردگی مُهر در مسیر سنگلاخی طبیعی است. به زمان خشک شدن گل دقت کنید."
+          },
+          {
+            "id": "C",
+            "label_fa": "سند سوم (هم‌خوان با خط دبیر ایستگاه پیشین)",
+            "correct": false,
+            "feedback_fa": "سند سوم با دفتر ایستگاه قبلی مطابقت کامل دارد."
+          }
+        ],
+        "reward": {
+          "xp": 90,
+          "siglos": 65,
+          "item_id": "MAT-REFINED-BRONZE",
+          "item_qty": 2,
+          "faction": "FACTION-TRADE",
+          "rep": 16,
+          "codex_id": "CDX-M18-FORGED-MANIFEST"
+        }
+      },
+      "regional_activity": {
+        "id": "ACT-M18-RRD-ESCORT",
+        "title_fa": "بازرسی مسیر و تبادل اخبار کاروانی",
+        "verb_fa": "هماهنگی مسیر",
+        "pos": [
+          780,
+          740
+        ],
+        "sprite": "res://assets/environments/env_market_stall_m12.png",
+        "scale": 0.65,
+        "desc_fa": "گزارش امنیت جاده و مسیر فرعی را به کاروان‌سالار تحویل دهید تا بارها بدون خسارت به پارس برسند.",
+        "reward": {
+          "xp": 50,
+          "siglos": 42,
+          "faction": "FACTION-TRADE",
+          "rep": 12
+        }
+      },
+      "scene_path": "res://scenes/world/royal_road_waystation.tscn",
+      "gather_nodes": [
+        {
+          "id": "GTH-RRD-STRAP",
+          "title_fa": "بندهای چرمی کاروانسرا",
+          "verb_fa": "گردآوری چرم",
+          "pos": [
+            860,
+            560
+          ],
+          "sprite": "res://assets/environments/env_caravan_stall.png",
+          "scale": 0.54,
+          "item_id": "MAT-LEATHER-STRAP",
+          "qty": 2
+        },
+        {
+          "id": "GTH-RRD-BRONZE",
+          "title_fa": "قطعات برنز ارابه",
+          "verb_fa": "برداشت برنز",
+          "pos": [
+            1250,
+            690
+          ],
+          "sprite": "res://assets/environments/env_broken_cart_m12.png",
+          "scale": 0.54,
+          "item_id": "MAT-REFINED-BRONZE",
+          "qty": 1
+        }
+      ],
+      "reactive_npc": {
+        "id": "NPC-M18-CARAVAN",
+        "name_fa": "کاروان‌سالار راه شاهی",
+        "pos": [
+          900,
+          620
+        ],
+        "sprite": "res://assets/environments/env_market_stall_m12.png",
+        "scale": 0.54,
+        "before_fa": "یک بارنامه جعلی مسیر ما را به خطر انداخته؛ سندهای میز ایستگاه را بررسی کن و به رطوبت گل مُهرها دقت کن.",
+        "after_fa": "با افشای آن بارنامه جعلی، کاروان برنز سالم رسید! این سهم سپاسگزاری صنف بازرگانان است.",
+        "thank_reward": {
+          "xp": 35,
+          "siglos": 35,
+          "faction": "FACTION-TRADE",
+          "rep": 8
+        }
+      }
+    },
+    "nameless_ruin": {
+      "name_fa": "ویرانه بی‌نام — تالار فراموشی",
+      "landmark_guide_fa": "ستون‌های شکسته شرق تالار، محراب خاموش، و تخته سنگ‌های حکاکی‌شده غرب را با دقت بررسی کنید.",
+      "revisit_note_fa": "بازخوانی سه ستون فراموشی، نقوش تازه‌ای از عصر پیش از فراموشی را در دفترچه شواهد شما ثبت کرده است؛ اما انگیزه واقعی بی‌نام همچنان در پرده راز است.",
+      "discoveries": [
+        {
+          "id": "M18-NRN-SCRAPED-RELIEF",
+          "title_fa": "نقش‌برجسته تراشیده‌شده",
+          "verb_fa": "بررسی",
+          "pos": [
+            700,
+            520
+          ],
+          "sprite": "res://assets/environments/env_achaemenid_pillar.png",
+          "scale": 0.62,
+          "clue_fa": "نام فرمانروای این تالار عمداً با اسکنه پاک شده است.",
+          "discovery_text_fa": "شیوه تراشیدن سنگ نشان می‌دهد این حذف نه در جنگ، بلکه به‌دست کاتبانِ خود معبد انجام شده است.",
+          "seal_bonus_id": "SEAL-MEMORY",
+          "seal_bonus_fa": "پژواک مُهر حافظه طنین کلمه‌ای ناقص را زنده می‌کند: «...تا خاکستر نام را نگاه دارد...»",
+          "reward": {
+            "xp": 45,
+            "siglos": 20,
+            "codex_id": "CDX-M18-ERASED-NAME"
+          }
+        },
+        {
+          "id": "M18-NRN-ASH-ALTAR",
+          "title_fa": "محراب خاموش خاکستر",
+          "verb_fa": "کاوش",
+          "pos": [
+            1200,
+            580
+          ],
+          "sprite": "res://assets/environments/env_ruin_altar.png",
+          "scale": 0.62,
+          "clue_fa": "خاکستر سرد روی محراب هنوز بوی صمغ کهن می‌دهد.",
+          "discovery_text_fa": "زیر لایه خاکستر، قطعه برنز حکاکی‌شده‌ای با نشان هفت خط یافتید که برای ارتقای تجهیزات ارزشمند است.",
+          "reward": {
+            "xp": 45,
+            "siglos": 30,
+            "item_id": "MAT-REFINED-BRONZE",
+            "item_qty": 2
+          }
+        },
+        {
+          "id": "M18-NRN-BOULDER-CACHE",
+          "title_fa": "شکاف سنگی کاوشگران پیشین",
+          "verb_fa": "برداشت",
+          "pos": [
+            740,
+            820
+          ],
+          "sprite": "res://assets/environments/nat_boulder_ast_b1_064.png",
+          "scale": 0.64,
+          "clue_fa": "کیسه‌ای نیمه‌پوسیده پشت تخته‌سنگ گیر افتاده است.",
+          "discovery_text_fa": "یادداشت‌های یک باستان‌جو و چند ضماد گیاهی دست‌نخورده به‌دست آوردید.",
+          "reward": {
+            "xp": 35,
+            "siglos": 22,
+            "item_id": "CON-HERB-POULTICE",
+            "item_qty": 2
+          }
+        }
+      ],
+      "puzzle": {
+        "id": "PUZ-M18-NAMELESS-PILLARS",
+        "title_fa": "معمای سه ستون فراموشی",
+        "category_fa": "معمای باستان‌شناسی و مشاهده",
+        "pos": [
+          960,
+          490
+        ],
+        "sprite": "res://assets/environments/env_ruin_altar.png",
+        "scale": 0.68,
+        "prompt_fa": "سه کتیبه ناقص روی ستون‌های تالار باقی مانده: ستون اول نشانه «خاک»، ستون دوم نشانه «آتش» و ستون سوم نشانه «مُهرِ شکسته» دارد. طبق شیار آبراهه کف تالار که از خاک به آتش و سپس به خاموشی می‌رود، ترتیب صحیح چرخش حلقه‌های سنگی کدام است؟",
+        "hint_fa": "راهنمایی: مسیر شیار سنگی کف تالار از ورودی آغاز می‌شود: ابتدا زمین (خاک)، سپس شعله (آتش)، و در پایان سکوت (فراموشی).",
+        "options": [
+          {
+            "id": "A",
+            "label_fa": "آتش ← خاک ← مُهر شکسته",
+            "correct": false,
+            "feedback_fa": "حلقه‌ها قفل شدند؛ شیار کف تالار از آتش آغاز نمی‌شود."
+          },
+          {
+            "id": "B",
+            "label_fa": "خاک ← آتش ← مُهر شکسته",
+            "correct": true,
+            "feedback_fa": "قفل سنگی با صدای بم گشوده شد! محفظه اسناد کهن نمایان گردید."
+          },
+          {
+            "id": "C",
+            "label_fa": "مُهر شکسته ← آتش ← خاک",
+            "correct": false,
+            "feedback_fa": "ترتیب معکوس است و مکانیسم سنگی به جای اول بازگشت."
+          }
+        ],
+        "reward": {
+          "xp": 100,
+          "siglos": 70,
+          "item_id": "MAT-REFINED-BRONZE",
+          "item_qty": 2,
+          "codex_id": "CDX-M18-THREE-PILLARS"
+        }
+      },
+      "regional_activity": {
+        "id": "ACT-M18-NRN-RUBBING",
+        "title_fa": "برداشت نسخه‌نگاری از کتیبه‌های فرسوده",
+        "verb_fa": "نسخه‌نگاری",
+        "pos": [
+          1120,
+          780
+        ],
+        "sprite": "res://assets/environments/env_achaemenid_pillar.png",
+        "scale": 0.6,
+        "desc_fa": "با ذغال و کاغذ پوستی از خطوط نیمه‌محو ویرانه کپی بردارید تا در دربار یا نزد دانشوران ارزش علمی و مالی پیدا کند.",
+        "reward": {
+          "xp": 55,
+          "siglos": 45,
+          "codex_id": "CDX-M18-RUIN-RUBBING"
+        }
+      },
+      "scene_path": "res://scenes/world/nameless_ruin_dungeon.tscn",
+      "physical_sequence": {
+        "id": "SEQ-M18-NAMELESS-PILLARS",
+        "title_fa": "فعال‌سازی میدانی سه ستون فراموشی",
+        "order": [
+          "PIL-EARTH",
+          "PIL-FIRE",
+          "PIL-FORGET"
+        ],
+        "nodes": [
+          {
+            "step_id": "PIL-EARTH",
+            "title_fa": "ستون اول: خاک",
+            "verb_fa": "لمس کتیبه خاک",
+            "pos": [
+              760,
+              600
+            ],
+            "sprite": "res://assets/environments/env_achaemenid_pillar.png",
+            "scale": 0.56
+          },
+          {
+            "step_id": "PIL-FIRE",
+            "title_fa": "ستون دوم: آتش",
+            "verb_fa": "لمس کتیبه آتش",
+            "pos": [
+              960,
+              640
+            ],
+            "sprite": "res://assets/environments/env_fire_brazier_m11.png",
+            "scale": 0.58
+          },
+          {
+            "step_id": "PIL-FORGET",
+            "title_fa": "ستون سوم: فراموشی",
+            "verb_fa": "لمس کتیبه خاموش",
+            "pos": [
+              1160,
+              600
+            ],
+            "sprite": "res://assets/environments/env_ruin_altar.png",
+            "scale": 0.56
+          }
+        ],
+        "wrong_order_fa": "ستون‌ها خاموش شدند؛ ترتیب شیار کف تالار «خاک ← آتش ← فراموشی» است.",
+        "solved_fa": "قفل تالار کهن گشوده شد و صندوقچه پنهان برنز و اسناد نمایان گردید! (+۸۵ تجربه | +۶۰ سیگلوس)",
+        "reward": {
+          "xp": 85,
+          "siglos": 60,
+          "item_id": "MAT-REFINED-BRONZE",
+          "item_qty": 2,
+          "codex_id": "CDX-M18-VAULT-OPENED"
+        }
+      },
+      "gather_nodes": [
+        {
+          "id": "GTH-NRN-BRONZE",
+          "title_fa": "تکه‌های برنز کهن تالار",
+          "verb_fa": "برداشت برنز",
+          "pos": [
+            840,
+            740
+          ],
+          "sprite": "res://assets/environments/nat_boulder_ast_b1_064.png",
+          "scale": 0.52,
+          "item_id": "MAT-REFINED-BRONZE",
+          "qty": 1
+        },
+        {
+          "id": "GTH-NRN-HERB",
+          "title_fa": "خزه‌های دارویی ویرانه",
+          "verb_fa": "برداشت گیاه",
+          "pos": [
+            1080,
+            700
+          ],
+          "sprite": "res://assets/environments/prp_water_vessel_ast_b1_073.png",
+          "scale": 0.52,
+          "item_id": "CON-HERB-POULTICE",
+          "qty": 1
+        }
+      ],
+      "reactive_npc": {
+        "id": "NPC-M18-SCHOLAR",
+        "name_fa": "کتیبه‌خوان سرگردان",
+        "pos": [
+          860,
+          520
+        ],
+        "sprite": "res://assets/environments/env_milestone_pillar.png",
+        "scale": 0.54,
+        "before_fa": "این تالار بر پایه سه اصل ساخته شده؛ اگر ستون‌های خاک، آتش و فراموشی را به ترتیب شیار کف لمس کنی، محفظه پنهان باز می‌شود.",
+        "after_fa": "شگفت‌انگیز است! این محفظه سده‌ها بسته بود؛ هرچند هنوز نمی‌دانیم «بی‌نام» دقیقاً چه در سر داشت.",
+        "thank_reward": {
+          "xp": 40,
+          "siglos": 30,
+          "codex_id": "CDX-M18-SCHOLAR-NOTE"
+        }
+      }
+    },
+    "royal_court": {
+      "name_fa": "دربار شاهی — ایوان دبیران",
+      "landmark_guide_fa": "میز دبیران در ایوان غربی، ستون گاوسر تالار اصلی، و بایگانی اسناد شرقی را بدون ایجاد درگیری بررسی کنید.",
+      "revisit_note_fa": "افشای سند جعلی مالیاتی جایگاه شما را نزد دبیران دربار تثبیت کرده و دسترسی شما به مکاتبات محرمانه باز شده است.",
+      "discoveries": [
+        {
+          "id": "M18-CRT-SCRIBE-DESK",
+          "title_fa": "پیش‌نویس محرمانه میز دبیر",
+          "verb_fa": "خواندن",
+          "pos": [
+            740,
+            560
+          ],
+          "sprite": "res://assets/environments/env_court_scribe_desk.png",
+          "scale": 0.66,
+          "clue_fa": "لوحی ناتمام زیر طومارهای مالیاتی پنهان شده است.",
+          "discovery_text_fa": "گزارش نشان می‌دهد سهمیه غله مرز غربی دو ماه است که در مسیر ناپدید می‌شود.",
+          "reward": {
+            "xp": 45,
+            "siglos": 30,
+            "faction": "FACTION-COURT",
+            "rep": 8,
+            "codex_id": "CDX-M18-COURT-GRAIN"
+          }
+        },
+        {
+          "id": "M18-CRT-BULL-COLUMN",
+          "title_fa": "پایه ستون گاوسر تالار",
+          "verb_fa": "بررسی",
+          "pos": [
+            1180,
+            540
+          ],
+          "sprite": "res://assets/environments/env_court_bull_column.png",
+          "scale": 0.56,
+          "clue_fa": "در شیار پایه ستون، نشانی پنهان از فرستادگان ایالات حک شده است.",
+          "discovery_text_fa": "نشانه‌های محرمانه نشان می‌دهد گروهی از ساتراپ‌ها در حال آماده‌سازی پیمان دفاعی مستقل هستند.",
+          "reward": {
+            "xp": 40,
+            "siglos": 25,
+            "faction": "FACTION-COURT",
+            "rep": 6
+          }
+        },
+        {
+          "id": "M18-CRT-ARCHIVE-JAR",
+          "title_fa": "مُهر استوانه‌ای بایگانی",
+          "verb_fa": "بازرسی",
+          "pos": [
+            1220,
+            820
+          ],
+          "sprite": "res://assets/environments/prp_water_vessel_ast_b1_073.png",
+          "scale": 0.6,
+          "clue_fa": "کوزه سفالی بایگانی در گوشه دالان بدون نگهبان رها شده است.",
+          "discovery_text_fa": "مجوز تردد ویژه دبیرخانه را یافتید که در مناطق مرزی احترام نگهبانان را برمی‌انگیزد.",
+          "reward": {
+            "xp": 40,
+            "siglos": 35,
+            "faction": "FACTION-COURT",
+            "rep": 10
+          }
+        }
+      ],
+      "puzzle": {
+        "id": "PUZ-M18-COURT-TESTIMONY",
+        "title_fa": "تناقض شهادت دبیران مالیاتی",
+        "category_fa": "معمای دانش و استنتاج اجتماعی",
+        "pos": [
+          960,
+          560
+        ],
+        "sprite": "res://assets/environments/env_court_scribe_desk.png",
+        "scale": 0.68,
+        "prompt_fa": "دبیر خزانه مدعی است محموله نقره در روز دهم ماه ارسال شده، اما نگهبان دروازه می‌گوید آن روز هیچ کاروانی خارج نشده و خزانه‌دار سند تحویل را در روز نهم امضا کرده است. کدام استدلال تناقض را بدون جنجال ثابت می‌کند؟",
+        "hint_fa": "راهنمایی: چگونه خزانه‌دار رسید تحویل را یک روز پیش از تاریخ ادعاییِ ارسال امضا کرده است؟",
+        "options": [
+          {
+            "id": "A",
+            "label_fa": "متهم کردن نگهبان دروازه به خواب‌آلودگی",
+            "correct": false,
+            "feedback_fa": "این ادعا سندی ندارد و اعتماد دیوان را کاهش می‌دهد."
+          },
+          {
+            "id": "B",
+            "label_fa": "تطبیق تاریخ امضای روز نهم خزانه‌دار با ادعای ارسال روز دهم",
+            "correct": true,
+            "feedback_fa": "استدلال بی‌نقص! دبیر خزانه ناچار به اعتراف شد و حق روستاهای پارس بازگردانده شد."
+          },
+          {
+            "id": "C",
+            "label_fa": "نادیده گرفتن سند برای حفظ آرامش دربار",
+            "correct": false,
+            "feedback_fa": "مسئله حل نمی‌شود و کسری بودجه همچنان به روستاها فشار می‌آورد."
+          }
+        ],
+        "reward": {
+          "xp": 95,
+          "siglos": 80,
+          "faction": "FACTION-COURT",
+          "rep": 18,
+          "codex_id": "CDX-M18-COURT-AUDIT"
+        }
+      },
+      "regional_activity": {
+        "id": "ACT-M18-CRT-PETITION",
+        "title_fa": "مذاکره و پیگیری عریضه روستاییان در دربار",
+        "verb_fa": "مذاکره دیپلماتیک",
+        "pos": [
+          820,
+          760
+        ],
+        "sprite": "res://assets/environments/env_court_archway.png",
+        "scale": 0.56,
+        "desc_fa": "با استفاده از شواهد گردآوری‌شده از پارس و راه شاهی، تخفیف مالیاتی برای کاروان‌ها و کارگاه‌ها بگیرید.",
+        "reward": {
+          "xp": 55,
+          "siglos": 50,
+          "faction": "FACTION-COURT",
+          "rep": 12
+        }
+      },
+      "scene_path": "res://scenes/world/persis_royal_court.tscn",
+      "gather_nodes": [
+        {
+          "id": "GTH-CRT-SEAL",
+          "title_fa": "مُهر و چرم بایگانی",
+          "verb_fa": "برداشت تدارکات",
+          "pos": [
+            880,
+            680
+          ],
+          "sprite": "res://assets/environments/env_court_scribe_desk.png",
+          "scale": 0.52,
+          "item_id": "MAT-LEATHER-STRAP",
+          "qty": 2
+        }
+      ],
+      "reactive_npc": {
+        "id": "NPC-M18-ARCHIVIST",
+        "name_fa": "سردبیر بایگانی دربار",
+        "pos": [
+          1040,
+          620
+        ],
+        "sprite": "res://assets/environments/env_court_archway.png",
+        "scale": 0.5,
+        "before_fa": "شهادت دبیران مالیاتی با هم نمی‌خواند؛ بدون جنجال، تاریخ امضای خزانه‌دار را با تاریخ ارسال مقایسه کن.",
+        "after_fa": "دقت تو آبروی دیوان را حفظ کرد. این پاداش رسمی دبیرخانه به نام تو ثبت شد.",
+        "thank_reward": {
+          "xp": 40,
+          "siglos": 45,
+          "faction": "FACTION-COURT",
+          "rep": 10
+        }
+      }
+    },
+    "red_pass": {
+      "name_fa": "گردنه سرخ — معبر کوهستانی",
+      "landmark_guide_fa": "برج آتش‌بام شمالی، سنگ‌چین شکاف شرقی و اردوگاه متروکه کوهستان را بررسی کنید.",
+      "revisit_note_fa": "روشن شدن فانوس بادی گردنه سرخ مسیر میان‌بُر امنی برای کاروان‌های کوهستانی گشوده است.",
+      "discoveries": [
+        {
+          "id": "M18-RDP-ORE-VEIN",
+          "title_fa": "رگه فلز کوهستان سرخ",
+          "verb_fa": "برداشت",
+          "pos": [
+            700,
+            560
+          ],
+          "sprite": "res://assets/environments/nat_boulder_ast_b1_064.png",
+          "scale": 0.66,
+          "clue_fa": "رگه‌های تیره فلز میان سنگ‌های سرخ‌فام صخره می‌درخشد.",
+          "discovery_text_fa": "قطعات ارزشمند برنز و سنگ آهن کوهستانی برای تقویت سلاح‌ها استخراج کردید.",
+          "reward": {
+            "xp": 45,
+            "siglos": 25,
+            "item_id": "MAT-REFINED-BRONZE",
+            "item_qty": 2
+          }
+        },
+        {
+          "id": "M18-RDP-BARRICADE-CLUE",
+          "title_fa": "سنگر متروکه کوهستان",
+          "verb_fa": "بازرسی",
+          "pos": [
+            1210,
+            620
+          ],
+          "sprite": "res://assets/environments/env_redpass_barricade.png",
+          "scale": 0.65,
+          "clue_fa": "پشت سنگر چوبی، نقشه جابه‌جایی مهاجمان جا مانده است.",
+          "discovery_text_fa": "زمان تعویض نگهبانان مهاجم و نقطه کور پرتگاه را شناختید.",
+          "reward": {
+            "xp": 50,
+            "siglos": 32,
+            "codex_id": "CDX-M18-REDPASS-ROUTES"
+          }
+        },
+        {
+          "id": "M18-RDP-SURVIVAL-PACK",
+          "title_fa": "توشه پنهان راهنمای کوهستان",
+          "verb_fa": "گشودن",
+          "pos": [
+            820,
+            860
+          ],
+          "sprite": "res://assets/environments/prp_water_vessel_ast_b1_073.png",
+          "scale": 0.6,
+          "clue_fa": "ظرفی در پناه بادگیر صخره گذاشته شده است.",
+          "discovery_text_fa": "ضماد ضدسرما و چرم محکم کوهستانی یافتید.",
+          "reward": {
+            "xp": 35,
+            "siglos": 20,
+            "item_id": "CON-HERB-POULTICE",
+            "item_qty": 2
+          }
+        }
+      ],
+      "puzzle": {
+        "id": "PUZ-M18-REDPASS-BEACON",
+        "title_fa": "تنظیم آتشدان بادی گردنه سرخ",
+        "category_fa": "معمای محیطی و جغرافیایی",
+        "pos": [
+          980,
+          520
+        ],
+        "sprite": "res://assets/environments/env_redpass_beacon.png",
+        "scale": 0.68,
+        "prompt_fa": "باد تندِ غرب به شرق شعله آتشدان هشدار را خاموش می‌کند. سه سپر سنگی در دسترس است. چگونه باید سپرها را چید تا هم شعله حفظ شود و هم دود به‌سوی دیده‌بان شرق دیده شود؟",
+        "hint_fa": "راهنمایی: باد از غرب می‌وزد؛ پس جبهه غربی باید بسته و دهانه شرقی برای خروج دود باز بماند.",
+        "options": [
+          {
+            "id": "A",
+            "label_fa": "بستن کامل هر چهار طرف آتشدان",
+            "correct": false,
+            "feedback_fa": "بدون جریان هوا، آتش خفه شد و دودی بلند نشد."
+          },
+          {
+            "id": "B",
+            "label_fa": "چیدن سپر در ضلع غربی و باز گذاشتن روزنه شرقی",
+            "correct": true,
+            "feedback_fa": "عالی! شعله پایدار ماند و ستون دودِ هشدار به دیده‌بان رسید."
+          },
+          {
+            "id": "C",
+            "label_fa": "چیدن سپر در ضلع شرقی و باز گذاشتن ضلع غربی",
+            "correct": false,
+            "feedback_fa": "باد غربی مستقیم به آتش زد و آن را خاموش کرد."
+          }
+        ],
+        "reward": {
+          "xp": 100,
+          "siglos": 70,
+          "item_id": "MAT-REFINED-BRONZE",
+          "item_qty": 2,
+          "faction": "FACTION-PERSIS",
+          "rep": 14,
+          "codex_id": "CDX-M18-BEACON-LIT"
+        }
+      },
+      "regional_activity": {
+        "id": "ACT-M18-RDP-RECON",
+        "title_fa": "دیده‌بانی خط‌الرأس و علامت‌دهی امن",
+        "verb_fa": "دیده‌بانی",
+        "pos": [
+          1140,
+          820
+        ],
+        "sprite": "res://assets/environments/env_fire_brazier_m11.png",
+        "scale": 0.64,
+        "desc_fa": "تحرکات گردنه را رصد کنید و مسیر ایمن را با سنگ‌چین علامت بگذارید.",
+        "reward": {
+          "xp": 55,
+          "siglos": 48,
+          "faction": "FACTION-TRADE",
+          "rep": 10
+        }
+      },
+      "scene_path": "res://scenes/world/red_pass_frontier.tscn",
+      "gather_nodes": [
+        {
+          "id": "GTH-RDP-ORE",
+          "title_fa": "سنگ برنز گردنه",
+          "verb_fa": "استخراج فلز",
+          "pos": [
+            820,
+            640
+          ],
+          "sprite": "res://assets/environments/nat_boulder_ast_b1_064.png",
+          "scale": 0.56,
+          "item_id": "MAT-REFINED-BRONZE",
+          "qty": 2
+        },
+        {
+          "id": "GTH-RDP-HERB",
+          "title_fa": "گیاه کوهستانی ضدسرما",
+          "verb_fa": "برداشت گیاه",
+          "pos": [
+            1080,
+            680
+          ],
+          "sprite": "res://assets/environments/env_cypress_tree.png",
+          "scale": 0.52,
+          "item_id": "CON-HERB-POULTICE",
+          "qty": 2
+        }
+      ],
+      "reactive_npc": {
+        "id": "NPC-M18-GUIDE",
+        "name_fa": "راهنمای کوهستان زاگرس",
+        "pos": [
+          900,
+          580
+        ],
+        "sprite": "res://assets/environments/env_redpass_beacon.png",
+        "scale": 0.54,
+        "before_fa": "باد غربی آتشدان را خاموش می‌کند؛ سپر سنگی را در سمت باد بگذار تا دود هشدار به دیده‌بان برسد.",
+        "after_fa": "دود هشدار از فرسنگ‌ها پیداست! اکنون کاروان‌ها از مسیر امن بالایی عبور می‌کنند.",
+        "thank_reward": {
+          "xp": 40,
+          "siglos": 35,
+          "item_id": "MAT-LEATHER-STRAP",
+          "item_qty": 2
+        }
+      }
+    },
+    "west_watchpost": {
+      "name_fa": "دیده‌بانی غرب — مرز بحران",
+      "landmark_guide_fa": "برجک دیده‌بانی، انبار جیره پادگان، و گذرگاه غیرنظامیان در جنوب پاسگاه را بررسی کنید.",
+      "revisit_note_fa": "ساماندهی جیره دیده‌بانی غرب روحیه مدافعان را بالا برده و روابط نظامیان و اهالی مرز آرام‌تر شده است.",
+      "discoveries": [
+        {
+          "id": "M18-WST-SCOUT-REPORT",
+          "title_fa": "گزارش ناتمام پیشقراول",
+          "verb_fa": "خواندن",
+          "pos": [
+            720,
+            540
+          ],
+          "sprite": "res://assets/environments/env_frontier_tower_m12.png",
+          "scale": 0.56,
+          "clue_fa": "کیف چرمی پیک کنار نردبان برجک افتاده است.",
+          "discovery_text_fa": "گزارش از آرایش نیزه‌داران سنگین غرب خبر می‌دهد و نقطه ضعف جناحین آن‌ها را شرح می‌دهد.",
+          "reward": {
+            "xp": 50,
+            "siglos": 30,
+            "codex_id": "CDX-M18-PHALANX-FLANK"
+          }
+        },
+        {
+          "id": "M18-WST-SUPPLY-CRATE",
+          "title_fa": "صندوق تدارکات فراموش‌شده",
+          "verb_fa": "گشودن",
+          "pos": [
+            1220,
+            600
+          ],
+          "sprite": "res://assets/environments/env_market_stall_m12.png",
+          "scale": 0.64,
+          "clue_fa": "زیر چادر فرسوده، صندوقی با مُهر تدارکات سالم مانده است.",
+          "discovery_text_fa": "ابزار تعمیر زره و ضمادهای پزشکی میدانی به‌دست آوردید.",
+          "reward": {
+            "xp": 45,
+            "siglos": 35,
+            "item_id": "CON-HERB-POULTICE",
+            "item_qty": 2
+          }
+        },
+        {
+          "id": "M18-WST-CIVILIAN-WELL",
+          "title_fa": "نقطه آب‌رسانی اهالی مرز",
+          "verb_fa": "بررسی",
+          "pos": [
+            780,
+            860
+          ],
+          "sprite": "res://assets/environments/env_qanat_well_m12.png",
+          "scale": 0.64,
+          "clue_fa": "اهالی و سربازان بر سر نوبت برداشت آب دچار تنش شده‌اند.",
+          "discovery_text_fa": "با تنظیم نوبت‌بندی عادلانه آب، تنش فروکش کرد و اهالی اخبار مهمی از مسیرهای مخفی به شما دادند.",
+          "reward": {
+            "xp": 45,
+            "siglos": 28,
+            "faction": "FACTION-PERSIS",
+            "rep": 10
+          }
+        }
+      ],
+      "puzzle": {
+        "id": "PUZ-M18-WATCHPOST-LOGISTICS",
+        "title_fa": "توزیع بحرانی جیره دیده‌بانی غرب",
+        "category_fa": "معمای مدیریت منابع و تاکتیک",
+        "pos": [
+          980,
+          550
+        ],
+        "sprite": "res://assets/environments/env_court_scribe_desk.png",
+        "scale": 0.66,
+        "prompt_fa": "تنها ۳ سهمیه تدارکات باقی مانده: دیده‌بانان جلو بی‌غذا هستند، آتشدان هشدار بدون روغن است، و دیوار جنوبی شکاف دارد. اگر حمله شبانه نزدیک باشد، کدام اولویت‌بندی پادگان را نجات می‌دهد؟",
+        "hint_fa": "راهنمایی: بدون هشدار به‌موقع (آتشدان) و دیده‌بان آماده، حتی دیوار سالم هم غافلگیر می‌شود.",
+        "options": [
+          {
+            "id": "A",
+            "label_fa": "اختصاص تمام منابع به ترمیم تزئینی دیوار",
+            "correct": false,
+            "feedback_fa": "پادگان بدون هشدار شبانه غافلگیر می‌شود."
+          },
+          {
+            "id": "B",
+            "label_fa": "روغن آتشدان + جیره دیده‌بانان جلو + مهار فوری شکاف با چوب",
+            "correct": true,
+            "feedback_fa": "تصمیم فرماندهی دقیق! هشدار به‌موقع و آمادگی دیده‌بانان امنیت مرز را حفظ کرد."
+          },
+          {
+            "id": "C",
+            "label_fa": "ذخیره کامل تدارکات برای هفته آینده",
+            "correct": false,
+            "feedback_fa": "اگر امشب خط مقدم بشکند، هفته آینده‌ای در کار نخواهد بود."
+          }
+        ],
+        "reward": {
+          "xp": 105,
+          "siglos": 75,
+          "item_id": "MAT-REFINED-BRONZE",
+          "item_qty": 2,
+          "faction": "FACTION-COURT",
+          "rep": 15,
+          "codex_id": "CDX-M18-FRONTIER-HOLD"
+        }
+      },
+      "regional_activity": {
+        "id": "ACT-M18-WST-PATROL",
+        "title_fa": "گشت‌زنی مرزی و بررسی استحکامات",
+        "verb_fa": "گشت‌زنی",
+        "pos": [
+          1140,
+          820
+        ],
+        "sprite": "res://assets/environments/env_redpass_barricade.png",
+        "scale": 0.62,
+        "desc_fa": "نقاط دیده‌بانی پیرامون پاسگاه را سرکشی کنید و تجهیزات نگهبانان را بررسی نمایید.",
+        "reward": {
+          "xp": 60,
+          "siglos": 52,
+          "faction": "FACTION-COURT",
+          "rep": 12
+        }
+      },
+      "scene_path": "res://scenes/world/west_frontier_watchpost.tscn",
+      "gather_nodes": [
+        {
+          "id": "GTH-WST-BRONZE",
+          "title_fa": "انبار زره و برنز مرز",
+          "verb_fa": "برداشت برنز",
+          "pos": [
+            860,
+            660
+          ],
+          "sprite": "res://assets/environments/env_redpass_barricade.png",
+          "scale": 0.54,
+          "item_id": "MAT-REFINED-BRONZE",
+          "qty": 2
+        },
+        {
+          "id": "GTH-WST-HERB",
+          "title_fa": "جعبه ضماد پاسگاه",
+          "verb_fa": "برداشت ضماد",
+          "pos": [
+            1080,
+            700
+          ],
+          "sprite": "res://assets/environments/prp_water_vessel_ast_b1_073.png",
+          "scale": 0.54,
+          "item_id": "CON-HERB-POULTICE",
+          "qty": 2
+        }
+      ],
+      "reactive_npc": {
+        "id": "NPC-M18-CAPTAIN",
+        "name_fa": "دیده‌بان ارشد مرز غرب",
+        "pos": [
+          900,
+          600
+        ],
+        "sprite": "res://assets/environments/env_frontier_tower_m12.png",
+        "scale": 0.48,
+        "before_fa": "جیره ما کم است و حمله شبانه در راه است؛ اگر اولویت تدارکات را درست بچینی، پاسگاه دوام می‌آورد.",
+        "after_fa": "آتشدان روشن و دیده‌بانان آماده‌اند. سپاس از تدبیرت، این سهمیه ویژه برای توست.",
+        "thank_reward": {
+          "xp": 45,
+          "siglos": 40,
+          "faction": "FACTION-COURT",
+          "rep": 10
+        }
+      }
+    },
+    "crown_in_dust": {
+      "name_fa": "تاج در غبار — تختگاهِ ۳۳۰ پیش از میلاد",
+      "landmark_guide_fa": "محراب خاکستر، بقایای بایگانی خزانه، و تالار ستون‌های شکسته یادگارهای پایانی کتاب اول را در خود دارند.",
+      "revisit_note_fa": "تصمیم شما درباره لوح‌های نیم‌سوخته، میراثِ ثبت‌شده از سقوط تختگاه را برای کتاب‌های آینده رقم زده است.",
+      "discoveries": [
+        {
+          "id": "M18-CID-SURVIVOR-CAMP",
+          "title_fa": "پناهگاه بازماندگان تالار",
+          "verb_fa": "یاری‌رسانی",
+          "pos": [
+            720,
+            620
+          ],
+          "sprite": "res://assets/environments/prp_water_vessel_ast_b1_073.png",
+          "scale": 0.64,
+          "clue_fa": "در سایه دیوار نیمه‌ویران، آثار حضور خانواده‌های آواره دیده می‌شود.",
+          "discovery_text_fa": "آب و توشه را میان بازماندگان تقسیم کردید و آن‌ها کلید مسیر خروج امن از میان دود را به شما سپردند.",
+          "reward": {
+            "xp": 55,
+            "siglos": 30,
+            "faction": "FACTION-PERSIS",
+            "rep": 12,
+            "codex_id": "CDX-M18-SURVIVORS-330"
+          }
+        },
+        {
+          "id": "M18-CID-CHARRED-ARCHIVE",
+          "title_fa": "خاکستر بایگانی هخامنشی",
+          "verb_fa": "کاوش",
+          "pos": [
+            1200,
+            580
+          ],
+          "sprite": "res://assets/environments/env_crown_altar_m12e.png",
+          "scale": 0.62,
+          "clue_fa": "گرمای آتش بخشی از لوح‌های گلی را پخته و به‌طور غیرمنتظره‌ای ماندگار کرده است.",
+          "discovery_text_fa": "لوح‌های پخته‌شده نام روستاها، جیره‌ها و پیوندهای کاروانی کل کتاب اول را برای تاریخ حفظ کرده‌اند.",
+          "reward": {
+            "xp": 60,
+            "siglos": 40,
+            "codex_id": "CDX-M18-BAKED-TABLETS"
+          }
+        },
+        {
+          "id": "M18-CID-FALLEN-STANDARD",
+          "title_fa": "درفش افتاده در غبار",
+          "verb_fa": "بررسی",
+          "pos": [
+            960,
+            860
+          ],
+          "sprite": "res://assets/environments/env_achaemenid_pillar.png",
+          "scale": 0.62,
+          "clue_fa": "تکه‌ای از برنز زراندود زیر غبار سنگین می‌درخشد.",
+          "discovery_text_fa": "یادگاری از نگهبانان آخرین روز تختگاه یافتید که ارزش معنوی و تاریخی بی‌نظیری دارد.",
+          "reward": {
+            "xp": 55,
+            "siglos": 45,
+            "item_id": "MAT-REFINED-BRONZE",
+            "item_qty": 2
+          }
+        }
+      ],
+      "puzzle": {
+        "id": "PUZ-M18-CROWN-TABLETS",
+        "title_fa": "انتخابِ لوح‌های نیم‌سوخته خزانه",
+        "category_fa": "معمای حافظه تاریخی و تصمیم اخلاقی",
+        "pos": [
+          960,
+          520
+        ],
+        "sprite": "res://assets/environments/env_crown_altar_m12e.png",
+        "scale": 0.68,
+        "prompt_fa": "دود تالار را پر کرده و تنها فرصت نجات یک بسته از لوح‌های بایگانی را دارید: کدام مجموعه را پیش از فرو ریختن سقف بیرون می‌برید؟",
+        "hint_fa": "راهنمایی: هر سه انتخاب معتبر و ماندگارند و بر حافظه جهانی شما اثر می‌گذارند؛ مطابق ارزش‌های خود تصمیم بگیرید.",
+        "options": [
+          {
+            "id": "A",
+            "label_fa": "لوح‌های حق‌آبه و مالکیت روستاهای پارس (نجات معیشت مردم)",
+            "correct": true,
+            "feedback_fa": "اسناد حقوق مردم پارس نجات یافت؛ نام شما در حافظه روستاها ماندگار خواهد شد."
+          },
+          {
+            "id": "B",
+            "label_fa": "فهرست مسیرها و کتیبه‌های هفت مُهر (حفظ دانش کهن)",
+            "correct": true,
+            "feedback_fa": "نشانی‌های کهن از نابودی رهید و در دفترچه شواهد برای کتاب‌های آینده ثبت شد."
+          },
+          {
+            "id": "C",
+            "label_fa": "دفاتر پیمان‌های مرزی و دیوان (حفظ نظم اداری)",
+            "correct": true,
+            "feedback_fa": "اسناد پیمان‌های ایالات نجات یافت تا در روزگار آشوب مرجع صلح بماند."
+          }
+        ],
+        "reward": {
+          "xp": 120,
+          "siglos": 85,
+          "faction": "FACTION-PERSIS",
+          "rep": 15,
+          "codex_id": "CDX-M18-PRESERVED-MEMORY"
+        }
+      },
+      "regional_activity": {
+        "id": "ACT-M18-CID-SALVAGE",
+        "title_fa": "نجات یادگارها و هدایت بازماندگان",
+        "verb_fa": "امداد و کاوش",
+        "pos": [
+          820,
+          760
+        ],
+        "sprite": "res://assets/environments/env_fire_brazier_m11.png",
+        "scale": 0.64,
+        "desc_fa": "در میان ویرانه‌های ۳۳۰ پیش از میلاد، بازماندگان را به گذرگاه امن هدایت کنید و آثار قابل نجات را گرد آورید.",
+        "reward": {
+          "xp": 65,
+          "siglos": 55,
+          "faction": "FACTION-PERSIS",
+          "rep": 14
+        }
+      },
+      "scene_path": "res://scenes/world/crown_in_dust_finale.tscn",
+      "gather_nodes": [
+        {
+          "id": "GTH-CID-BRONZE",
+          "title_fa": "بقایای برنز زراندود",
+          "verb_fa": "جمع‌آوری برنز",
+          "pos": [
+            840,
+            680
+          ],
+          "sprite": "res://assets/environments/env_crown_altar_m12e.png",
+          "scale": 0.54,
+          "item_id": "MAT-REFINED-BRONZE",
+          "qty": 2
+        },
+        {
+          "id": "GTH-CID-HERB",
+          "title_fa": "توشه نجات‌یافته تختگاه",
+          "verb_fa": "برداشت توشه",
+          "pos": [
+            1100,
+            680
+          ],
+          "sprite": "res://assets/environments/prp_water_vessel_ast_b1_073.png",
+          "scale": 0.54,
+          "item_id": "CON-HERB-POULTICE",
+          "qty": 2
+        }
+      ],
+      "reactive_npc": {
+        "id": "NPC-M18-SURVIVOR",
+        "name_fa": "نگهبانِ بازمانده تالار",
+        "pos": [
+          900,
+          600
+        ],
+        "sprite": "res://assets/environments/env_fire_brazier_m11.png",
+        "scale": 0.54,
+        "before_fa": "دود همه‌جا را گرفته؛ پیش از فرو ریختن سقف، لوح‌هایی را که باید برای آیندگان بماند انتخاب کن.",
+        "after_fa": "حافظه این سرزمین در لوح‌هایی که نجات دادی زنده خواهد ماند. راهت روشن باد.",
+        "thank_reward": {
+          "xp": 50,
+          "siglos": 50,
+          "faction": "FACTION-PERSIS",
+          "rep": 12
+        }
+      }
+    }
+  },
+  "field_crafting": [
+    {
+      "id": "CRAFT-M18-POULTICE",
+      "title_fa": "ساخت ضماد گیاهی سفر",
+      "desc_fa": "تبدیل ۱ چرم/گیاه کوهستانی و ۸ سیگلوس به ۲ ضماد درمانی.",
+      "cost_item": "MAT-LEATHER-STRAP",
+      "cost_qty": 1,
+      "cost_siglos": 8,
+      "out_item": "CON-HERB-POULTICE",
+      "out_qty": 2
+    },
+    {
+      "id": "CRAFT-M18-BRONZE",
+      "title_fa": "پالایش شمش برنز کارگاهی",
+      "desc_fa": "تبدیل ۲ چرم و ۱۸ سیگلوس به ۱ شمش برنز خالص برای ارتقای سلاح (+۱ تا +۳).",
+      "cost_item": "MAT-LEATHER-STRAP",
+      "cost_qty": 2,
+      "cost_siglos": 18,
+      "out_item": "MAT-REFINED-BRONZE",
+      "out_qty": 1
+    },
+    {
+      "id": "CRAFT-M18-REPAIR",
+      "title_fa": "مرمت کامل تجهیزات میدانی",
+      "desc_fa": "مصرف ۱ شمش برنز برای بازگرداندن +۴۰ دوام به تمام تجهیزات پوشیده‌شده.",
+      "cost_item": "MAT-REFINED-BRONZE",
+      "cost_qty": 1,
+      "cost_siglos": 0,
+      "repair_amount": 40
+    }
+  ]
+}

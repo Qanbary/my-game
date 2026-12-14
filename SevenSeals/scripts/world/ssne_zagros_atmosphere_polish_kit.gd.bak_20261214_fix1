@@ -1,0 +1,268 @@
+extends RefCounted
+class_name SSNEZagrosAtmospherePolishKit
+## Book I — مرحله ۴: آبشارک‌های پلکانی قنات، چراغانی پلکانی شبانه (Zero-Light-Cost Halo) و دود بخاری خانه‌ها
+## OpenGL ES 3.0 Mobile Safe — تکنیک‌های حرفه‌ای بهینه‌سازی و اتمسفر:
+## 1. Stepped Qanat Cascades (آبشارک‌های پلکانی قنات): ۵ ریزشگاه سنگی آب با شیدر کف متحرک در محل افت ارتفاع هر پله از EL-6 تا EL-1
+## 2. Terraced Nighttime Glow (چراغانی پلکانی دره): فانوس‌های پله‌ها و ۳ پل با هاله نوری Additive (بدون فشار بر سقف ۸ نور ES 3.0)
+## 3. Terraced Chimney Smoke Wisps (دود نرم دودکش خانه‌های پلکانی): حرکت ملایم در باد زاگرس برای حس زنده بودن دره از نمای دور
+
+const TERRACE_TERRAIN = preload("res://scripts/world/ssne_zagros_terrace_terrain.gd")
+const PLAN_CENTER_X: float = 110.0
+const PLAN_CENTER_Y: float = 90.0
+
+static var _cascade_mats: Array = []
+static var _glow_halos: Array = []
+static var _chimney_wisps: Array = []
+static var _sim_t: float = 0.0
+
+
+static func _plan_to_world(px: float, py: float, y_out: float = 0.0) -> Vector3:
+	var wx: float = px - PLAN_CENTER_X
+	var wz: float = -(py - PLAN_CENTER_Y)
+	return Vector3(wx, TERRACE_TERRAIN.get_height(wx, wz) + y_out, wz)
+
+
+static func _make_cascade_shader() -> ShaderMaterial:
+	var sh := Shader.new()
+	sh.code = """
+shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_disabled, diffuse_burley;
+
+uniform vec3 water_col : source_color = vec3(0.24, 0.64, 0.72);
+uniform vec3 foam_col : source_color = vec3(0.92, 0.97, 1.0);
+uniform float flow_speed = 2.6;
+
+void fragment() {
+	float scroll_v = UV.y * 4.0 - TIME * flow_speed;
+	float streak = sin(UV.x * 22.0 + sin(scroll_v * 3.0) * 1.4) * 0.5 + 0.5;
+	float foam = smoothstep(0.58, 0.92, streak) * (0.45 + 0.55 * UV.y);
+	float edge_foam = smoothstep(0.35, 0.50, abs(UV.x - 0.5)) * 0.65;
+	float top_bot_foam = smoothstep(0.82, 1.0, UV.y) + smoothstep(0.18, 0.0, UV.y);
+	float f_mask = clamp(foam + edge_foam + top_bot_foam * 0.75, 0.0, 1.0);
+	ALBEDO = mix(water_col, foam_col, f_mask);
+	ALPHA = mix(0.76, 0.96, f_mask);
+	ROUGHNESS = mix(0.14, 0.48, f_mask);
+}
+"""
+	var m := ShaderMaterial.new()
+	m.shader = sh
+	_cascade_mats.append(m)
+	return m
+
+
+static func _make_halo_mat() -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	m.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	m.no_depth_test = false
+	m.albedo_color = Color(1.0, 0.68, 0.24, 0.0)
+	return m
+
+
+## 1. Stepped Qanat Cascades dropping down each terrace wall from L01 (EL-6) to Orchards (EL-1)
+static func _build_qanat_cascades(parent: Node3D) -> void:
+	var cascade_mat := _make_cascade_shader()
+	var stone_mat := StandardMaterial3D.new()
+	stone_mat.albedo_color = Color(0.46, 0.44, 0.40)
+	stone_mat.roughness = 0.72
+
+	# 5 Terrace drop points along the Qanat channel (EL-6->5, 5->4, 4->3, 3->2, 2->1)
+	var drops: Array = [
+		[121.0, 158.0, 1.7],
+		[118.0, 141.5, 1.6],
+		[115.0, 125.5, 1.6],
+		[113.0, 107.0, 1.8],
+		[109.0, 72.5, 1.8],
+	]
+	for idx in range(drops.size()):
+		var d: Array = drops[idx] as Array
+		var px: float = float(d[0])
+		var py: float = float(d[1])
+		var w: float = float(d[2])
+		var wx: float = px - PLAN_CENTER_X
+		var wz: float = -(py - PLAN_CENTER_Y)
+		var h_top: float = TERRACE_TERRAIN.get_height(wx, wz - 3.5)
+		var h_bot: float = TERRACE_TERRAIN.get_height(wx, wz + 3.5)
+		var drop_h: float = maxf(1.2, h_top - h_bot)
+
+		var croot := Node3D.new()
+		croot.name = "QanatCascade_%d" % idx
+		croot.position = Vector3(wx, h_bot + drop_h * 0.5, wz)
+		parent.add_child(croot)
+
+		# Sloped animated water sheet
+		var sheet := MeshInstance3D.new()
+		var pm := PlaneMesh.new()
+		pm.size = Vector2(w, drop_h * 1.18)
+		sheet.mesh = pm
+		sheet.material_override = cascade_mat
+		sheet.rotation_degrees = Vector3(68.0, 0.0, 0.0)
+		sheet.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		croot.add_child(sheet)
+
+		# Flanking wet mossy stone chute curbs
+		for side in [-1.0, 1.0]:
+			var curb := MeshInstance3D.new()
+			var bm := BoxMesh.new()
+			bm.size = Vector3(0.32, drop_h * 1.05, 0.55)
+			curb.mesh = bm
+			curb.material_override = stone_mat
+			curb.position = Vector3(side * (w * 0.5 + 0.16), 0.0, 0.0)
+			curb.rotation_degrees = Vector3(-22.0, 0.0, 0.0)
+			croot.add_child(curb)
+
+
+## 2. Terraced Nighttime Lanterns (Zero-Light-Cost Additive Halos along Stairways & 3 Bridges)
+static func _build_terraced_night_lanterns(parent: Node3D) -> void:
+	var post_mat := StandardMaterial3D.new()
+	post_mat.albedo_color = Color(0.28, 0.20, 0.14)
+	post_mat.roughness = 0.90
+
+	var bulb_mat := StandardMaterial3D.new()
+	bulb_mat.albedo_color = Color(1.0, 0.82, 0.36)
+	bulb_mat.emission_enabled = true
+	bulb_mat.emission = Color(1.0, 0.68, 0.22)
+	bulb_mat.emission_energy_multiplier = 2.4
+
+	# Plan coordinates along central stairway, bridges (BR-01, BR-02, BR-03) and upper terraces
+	var pts: Array = [
+		Vector2(105.0, 72.5), Vector2(111.0, 72.5),
+		Vector2(109.0, 107.0), Vector2(115.0, 107.0),
+		Vector2(111.0, 125.5), Vector2(117.0, 125.5),
+		Vector2(113.0, 141.5), Vector2(119.0, 141.5),
+		Vector2(117.0, 158.0), Vector2(123.0, 158.0),
+		# Bridge approach lanterns (BR-01, BR-02, BR-03)
+		Vector2(55.0, 88.0), Vector2(65.0, 88.0),
+		Vector2(59.0, 118.0), Vector2(69.0, 118.0),
+		Vector2(57.0, 52.0), Vector2(67.0, 52.0),
+		# Caravanserai & Maidan corners
+		Vector2(132.0, 92.0), Vector2(156.0, 92.0),
+	]
+
+	var halo_mesh := QuadMesh.new()
+	halo_mesh.size = Vector2(2.6, 2.6)
+	var post_mesh := CylinderMesh.new()
+	post_mesh.top_radius = 0.055
+	post_mesh.bottom_radius = 0.08
+	post_mesh.height = 2.6
+	post_mesh.radial_segments = 6
+	var bulb_mesh := SphereMesh.new()
+	bulb_mesh.radius = 0.14
+	bulb_mesh.height = 0.28
+	bulb_mesh.radial_segments = 6
+	bulb_mesh.rings = 4
+
+	for i in range(pts.size()):
+		var pt: Vector2 = pts[i] as Vector2
+		var wpos := _plan_to_world(pt.x, pt.y, 0.0)
+		var lroot := Node3D.new()
+		lroot.position = wpos
+		parent.add_child(lroot)
+
+		var post := MeshInstance3D.new()
+		post.mesh = post_mesh
+		post.material_override = post_mat
+		post.position = Vector3(0.0, 1.3, 0.0)
+		lroot.add_child(post)
+
+		var bulb := MeshInstance3D.new()
+		bulb.mesh = bulb_mesh
+		bulb.material_override = bulb_mat
+		bulb.position = Vector3(0.0, 2.65, 0.0)
+		bulb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		lroot.add_child(bulb)
+
+		var hmat := _make_halo_mat()
+		var halo := MeshInstance3D.new()
+		halo.mesh = halo_mesh
+		halo.material_override = hmat
+		halo.position = Vector3(0.0, 2.65, 0.0)
+		halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		halo.visible = false
+		lroot.add_child(halo)
+
+		_glow_halos.append({"halo": halo, "bulb": bulb, "mat": hmat, "phase": float(i) * 0.85})
+
+
+## 3. Gentle Rising Hearth Smoke Wisps from Terraced House Chimneys (adds life from afar)
+static func _build_chimney_smoke_wisps(parent: Node3D, zone_world_pos: Dictionary) -> void:
+	var smoke_mat := StandardMaterial3D.new()
+	smoke_mat.albedo_color = Color(0.92, 0.90, 0.86, 0.28)
+	smoke_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	smoke_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+
+	var puff_mesh := SphereMesh.new()
+	puff_mesh.radius = 0.35
+	puff_mesh.height = 0.55
+	puff_mesh.radial_segments = 6
+	puff_mesh.rings = 4
+
+	var chimney_houses: Array = ["H01", "H02", "H04", "H08", "H11", "H13", "H14", "W03"]
+	for hi in range(chimney_houses.size()):
+		var hid: String = str(chimney_houses[hi])
+		if not zone_world_pos.has(hid):
+			continue
+		var base_p: Vector3 = (zone_world_pos[hid] as Vector3) + Vector3(1.4, 4.4, -1.2)
+		for p_idx in range(3):
+			var mi := MeshInstance3D.new()
+			mi.mesh = puff_mesh
+			mi.material_override = smoke_mat
+			mi.position = base_p
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			parent.add_child(mi)
+			_chimney_wisps.append({
+				"mesh": mi,
+				"origin": base_p,
+				"phase": fmod(float(hi) * 0.37 + float(p_idx) * 0.33, 1.0),
+				"speed": 0.14 + float(hi % 3) * 0.025,
+			})
+
+
+static func build_atmosphere_polish(world_root: Node3D, zone_world_pos: Dictionary) -> Node3D:
+	_cascade_mats.clear()
+	_glow_halos.clear()
+	_chimney_wisps.clear()
+	var container := Node3D.new()
+	container.name = "ZagrosAtmospherePolish3D"
+	world_root.add_child(container)
+
+	_build_qanat_cascades(container)
+	_build_terraced_night_lanterns(container)
+	_build_chimney_smoke_wisps(container, zone_world_pos)
+	return container
+
+
+static func update(delta: float, night_factor: float) -> void:
+	_sim_t += delta
+	var show_glow: bool = night_factor > 0.08
+
+	for gh_var in _glow_halos:
+		var gh: Dictionary = gh_var as Dictionary
+		var halo: MeshInstance3D = gh["halo"] as MeshInstance3D
+		var bulb: MeshInstance3D = gh["bulb"] as MeshInstance3D
+		var mat: StandardMaterial3D = gh["mat"] as StandardMaterial3D
+		if halo != null and is_instance_valid(halo):
+			halo.visible = show_glow
+			if show_glow:
+				var ph: float = float(gh["phase"])
+				var flk: float = 0.88 + 0.12 * sin(_sim_t * 5.6 + ph)
+				mat.albedo_color.a = clampf(0.46 * night_factor * flk, 0.0, 0.56)
+				var sc: float = 0.85 + 0.32 * night_factor * flk
+				halo.scale = Vector3(sc, sc, sc)
+		if bulb != null and is_instance_valid(bulb):
+			bulb.visible = show_glow
+
+	for cw_var in _chimney_wisps:
+		var cw: Dictionary = cw_var as Dictionary
+		var ph: float = float(cw["phase"]) + delta * float(cw["speed"])
+		if ph > 1.0:
+			ph -= 1.0
+		cw["phase"] = ph
+		var mi: MeshInstance3D = cw["mesh"] as MeshInstance3D
+		if mi != null and is_instance_valid(mi):
+			var orig: Vector3 = cw["origin"] as Vector3
+			mi.position = orig + Vector3(ph * 2.8 + sin(_sim_t * 1.4 + ph * 5.0) * 0.35, ph * 4.8, ph * 1.1)
+			var sc: float = 0.45 + ph * 1.55
+			mi.scale = Vector3(sc, sc * 0.82, sc)

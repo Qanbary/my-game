@@ -1,0 +1,821 @@
+class_name SSNELowPolyHumanoidRig
+extends Node3D
+## Sculptural Persian Low-Poly Articulated Humanoid Rig (Godot 4.7.2 / OpenGL ES 3.0)
+## - 100% flat-shaded faceted 3D geometry with subtle per-facet vertex color variation
+## - Full anatomical joint hierarchy:
+##   Pelvis -> Spine -> Chest -> Neck -> Faceless Sculpted Head (+ Headband/Hood/Turban)
+##   Left/Right Shoulder -> UpperArm -> Elbow -> Forearm -> Wrist -> Hand
+##   Left/Right Hip -> Thigh -> Knee -> Shin -> Ankle -> Wrapped Boot
+##   3-Segment Dynamic Flowing Faceted Cloak + Tunic Skirt Flaps + 3D Faceted Weapon/Shield
+## - Procedural kinematic animation engine: IDLE, RUN, ATTACK_1/2/3, DODGE, SEAL_CAST, BLOCK, PARRY, HURT, DEATH, WORK
+
+# Joint nodes
+var _pelvis: Node3D = null
+var _spine: Node3D = null
+var _chest: Node3D = null
+var _neck: Node3D = null
+var _head: Node3D = null
+var _cloak_seg1: Node3D = null
+var _cloak_seg2: Node3D = null
+var _cloak_seg3: Node3D = null
+var _skirt_front: Node3D = null
+var _skirt_back: Node3D = null
+
+var _sh_l: Node3D = null
+var _el_l: Node3D = null
+var _wr_l: Node3D = null
+var _sh_r: Node3D = null
+var _el_r: Node3D = null
+var _wr_r: Node3D = null
+
+var _hip_l: Node3D = null
+var _kn_l: Node3D = null
+var _an_l: Node3D = null
+var _hip_r: Node3D = null
+var _kn_r: Node3D = null
+var _an_r: Node3D = null
+
+var _weapon_socket: Node3D = null
+var _shield_socket: Node3D = null
+var _cloak_holder: Node3D = null
+var _headband_mesh: MeshInstance3D = null
+var _hood_mesh: MeshInstance3D = null
+var _armor_mesh: MeshInstance3D = null
+var _weapon_meshes: Dictionary = {}
+var _shield_mesh: MeshInstance3D = null
+
+var _anim_t: float = 0.0
+var _stride_phase: float = 0.0
+var _current_weapon_type: String = "sword"
+var _is_built: bool = false
+var _palette: Dictionary = {}
+var _hurt_flash: float = 0.0
+
+static var _shared_lowpoly_shader: Shader = null
+
+
+static func _get_sculptural_shader() -> Shader:
+	if _shared_lowpoly_shader != null:
+		return _shared_lowpoly_shader
+	var sh := Shader.new()
+	sh.code = """shader_type spatial;
+render_mode cull_disabled;
+
+uniform vec4 tint_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+uniform float roughness_val : hint_range(0.25, 1.0) = 0.86;
+uniform float metallic_val : hint_range(0.0, 0.9) = 0.0;
+uniform vec3 shadow_tint : source_color = vec3(0.36, 0.40, 0.62);
+uniform vec3 rim_color : source_color = vec3(1.0, 0.82, 0.48);
+uniform float rim_strength : hint_range(0.0, 1.2) = 0.34;
+uniform float flash_mix : hint_range(0.0, 1.0) = 0.0;
+
+varying vec3 v_world_n;
+
+void vertex() {
+	v_world_n = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+}
+
+void fragment() {
+	vec3 base_col = COLOR.rgb * tint_color.rgb;
+	// Subtle upward sky-light & downward warm ground-bounce gradient across sculpted facets
+	float hemi = clamp(v_world_n.y * 0.5 + 0.5, 0.0, 1.0);
+	base_col *= mix(vec3(0.94, 0.88, 0.84), vec3(1.05, 1.03, 1.00), hemi);
+	ALBEDO = mix(base_col, vec3(1.0, 0.35, 0.25), flash_mix * 0.65);
+	ROUGHNESS = roughness_val;
+	METALLIC = metallic_val;
+	EMISSION = vec3(0.45, 0.12, 0.08) * flash_mix * 0.35;
+}
+
+void light() {
+	float ndl = dot(NORMAL, LIGHT);
+	float lit_band = smoothstep(-0.08, 0.28, ndl) * ATTENUATION;
+	// Warm subsurface terminator glow along the light-shadow boundary
+	float term = smoothstep(-0.05, 0.14, ndl) * (1.0 - smoothstep(0.14, 0.38, ndl)) * ATTENUATION;
+	vec3 warm_lit = LIGHT_COLOR * (lit_band * 0.98 + term * vec3(1.0, 0.56, 0.24) * 0.28);
+	// Cool Zagros indigo-slate shadow lift so shaded facets stay sculptural and vivid
+	vec3 cool_shadow = shadow_tint * (1.0 - lit_band) * 0.26;
+	DIFFUSE_LIGHT += ALBEDO * (warm_lit + cool_shadow);
+
+	// Crisp sun-aligned golden rim light + subtle metallic specular on bronze accents
+	float ndv = clamp(dot(NORMAL, VIEW), 0.0, 1.0);
+	float rim = pow(1.0 - ndv, 3.0) * smoothstep(0.0, 0.45, ndl) * ATTENUATION * rim_strength;
+	vec3 h_vec = normalize(LIGHT + VIEW);
+	float spec = pow(max(dot(NORMAL, h_vec), 0.0), mix(14.0, 48.0, 1.0 - roughness_val)) * (0.08 + metallic_val * 0.72) * lit_band;
+	SPECULAR_LIGHT += rim_color * rim + LIGHT_COLOR * spec;
+}
+"""
+	_shared_lowpoly_shader = sh
+	return sh
+
+
+static func _make_sculptural_mat(roughness: float = 0.86, metallic: float = 0.0, rim_str: float = 0.22) -> ShaderMaterial:
+	var mat := ShaderMaterial.new()
+	mat.shader = _get_sculptural_shader()
+	mat.set_shader_parameter("roughness_val", roughness)
+	mat.set_shader_parameter("metallic_val", metallic)
+	mat.set_shader_parameter("rim_strength", rim_str)
+	return mat
+
+
+# Builds a crisp flat-shaded faceted tapered prism / limb segment with subtle per-facet tone variation
+static func _build_faceted_prism(
+	sides: int,
+	r_bottom_x: float,
+	r_bottom_z: float,
+	r_top_x: float,
+	r_top_z: float,
+	y_bottom: float,
+	y_top: float,
+	base_col: Color,
+	seed_val: int = 17,
+	top_offset_z: float = 0.0
+) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_val
+
+	var bot_pts: Array = []
+	var top_pts: Array = []
+	for i in range(sides):
+		var a: float = (TAU * float(i)) / float(sides) + (PI / float(sides))
+		var ca: float = cos(a)
+		var sa: float = sin(a)
+		bot_pts.append(Vector3(ca * r_bottom_x, y_bottom, sa * r_bottom_z))
+		top_pts.append(Vector3(ca * r_top_x, y_top, sa * r_top_z + top_offset_z))
+
+	# Side faces (each triangle gets its own flat normal & subtle sculptural facet shade)
+	for i in range(sides):
+		var ni: int = (i + 1) % sides
+		var b0: Vector3 = bot_pts[i] as Vector3
+		var b1: Vector3 = bot_pts[ni] as Vector3
+		var t0: Vector3 = top_pts[i] as Vector3
+		var t1: Vector3 = top_pts[ni] as Vector3
+
+		var jitter1: float = rng.randf_range(0.92, 1.07)
+		var jitter2: float = rng.randf_range(0.92, 1.07)
+		var c1 := Color(clampf(base_col.r * jitter1, 0.0, 1.0), clampf(base_col.g * jitter1, 0.0, 1.0), clampf(base_col.b * jitter1, 0.0, 1.0))
+		var c2 := Color(clampf(base_col.r * jitter2, 0.0, 1.0), clampf(base_col.g * jitter2, 0.0, 1.0), clampf(base_col.b * jitter2, 0.0, 1.0))
+
+		var n1: Vector3 = (t0 - b0).cross(b1 - b0).normalized()
+		st.set_normal(n1)
+		st.set_color(c1)
+		st.add_vertex(b0)
+		st.add_vertex(b1)
+		st.add_vertex(t0)
+
+		var n2: Vector3 = (t1 - t0).cross(b1 - t0).normalized()
+		st.set_normal(n2)
+		st.set_color(c2)
+		st.add_vertex(t0)
+		st.add_vertex(b1)
+		st.add_vertex(t1)
+
+	# Bottom cap
+	var c_bot := Vector3(0.0, y_bottom, 0.0)
+	var col_bot := base_col.darkened(0.14)
+	for i in range(sides):
+		var ni: int = (i + 1) % sides
+		st.set_normal(Vector3.DOWN)
+		st.set_color(col_bot)
+		st.add_vertex(c_bot)
+		st.add_vertex(bot_pts[i] as Vector3)
+		st.add_vertex(bot_pts[ni] as Vector3)
+
+	# Top cap
+	var c_top := Vector3(0.0, y_top, top_offset_z)
+	var col_top := base_col.lightened(0.08)
+	for i in range(sides):
+		var ni: int = (i + 1) % sides
+		st.set_normal(Vector3.UP)
+		st.set_color(col_top)
+		st.add_vertex(c_top)
+		st.add_vertex(top_pts[ni] as Vector3)
+		st.add_vertex(top_pts[i] as Vector3)
+
+	return st.commit()
+
+
+static func _build_faceted_box(size: Vector3, center: Vector3, base_col: Color, seed_val: int = 31) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_val
+	var hx: float = size.x * 0.5
+	var hy: float = size.y * 0.5
+	var hz: float = size.z * 0.5
+
+	var verts: Array = [
+		center + Vector3(-hx, -hy, -hz), center + Vector3(hx, -hy, -hz),
+		center + Vector3(hx, hy, -hz), center + Vector3(-hx, hy, -hz),
+		center + Vector3(-hx, -hy, hz), center + Vector3(hx, -hy, hz),
+		center + Vector3(hx, hy, hz), center + Vector3(-hx, hy, hz),
+	]
+	var quads: Array = [
+		[0, 3, 2, 1, Vector3(0, 0, -1)],
+		[4, 5, 6, 7, Vector3(0, 0, 1)],
+		[0, 4, 7, 3, Vector3(-1, 0, 0)],
+		[1, 2, 6, 5, Vector3(1, 0, 0)],
+		[3, 7, 6, 2, Vector3(0, 1, 0)],
+		[0, 1, 5, 4, Vector3(0, -1, 0)],
+	]
+	for q in quads:
+		var n: Vector3 = q[4] as Vector3
+		var j1: float = rng.randf_range(0.93, 1.06)
+		var j2: float = rng.randf_range(0.93, 1.06)
+		var c1 := Color(clampf(base_col.r * j1, 0.0, 1.0), clampf(base_col.g * j1, 0.0, 1.0), clampf(base_col.b * j1, 0.0, 1.0))
+		var c2 := Color(clampf(base_col.r * j2, 0.0, 1.0), clampf(base_col.g * j2, 0.0, 1.0), clampf(base_col.b * j2, 0.0, 1.0))
+		st.set_normal(n)
+		st.set_color(c1)
+		st.add_vertex(verts[int(q[0])] as Vector3)
+		st.add_vertex(verts[int(q[1])] as Vector3)
+		st.add_vertex(verts[int(q[2])] as Vector3)
+		st.set_normal(n)
+		st.set_color(c2)
+		st.add_vertex(verts[int(q[0])] as Vector3)
+		st.add_vertex(verts[int(q[2])] as Vector3)
+		st.add_vertex(verts[int(q[3])] as Vector3)
+	return st.commit()
+
+
+static func _build_cloak_segment(w_top: float, w_bot: float, seg_len: float, thickness: float, col_main: Color, col_trim: Color, has_trim: bool, seed_val: int) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_val
+
+	# 3-column faceted sheet so light catches crisp diamond triangles across the cape!
+	var xs_top: Array = [-w_top * 0.5, 0.0, w_top * 0.5]
+	var xs_bot: Array = [-w_bot * 0.5, 0.0, w_bot * 0.5]
+	var zs_top: Array = [0.03, 0.0, 0.03]
+	var zs_bot: Array = [0.05, 0.0, 0.05]
+
+	for side in [-1.0, 1.0]:
+		var z_off: float = thickness * 0.5 * side
+		for i in range(2):
+			var p00 := Vector3(float(xs_top[i]), 0.0, float(zs_top[i]) + z_off)
+			var p10 := Vector3(float(xs_top[i + 1]), 0.0, float(zs_top[i + 1]) + z_off)
+			var p01 := Vector3(float(xs_bot[i]), -seg_len, float(zs_bot[i]) + z_off)
+			var p11 := Vector3(float(xs_bot[i + 1]), -seg_len, float(zs_bot[i + 1]) + z_off)
+
+			var c_use: Color = col_trim if has_trim else col_main
+			var j1: float = rng.randf_range(0.88, 1.12)
+			var j2: float = rng.randf_range(0.88, 1.12)
+			var c1 := Color(clampf(c_use.r * j1, 0.0, 1.0), clampf(c_use.g * j1, 0.0, 1.0), clampf(c_use.b * j1, 0.0, 1.0))
+			var c2 := Color(clampf(c_use.r * j2, 0.0, 1.0), clampf(c_use.g * j2, 0.0, 1.0), clampf(c_use.b * j2, 0.0, 1.0))
+
+			if side > 0.0:
+				var n1: Vector3 = (p10 - p00).cross(p01 - p00).normalized()
+				st.set_normal(n1)
+				st.set_color(c1)
+				st.add_vertex(p00)
+				st.add_vertex(p10)
+				st.add_vertex(p01)
+				var n2: Vector3 = (p10 - p01).cross(p11 - p01).normalized()
+				st.set_normal(n2)
+				st.set_color(c2)
+				st.add_vertex(p10)
+				st.add_vertex(p11)
+				st.add_vertex(p01)
+			else:
+				var n1: Vector3 = (p01 - p00).cross(p10 - p00).normalized()
+				st.set_normal(n1)
+				st.set_color(c1.darkened(0.18))
+				st.add_vertex(p00)
+				st.add_vertex(p01)
+				st.add_vertex(p10)
+				var n2: Vector3 = (p01 - p10).cross(p11 - p10).normalized()
+				st.set_normal(n2)
+				st.set_color(c2.darkened(0.18))
+				st.add_vertex(p10)
+				st.add_vertex(p01)
+				st.add_vertex(p11)
+	return st.commit()
+
+
+func _add_part(parent: Node3D, part_name: String, mesh: ArrayMesh, mat: Material, pos: Vector3 = Vector3.ZERO, rot_deg: Vector3 = Vector3.ZERO) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	mi.name = part_name
+	mi.mesh = mesh
+	mi.material_override = mat
+	mi.position = pos
+	mi.rotation_degrees = rot_deg
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	parent.add_child(mi)
+	return mi
+
+
+func build_character(cfg: Dictionary = {}) -> void:
+	if _is_built:
+		return
+	_is_built = true
+
+	var skin_col: Color = cfg.get("skin", Color(0.84, 0.65, 0.50)) as Color
+	var tunic_col: Color = cfg.get("tunic", Color(0.88, 0.82, 0.70)) as Color
+	var cloak_col: Color = cfg.get("cloak", Color(0.16, 0.28, 0.56)) as Color
+	var trim_col: Color = cfg.get("trim", Color(0.86, 0.68, 0.30)) as Color
+	var boot_col: Color = cfg.get("boot", Color(0.38, 0.24, 0.16)) as Color
+	var belt_col: Color = cfg.get("belt", Color(0.42, 0.25, 0.14)) as Color
+	var hair_col: Color = cfg.get("hair", Color(0.24, 0.16, 0.12)) as Color
+	var has_cloak: bool = bool(cfg.get("has_cloak", true))
+	var has_hood: bool = bool(cfg.get("has_hood", false))
+	var is_hero: bool = bool(cfg.get("is_hero", true))
+	var seed_base: int = int(cfg.get("seed", 101))
+
+	_palette = cfg.duplicate()
+
+	var matte_mat := _make_sculptural_mat(0.86, 0.0, 0.24)
+	var cloth_mat := _make_sculptural_mat(0.92, 0.0, 0.20)
+	var metal_mat := _make_sculptural_mat(0.38, 0.68, 0.35)
+
+	# 1. PELVIS / HIPS ROOT (y = 0.92m for ~1.77m sculpted human height)
+	_pelvis = Node3D.new()
+	_pelvis.name = "Joint_Pelvis"
+	_pelvis.position = Vector3(0.0, 0.92, 0.0)
+	add_child(_pelvis)
+
+	_add_part(_pelvis, "PelvisMesh", _build_faceted_prism(6, 0.155, 0.115, 0.165, 0.12, -0.07, 0.09, tunic_col.darkened(0.06), seed_base + 1), cloth_mat)
+	# Layered Persian leather belt + golden buckle accent
+	_add_part(_pelvis, "BeltMesh", _build_faceted_prism(8, 0.175, 0.132, 0.172, 0.128, 0.04, 0.13, belt_col, seed_base + 2), matte_mat)
+	_add_part(_pelvis, "BeltBuckle", _build_faceted_box(Vector3(0.065, 0.065, 0.03), Vector3(0.0, 0.085, -0.135), trim_col, seed_base + 3), metal_mat)
+
+	# Tunic Skirt Front & Back articulated flaps
+	_skirt_front = Node3D.new()
+	_skirt_front.name = "SkirtFront"
+	_skirt_front.position = Vector3(0.0, 0.04, -0.08)
+	_pelvis.add_child(_skirt_front)
+	_add_part(_skirt_front, "SkirtFrontMesh", _build_faceted_box(Vector3(0.28, 0.32, 0.05), Vector3(0.0, -0.16, -0.02), tunic_col, seed_base + 4), cloth_mat)
+
+	_skirt_back = Node3D.new()
+	_skirt_back.name = "SkirtBack"
+	_skirt_back.position = Vector3(0.0, 0.04, 0.08)
+	_pelvis.add_child(_skirt_back)
+	_add_part(_skirt_back, "SkirtBackMesh", _build_faceted_box(Vector3(0.29, 0.33, 0.05), Vector3(0.0, -0.165, 0.02), tunic_col.darkened(0.04), seed_base + 5), cloth_mat)
+
+	# 2. SPINE -> CHEST
+	_spine = Node3D.new()
+	_spine.name = "Joint_Spine"
+	_spine.position = Vector3(0.0, 0.10, 0.0)
+	_pelvis.add_child(_spine)
+
+	_chest = Node3D.new()
+	_chest.name = "Joint_Chest"
+	_chest.position = Vector3(0.0, 0.18, 0.0)
+	_spine.add_child(_chest)
+
+	# Sculpted low-poly V-tapered linen tunic torso
+	_add_part(_chest, "TorsoMesh", _build_faceted_prism(6, 0.16, 0.115, 0.215, 0.138, -0.18, 0.24, tunic_col, seed_base + 6), cloth_mat)
+	# Sculpted crossed Persian linen lapel & waist sash (Concept Art silhouette)
+	_add_part(_chest, "TunicLapelL", _build_faceted_box(Vector3(0.055, 0.30, 0.032), Vector3(-0.055, 0.04, -0.132), tunic_col.darkened(0.09), seed_base + 21), cloth_mat, Vector3.ZERO, Vector3(0.0, 0.0, -24.0))
+	_add_part(_chest, "TunicLapelR", _build_faceted_box(Vector3(0.055, 0.30, 0.032), Vector3(0.055, 0.04, -0.132), tunic_col.darkened(0.07), seed_base + 22), cloth_mat, Vector3.ZERO, Vector3(0.0, 0.0, 24.0))
+	if is_hero:
+		# Diagonal leather hip scabbard for bronze Akinakes
+		_add_part(_pelvis, "HipScabbard", _build_faceted_prism(4, 0.036, 0.024, 0.018, 0.014, -0.34, 0.08, belt_col.darkened(0.12), seed_base + 23), matte_mat, Vector3(-0.18, 0.02, 0.02), Vector3(24.0, 0.0, -28.0))
+	# Optional lamellar bronze chestplate overlay (toggled with armor)
+	_armor_mesh = _add_part(_chest, "BronzeChestOverlay", _build_faceted_prism(6, 0.17, 0.125, 0.222, 0.145, -0.04, 0.22, Color(0.66, 0.50, 0.28), seed_base + 7), metal_mat)
+	_armor_mesh.visible = false
+
+	# Cloak Mantle + 3-Segment Dynamic Flowing Faceted Cape
+	_cloak_holder = Node3D.new()
+	_cloak_holder.name = "CloakRig"
+	_cloak_holder.position = Vector3(0.0, 0.23, 0.02)
+	_cloak_holder.visible = has_cloak
+	_chest.add_child(_cloak_holder)
+
+	_add_part(_cloak_holder, "CloakCollar", _build_faceted_prism(8, 0.245, 0.165, 0.16, 0.13, -0.08, 0.04, cloak_col, seed_base + 8), cloth_mat)
+	_add_part(_cloak_holder, "CloakClasp", _build_faceted_box(Vector3(0.06, 0.06, 0.04), Vector3(-0.11, -0.01, -0.155), trim_col, seed_base + 9), metal_mat)
+
+	_cloak_seg1 = Node3D.new()
+	_cloak_seg1.name = "CloakSeg1"
+	_cloak_seg1.position = Vector3(0.0, 0.0, 0.12)
+	_cloak_holder.add_child(_cloak_seg1)
+	_add_part(_cloak_seg1, "CloakMesh1", _build_cloak_segment(0.42, 0.50, 0.36, 0.028, cloak_col, trim_col, false, seed_base + 10), cloth_mat)
+
+	_cloak_seg2 = Node3D.new()
+	_cloak_seg2.name = "CloakSeg2"
+	_cloak_seg2.position = Vector3(0.0, -0.35, 0.02)
+	_cloak_seg1.add_child(_cloak_seg2)
+	_add_part(_cloak_seg2, "CloakMesh2", _build_cloak_segment(0.50, 0.62, 0.38, 0.024, cloak_col.darkened(0.05), trim_col, false, seed_base + 11), cloth_mat)
+
+	_cloak_seg3 = Node3D.new()
+	_cloak_seg3.name = "CloakSeg3"
+	_cloak_seg3.position = Vector3(0.0, -0.37, 0.02)
+	_cloak_seg2.add_child(_cloak_seg3)
+	_add_part(_cloak_seg3, "CloakMesh3", _build_cloak_segment(0.62, 0.72, 0.24, 0.022, cloak_col.darkened(0.09), trim_col, false, seed_base + 12), cloth_mat)
+	_add_part(_cloak_seg3, "CloakHemTrim", _build_cloak_segment(0.71, 0.73, 0.045, 0.026, trim_col, trim_col, true, seed_base + 13), metal_mat, Vector3(0.0, -0.22, 0.0))
+
+	# 3. NECK -> FACELESS SCULPTED HEAD
+	_neck = Node3D.new()
+	_neck.name = "Joint_Neck"
+	_neck.position = Vector3(0.0, 0.25, 0.0)
+	_chest.add_child(_neck)
+	_add_part(_neck, "NeckMesh", _build_faceted_prism(6, 0.062, 0.062, 0.056, 0.056, 0.0, 0.09, skin_col.darkened(0.05), seed_base + 14), matte_mat)
+
+	_head = Node3D.new()
+	_head.name = "Joint_Head"
+	_head.position = Vector3(0.0, 0.08, 0.0)
+	_neck.add_child(_head)
+	# Clean chiseled faceless low-poly head (exact concept-art silhouette!)
+	_add_part(_head, "HeadCranium", _build_faceted_prism(6, 0.088, 0.102, 0.105, 0.116, 0.02, 0.22, skin_col, seed_base + 15), matte_mat)
+	_add_part(_head, "HeadChin", _build_faceted_prism(6, 0.052, 0.065, 0.088, 0.100, -0.02, 0.05, skin_col.darkened(0.04), seed_base + 16, -0.01), matte_mat)
+	_add_part(_head, "HairCap", _build_faceted_prism(7, 0.112, 0.122, 0.085, 0.095, 0.14, 0.26, hair_col, seed_base + 17, 0.012), matte_mat)
+
+	# Lapis-Lazuli Geometric Headband + Golden Star Emblem
+	_headband_mesh = _add_part(_head, "LapisHeadband", _build_faceted_prism(8, 0.116, 0.124, 0.114, 0.122, 0.155, 0.198, cloak_col.lightened(0.10), seed_base + 18), cloth_mat)
+	_add_part(_headband_mesh, "HeadbandGem", _build_faceted_box(Vector3(0.042, 0.042, 0.025), Vector3(0.0, 0.178, -0.124), trim_col, seed_base + 19), metal_mat, Vector3.ZERO, Vector3(0.0, 0.0, 45.0))
+
+	# Optional Sculpted Traveler Hood (for villagers or hooded look)
+	_hood_mesh = _add_part(_head, "TravelerHood", _build_faceted_prism(7, 0.145, 0.155, 0.095, 0.125, -0.01, 0.29, cloak_col, seed_base + 20, 0.03), cloth_mat)
+	_hood_mesh.visible = has_hood
+	if has_hood:
+		_headband_mesh.visible = false
+
+	# 4. ARTICULATED ARMS (Shoulder -> UpperArm -> Elbow -> Forearm -> Wrist -> Hand)
+	var arm_l := _build_arm_chain(_chest, -1.0, skin_col, tunic_col, seed_base + 30, matte_mat, cloth_mat)
+	_sh_l = arm_l["shoulder"] as Node3D
+	_el_l = arm_l["elbow"] as Node3D
+	_wr_l = arm_l["wrist"] as Node3D
+
+	var arm_r := _build_arm_chain(_chest, 1.0, skin_col, tunic_col, seed_base + 40, matte_mat, cloth_mat)
+	_sh_r = arm_r["shoulder"] as Node3D
+	_el_r = arm_r["elbow"] as Node3D
+	_wr_r = arm_r["wrist"] as Node3D
+
+	# 5. ARTICULATED LEGS (Hip -> Thigh -> Knee -> Shin -> Ankle -> Wrapped Boot)
+	var leg_l := _build_leg_chain(_pelvis, -1.0, skin_col, boot_col, seed_base + 50, matte_mat)
+	_hip_l = leg_l["hip"] as Node3D
+	_kn_l = leg_l["knee"] as Node3D
+	_an_l = leg_l["ankle"] as Node3D
+
+	var leg_r := _build_leg_chain(_pelvis, 1.0, skin_col, boot_col, seed_base + 60, matte_mat)
+	_hip_r = leg_r["hip"] as Node3D
+	_kn_r = leg_r["knee"] as Node3D
+	_an_r = leg_r["ankle"] as Node3D
+
+	# 6. 3D FACETED WEAPONS & SHIELD SOCKETS (for Hero)
+	_weapon_socket = Node3D.new()
+	_weapon_socket.name = "WeaponSocket"
+	_weapon_socket.position = Vector3(0.0, -0.08, -0.04)
+	_wr_r.add_child(_weapon_socket)
+
+	_shield_socket = Node3D.new()
+	_shield_socket.name = "ShieldSocket"
+	_shield_socket.position = Vector3(-0.06, -0.08, 0.0)
+	_el_l.add_child(_shield_socket)
+
+	if is_hero:
+		_build_hero_weapons_and_shield(metal_mat, matte_mat, cloak_col, trim_col)
+
+
+func _build_arm_chain(chest_parent: Node3D, side: float, skin_col: Color, tunic_col: Color, seed_v: int, skin_mat: Material, cloth_mat: Material) -> Dictionary:
+	var sh := Node3D.new()
+	sh.name = "Joint_Shoulder_" + ("R" if side > 0.0 else "L")
+	sh.position = Vector3(side * 0.245, 0.19, 0.0)
+	chest_parent.add_child(sh)
+
+	# Short linen sleeve + faceted shoulder joint sphere-prism
+	_add_part(sh, "Sleeve", _build_faceted_prism(6, 0.078, 0.078, 0.086, 0.086, -0.15, 0.03, tunic_col.darkened(0.03), seed_v + 1), cloth_mat)
+	_add_part(sh, "UpperArm", _build_faceted_prism(6, 0.056, 0.056, 0.064, 0.064, -0.28, -0.11, skin_col, seed_v + 2), skin_mat)
+
+	var el := Node3D.new()
+	el.name = "Joint_Elbow_" + ("R" if side > 0.0 else "L")
+	el.position = Vector3(0.0, -0.28, 0.0)
+	sh.add_child(el)
+	# Crisp articulated elbow joint cap
+	_add_part(el, "ElbowCap", _build_faceted_prism(6, 0.048, 0.048, 0.052, 0.052, -0.03, 0.03, skin_col.darkened(0.08), seed_v + 3), skin_mat)
+	_add_part(el, "Forearm", _build_faceted_prism(6, 0.044, 0.044, 0.054, 0.054, -0.25, -0.02, skin_col, seed_v + 4), skin_mat)
+
+	var wr := Node3D.new()
+	wr.name = "Joint_Wrist_" + ("R" if side > 0.0 else "L")
+	wr.position = Vector3(0.0, -0.25, 0.0)
+	el.add_child(wr)
+	_add_part(wr, "Hand", _build_faceted_box(Vector3(0.062, 0.10, 0.048), Vector3(0.0, -0.05, 0.0), skin_col.darkened(0.03), seed_v + 5), skin_mat)
+
+	return {"shoulder": sh, "elbow": el, "wrist": wr}
+
+
+func _build_leg_chain(pelvis_parent: Node3D, side: float, skin_col: Color, boot_col: Color, seed_v: int, mat: Material) -> Dictionary:
+	var hip := Node3D.new()
+	hip.name = "Joint_Hip_" + ("R" if side > 0.0 else "L")
+	hip.position = Vector3(side * 0.105, -0.04, 0.0)
+	pelvis_parent.add_child(hip)
+
+	_add_part(hip, "Thigh", _build_faceted_prism(6, 0.068, 0.072, 0.086, 0.088, -0.41, 0.0, skin_col, seed_v + 1), mat)
+
+	var kn := Node3D.new()
+	kn.name = "Joint_Knee_" + ("R" if side > 0.0 else "L")
+	kn.position = Vector3(0.0, -0.41, 0.0)
+	hip.add_child(kn)
+	_add_part(kn, "KneeCap", _build_faceted_prism(6, 0.058, 0.062, 0.064, 0.066, -0.04, 0.04, skin_col.darkened(0.08), seed_v + 2), mat)
+	# Wrapped leather Achaemenid boot shin
+	_add_part(kn, "BootShin", _build_faceted_prism(6, 0.056, 0.060, 0.072, 0.074, -0.39, -0.03, boot_col, seed_v + 3), mat)
+	_add_part(kn, "BootWrapTop", _build_faceted_prism(6, 0.074, 0.076, 0.075, 0.077, -0.12, -0.06, boot_col.darkened(0.22), seed_v + 5), mat)
+	_add_part(kn, "BootWrapMid", _build_faceted_prism(6, 0.067, 0.070, 0.069, 0.072, -0.26, -0.21, boot_col.darkened(0.20), seed_v + 6), mat)
+
+	var an := Node3D.new()
+	an.name = "Joint_Ankle_" + ("R" if side > 0.0 else "L")
+	an.position = Vector3(0.0, -0.40, 0.0)
+	kn.add_child(an)
+	_add_part(an, "BootFoot", _build_faceted_box(Vector3(0.10, 0.085, 0.22), Vector3(0.0, -0.035, -0.045), boot_col.darkened(0.08), seed_v + 4), mat)
+
+	return {"hip": hip, "knee": kn, "ankle": an}
+
+
+func _build_hero_weapons_and_shield(metal_mat: Material, wood_mat: Material, cloak_col: Color, trim_col: Color) -> void:
+	var bronze_col := Color(0.76, 0.60, 0.34)
+	var steel_col := Color(0.78, 0.80, 0.84)
+	var wood_col := Color(0.42, 0.26, 0.15)
+
+	# Sword (Persian Akinakes)
+	var sw := Node3D.new()
+	sw.name = "Weapon_sword"
+	_add_part(sw, "Hilt", _build_faceted_box(Vector3(0.032, 0.16, 0.032), Vector3(0.0, 0.0, 0.0), wood_col, 201), wood_mat)
+	_add_part(sw, "Guard", _build_faceted_box(Vector3(0.14, 0.032, 0.045), Vector3(0.0, 0.09, 0.0), trim_col, 202), metal_mat)
+	_add_part(sw, "Blade", _build_faceted_prism(4, 0.040, 0.015, 0.008, 0.006, 0.10, 0.72, bronze_col, 203), metal_mat)
+	sw.rotation_degrees = Vector3(-78.0, 0.0, 0.0)
+	_weapon_socket.add_child(sw)
+	_weapon_meshes["sword"] = sw
+
+	# Spear
+	var sp := Node3D.new()
+	sp.name = "Weapon_spear"
+	_add_part(sp, "Shaft", _build_faceted_prism(6, 0.022, 0.022, 0.022, 0.022, -0.55, 1.15, wood_col, 211), wood_mat)
+	_add_part(sp, "Tip", _build_faceted_prism(4, 0.045, 0.018, 0.005, 0.005, 1.15, 1.48, steel_col, 212), metal_mat)
+	sp.rotation_degrees = Vector3(-74.0, 0.0, 0.0)
+	sp.visible = false
+	_weapon_socket.add_child(sp)
+	_weapon_meshes["spear"] = sp
+
+	# Hammer
+	var hm := Node3D.new()
+	hm.name = "Weapon_hammer"
+	_add_part(hm, "Shaft", _build_faceted_prism(6, 0.026, 0.026, 0.024, 0.024, -0.20, 0.76, wood_col, 221), wood_mat)
+	_add_part(hm, "Head", _build_faceted_box(Vector3(0.16, 0.15, 0.28), Vector3(0.0, 0.78, 0.0), bronze_col.darkened(0.12), 222), metal_mat)
+	hm.rotation_degrees = Vector3(-78.0, 0.0, 0.0)
+	hm.visible = false
+	_weapon_socket.add_child(hm)
+	_weapon_meshes["hammer"] = hm
+
+	# Axe
+	var ax := Node3D.new()
+	ax.name = "Weapon_axe"
+	_add_part(ax, "Shaft", _build_faceted_prism(6, 0.024, 0.024, 0.024, 0.024, -0.18, 0.78, wood_col, 231), wood_mat)
+	_add_part(ax, "AxeBlade", _build_faceted_box(Vector3(0.032, 0.22, 0.24), Vector3(0.0, 0.72, -0.09), steel_col, 232), metal_mat)
+	ax.rotation_degrees = Vector3(-78.0, 0.0, 0.0)
+	ax.visible = false
+	_weapon_socket.add_child(ax)
+	_weapon_meshes["axe"] = ax
+
+	# Dagger
+	var dg := Node3D.new()
+	dg.name = "Weapon_dagger"
+	_add_part(dg, "Hilt", _build_faceted_box(Vector3(0.028, 0.12, 0.028), Vector3(0.0, 0.0, 0.0), wood_col, 241), wood_mat)
+	_add_part(dg, "Blade", _build_faceted_prism(4, 0.032, 0.012, 0.005, 0.005, 0.07, 0.42, steel_col, 242), metal_mat)
+	dg.rotation_degrees = Vector3(-82.0, 0.0, 0.0)
+	dg.visible = false
+	_weapon_socket.add_child(dg)
+	_weapon_meshes["dagger"] = dg
+
+	# Faceted Lapis-and-Bronze Spara Shield
+	_shield_mesh = _add_part(_shield_socket, "SparaShield", _build_faceted_box(Vector3(0.045, 0.56, 0.38), Vector3(-0.03, -0.08, -0.02), cloak_col.lightened(0.06), 251), wood_mat)
+	_add_part(_shield_mesh, "ShieldBoss", _build_faceted_box(Vector3(0.055, 0.16, 0.16), Vector3(-0.02, -0.08, -0.02), trim_col, 252), metal_mat, Vector3.ZERO, Vector3(45.0, 0.0, 0.0))
+
+
+func sync_visual_gear(visual_gear: Dictionary, weapon_type: String) -> void:
+	if not _is_built:
+		return
+	_current_weapon_type = weapon_type
+	var has_weapon: bool = not str(visual_gear.get("weapon", "")).is_empty()
+	for wt in _weapon_meshes.keys():
+		var wn: Node3D = _weapon_meshes[wt] as Node3D
+		if wn != null:
+			wn.visible = has_weapon and (str(wt) == weapon_type)
+	if _shield_mesh != null:
+		_shield_mesh.visible = not str(visual_gear.get("shield", "")).is_empty()
+	if _cloak_holder != null:
+		_cloak_holder.visible = not str(visual_gear.get("accessory", "")).is_empty()
+	if _headband_mesh != null and (_hood_mesh == null or not _hood_mesh.visible):
+		_headband_mesh.visible = not str(visual_gear.get("head", "")).is_empty()
+	if _armor_mesh != null:
+		_armor_mesh.visible = not str(visual_gear.get("armor", "")).is_empty()
+
+
+func set_hurt_flash(val: float) -> void:
+	_hurt_flash = clampf(val, 0.0, 1.0)
+
+
+# ==============================================================================
+# PROCEDURAL KINEMATIC JOINT ANIMATION ENGINE
+# ==============================================================================
+func update_pose(delta: float, state_name: String, speed_ratio: float = 0.0, turn_lean: float = 0.0, wind_time: float = 0.0) -> void:
+	if not _is_built:
+		return
+	_anim_t += delta
+	var w_spd: float = clampf(speed_ratio, 0.0, 1.4)
+	if state_name == "run":
+		_stride_phase += delta * (7.8 + w_spd * 3.6)
+	elif state_name == "work":
+		_stride_phase += delta * 5.2
+	else:
+		_stride_phase += delta * 1.6
+
+	var blend: float = minf(1.0, delta * 14.0)
+
+	# Target joint rotations (degrees)
+	var pelv_y: float = 0.92
+	var pelv_rot := Vector3.ZERO
+	var spine_rot := Vector3.ZERO
+	var chest_rot := Vector3.ZERO
+	var head_rot := Vector3.ZERO
+
+	var sh_l_rot := Vector3(4.0, 0.0, 8.0)
+	var el_l_rot := Vector3(-14.0, 0.0, 0.0)
+	var sh_r_rot := Vector3(4.0, 0.0, -8.0)
+	var el_r_rot := Vector3(-16.0, 0.0, 0.0)
+
+	var hip_l_rot := Vector3.ZERO
+	var kn_l_rot := Vector3(4.0, 0.0, 0.0)
+	var an_l_rot := Vector3.ZERO
+	var hip_r_rot := Vector3.ZERO
+	var kn_r_rot := Vector3(4.0, 0.0, 0.0)
+	var an_r_rot := Vector3.ZERO
+
+	var c1_x: float = 8.0 + sin(_anim_t * 2.1 + wind_time) * 3.5
+	var c2_x: float = 5.0 + sin(_anim_t * 2.5 + wind_time - 0.8) * 4.5
+	var c3_x: float = 4.0 + sin(_anim_t * 2.9 + wind_time - 1.6) * 5.5
+
+	match state_name:
+		"idle":
+			var br: float = sin(_anim_t * 2.2)
+			pelv_y = 0.92 + br * 0.012
+			chest_rot = Vector3(br * 1.8, sin(_anim_t * 0.9) * 2.5, 0.0)
+			head_rot = Vector3(-br * 1.2, sin(_anim_t * 0.7) * 5.0, 0.0)
+			sh_l_rot = Vector3(5.0 + br * 2.0, 0.0, 9.0)
+			sh_r_rot = Vector3(6.0 - br * 2.0, 0.0, -9.0)
+			el_l_rot = Vector3(-18.0, 0.0, 0.0)
+			el_r_rot = Vector3(-22.0, 0.0, 0.0)
+
+		"run":
+			var s: float = sin(_stride_phase)
+			var c: float = cos(_stride_phase)
+			var bounce: float = absf(s)
+			pelv_y = 0.89 + bounce * 0.068
+			pelv_rot = Vector3(-6.0, -s * 10.0, turn_lean * 4.5)
+			spine_rot = Vector3(-10.0 * w_spd, s * 12.0, turn_lean * 3.0)
+			chest_rot = Vector3(-4.0, s * 8.0, 0.0)
+			head_rot = Vector3(12.0 * w_spd, -s * 6.0, 0.0)
+
+			# Athletic stride matching Concept Art running pose
+			hip_l_rot = Vector3(s * 54.0 * w_spd, 0.0, 0.0)
+			kn_l_rot = Vector3(maxf(8.0, (-c * 0.5 + 0.5) * 68.0 * w_spd), 0.0, 0.0)
+			an_l_rot = Vector3(-s * 16.0, 0.0, 0.0)
+
+			hip_r_rot = Vector3(-s * 54.0 * w_spd, 0.0, 0.0)
+			kn_r_rot = Vector3(maxf(8.0, (c * 0.5 + 0.5) * 68.0 * w_spd), 0.0, 0.0)
+			an_r_rot = Vector3(s * 16.0, 0.0, 0.0)
+
+			# Opposite arm pumping with bent elbows
+			sh_l_rot = Vector3(-s * 48.0 * w_spd, 0.0, 12.0)
+			el_l_rot = Vector3(-48.0 - maxf(0.0, -s) * 28.0, 0.0, 0.0)
+			sh_r_rot = Vector3(s * 48.0 * w_spd, 0.0, -12.0)
+			el_r_rot = Vector3(-48.0 - maxf(0.0, s) * 28.0, 0.0, 0.0)
+
+			# Billowing trailing cloak
+			c1_x = 24.0 + w_spd * 22.0 + sin(_stride_phase * 2.0) * 5.0
+			c2_x = 14.0 + w_spd * 16.0 + cos(_stride_phase * 2.0) * 7.0
+			c3_x = 10.0 + w_spd * 12.0 + sin(_stride_phase * 2.0 - 1.0) * 9.0
+
+		"attack_1":
+			var p: float = sin(_anim_t * 14.0)
+			pelv_y = 0.87
+			spine_rot = Vector3(-14.0, -28.0 + p * 34.0, 0.0)
+			sh_r_rot = Vector3(-82.0 + p * 50.0, -24.0, -28.0)
+			el_r_rot = Vector3(-30.0, 0.0, 0.0)
+			sh_l_rot = Vector3(-35.0, 20.0, 24.0)
+			el_l_rot = Vector3(-55.0, 0.0, 0.0)
+			hip_l_rot = Vector3(22.0, 0.0, 0.0)
+			kn_l_rot = Vector3(24.0, 0.0, 0.0)
+			hip_r_rot = Vector3(-24.0, 0.0, 0.0)
+			kn_r_rot = Vector3(18.0, 0.0, 0.0)
+			c1_x = 34.0
+			c2_x = 22.0
+
+		"attack_2":
+			var p: float = cos(_anim_t * 15.0)
+			pelv_y = 0.86
+			spine_rot = Vector3(-12.0, 32.0 - p * 40.0, 0.0)
+			sh_r_rot = Vector3(-65.0, 38.0 - p * 35.0, -42.0)
+			el_r_rot = Vector3(-22.0, 0.0, 0.0)
+			sh_l_rot = Vector3(-25.0, -15.0, 28.0)
+			el_l_rot = Vector3(-48.0, 0.0, 0.0)
+			hip_l_rot = Vector3(-18.0, 0.0, 0.0)
+			hip_r_rot = Vector3(26.0, 0.0, 0.0)
+			kn_r_rot = Vector3(26.0, 0.0, 0.0)
+			c1_x = 38.0
+			c2_x = 24.0
+
+		"attack_3":
+			pelv_y = 0.84
+			spine_rot = Vector3(-24.0, 18.0, 0.0)
+			sh_r_rot = Vector3(-118.0, -12.0, -18.0)
+			el_r_rot = Vector3(-18.0, 0.0, 0.0)
+			sh_l_rot = Vector3(-48.0, 16.0, 18.0)
+			el_l_rot = Vector3(-44.0, 0.0, 0.0)
+			hip_l_rot = Vector3(28.0, 0.0, 0.0)
+			kn_l_rot = Vector3(32.0, 0.0, 0.0)
+			hip_r_rot = Vector3(-30.0, 0.0, 0.0)
+			kn_r_rot = Vector3(26.0, 0.0, 0.0)
+			c1_x = 45.0
+			c2_x = 28.0
+
+		"dodge":
+			pelv_y = 0.72
+			spine_rot = Vector3(-34.0, 0.0, 0.0)
+			head_rot = Vector3(26.0, 0.0, 0.0)
+			sh_l_rot = Vector3(42.0, 0.0, 22.0)
+			sh_r_rot = Vector3(42.0, 0.0, -22.0)
+			el_l_rot = Vector3(-40.0, 0.0, 0.0)
+			el_r_rot = Vector3(-40.0, 0.0, 0.0)
+			hip_l_rot = Vector3(42.0, 0.0, 0.0)
+			kn_l_rot = Vector3(58.0, 0.0, 0.0)
+			hip_r_rot = Vector3(-34.0, 0.0, 0.0)
+			kn_r_rot = Vector3(46.0, 0.0, 0.0)
+			c1_x = 58.0
+			c2_x = 32.0
+
+		"seal_cast":
+			pelv_y = 0.94
+			spine_rot = Vector3(8.0, 0.0, 0.0)
+			sh_l_rot = Vector3(-110.0, 18.0, 28.0)
+			sh_r_rot = Vector3(-110.0, -18.0, -28.0)
+			el_l_rot = Vector3(-24.0, 0.0, 0.0)
+			el_r_rot = Vector3(-24.0, 0.0, 0.0)
+			c1_x = 32.0
+			c2_x = 22.0
+
+		"block", "parry":
+			pelv_y = 0.86
+			spine_rot = Vector3(-10.0, 24.0, 0.0)
+			sh_l_rot = Vector3(-72.0, -28.0, 12.0)
+			el_l_rot = Vector3(-55.0, 0.0, 0.0)
+			sh_r_rot = Vector3(-22.0, 12.0, -18.0)
+			el_r_rot = Vector3(-35.0, 0.0, 0.0)
+			hip_l_rot = Vector3(18.0, 0.0, 0.0)
+			kn_l_rot = Vector3(22.0, 0.0, 0.0)
+			hip_r_rot = Vector3(-18.0, 0.0, 0.0)
+			kn_r_rot = Vector3(18.0, 0.0, 0.0)
+
+		"hurt":
+			pelv_y = 0.88
+			spine_rot = Vector3(22.0, 0.0, 0.0)
+			head_rot = Vector3(18.0, 0.0, 0.0)
+			sh_l_rot = Vector3(-18.0, 0.0, 34.0)
+			sh_r_rot = Vector3(-18.0, 0.0, -34.0)
+
+		"death":
+			pelv_y = 0.24
+			pelv_rot = Vector3(-86.0, 0.0, 0.0)
+			sh_l_rot = Vector3(-20.0, 0.0, 42.0)
+			sh_r_rot = Vector3(-20.0, 0.0, -42.0)
+
+		"work":
+			var wp: float = sin(_stride_phase)
+			pelv_y = 0.90 - absf(wp) * 0.02
+			spine_rot = Vector3(-14.0 - wp * 6.0, 0.0, 0.0)
+			sh_r_rot = Vector3(-58.0 + wp * 34.0, -8.0, -14.0)
+			el_r_rot = Vector3(-48.0 - wp * 22.0, 0.0, 0.0)
+			sh_l_rot = Vector3(-36.0, 12.0, 14.0)
+			el_l_rot = Vector3(-45.0, 0.0, 0.0)
+
+	# Smoothly interpolate all articulated joints
+	_pelvis.position.y = lerpf(_pelvis.position.y, pelv_y, blend)
+	_pelvis.rotation_degrees = _pelvis.rotation_degrees.lerp(pelv_rot, blend)
+	_spine.rotation_degrees = _spine.rotation_degrees.lerp(spine_rot, blend)
+	_chest.rotation_degrees = _chest.rotation_degrees.lerp(chest_rot, blend)
+	_head.rotation_degrees = _head.rotation_degrees.lerp(head_rot, blend)
+
+	_sh_l.rotation_degrees = _sh_l.rotation_degrees.lerp(sh_l_rot, blend)
+	_el_l.rotation_degrees = _el_l.rotation_degrees.lerp(el_l_rot, blend)
+	_sh_r.rotation_degrees = _sh_r.rotation_degrees.lerp(sh_r_rot, blend)
+	_el_r.rotation_degrees = _el_r.rotation_degrees.lerp(el_r_rot, blend)
+
+	_hip_l.rotation_degrees = _hip_l.rotation_degrees.lerp(hip_l_rot, blend)
+	_kn_l.rotation_degrees = _kn_l.rotation_degrees.lerp(kn_l_rot, blend)
+	_an_l.rotation_degrees = _an_l.rotation_degrees.lerp(an_l_rot, blend)
+	_hip_r.rotation_degrees = _hip_r.rotation_degrees.lerp(hip_r_rot, blend)
+	_kn_r.rotation_degrees = _kn_r.rotation_degrees.lerp(kn_r_rot, blend)
+	_an_r.rotation_degrees = _an_r.rotation_degrees.lerp(an_r_rot, blend)
+
+	# Dynamic tunic flaps
+	var max_leg: float = maxf(absf(hip_l_rot.x), absf(hip_r_rot.x))
+	_skirt_front.rotation_degrees.x = lerpf(_skirt_front.rotation_degrees.x, -max_leg * 0.42, blend)
+	_skirt_back.rotation_degrees.x = lerpf(_skirt_back.rotation_degrees.x, max_leg * 0.38, blend)
+
+	# Dynamic 3-segment flowing faceted cloak
+	if _cloak_seg1 != null:
+		_cloak_seg1.rotation_degrees.x = lerpf(_cloak_seg1.rotation_degrees.x, c1_x, blend * 0.85)
+		_cloak_seg1.rotation_degrees.z = lerpf(_cloak_seg1.rotation_degrees.z, -turn_lean * 10.0, blend * 0.85)
+	if _cloak_seg2 != null:
+		_cloak_seg2.rotation_degrees.x = lerpf(_cloak_seg2.rotation_degrees.x, c2_x, blend * 0.72)
+	if _cloak_seg3 != null:
+		_cloak_seg3.rotation_degrees.x = lerpf(_cloak_seg3.rotation_degrees.x, c3_x, blend * 0.62)

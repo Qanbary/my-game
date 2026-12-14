@@ -1,0 +1,2840 @@
+{
+  "schema_version": "1.0.0",
+  "book_scope": "Book I: The First Seal (~500-330 BCE)",
+  "total_entries": 396,
+  "mappings": [
+    {
+      "csv_row_number": 2,
+      "original_asset_id": "CHR-FIC-001",
+      "canonical_asset_id": "AST-B1-001",
+      "category": "Characters",
+      "linked_entity_ids": [
+        "CHR-FIC-001"
+      ]
+    },
+    {
+      "csv_row_number": 3,
+      "original_asset_id": "CHR-FIC-002",
+      "canonical_asset_id": "AST-B1-002",
+      "category": "Characters",
+      "linked_entity_ids": [
+        "CHR-FIC-002"
+      ]
+    },
+    {
+      "csv_row_number": 4,
+      "original_asset_id": "CHR-FIC-003",
+      "canonical_asset_id": "AST-B1-003",
+      "category": "Characters",
+      "linked_entity_ids": [
+        "CHR-FIC-003"
+      ]
+    },
+    {
+      "csv_row_number": 5,
+      "original_asset_id": "CHR-MEM-001",
+      "canonical_asset_id": "AST-B1-004",
+      "category": "Characters",
+      "linked_entity_ids": [
+        "CHR-MEM-001"
+      ]
+    },
+    {
+      "csv_row_number": 6,
+      "original_asset_id": "CHR-FIC-004",
+      "canonical_asset_id": "AST-B1-005",
+      "category": "Characters",
+      "linked_entity_ids": [
+        "CHR-FIC-004"
+      ]
+    },
+    {
+      "csv_row_number": 7,
+      "original_asset_id": "CHR-FIC-005",
+      "canonical_asset_id": "AST-B1-006",
+      "category": "Characters",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 8,
+      "original_asset_id": "CHR-FIC-006",
+      "canonical_asset_id": "AST-B1-007",
+      "category": "Characters",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 9,
+      "original_asset_id": "CHR-FIC-007",
+      "canonical_asset_id": "AST-B1-008",
+      "category": "Characters",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 10,
+      "original_asset_id": "CHR-FIC-008",
+      "canonical_asset_id": "AST-B1-009",
+      "category": "Characters",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 11,
+      "original_asset_id": "CHR-FIC-009",
+      "canonical_asset_id": "AST-B1-010",
+      "category": "Characters",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 12,
+      "original_asset_id": "CHR-FIC-010",
+      "canonical_asset_id": "AST-B1-011",
+      "category": "Characters",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 13,
+      "original_asset_id": "CHR-FIC-011",
+      "canonical_asset_id": "AST-B1-012",
+      "category": "Characters",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 14,
+      "original_asset_id": "CHR-FIC-012",
+      "canonical_asset_id": "AST-B1-013",
+      "category": "Characters",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 15,
+      "original_asset_id": "CHR-FIC-013",
+      "canonical_asset_id": "AST-B1-014",
+      "category": "Characters",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 16,
+      "original_asset_id": "CHR-FIC-014",
+      "canonical_asset_id": "AST-B1-015",
+      "category": "Characters",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 17,
+      "original_asset_id": "CHR-FIC-015",
+      "canonical_asset_id": "AST-B1-016",
+      "category": "Characters",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 18,
+      "original_asset_id": "CHR-FIC-016",
+      "canonical_asset_id": "AST-B1-017",
+      "category": "Characters",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 19,
+      "original_asset_id": "CHR-FIC-017",
+      "canonical_asset_id": "AST-B1-018",
+      "category": "Characters",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 20,
+      "original_asset_id": "CHR-FIC-018",
+      "canonical_asset_id": "AST-B1-019",
+      "category": "Characters",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 21,
+      "original_asset_id": "CHR-FIC-019",
+      "canonical_asset_id": "AST-B1-020",
+      "category": "Characters",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 22,
+      "original_asset_id": "CHR-FIC-020",
+      "canonical_asset_id": "AST-B1-021",
+      "category": "Characters",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 23,
+      "original_asset_id": "CHR-PLAYER-BASE",
+      "canonical_asset_id": "AST-B1-022",
+      "category": "Characters",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 24,
+      "original_asset_id": "CHR-PLAYER-HEADS",
+      "canonical_asset_id": "AST-B1-023",
+      "category": "Characters",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 25,
+      "original_asset_id": "CHR-PLAYER-HAIR",
+      "canonical_asset_id": "AST-B1-024",
+      "category": "Characters",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 26,
+      "original_asset_id": "CHR-PLAYER-CLOTHING",
+      "canonical_asset_id": "AST-B1-025",
+      "category": "Characters",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 27,
+      "original_asset_id": "CHR-PLAYER-GEAR",
+      "canonical_asset_id": "AST-B1-026",
+      "category": "Characters",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 28,
+      "original_asset_id": "ANIM-PLAYER-IDLE",
+      "canonical_asset_id": "AST-B1-027",
+      "category": "Animation",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 29,
+      "original_asset_id": "ANIM-PLAYER-WALK",
+      "canonical_asset_id": "AST-B1-028",
+      "category": "Animation",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 30,
+      "original_asset_id": "ANIM-PLAYER-RUN",
+      "canonical_asset_id": "AST-B1-029",
+      "category": "Animation",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 31,
+      "original_asset_id": "ANIM-PLAYER-TURN",
+      "canonical_asset_id": "AST-B1-030",
+      "category": "Animation",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 32,
+      "original_asset_id": "ANIM-PLAYER-ATTACK_1",
+      "canonical_asset_id": "AST-B1-031",
+      "category": "Animation",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 33,
+      "original_asset_id": "ANIM-PLAYER-ATTACK_2",
+      "canonical_asset_id": "AST-B1-032",
+      "category": "Animation",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 34,
+      "original_asset_id": "ANIM-PLAYER-HEAVY_ATTACK",
+      "canonical_asset_id": "AST-B1-033",
+      "category": "Animation",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 35,
+      "original_asset_id": "ANIM-PLAYER-DODGE",
+      "canonical_asset_id": "AST-B1-034",
+      "category": "Animation",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 36,
+      "original_asset_id": "ANIM-PLAYER-BLOCK",
+      "canonical_asset_id": "AST-B1-035",
+      "category": "Animation",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 37,
+      "original_asset_id": "ANIM-PLAYER-HIT",
+      "canonical_asset_id": "AST-B1-036",
+      "category": "Animation",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 38,
+      "original_asset_id": "ANIM-PLAYER-DEATH",
+      "canonical_asset_id": "AST-B1-037",
+      "category": "Animation",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 39,
+      "original_asset_id": "ANIM-PLAYER-INTERACT",
+      "canonical_asset_id": "AST-B1-038",
+      "category": "Animation",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 40,
+      "original_asset_id": "ANIM-PLAYER-GATHER",
+      "canonical_asset_id": "AST-B1-039",
+      "category": "Animation",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 41,
+      "original_asset_id": "ANIM-PLAYER-CRAFT",
+      "canonical_asset_id": "AST-B1-040",
+      "category": "Animation",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 42,
+      "original_asset_id": "ANIM-PLAYER-EMOTE",
+      "canonical_asset_id": "AST-B1-041",
+      "category": "Animation",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 43,
+      "original_asset_id": "ENY-FIC-001",
+      "canonical_asset_id": "AST-B1-042",
+      "category": "Enemies",
+      "linked_entity_ids": [
+        "ENY-FIC-001"
+      ]
+    },
+    {
+      "csv_row_number": 44,
+      "original_asset_id": "ENY-FIC-002",
+      "canonical_asset_id": "AST-B1-043",
+      "category": "Enemies",
+      "linked_entity_ids": [
+        "ENY-FIC-002"
+      ]
+    },
+    {
+      "csv_row_number": 45,
+      "original_asset_id": "ENY-FIC-003",
+      "canonical_asset_id": "AST-B1-044",
+      "category": "Enemies",
+      "linked_entity_ids": [
+        "ENY-FIC-003"
+      ]
+    },
+    {
+      "csv_row_number": 46,
+      "original_asset_id": "ENY-FIC-004",
+      "canonical_asset_id": "AST-B1-045",
+      "category": "Enemies",
+      "linked_entity_ids": [
+        "ENY-FIC-004"
+      ]
+    },
+    {
+      "csv_row_number": 47,
+      "original_asset_id": "ENY-BOSS-001",
+      "canonical_asset_id": "AST-B1-046",
+      "category": "Enemies",
+      "linked_entity_ids": [
+        "ENY-BOSS-001"
+      ]
+    },
+    {
+      "csv_row_number": 48,
+      "original_asset_id": "ENY-FIC-005",
+      "canonical_asset_id": "AST-B1-047",
+      "category": "Enemies",
+      "linked_entity_ids": [
+        "ENY-FIC-005"
+      ]
+    },
+    {
+      "csv_row_number": 49,
+      "original_asset_id": "BLD-SET-001",
+      "canonical_asset_id": "AST-B1-048",
+      "category": "Architecture",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 50,
+      "original_asset_id": "BLD-RES-001",
+      "canonical_asset_id": "AST-B1-049",
+      "category": "Architecture",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 51,
+      "original_asset_id": "BLD-RES-002",
+      "canonical_asset_id": "AST-B1-050",
+      "category": "Architecture",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 52,
+      "original_asset_id": "BLD-WRK-001",
+      "canonical_asset_id": "AST-B1-051",
+      "category": "Architecture",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 53,
+      "original_asset_id": "BLD-WRK-002",
+      "canonical_asset_id": "AST-B1-052",
+      "category": "Architecture",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 54,
+      "original_asset_id": "BLD-WRK-003",
+      "canonical_asset_id": "AST-B1-053",
+      "category": "Architecture",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 55,
+      "original_asset_id": "BLD-WRK-004",
+      "canonical_asset_id": "AST-B1-054",
+      "category": "Architecture",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 56,
+      "original_asset_id": "BLD-MKT-001",
+      "canonical_asset_id": "AST-B1-055",
+      "category": "Architecture",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 57,
+      "original_asset_id": "BLD-ADM-001",
+      "canonical_asset_id": "AST-B1-056",
+      "category": "Architecture",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 58,
+      "original_asset_id": "BLD-ROAD-001",
+      "canonical_asset_id": "AST-B1-057",
+      "category": "Architecture",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 59,
+      "original_asset_id": "BLD-DEF-001",
+      "canonical_asset_id": "AST-B1-058",
+      "category": "Architecture",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 60,
+      "original_asset_id": "BLD-DNG-001",
+      "canonical_asset_id": "AST-B1-059",
+      "category": "Architecture",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 61,
+      "original_asset_id": "BLD-FIN-001",
+      "canonical_asset_id": "AST-B1-060",
+      "category": "Architecture",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 62,
+      "original_asset_id": "NAT-TERR-001",
+      "canonical_asset_id": "AST-B1-061",
+      "category": "Nature",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 63,
+      "original_asset_id": "NAT-TERR-002",
+      "canonical_asset_id": "AST-B1-062",
+      "category": "Nature",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 64,
+      "original_asset_id": "NAT-TERR-003",
+      "canonical_asset_id": "AST-B1-063",
+      "category": "Nature",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 65,
+      "original_asset_id": "NAT-ROCK-001",
+      "canonical_asset_id": "AST-B1-064",
+      "category": "Nature",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 66,
+      "original_asset_id": "NAT-PLANT-001",
+      "canonical_asset_id": "AST-B1-065",
+      "category": "Nature",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 67,
+      "original_asset_id": "NAT-PLANT-002",
+      "canonical_asset_id": "AST-B1-066",
+      "category": "Nature",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 68,
+      "original_asset_id": "NAT-PLANT-003",
+      "canonical_asset_id": "AST-B1-067",
+      "category": "Nature",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 69,
+      "original_asset_id": "NAT-WATER-001",
+      "canonical_asset_id": "AST-B1-068",
+      "category": "Nature",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 70,
+      "original_asset_id": "NAT-WATER-002",
+      "canonical_asset_id": "AST-B1-069",
+      "category": "Nature",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 71,
+      "original_asset_id": "NAT-WEATHER-001",
+      "canonical_asset_id": "AST-B1-070",
+      "category": "Nature",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 72,
+      "original_asset_id": "NAT-SKY-001",
+      "canonical_asset_id": "AST-B1-071",
+      "category": "Nature",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 73,
+      "original_asset_id": "PRP-001",
+      "canonical_asset_id": "AST-B1-072",
+      "category": "Props",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 74,
+      "original_asset_id": "PRP-002",
+      "canonical_asset_id": "AST-B1-073",
+      "category": "Props",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 75,
+      "original_asset_id": "PRP-003",
+      "canonical_asset_id": "AST-B1-074",
+      "category": "Props",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 76,
+      "original_asset_id": "PRP-004",
+      "canonical_asset_id": "AST-B1-075",
+      "category": "Props",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 77,
+      "original_asset_id": "PRP-005",
+      "canonical_asset_id": "AST-B1-076",
+      "category": "Props",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 78,
+      "original_asset_id": "PRP-006",
+      "canonical_asset_id": "AST-B1-077",
+      "category": "Props",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 79,
+      "original_asset_id": "PRP-007",
+      "canonical_asset_id": "AST-B1-078",
+      "category": "Props",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 80,
+      "original_asset_id": "PRP-008",
+      "canonical_asset_id": "AST-B1-079",
+      "category": "Props",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 81,
+      "original_asset_id": "ITM-FIC-001",
+      "canonical_asset_id": "AST-B1-080",
+      "category": "Items",
+      "linked_entity_ids": [
+        "ITM-FIC-001"
+      ]
+    },
+    {
+      "csv_row_number": 82,
+      "original_asset_id": "ITM-FIC-002",
+      "canonical_asset_id": "AST-B1-081",
+      "category": "Items",
+      "linked_entity_ids": [
+        "ITM-FIC-002"
+      ]
+    },
+    {
+      "csv_row_number": 83,
+      "original_asset_id": "ITM-FIC-003",
+      "canonical_asset_id": "AST-B1-082",
+      "category": "Items",
+      "linked_entity_ids": [
+        "ITM-FIC-003"
+      ]
+    },
+    {
+      "csv_row_number": 84,
+      "original_asset_id": "ITM-FIC-004",
+      "canonical_asset_id": "AST-B1-083",
+      "category": "Items",
+      "linked_entity_ids": [
+        "ITM-FIC-004"
+      ]
+    },
+    {
+      "csv_row_number": 85,
+      "original_asset_id": "ITM-FIC-005",
+      "canonical_asset_id": "AST-B1-084",
+      "category": "Items",
+      "linked_entity_ids": [
+        "ITM-FIC-005"
+      ]
+    },
+    {
+      "csv_row_number": 86,
+      "original_asset_id": "ITM-FIC-006",
+      "canonical_asset_id": "AST-B1-085",
+      "category": "Items",
+      "linked_entity_ids": [
+        "ITM-FIC-006"
+      ]
+    },
+    {
+      "csv_row_number": 87,
+      "original_asset_id": "RES-MELEE-001",
+      "canonical_asset_id": "AST-B1-086",
+      "category": "Equipment",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 88,
+      "original_asset_id": "RES-RANGED-002",
+      "canonical_asset_id": "AST-B1-087",
+      "category": "Equipment",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 89,
+      "original_asset_id": "RES-SHIELD-003",
+      "canonical_asset_id": "AST-B1-088",
+      "category": "Equipment",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 90,
+      "original_asset_id": "RES-TOOL-004",
+      "canonical_asset_id": "AST-B1-089",
+      "category": "Equipment",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 91,
+      "original_asset_id": "RES-TOOL-005",
+      "canonical_asset_id": "AST-B1-090",
+      "category": "Equipment",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 92,
+      "original_asset_id": "RES-TOOL-006",
+      "canonical_asset_id": "AST-B1-091",
+      "category": "Equipment",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 93,
+      "original_asset_id": "RES-TOOL-007",
+      "canonical_asset_id": "AST-B1-092",
+      "category": "Equipment",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 94,
+      "original_asset_id": "RES-TOOL-008",
+      "canonical_asset_id": "AST-B1-093",
+      "category": "Equipment",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 95,
+      "original_asset_id": "RES-TRAVEL-009",
+      "canonical_asset_id": "AST-B1-094",
+      "category": "Equipment",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 96,
+      "original_asset_id": "RES-CLOTHING-010",
+      "canonical_asset_id": "AST-B1-095",
+      "category": "Equipment",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 97,
+      "original_asset_id": "RES-CLOTHING-011",
+      "canonical_asset_id": "AST-B1-096",
+      "category": "Equipment",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 98,
+      "original_asset_id": "RES-CLOTHING-012",
+      "canonical_asset_id": "AST-B1-097",
+      "category": "Equipment",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 99,
+      "original_asset_id": "RES-CLOTHING-013",
+      "canonical_asset_id": "AST-B1-098",
+      "category": "Equipment",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 100,
+      "original_asset_id": "ICON-SKILL-001",
+      "canonical_asset_id": "AST-B1-099",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 101,
+      "original_asset_id": "ICON-SKILL-002",
+      "canonical_asset_id": "AST-B1-100",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 102,
+      "original_asset_id": "ICON-SKILL-003",
+      "canonical_asset_id": "AST-B1-101",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 103,
+      "original_asset_id": "ICON-SKILL-004",
+      "canonical_asset_id": "AST-B1-102",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 104,
+      "original_asset_id": "ICON-SKILL-005",
+      "canonical_asset_id": "AST-B1-103",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 105,
+      "original_asset_id": "ICON-SKILL-006",
+      "canonical_asset_id": "AST-B1-104",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 106,
+      "original_asset_id": "ICON-SKILL-007",
+      "canonical_asset_id": "AST-B1-105",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 107,
+      "original_asset_id": "ICON-SKILL-008",
+      "canonical_asset_id": "AST-B1-106",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 108,
+      "original_asset_id": "ICON-SKILL-009",
+      "canonical_asset_id": "AST-B1-107",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 109,
+      "original_asset_id": "ICON-SKILL-010",
+      "canonical_asset_id": "AST-B1-108",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 110,
+      "original_asset_id": "ICON-SKILL-011",
+      "canonical_asset_id": "AST-B1-109",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 111,
+      "original_asset_id": "ICON-SKILL-012",
+      "canonical_asset_id": "AST-B1-110",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 112,
+      "original_asset_id": "ICON-SKILL-013",
+      "canonical_asset_id": "AST-B1-111",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 113,
+      "original_asset_id": "ICON-SKILL-014",
+      "canonical_asset_id": "AST-B1-112",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 114,
+      "original_asset_id": "ICON-SKILL-015",
+      "canonical_asset_id": "AST-B1-113",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 115,
+      "original_asset_id": "ICON-SKILL-016",
+      "canonical_asset_id": "AST-B1-114",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 116,
+      "original_asset_id": "ICON-SKILL-017",
+      "canonical_asset_id": "AST-B1-115",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 117,
+      "original_asset_id": "ICON-SKILL-018",
+      "canonical_asset_id": "AST-B1-116",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 118,
+      "original_asset_id": "ICON-SKILL-019",
+      "canonical_asset_id": "AST-B1-117",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 119,
+      "original_asset_id": "ICON-SKILL-020",
+      "canonical_asset_id": "AST-B1-118",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 120,
+      "original_asset_id": "ICON-SKILL-021",
+      "canonical_asset_id": "AST-B1-119",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 121,
+      "original_asset_id": "ICON-SKILL-022",
+      "canonical_asset_id": "AST-B1-120",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 122,
+      "original_asset_id": "ICON-SKILL-023",
+      "canonical_asset_id": "AST-B1-121",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 123,
+      "original_asset_id": "ICON-SKILL-024",
+      "canonical_asset_id": "AST-B1-122",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 124,
+      "original_asset_id": "ICON-SKILL-025",
+      "canonical_asset_id": "AST-B1-123",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 125,
+      "original_asset_id": "ICON-SKILL-026",
+      "canonical_asset_id": "AST-B1-124",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 126,
+      "original_asset_id": "ICON-SKILL-027",
+      "canonical_asset_id": "AST-B1-125",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 127,
+      "original_asset_id": "ICON-SKILL-028",
+      "canonical_asset_id": "AST-B1-126",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 128,
+      "original_asset_id": "ICON-SKILL-029",
+      "canonical_asset_id": "AST-B1-127",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 129,
+      "original_asset_id": "ICON-SKILL-030",
+      "canonical_asset_id": "AST-B1-128",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 130,
+      "original_asset_id": "ICON-WEAPON-001",
+      "canonical_asset_id": "AST-B1-129",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 131,
+      "original_asset_id": "ICON-WEAPON-002",
+      "canonical_asset_id": "AST-B1-130",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 132,
+      "original_asset_id": "ICON-WEAPON-003",
+      "canonical_asset_id": "AST-B1-131",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 133,
+      "original_asset_id": "ICON-WEAPON-004",
+      "canonical_asset_id": "AST-B1-132",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 134,
+      "original_asset_id": "ICON-WEAPON-005",
+      "canonical_asset_id": "AST-B1-133",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 135,
+      "original_asset_id": "ICON-WEAPON-006",
+      "canonical_asset_id": "AST-B1-134",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 136,
+      "original_asset_id": "ICON-WEAPON-007",
+      "canonical_asset_id": "AST-B1-135",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 137,
+      "original_asset_id": "ICON-WEAPON-008",
+      "canonical_asset_id": "AST-B1-136",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 138,
+      "original_asset_id": "ICON-WEAPON-009",
+      "canonical_asset_id": "AST-B1-137",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 139,
+      "original_asset_id": "ICON-WEAPON-010",
+      "canonical_asset_id": "AST-B1-138",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 140,
+      "original_asset_id": "ICON-WEAPON-011",
+      "canonical_asset_id": "AST-B1-139",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 141,
+      "original_asset_id": "ICON-WEAPON-012",
+      "canonical_asset_id": "AST-B1-140",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 142,
+      "original_asset_id": "ICON-WEAPON-013",
+      "canonical_asset_id": "AST-B1-141",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 143,
+      "original_asset_id": "ICON-WEAPON-014",
+      "canonical_asset_id": "AST-B1-142",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 144,
+      "original_asset_id": "ICON-WEAPON-015",
+      "canonical_asset_id": "AST-B1-143",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 145,
+      "original_asset_id": "ICON-WEAPON-016",
+      "canonical_asset_id": "AST-B1-144",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 146,
+      "original_asset_id": "ICON-WEAPON-017",
+      "canonical_asset_id": "AST-B1-145",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 147,
+      "original_asset_id": "ICON-WEAPON-018",
+      "canonical_asset_id": "AST-B1-146",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 148,
+      "original_asset_id": "ICON-WEAPON-019",
+      "canonical_asset_id": "AST-B1-147",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 149,
+      "original_asset_id": "ICON-WEAPON-020",
+      "canonical_asset_id": "AST-B1-148",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 150,
+      "original_asset_id": "ICON-ARMOR-001",
+      "canonical_asset_id": "AST-B1-149",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 151,
+      "original_asset_id": "ICON-ARMOR-002",
+      "canonical_asset_id": "AST-B1-150",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 152,
+      "original_asset_id": "ICON-ARMOR-003",
+      "canonical_asset_id": "AST-B1-151",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 153,
+      "original_asset_id": "ICON-ARMOR-004",
+      "canonical_asset_id": "AST-B1-152",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 154,
+      "original_asset_id": "ICON-ARMOR-005",
+      "canonical_asset_id": "AST-B1-153",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 155,
+      "original_asset_id": "ICON-ARMOR-006",
+      "canonical_asset_id": "AST-B1-154",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 156,
+      "original_asset_id": "ICON-ARMOR-007",
+      "canonical_asset_id": "AST-B1-155",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 157,
+      "original_asset_id": "ICON-ARMOR-008",
+      "canonical_asset_id": "AST-B1-156",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 158,
+      "original_asset_id": "ICON-ARMOR-009",
+      "canonical_asset_id": "AST-B1-157",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 159,
+      "original_asset_id": "ICON-ARMOR-010",
+      "canonical_asset_id": "AST-B1-158",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 160,
+      "original_asset_id": "ICON-ARMOR-011",
+      "canonical_asset_id": "AST-B1-159",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 161,
+      "original_asset_id": "ICON-ARMOR-012",
+      "canonical_asset_id": "AST-B1-160",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 162,
+      "original_asset_id": "ICON-ARMOR-013",
+      "canonical_asset_id": "AST-B1-161",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 163,
+      "original_asset_id": "ICON-ARMOR-014",
+      "canonical_asset_id": "AST-B1-162",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 164,
+      "original_asset_id": "ICON-ARMOR-015",
+      "canonical_asset_id": "AST-B1-163",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 165,
+      "original_asset_id": "ICON-ARMOR-016",
+      "canonical_asset_id": "AST-B1-164",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 166,
+      "original_asset_id": "ICON-ARMOR-017",
+      "canonical_asset_id": "AST-B1-165",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 167,
+      "original_asset_id": "ICON-ARMOR-018",
+      "canonical_asset_id": "AST-B1-166",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 168,
+      "original_asset_id": "ICON-ARMOR-019",
+      "canonical_asset_id": "AST-B1-167",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 169,
+      "original_asset_id": "ICON-ARMOR-020",
+      "canonical_asset_id": "AST-B1-168",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 170,
+      "original_asset_id": "ICON-ARMOR-021",
+      "canonical_asset_id": "AST-B1-169",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 171,
+      "original_asset_id": "ICON-ARMOR-022",
+      "canonical_asset_id": "AST-B1-170",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 172,
+      "original_asset_id": "ICON-ARMOR-023",
+      "canonical_asset_id": "AST-B1-171",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 173,
+      "original_asset_id": "ICON-ARMOR-024",
+      "canonical_asset_id": "AST-B1-172",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 174,
+      "original_asset_id": "ICON-ITEM-001",
+      "canonical_asset_id": "AST-B1-173",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 175,
+      "original_asset_id": "ICON-ITEM-002",
+      "canonical_asset_id": "AST-B1-174",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 176,
+      "original_asset_id": "ICON-ITEM-003",
+      "canonical_asset_id": "AST-B1-175",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 177,
+      "original_asset_id": "ICON-ITEM-004",
+      "canonical_asset_id": "AST-B1-176",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 178,
+      "original_asset_id": "ICON-ITEM-005",
+      "canonical_asset_id": "AST-B1-177",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 179,
+      "original_asset_id": "ICON-ITEM-006",
+      "canonical_asset_id": "AST-B1-178",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 180,
+      "original_asset_id": "ICON-ITEM-007",
+      "canonical_asset_id": "AST-B1-179",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 181,
+      "original_asset_id": "ICON-ITEM-008",
+      "canonical_asset_id": "AST-B1-180",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 182,
+      "original_asset_id": "ICON-ITEM-009",
+      "canonical_asset_id": "AST-B1-181",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 183,
+      "original_asset_id": "ICON-ITEM-010",
+      "canonical_asset_id": "AST-B1-182",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 184,
+      "original_asset_id": "ICON-ITEM-011",
+      "canonical_asset_id": "AST-B1-183",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 185,
+      "original_asset_id": "ICON-ITEM-012",
+      "canonical_asset_id": "AST-B1-184",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 186,
+      "original_asset_id": "ICON-ITEM-013",
+      "canonical_asset_id": "AST-B1-185",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 187,
+      "original_asset_id": "ICON-ITEM-014",
+      "canonical_asset_id": "AST-B1-186",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 188,
+      "original_asset_id": "ICON-ITEM-015",
+      "canonical_asset_id": "AST-B1-187",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 189,
+      "original_asset_id": "ICON-ITEM-016",
+      "canonical_asset_id": "AST-B1-188",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 190,
+      "original_asset_id": "ICON-ITEM-017",
+      "canonical_asset_id": "AST-B1-189",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 191,
+      "original_asset_id": "ICON-ITEM-018",
+      "canonical_asset_id": "AST-B1-190",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 192,
+      "original_asset_id": "ICON-ITEM-019",
+      "canonical_asset_id": "AST-B1-191",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 193,
+      "original_asset_id": "ICON-ITEM-020",
+      "canonical_asset_id": "AST-B1-192",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 194,
+      "original_asset_id": "ICON-ITEM-021",
+      "canonical_asset_id": "AST-B1-193",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 195,
+      "original_asset_id": "ICON-ITEM-022",
+      "canonical_asset_id": "AST-B1-194",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 196,
+      "original_asset_id": "ICON-ITEM-023",
+      "canonical_asset_id": "AST-B1-195",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 197,
+      "original_asset_id": "ICON-ITEM-024",
+      "canonical_asset_id": "AST-B1-196",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 198,
+      "original_asset_id": "ICON-ITEM-025",
+      "canonical_asset_id": "AST-B1-197",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 199,
+      "original_asset_id": "ICON-ITEM-026",
+      "canonical_asset_id": "AST-B1-198",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 200,
+      "original_asset_id": "ICON-ITEM-027",
+      "canonical_asset_id": "AST-B1-199",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 201,
+      "original_asset_id": "ICON-ITEM-028",
+      "canonical_asset_id": "AST-B1-200",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 202,
+      "original_asset_id": "ICON-ITEM-029",
+      "canonical_asset_id": "AST-B1-201",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 203,
+      "original_asset_id": "ICON-ITEM-030",
+      "canonical_asset_id": "AST-B1-202",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 204,
+      "original_asset_id": "ICON-ITEM-031",
+      "canonical_asset_id": "AST-B1-203",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 205,
+      "original_asset_id": "ICON-ITEM-032",
+      "canonical_asset_id": "AST-B1-204",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 206,
+      "original_asset_id": "ICON-ITEM-033",
+      "canonical_asset_id": "AST-B1-205",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 207,
+      "original_asset_id": "ICON-ITEM-034",
+      "canonical_asset_id": "AST-B1-206",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 208,
+      "original_asset_id": "ICON-ITEM-035",
+      "canonical_asset_id": "AST-B1-207",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 209,
+      "original_asset_id": "ICON-ITEM-036",
+      "canonical_asset_id": "AST-B1-208",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 210,
+      "original_asset_id": "ICON-ITEM-037",
+      "canonical_asset_id": "AST-B1-209",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 211,
+      "original_asset_id": "ICON-ITEM-038",
+      "canonical_asset_id": "AST-B1-210",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 212,
+      "original_asset_id": "ICON-ITEM-039",
+      "canonical_asset_id": "AST-B1-211",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 213,
+      "original_asset_id": "ICON-ITEM-040",
+      "canonical_asset_id": "AST-B1-212",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 214,
+      "original_asset_id": "ICON-ITEM-041",
+      "canonical_asset_id": "AST-B1-213",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 215,
+      "original_asset_id": "ICON-ITEM-042",
+      "canonical_asset_id": "AST-B1-214",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 216,
+      "original_asset_id": "ICON-ITEM-043",
+      "canonical_asset_id": "AST-B1-215",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 217,
+      "original_asset_id": "ICON-ITEM-044",
+      "canonical_asset_id": "AST-B1-216",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 218,
+      "original_asset_id": "ICON-ITEM-045",
+      "canonical_asset_id": "AST-B1-217",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 219,
+      "original_asset_id": "ICON-ITEM-046",
+      "canonical_asset_id": "AST-B1-218",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 220,
+      "original_asset_id": "ICON-ITEM-047",
+      "canonical_asset_id": "AST-B1-219",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 221,
+      "original_asset_id": "ICON-ITEM-048",
+      "canonical_asset_id": "AST-B1-220",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 222,
+      "original_asset_id": "ICON-ITEM-049",
+      "canonical_asset_id": "AST-B1-221",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 223,
+      "original_asset_id": "ICON-ITEM-050",
+      "canonical_asset_id": "AST-B1-222",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 224,
+      "original_asset_id": "ICON-QUEST-001",
+      "canonical_asset_id": "AST-B1-223",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 225,
+      "original_asset_id": "ICON-QUEST-002",
+      "canonical_asset_id": "AST-B1-224",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 226,
+      "original_asset_id": "ICON-QUEST-003",
+      "canonical_asset_id": "AST-B1-225",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 227,
+      "original_asset_id": "ICON-QUEST-004",
+      "canonical_asset_id": "AST-B1-226",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 228,
+      "original_asset_id": "ICON-QUEST-005",
+      "canonical_asset_id": "AST-B1-227",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 229,
+      "original_asset_id": "ICON-QUEST-006",
+      "canonical_asset_id": "AST-B1-228",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 230,
+      "original_asset_id": "ICON-QUEST-007",
+      "canonical_asset_id": "AST-B1-229",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 231,
+      "original_asset_id": "ICON-QUEST-008",
+      "canonical_asset_id": "AST-B1-230",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 232,
+      "original_asset_id": "ICON-QUEST-009",
+      "canonical_asset_id": "AST-B1-231",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 233,
+      "original_asset_id": "ICON-QUEST-010",
+      "canonical_asset_id": "AST-B1-232",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 234,
+      "original_asset_id": "ICON-QUEST-011",
+      "canonical_asset_id": "AST-B1-233",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 235,
+      "original_asset_id": "ICON-QUEST-012",
+      "canonical_asset_id": "AST-B1-234",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 236,
+      "original_asset_id": "ICON-STATUS-001",
+      "canonical_asset_id": "AST-B1-235",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 237,
+      "original_asset_id": "ICON-STATUS-002",
+      "canonical_asset_id": "AST-B1-236",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 238,
+      "original_asset_id": "ICON-STATUS-003",
+      "canonical_asset_id": "AST-B1-237",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 239,
+      "original_asset_id": "ICON-STATUS-004",
+      "canonical_asset_id": "AST-B1-238",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 240,
+      "original_asset_id": "ICON-STATUS-005",
+      "canonical_asset_id": "AST-B1-239",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 241,
+      "original_asset_id": "ICON-STATUS-006",
+      "canonical_asset_id": "AST-B1-240",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 242,
+      "original_asset_id": "ICON-STATUS-007",
+      "canonical_asset_id": "AST-B1-241",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 243,
+      "original_asset_id": "ICON-STATUS-008",
+      "canonical_asset_id": "AST-B1-242",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 244,
+      "original_asset_id": "ICON-STATUS-009",
+      "canonical_asset_id": "AST-B1-243",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 245,
+      "original_asset_id": "ICON-STATUS-010",
+      "canonical_asset_id": "AST-B1-244",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 246,
+      "original_asset_id": "ICON-STATUS-011",
+      "canonical_asset_id": "AST-B1-245",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 247,
+      "original_asset_id": "ICON-STATUS-012",
+      "canonical_asset_id": "AST-B1-246",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 248,
+      "original_asset_id": "ICON-STATUS-013",
+      "canonical_asset_id": "AST-B1-247",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 249,
+      "original_asset_id": "ICON-STATUS-014",
+      "canonical_asset_id": "AST-B1-248",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 250,
+      "original_asset_id": "ICON-STATUS-015",
+      "canonical_asset_id": "AST-B1-249",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 251,
+      "original_asset_id": "ICON-STATUS-016",
+      "canonical_asset_id": "AST-B1-250",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 252,
+      "original_asset_id": "ICON-STATUS-017",
+      "canonical_asset_id": "AST-B1-251",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 253,
+      "original_asset_id": "ICON-STATUS-018",
+      "canonical_asset_id": "AST-B1-252",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 254,
+      "original_asset_id": "ICON-STATUS-019",
+      "canonical_asset_id": "AST-B1-253",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 255,
+      "original_asset_id": "ICON-STATUS-020",
+      "canonical_asset_id": "AST-B1-254",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 256,
+      "original_asset_id": "ICON-STATUS-021",
+      "canonical_asset_id": "AST-B1-255",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 257,
+      "original_asset_id": "ICON-STATUS-022",
+      "canonical_asset_id": "AST-B1-256",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 258,
+      "original_asset_id": "ICON-STATUS-023",
+      "canonical_asset_id": "AST-B1-257",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 259,
+      "original_asset_id": "ICON-STATUS-024",
+      "canonical_asset_id": "AST-B1-258",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 260,
+      "original_asset_id": "ICON-MAP-001",
+      "canonical_asset_id": "AST-B1-259",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 261,
+      "original_asset_id": "ICON-MAP-002",
+      "canonical_asset_id": "AST-B1-260",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 262,
+      "original_asset_id": "ICON-MAP-003",
+      "canonical_asset_id": "AST-B1-261",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 263,
+      "original_asset_id": "ICON-MAP-004",
+      "canonical_asset_id": "AST-B1-262",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 264,
+      "original_asset_id": "ICON-MAP-005",
+      "canonical_asset_id": "AST-B1-263",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 265,
+      "original_asset_id": "ICON-MAP-006",
+      "canonical_asset_id": "AST-B1-264",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 266,
+      "original_asset_id": "ICON-MAP-007",
+      "canonical_asset_id": "AST-B1-265",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 267,
+      "original_asset_id": "ICON-MAP-008",
+      "canonical_asset_id": "AST-B1-266",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 268,
+      "original_asset_id": "ICON-MAP-009",
+      "canonical_asset_id": "AST-B1-267",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 269,
+      "original_asset_id": "ICON-MAP-010",
+      "canonical_asset_id": "AST-B1-268",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 270,
+      "original_asset_id": "ICON-MAP-011",
+      "canonical_asset_id": "AST-B1-269",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 271,
+      "original_asset_id": "ICON-MAP-012",
+      "canonical_asset_id": "AST-B1-270",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 272,
+      "original_asset_id": "ICON-MAP-013",
+      "canonical_asset_id": "AST-B1-271",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 273,
+      "original_asset_id": "ICON-MAP-014",
+      "canonical_asset_id": "AST-B1-272",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 274,
+      "original_asset_id": "ICON-MAP-015",
+      "canonical_asset_id": "AST-B1-273",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 275,
+      "original_asset_id": "ICON-MAP-016",
+      "canonical_asset_id": "AST-B1-274",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 276,
+      "original_asset_id": "ICON-MAP-017",
+      "canonical_asset_id": "AST-B1-275",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 277,
+      "original_asset_id": "ICON-MAP-018",
+      "canonical_asset_id": "AST-B1-276",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 278,
+      "original_asset_id": "ICON-MAP-019",
+      "canonical_asset_id": "AST-B1-277",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 279,
+      "original_asset_id": "ICON-MAP-020",
+      "canonical_asset_id": "AST-B1-278",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 280,
+      "original_asset_id": "ICON-MAP-021",
+      "canonical_asset_id": "AST-B1-279",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 281,
+      "original_asset_id": "ICON-MAP-022",
+      "canonical_asset_id": "AST-B1-280",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 282,
+      "original_asset_id": "ICON-MAP-023",
+      "canonical_asset_id": "AST-B1-281",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 283,
+      "original_asset_id": "ICON-MAP-024",
+      "canonical_asset_id": "AST-B1-282",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 284,
+      "original_asset_id": "ICON-SOCIAL-001",
+      "canonical_asset_id": "AST-B1-283",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 285,
+      "original_asset_id": "ICON-SOCIAL-002",
+      "canonical_asset_id": "AST-B1-284",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 286,
+      "original_asset_id": "ICON-SOCIAL-003",
+      "canonical_asset_id": "AST-B1-285",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 287,
+      "original_asset_id": "ICON-SOCIAL-004",
+      "canonical_asset_id": "AST-B1-286",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 288,
+      "original_asset_id": "ICON-SOCIAL-005",
+      "canonical_asset_id": "AST-B1-287",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 289,
+      "original_asset_id": "ICON-SOCIAL-006",
+      "canonical_asset_id": "AST-B1-288",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 290,
+      "original_asset_id": "ICON-SOCIAL-007",
+      "canonical_asset_id": "AST-B1-289",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 291,
+      "original_asset_id": "ICON-SOCIAL-008",
+      "canonical_asset_id": "AST-B1-290",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 292,
+      "original_asset_id": "ICON-SOCIAL-009",
+      "canonical_asset_id": "AST-B1-291",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 293,
+      "original_asset_id": "ICON-SOCIAL-010",
+      "canonical_asset_id": "AST-B1-292",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 294,
+      "original_asset_id": "ICON-SOCIAL-011",
+      "canonical_asset_id": "AST-B1-293",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 295,
+      "original_asset_id": "ICON-SOCIAL-012",
+      "canonical_asset_id": "AST-B1-294",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 296,
+      "original_asset_id": "ICON-SOCIAL-013",
+      "canonical_asset_id": "AST-B1-295",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 297,
+      "original_asset_id": "ICON-SOCIAL-014",
+      "canonical_asset_id": "AST-B1-296",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 298,
+      "original_asset_id": "ICON-SOCIAL-015",
+      "canonical_asset_id": "AST-B1-297",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 299,
+      "original_asset_id": "ICON-SOCIAL-016",
+      "canonical_asset_id": "AST-B1-298",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 300,
+      "original_asset_id": "ICON-SOCIAL-017",
+      "canonical_asset_id": "AST-B1-299",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 301,
+      "original_asset_id": "ICON-SOCIAL-018",
+      "canonical_asset_id": "AST-B1-300",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 302,
+      "original_asset_id": "ICON-SOCIAL-019",
+      "canonical_asset_id": "AST-B1-301",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 303,
+      "original_asset_id": "ICON-SOCIAL-020",
+      "canonical_asset_id": "AST-B1-302",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 304,
+      "original_asset_id": "ICON-SYSTEM-001",
+      "canonical_asset_id": "AST-B1-303",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 305,
+      "original_asset_id": "ICON-SYSTEM-002",
+      "canonical_asset_id": "AST-B1-304",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 306,
+      "original_asset_id": "ICON-SYSTEM-003",
+      "canonical_asset_id": "AST-B1-305",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 307,
+      "original_asset_id": "ICON-SYSTEM-004",
+      "canonical_asset_id": "AST-B1-306",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 308,
+      "original_asset_id": "ICON-SYSTEM-005",
+      "canonical_asset_id": "AST-B1-307",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 309,
+      "original_asset_id": "ICON-SYSTEM-006",
+      "canonical_asset_id": "AST-B1-308",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 310,
+      "original_asset_id": "ICON-SYSTEM-007",
+      "canonical_asset_id": "AST-B1-309",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 311,
+      "original_asset_id": "ICON-SYSTEM-008",
+      "canonical_asset_id": "AST-B1-310",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 312,
+      "original_asset_id": "ICON-SYSTEM-009",
+      "canonical_asset_id": "AST-B1-311",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 313,
+      "original_asset_id": "ICON-SYSTEM-010",
+      "canonical_asset_id": "AST-B1-312",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 314,
+      "original_asset_id": "ICON-SYSTEM-011",
+      "canonical_asset_id": "AST-B1-313",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 315,
+      "original_asset_id": "ICON-SYSTEM-012",
+      "canonical_asset_id": "AST-B1-314",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 316,
+      "original_asset_id": "ICON-SYSTEM-013",
+      "canonical_asset_id": "AST-B1-315",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 317,
+      "original_asset_id": "ICON-SYSTEM-014",
+      "canonical_asset_id": "AST-B1-316",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 318,
+      "original_asset_id": "ICON-SYSTEM-015",
+      "canonical_asset_id": "AST-B1-317",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 319,
+      "original_asset_id": "ICON-SYSTEM-016",
+      "canonical_asset_id": "AST-B1-318",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 320,
+      "original_asset_id": "ICON-SYSTEM-017",
+      "canonical_asset_id": "AST-B1-319",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 321,
+      "original_asset_id": "ICON-SYSTEM-018",
+      "canonical_asset_id": "AST-B1-320",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 322,
+      "original_asset_id": "ICON-SYSTEM-019",
+      "canonical_asset_id": "AST-B1-321",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 323,
+      "original_asset_id": "ICON-SYSTEM-020",
+      "canonical_asset_id": "AST-B1-322",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 324,
+      "original_asset_id": "ICON-SYSTEM-021",
+      "canonical_asset_id": "AST-B1-323",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 325,
+      "original_asset_id": "ICON-SYSTEM-022",
+      "canonical_asset_id": "AST-B1-324",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 326,
+      "original_asset_id": "ICON-SYSTEM-023",
+      "canonical_asset_id": "AST-B1-325",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 327,
+      "original_asset_id": "ICON-SYSTEM-024",
+      "canonical_asset_id": "AST-B1-326",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 328,
+      "original_asset_id": "ICON-CRAFT-001",
+      "canonical_asset_id": "AST-B1-327",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 329,
+      "original_asset_id": "ICON-CRAFT-002",
+      "canonical_asset_id": "AST-B1-328",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 330,
+      "original_asset_id": "ICON-CRAFT-003",
+      "canonical_asset_id": "AST-B1-329",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 331,
+      "original_asset_id": "ICON-CRAFT-004",
+      "canonical_asset_id": "AST-B1-330",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 332,
+      "original_asset_id": "ICON-CRAFT-005",
+      "canonical_asset_id": "AST-B1-331",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 333,
+      "original_asset_id": "ICON-CRAFT-006",
+      "canonical_asset_id": "AST-B1-332",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 334,
+      "original_asset_id": "ICON-CRAFT-007",
+      "canonical_asset_id": "AST-B1-333",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 335,
+      "original_asset_id": "ICON-CRAFT-008",
+      "canonical_asset_id": "AST-B1-334",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 336,
+      "original_asset_id": "ICON-CRAFT-009",
+      "canonical_asset_id": "AST-B1-335",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 337,
+      "original_asset_id": "ICON-CRAFT-010",
+      "canonical_asset_id": "AST-B1-336",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 338,
+      "original_asset_id": "ICON-CRAFT-011",
+      "canonical_asset_id": "AST-B1-337",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 339,
+      "original_asset_id": "ICON-CRAFT-012",
+      "canonical_asset_id": "AST-B1-338",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 340,
+      "original_asset_id": "ICON-CRAFT-013",
+      "canonical_asset_id": "AST-B1-339",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 341,
+      "original_asset_id": "ICON-CRAFT-014",
+      "canonical_asset_id": "AST-B1-340",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 342,
+      "original_asset_id": "ICON-CRAFT-015",
+      "canonical_asset_id": "AST-B1-341",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 343,
+      "original_asset_id": "ICON-CRAFT-016",
+      "canonical_asset_id": "AST-B1-342",
+      "category": "Icons",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 344,
+      "original_asset_id": "UI-001",
+      "canonical_asset_id": "AST-B1-343",
+      "category": "UI",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 345,
+      "original_asset_id": "UI-002",
+      "canonical_asset_id": "AST-B1-344",
+      "category": "UI",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 346,
+      "original_asset_id": "UI-003",
+      "canonical_asset_id": "AST-B1-345",
+      "category": "UI",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 347,
+      "original_asset_id": "UI-004",
+      "canonical_asset_id": "AST-B1-346",
+      "category": "UI",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 348,
+      "original_asset_id": "UI-005",
+      "canonical_asset_id": "AST-B1-347",
+      "category": "UI",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 349,
+      "original_asset_id": "UI-006",
+      "canonical_asset_id": "AST-B1-348",
+      "category": "UI",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 350,
+      "original_asset_id": "UI-007",
+      "canonical_asset_id": "AST-B1-349",
+      "category": "UI",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 351,
+      "original_asset_id": "UI-008",
+      "canonical_asset_id": "AST-B1-350",
+      "category": "UI",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 352,
+      "original_asset_id": "UI-009",
+      "canonical_asset_id": "AST-B1-351",
+      "category": "UI",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 353,
+      "original_asset_id": "UI-010",
+      "canonical_asset_id": "AST-B1-352",
+      "category": "UI",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 354,
+      "original_asset_id": "UI-011",
+      "canonical_asset_id": "AST-B1-353",
+      "category": "UI",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 355,
+      "original_asset_id": "UI-012",
+      "canonical_asset_id": "AST-B1-354",
+      "category": "UI",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 356,
+      "original_asset_id": "UI-013",
+      "canonical_asset_id": "AST-B1-355",
+      "category": "UI",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 357,
+      "original_asset_id": "UI-014",
+      "canonical_asset_id": "AST-B1-356",
+      "category": "UI",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 358,
+      "original_asset_id": "UI-015",
+      "canonical_asset_id": "AST-B1-357",
+      "category": "UI",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 359,
+      "original_asset_id": "UI-016",
+      "canonical_asset_id": "AST-B1-358",
+      "category": "UI",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 360,
+      "original_asset_id": "UI-017",
+      "canonical_asset_id": "AST-B1-359",
+      "category": "UI",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 361,
+      "original_asset_id": "UI-018",
+      "canonical_asset_id": "AST-B1-360",
+      "category": "UI",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 362,
+      "original_asset_id": "UI-019",
+      "canonical_asset_id": "AST-B1-361",
+      "category": "UI",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 363,
+      "original_asset_id": "UI-020",
+      "canonical_asset_id": "AST-B1-362",
+      "category": "UI",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 364,
+      "original_asset_id": "UI-021",
+      "canonical_asset_id": "AST-B1-363",
+      "category": "UI",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 365,
+      "original_asset_id": "UI-022",
+      "canonical_asset_id": "AST-B1-364",
+      "category": "UI",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 366,
+      "original_asset_id": "UI-023",
+      "canonical_asset_id": "AST-B1-365",
+      "category": "UI",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 367,
+      "original_asset_id": "UI-024",
+      "canonical_asset_id": "AST-B1-366",
+      "category": "UI",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 368,
+      "original_asset_id": "UI-025",
+      "canonical_asset_id": "AST-B1-367",
+      "category": "UI",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 369,
+      "original_asset_id": "UI-026",
+      "canonical_asset_id": "AST-B1-368",
+      "category": "UI",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 370,
+      "original_asset_id": "UI-027",
+      "canonical_asset_id": "AST-B1-369",
+      "category": "UI",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 371,
+      "original_asset_id": "UI-028",
+      "canonical_asset_id": "AST-B1-370",
+      "category": "UI",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 372,
+      "original_asset_id": "VFX-001",
+      "canonical_asset_id": "AST-B1-371",
+      "category": "VFX",
+      "linked_entity_ids": [
+        "VFX-001"
+      ]
+    },
+    {
+      "csv_row_number": 373,
+      "original_asset_id": "VFX-002",
+      "canonical_asset_id": "AST-B1-372",
+      "category": "VFX",
+      "linked_entity_ids": [
+        "VFX-002"
+      ]
+    },
+    {
+      "csv_row_number": 374,
+      "original_asset_id": "VFX-003",
+      "canonical_asset_id": "AST-B1-373",
+      "category": "VFX",
+      "linked_entity_ids": [
+        "VFX-003"
+      ]
+    },
+    {
+      "csv_row_number": 375,
+      "original_asset_id": "VFX-004",
+      "canonical_asset_id": "AST-B1-374",
+      "category": "VFX",
+      "linked_entity_ids": [
+        "VFX-004"
+      ]
+    },
+    {
+      "csv_row_number": 376,
+      "original_asset_id": "VFX-005",
+      "canonical_asset_id": "AST-B1-375",
+      "category": "VFX",
+      "linked_entity_ids": [
+        "VFX-005"
+      ]
+    },
+    {
+      "csv_row_number": 377,
+      "original_asset_id": "VFX-006",
+      "canonical_asset_id": "AST-B1-376",
+      "category": "VFX",
+      "linked_entity_ids": [
+        "VFX-006"
+      ]
+    },
+    {
+      "csv_row_number": 378,
+      "original_asset_id": "VFX-007",
+      "canonical_asset_id": "AST-B1-377",
+      "category": "VFX",
+      "linked_entity_ids": [
+        "VFX-007"
+      ]
+    },
+    {
+      "csv_row_number": 379,
+      "original_asset_id": "VFX-008",
+      "canonical_asset_id": "AST-B1-378",
+      "category": "VFX",
+      "linked_entity_ids": [
+        "VFX-008"
+      ]
+    },
+    {
+      "csv_row_number": 380,
+      "original_asset_id": "AUD-001",
+      "canonical_asset_id": "AST-B1-379",
+      "category": "Audio",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 381,
+      "original_asset_id": "AUD-002",
+      "canonical_asset_id": "AST-B1-380",
+      "category": "Audio",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 382,
+      "original_asset_id": "AUD-003",
+      "canonical_asset_id": "AST-B1-381",
+      "category": "Audio",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 383,
+      "original_asset_id": "AUD-004",
+      "canonical_asset_id": "AST-B1-382",
+      "category": "Audio",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 384,
+      "original_asset_id": "AUD-005",
+      "canonical_asset_id": "AST-B1-383",
+      "category": "Audio",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 385,
+      "original_asset_id": "AUD-006",
+      "canonical_asset_id": "AST-B1-384",
+      "category": "Audio",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 386,
+      "original_asset_id": "AUD-007",
+      "canonical_asset_id": "AST-B1-385",
+      "category": "Audio",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 387,
+      "original_asset_id": "AUD-008",
+      "canonical_asset_id": "AST-B1-386",
+      "category": "Audio",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 388,
+      "original_asset_id": "MAP-001",
+      "canonical_asset_id": "AST-B1-387",
+      "category": "Maps",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 389,
+      "original_asset_id": "MAP-002",
+      "canonical_asset_id": "AST-B1-388",
+      "category": "Maps",
+      "linked_entity_ids": [
+        "LOC-REG-PERSIS",
+        "LOC-SET-START"
+      ]
+    },
+    {
+      "csv_row_number": 390,
+      "original_asset_id": "MAP-003",
+      "canonical_asset_id": "AST-B1-389",
+      "category": "Maps",
+      "linked_entity_ids": [
+        "LOC-RTE-ROYAL"
+      ]
+    },
+    {
+      "csv_row_number": 391,
+      "original_asset_id": "MAP-004",
+      "canonical_asset_id": "AST-B1-390",
+      "category": "Maps",
+      "linked_entity_ids": [
+        "LOC-DNG-RUIN01"
+      ]
+    },
+    {
+      "csv_row_number": 392,
+      "original_asset_id": "MAP-005",
+      "canonical_asset_id": "AST-B1-391",
+      "category": "Maps",
+      "linked_entity_ids": [
+        "LOC-FRT-REDPASS"
+      ]
+    },
+    {
+      "csv_row_number": 393,
+      "original_asset_id": "MAP-006",
+      "canonical_asset_id": "AST-B1-392",
+      "category": "Maps",
+      "linked_entity_ids": [
+        "LOC-FIN-ARCHIVE"
+      ]
+    },
+    {
+      "csv_row_number": 394,
+      "original_asset_id": "CINE-001",
+      "canonical_asset_id": "AST-B1-393",
+      "category": "Cinematics",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 395,
+      "original_asset_id": "CINE-002",
+      "canonical_asset_id": "AST-B1-394",
+      "category": "Cinematics",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 396,
+      "original_asset_id": "CINE-003",
+      "canonical_asset_id": "AST-B1-395",
+      "category": "Cinematics",
+      "linked_entity_ids": []
+    },
+    {
+      "csv_row_number": 397,
+      "original_asset_id": "POR-001",
+      "canonical_asset_id": "AST-B1-396",
+      "category": "Portraits",
+      "linked_entity_ids": []
+    }
+  ]
+}

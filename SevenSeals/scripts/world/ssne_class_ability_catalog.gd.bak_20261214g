@@ -1,0 +1,200 @@
+class_name SSNEClassAbilityCatalog
+extends RefCounted
+## Seven Seals — Extensible Race & Class Ability Architecture (5 Starter Abilities per Class)
+## - Clean data-driven definitions for Races (نژادها) and Classes (کلاس‌ها)
+## - Active Starter Class: "warrior" (سلحشور) with Slots 1 & 2 fully playable and Slots 3..5 pre-architected
+
+const DEFAULT_RACE_ID: String = "parsi"
+const DEFAULT_CLASS_ID: String = "warrior"
+
+const RACES: Dictionary = {
+	"parsi": {
+		"id": "parsi",
+		"name_fa": "پارسی",
+		"trait_fa": "اراده پارس",
+		"desc_fa": "جنگاوران دشت پارس با انضباط شاهی و ۵٪ قدرت حمله فیزیکی بیشتر.",
+		"atk_mult": 1.05,
+		"hp_mult": 1.00,
+		"crit_bonus": 0.02,
+	},
+	"madi": {
+		"id": "madi",
+		"name_fa": "مادی",
+		"trait_fa": "چابکی ماد",
+		"desc_fa": "سوارکاران و کمانداران چابک کوهستان با سرعت و شانس ضربه بحرانی بالاتر.",
+		"atk_mult": 1.02,
+		"hp_mult": 0.98,
+		"crit_bonus": 0.05,
+	},
+	"zagrosi": {
+		"id": "zagrosi",
+		"name_fa": "زاگرسی",
+		"trait_fa": "استقامت زاگرس",
+		"desc_fa": "کوهستانیان مقاوم با ۸٪ جان بیشینه بیشتر در نبردهای نزدیک.",
+		"atk_mult": 1.00,
+		"hp_mult": 1.08,
+		"crit_bonus": 0.00,
+	},
+	"elami": {
+		"id": "elami",
+		"name_fa": "عیلامی",
+		"trait_fa": "خرد کهن",
+		"desc_fa": "نگهبانان دانش باستانی با بازیابی سریع‌تر منابع نبرد و جادو.",
+		"atk_mult": 1.00,
+		"hp_mult": 1.00,
+		"crit_bonus": 0.03,
+	},
+}
+
+const CLASSES: Dictionary = {
+	"warrior": {
+		"id": "warrior",
+		"name_fa": "سلحشور",
+		"role_fa": "جنگجوی خط مقدم (فیزیکی)",
+		"resource_fa": "خشم",
+		"has_fire_seal": false,
+		"abilities": [
+			{
+				"slot": 1,
+				"id": "warrior_wrath_flurry",
+				"name_fa": "یورش خشمگین",
+				"short_fa": "یورش خشمگین",
+				"icon_emoji": "🔥",
+				"icon_path": "res://assets/icons/abilities/warrior_wrath_flurry.png",
+				"unlocked": true,
+				"level_req": 1,
+				"cost": 0,
+				"rage_gain": 12.0,
+				"cooldown": 6.0,
+				"hits_min": 3,
+				"hits_max": 5,
+				"hit_interval": 0.16,
+				"dmg_mult": 0.62,
+				"rage_aura_sec": 3.2,
+				"range_max": 4.8,
+				"accent_color": Color(1.0, 0.36, 0.14, 0.98),
+				"war_cries_fa": ["هیاهو!", "خشم سلحشور!", "به پیش!", "فرو بریز!"],
+				"bullets_fa": [
+					"⚔ ۳ تا ۵ ضربه فیزیکی پیاپی با سلاح مجهز",
+					"🗣 فریاد نبرد + ورود به هاله خشم (۳.۲ ثانیه)",
+					"🔥 +۱۲ خشم • زمان بازیابی: ۶ ثانیه",
+				],
+				"desc_fa": "سلحشور با فریاد جنگی وارد حالت خشمگین و شعله‌ور می‌شود و ۳ تا ۵ ضربه سریع فیزیکی با سلاح خود روی دشمن فرود می‌آورد.",
+			},
+			{
+				"slot": 2,
+				"id": "warrior_thunder_charge",
+				"name_fa": "یورش رعدآسا",
+				"short_fa": "یورش رعدآسا",
+				"icon_emoji": "⚡",
+				"icon_path": "res://assets/icons/abilities/warrior_thunder_charge.png",
+				"unlocked": true,
+				"level_req": 1,
+				"cost": 0,
+				"rage_gain": 20.0,
+				"cooldown": 8.5,
+				"dash_speed": 26.0,
+				"dmg_mult": 1.10,
+				"stun_sec": 3.0,
+				"range_min": 1.8,
+				"range_max": 18.5,
+				"accent_color": Color(0.98, 0.78, 0.24, 0.98),
+				"bullets_fa": [
+					"⚡ جهش پرسرعت به سمت هدف دور (تا ۱۸.۵ متر)",
+					"💫 ۳ ثانیه سرگیجه (Stun) کامل روی دشمن",
+					"🔥 +۲۰ خشم • زمان بازیابی: ۸.۵ ثانیه",
+				],
+				"desc_fa": "مخصوص دشمنان دوربرد (کماندار و جادوگر)؛ با سرعت برق به سمت هدف انتخاب‌شده یورش می‌برد و در برخورد او را ۳ ثانیه گیج و بی‌حرکت می‌کند.",
+			},
+			{
+				"slot": 3,
+				"id": "warrior_shield_wall",
+				"name_fa": "دیوار سپر",
+				"short_fa": "دیوار سپر",
+				"icon_emoji": "🛡",
+				"unlocked": false,
+				"level_req": 2,
+				"cost": 15,
+				"cooldown": 14.0,
+				"accent_color": Color(0.36, 0.74, 0.96, 0.98),
+				"bullets_fa": ["🛡 کاهش ۵۰٪ آسیب دریافتی (به‌زودی)"],
+				"desc_fa": "قابلیت سوم کلاس سلحشور (در مراحل بعدی آزاد می‌شود).",
+			},
+			{
+				"slot": 4,
+				"id": "warrior_whirlwind",
+				"name_fa": "گردباد تیغ",
+				"short_fa": "گردباد تیغ",
+				"icon_emoji": "🌀",
+				"unlocked": false,
+				"level_req": 3,
+				"cost": 25,
+				"cooldown": 10.0,
+				"accent_color": Color(0.94, 0.44, 0.28, 0.98),
+				"bullets_fa": ["⚔ آسیب چرخشی به همه دشمنان اطراف (به‌زودی)"],
+				"desc_fa": "قابلیت چهارم کلاس سلحشور (در مراحل بعدی آزاد می‌شود).",
+			},
+			{
+				"slot": 5,
+				"id": "warrior_execute",
+				"name_fa": "ضربه نهایی",
+				"short_fa": "ضربه نهایی",
+				"icon_emoji": "💀",
+				"unlocked": false,
+				"level_req": 4,
+				"cost": 30,
+				"cooldown": 12.0,
+				"accent_color": Color(0.86, 0.22, 0.34, 0.98),
+				"bullets_fa": ["💀 ضربه مرگبار علیه دشمنان کم‌جان (به‌زودی)"],
+				"desc_fa": "قابلیت پنجم کلاس سلحشور (در مراحل بعدی آزاد می‌شود).",
+			},
+		],
+	},
+	"archer": {
+		"id": "archer",
+		"name_fa": "کماندار",
+		"role_fa": "تیرانداز دوربرد",
+		"resource_fa": "انرژی",
+		"abilities": [],
+	},
+	"mage": {
+		"id": "mage",
+		"name_fa": "مغِ آتش",
+		"role_fa": "جادوگر عناصر",
+		"resource_fa": "آذر",
+		"abilities": [],
+	},
+	"rogue": {
+		"id": "rogue",
+		"name_fa": "عیار",
+		"role_fa": "مبارز چابک و پنهان‌کار",
+		"resource_fa": "انرژی",
+		"abilities": [],
+	},
+}
+
+
+static func get_race(race_id: String = DEFAULT_RACE_ID) -> Dictionary:
+	if RACES.has(race_id):
+		return RACES[race_id] as Dictionary
+	return RACES[DEFAULT_RACE_ID] as Dictionary
+
+
+static func get_class_def(class_id: String = DEFAULT_CLASS_ID) -> Dictionary:
+	if CLASSES.has(class_id):
+		return CLASSES[class_id] as Dictionary
+	return CLASSES[DEFAULT_CLASS_ID] as Dictionary
+
+
+static func get_class_abilities(class_id: String = DEFAULT_CLASS_ID) -> Array:
+	var cdef: Dictionary = get_class_def(class_id)
+	return (cdef.get("abilities", []) as Array).duplicate(true)
+
+
+static func get_ability_by_slot(class_id: String, slot_1based: int) -> Dictionary:
+	var abs_arr: Array = get_class_abilities(class_id)
+	for ab_var in abs_arr:
+		var ab: Dictionary = ab_var as Dictionary
+		if int(ab.get("slot", 0)) == slot_1based:
+			return ab
+	return {}

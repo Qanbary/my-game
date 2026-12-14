@@ -1,0 +1,536 @@
+{
+  "schema_version": "1.0.0",
+  "milestone": "M14",
+  "title_fa": "چارچوب جامع گیم‌پلی نقش‌آفرینی، توسعه شخصیت و مبارزه هفت مُهر",
+  "title_en": "Seven Seals M14 Master RPG Gameplay, Character Development & Combat Data",
+  "canon_safeguards": {
+    "no_zoroastrian_doctrine": true,
+    "nameless_motive_hidden_book1": true,
+    "historical_era": "Achaemenid Persia ~500-330 BCE (fictional mythology grounded in antiquity)",
+    "anti_inflation_policy": "Bounded stat caps, max +3 reinforcement, zero random loot inflation"
+  },
+  "derived_stat_caps": {
+    "max_damage_reduction": 0.52,
+    "max_crit_chance": 0.45,
+    "max_dodge_stamina_discount": 0.45,
+    "max_improvement_level": 3,
+    "max_parry_window_sec": 0.45,
+    "respec_base_cost_siglos": 25,
+    "respec_per_level_siglos": 10
+  },
+  "attributes": {
+    "might": {
+      "name_fa": "قدرت (Might)",
+      "name_en": "Might",
+      "desc_fa": "قدرت ضربه نزدیک، برهم‌زدن تعادل دشمن و شکستن سپر.",
+      "melee_mult_per_point": 0.025,
+      "stagger_power_per_point": 0.04,
+      "soft_cap": 20,
+      "hard_cap": 30
+    },
+    "agility": {
+      "name_fa": "چابکی (Agility)",
+      "name_en": "Agility",
+      "desc_fa": "دقت دوربرد، شانس ضربه حیاتی، سرعت ضربه و کاهش هزینه جاخالی.",
+      "ranged_mult_per_point": 0.025,
+      "crit_chance_per_point": 0.015,
+      "dodge_cost_reduction_per_point": 0.04,
+      "attack_speed_per_point": 0.02,
+      "soft_cap": 20,
+      "hard_cap": 30
+    },
+    "endurance": {
+      "name_fa": "استقامت (Endurance)",
+      "name_en": "Endurance",
+      "desc_fa": "حداکثر سلامت، استقامت، دفاع پایه و کاهش فرسودگی تجهیزات.",
+      "hp_per_point": 10,
+      "stamina_per_point": 6.0,
+      "defense_per_point": 0.8,
+      "wear_resist_per_point": 0.04,
+      "soft_cap": 20,
+      "hard_cap": 30
+    },
+    "insight": {
+      "name_fa": "بصیرت (Insight)",
+      "name_en": "Insight",
+      "desc_fa": "قدرت مهارت‌ها، حداکثر تمرکز (Focus) برای هفت مُهر، ساخت‌وساز و دیپلماسی.",
+      "ability_potency_per_point": 0.03,
+      "focus_max_per_point": 5.0,
+      "focus_regen_per_point": 0.35,
+      "seal_potency_per_point": 0.035,
+      "soft_cap": 20,
+      "hard_cap": 30
+    }
+  },
+  "damage_types": {
+    "CUTTING": {
+      "name_fa": "برنده",
+      "strong_vs": [
+        "unarmored",
+        "wildlife"
+      ],
+      "weak_vs": [
+        "heavy_armor"
+      ]
+    },
+    "PIERCING": {
+      "name_fa": "نافذ",
+      "strong_vs": [
+        "medium_armor",
+        "shieldbearer"
+      ],
+      "weak_vs": [
+        "construct"
+      ]
+    },
+    "BLUNT": {
+      "name_fa": "کوبنده",
+      "strong_vs": [
+        "heavy_armor",
+        "construct"
+      ],
+      "weak_vs": [
+        "agile_skirmisher"
+      ]
+    },
+    "FIRE": {
+      "name_fa": "آتشین",
+      "strong_vs": [
+        "wicker_shield",
+        "wildlife"
+      ],
+      "weak_vs": [
+        "fire_resistant"
+      ]
+    },
+    "SEAL": {
+      "name_fa": "مُهرآیین",
+      "strong_vs": [
+        "ruin_guardian",
+        "boss"
+      ],
+      "weak_vs": []
+    }
+  },
+  "weapon_profiles": {
+    "akinakes": {
+      "name_fa": "آکیناکس (خنجر-شمشیر پارسی)",
+      "damage_type": "CUTTING",
+      "reach": 115.0,
+      "stamina_cost": 15.0,
+      "heavy_stamina_cost": 26.0,
+      "windup_sec": 0.09,
+      "active_sec": 0.14,
+      "recovery_sec": 0.14,
+      "heavy_mult": 1.55,
+      "stagger_power": 1.0,
+      "status_trigger": {
+        "id": "BLEED",
+        "chance": 0.32,
+        "duration": 4.5
+      }
+    },
+    "spear": {
+      "name_fa": "نیزه دژبانی هخامنشی",
+      "damage_type": "PIERCING",
+      "reach": 146.0,
+      "stamina_cost": 20.0,
+      "heavy_stamina_cost": 30.0,
+      "windup_sec": 0.13,
+      "active_sec": 0.16,
+      "recovery_sec": 0.19,
+      "heavy_mult": 1.65,
+      "stagger_power": 1.35,
+      "status_trigger": {
+        "id": "ARMOR_BREAK",
+        "chance": 0.4,
+        "duration": 5.0
+      }
+    },
+    "sling": {
+      "name_fa": "فلاخن کاروانی و مرزی",
+      "damage_type": "BLUNT",
+      "reach": 365.0,
+      "stamina_cost": 14.0,
+      "heavy_stamina_cost": 22.0,
+      "windup_sec": 0.12,
+      "active_sec": 0.12,
+      "recovery_sec": 0.18,
+      "heavy_mult": 1.45,
+      "stagger_power": 0.9,
+      "status_trigger": {
+        "id": "SLOW",
+        "chance": 0.28,
+        "duration": 3.5
+      }
+    },
+    "mace_blunt": {
+      "name_fa": "گرز برنزی سنگین",
+      "damage_type": "BLUNT",
+      "reach": 118.0,
+      "stamina_cost": 22.0,
+      "heavy_stamina_cost": 34.0,
+      "windup_sec": 0.16,
+      "active_sec": 0.18,
+      "recovery_sec": 0.24,
+      "heavy_mult": 1.8,
+      "stagger_power": 1.65,
+      "status_trigger": {
+        "id": "STAGGERED",
+        "chance": 0.45,
+        "duration": 1.1
+      }
+    }
+  },
+  "equipment_improvement_tiers": [
+    {
+      "tier": 1,
+      "title_fa": "+۱ آبدیده (Tempered)",
+      "profession": "PROF-SMITH",
+      "min_prof_rank": 1,
+      "siglos_cost": 15,
+      "materials": {
+        "MAT-BRONZE-INGOT": 1,
+        "MAT-LEATHER-STRAP": 1
+      },
+      "weapon_bonus": 4,
+      "armor_defense_bonus": 3,
+      "durability_bonus": 15
+    },
+    {
+      "tier": 2,
+      "title_fa": "+۲ استادکار (Masterwork)",
+      "profession": "PROF-SMITH",
+      "min_prof_rank": 2,
+      "siglos_cost": 35,
+      "materials": {
+        "MAT-BRONZE-INGOT": 2,
+        "MAT-IRON-ORE": 1
+      },
+      "weapon_bonus": 8,
+      "armor_defense_bonus": 6,
+      "durability_bonus": 30
+    },
+    {
+      "tier": 3,
+      "title_fa": "+۳ مُهرشاهی (Royal Forged)",
+      "profession": "PROF-SMITH",
+      "min_prof_rank": 3,
+      "siglos_cost": 65,
+      "materials": {
+        "MAT-IRON-ORE": 2,
+        "MAT-ASH-RESIN": 1,
+        "MAT-BRONZE-INGOT": 2
+      },
+      "weapon_bonus": 13,
+      "armor_defense_bonus": 10,
+      "durability_bonus": 50
+    }
+  ],
+  "status_effects": {
+    "BLEED": {
+      "name_fa": "خونریزی",
+      "tick_sec": 1.5,
+      "damage_per_tick": 4,
+      "stackable": false,
+      "cleansable": true
+    },
+    "POISON": {
+      "name_fa": "مسمومیت",
+      "tick_sec": 2.0,
+      "damage_per_tick": 3,
+      "stamina_regen_mult": 0.75,
+      "cleansable": true
+    },
+    "BURN": {
+      "name_fa": "سوختگی",
+      "tick_sec": 1.2,
+      "damage_per_tick": 5,
+      "defense_penalty": 2,
+      "cleansable": true
+    },
+    "STAGGERED": {
+      "name_fa": "تلوتلو",
+      "interrupts_windup": true,
+      "incoming_dmg_mult": 1.15
+    },
+    "STUN": {
+      "name_fa": "مبهوت",
+      "prevents_action": true,
+      "incoming_dmg_mult": 1.25
+    },
+    "EXHAUSTED": {
+      "name_fa": "فرسوده",
+      "stamina_regen_mult": 0.55,
+      "move_speed_mult": 0.85
+    },
+    "SLOW": {
+      "name_fa": "کُندشده",
+      "move_speed_mult": 0.72
+    },
+    "ARMOR_BREAK": {
+      "name_fa": "زره شکسته",
+      "defense_mult": 0.65
+    },
+    "GUARD": {
+      "name_fa": "گارد دفاعی",
+      "damage_reduction_bonus": 0.4
+    },
+    "PARRY_READY": {
+      "name_fa": "آماده دفع دقیق (Parry)",
+      "window_sec": 0.32,
+      "counter_bonus_mult": 1.45
+    },
+    "INSPIRED": {
+      "name_fa": "الهام‌گرفته",
+      "defense_flat": 4,
+      "trade_discount": 0.1
+    },
+    "FORAGER": {
+      "name_fa": "چشم کاروان",
+      "gather_bonus": 1
+    }
+  },
+  "build_presets": [
+    {
+      "id": "BUILD-FRONTIER-GUARD",
+      "name_fa": "نگهبان مرز (دفاع و ضدحمله)",
+      "desc_fa": "تمرکز بر استقامت، سپر، دفع دقیق (Parry) و ضدحمله با نیزه.",
+      "recommended_spec": "SPEC-VANGUARD",
+      "combat_ability": "ABL-SHIELD-BRACE",
+      "explore_ability": "ABL-FIELD-MEND",
+      "recommended_seal": "SEAL-OATH",
+      "priority_attributes": [
+        "endurance",
+        "might"
+      ]
+    },
+    {
+      "id": "BUILD-ROYAL-SKIRMISHER",
+      "name_fa": "چابک‌سوار شاهراه (ضربه سریع و فلاخن)",
+      "desc_fa": "تمرکز بر چابکی، جاخالی کم‌هزینه، خونریزی با آکیناکس و فلاخن.",
+      "recommended_spec": "SPEC-SCOUT",
+      "combat_ability": "ABL-CRIPPLE-SHOT",
+      "explore_ability": "ABL-FORAGER-EYE",
+      "recommended_seal": "SEAL-SHADOW",
+      "priority_attributes": [
+        "agility",
+        "might"
+      ]
+    },
+    {
+      "id": "BUILD-ARCHIVE-SEEKER",
+      "name_fa": "پژوهشگر بایگانی (بصیرت و هفت مُهر)",
+      "desc_fa": "بیشینه تمرکز (Focus) برای بهره‌گیری پیوسته از قدرت‌های هفت مُهر و دیپلماسی.",
+      "recommended_spec": "SPEC-SCHOLAR",
+      "combat_ability": "ABL-SUNDER-STRIKE",
+      "explore_ability": "ABL-DIPLOMAT-SEAL",
+      "recommended_seal": "SEAL-WISDOM",
+      "priority_attributes": [
+        "insight",
+        "endurance"
+      ]
+    },
+    {
+      "id": "BUILD-CARAVAN-SMITH",
+      "name_fa": "صنعتگر کاروان (بقا و تجهیز)",
+      "desc_fa": "تکیه بر تجهیزات تقویت‌شده (+۳)، مرمت میدانی و تحمل نبردهای طولانی.",
+      "recommended_spec": "SPEC-VANGUARD",
+      "combat_ability": "ABL-DUST-STEP",
+      "explore_ability": "ABL-FIELD-MEND",
+      "recommended_seal": "SEAL-FIRE",
+      "priority_attributes": [
+        "endurance",
+        "insight"
+      ]
+    },
+    {
+      "id": "BUILD-SEAL-TACTICIAN",
+      "name_fa": "راهدار مُهرآشنا (متوازن)",
+      "desc_fa": "ترکیب متعادل آکیناکس، دفع دقیق، و استفاده تاکتیکی از مُهر حافظه و سرنوشت.",
+      "recommended_spec": "SPEC-SCHOLAR",
+      "combat_ability": "ABL-DUST-STEP",
+      "explore_ability": "ABL-STONE-FOCUS",
+      "recommended_seal": "SEAL-MEMORY",
+      "priority_attributes": [
+        "insight",
+        "agility"
+      ]
+    }
+  ],
+  "enemy_roles": {
+    "skirmisher": {
+      "name_fa": "مهاجم چابک",
+      "telegraph_sec": 0.42,
+      "stagger_threshold": 22,
+      "weak_to": [
+        "CUTTING",
+        "SLOW"
+      ],
+      "counterplay_fa": "جاخالی یا دفع دقیق ضربه جهشی، سپس ضدحمله سریع."
+    },
+    "shieldbearer": {
+      "name_fa": "سپربه‌دست",
+      "telegraph_sec": 0.55,
+      "stagger_threshold": 42,
+      "weak_to": [
+        "PIERCING",
+        "BLUNT",
+        "ARMOR_BREAK"
+      ],
+      "counterplay_fa": "استفاده از ضربه سنگین یا ضربه شکافنده برای شکستن گارد."
+    },
+    "ranged_slinger": {
+      "name_fa": "فلاخن‌انداز",
+      "telegraph_sec": 0.5,
+      "stagger_threshold": 18,
+      "weak_to": [
+        "CUTTING",
+        "SEAL"
+      ],
+      "counterplay_fa": "نزدیک‌شدن با گام غبار یا پناه گرفتن پشت موانع محیطی."
+    },
+    "ruin_elite": {
+      "name_fa": "نگهبان کهن خرابه",
+      "telegraph_sec": 0.65,
+      "stagger_threshold": 55,
+      "weak_to": [
+        "BLUNT",
+        "SEAL"
+      ],
+      "counterplay_fa": "دفع دقیق ضربات سنگین با تلگراف طلایی و استفاده از مُهر آتش یا سرنوشت."
+    },
+    "boss_sentinel": {
+      "name_fa": "سردار / نگهبان تاج در غبار",
+      "telegraph_sec": 0.72,
+      "stagger_threshold": 85,
+      "phases": 2,
+      "weak_to": [
+        "SEAL",
+        "ARMOR_BREAK"
+      ],
+      "counterplay_fa": "مدیریت استقامت، دفع دقیق ضربه فاز دوم و شکستن زره در پنجره بازیابی."
+    }
+  },
+  "seven_seals": [
+    {
+      "id": "SEAL-MEMORY",
+      "order": 1,
+      "name_fa": "مُهر حافظه",
+      "name_en": "Seal of Memory",
+      "min_level": 1,
+      "unlocked_by_default": true,
+      "focus_cost": 25.0,
+      "hp_cost": 0,
+      "stamina_cost": 10.0,
+      "cooldown_sec": 7.0,
+      "damage_type": "SEAL",
+      "base_power": 18,
+      "effect_id": "MEMORY_ECHO",
+      "desc_fa": "پژواک نبرد و ردپاهای پنهان: به مدت ۶ ثانیه پنجره ضدحمله و شانس ضربه حیاتی را +۲۵٪ می‌کند و دشمنان نزدیک را آسیب مُهری می‌زند.",
+      "visual_note": "هاله لاجوردی آرام با حلقه خط میخی ظریف — بدون افکت‌های اغراق‌شده."
+    },
+    {
+      "id": "SEAL-OATH",
+      "order": 2,
+      "name_fa": "مُهر پیمان",
+      "name_en": "Seal of Oath",
+      "min_level": 2,
+      "unlocked_by_default": false,
+      "focus_cost": 30.0,
+      "hp_cost": 0,
+      "stamina_cost": 0.0,
+      "cooldown_sec": 10.0,
+      "damage_type": "SEAL",
+      "base_power": 0,
+      "effect_id": "OATH_WARD",
+      "desc_fa": "پیمان استواری: ۲۵ استقامت بازیابی می‌کند و ۴ ثانیه گارد پیمان (کاهش آسیب و گسترش پنجره Parry) می‌سازد.",
+      "visual_note": "حلقه طلایی-برنزی متین گرد سپر و بازو."
+    },
+    {
+      "id": "SEAL-FIRE",
+      "order": 3,
+      "name_fa": "مُهر آتش",
+      "name_en": "Seal of Fire",
+      "min_level": 2,
+      "unlocked_by_default": false,
+      "focus_cost": 35.0,
+      "hp_cost": 6,
+      "stamina_cost": 12.0,
+      "cooldown_sec": 9.0,
+      "damage_type": "FIRE",
+      "base_power": 32,
+      "effect_id": "BURN",
+      "desc_fa": "شراره خاکستر کهن (هزینه ۶ سلامت): موج آتشین به دشمنان پیش رو وارد کرده و سوختگی (BURN) اعمال می‌کند.",
+      "visual_note": "اخگرهای خشک و کوتاه برنزی-نارنجی (افسانه مستقل، غیرآیینی)."
+    },
+    {
+      "id": "SEAL-BLOOD",
+      "order": 4,
+      "name_fa": "مُهر خون",
+      "name_en": "Seal of Blood",
+      "min_level": 3,
+      "unlocked_by_default": false,
+      "focus_cost": 30.0,
+      "hp_cost": 12,
+      "stamina_cost": 10.0,
+      "cooldown_sec": 11.0,
+      "damage_type": "SEAL",
+      "base_power": 36,
+      "effect_id": "BLEED_DRAIN",
+      "desc_fa": "بهای خون (هزینه ۱۲ سلامت): ضربه مُهری شدید با خونریزی؛ در صورت اصابت به دشمن، ۱۸ سلامت بازمی‌گرداند.",
+      "visual_note": "خط موجی سرخ تیره و کنترل‌شده."
+    },
+    {
+      "id": "SEAL-WISDOM",
+      "order": 5,
+      "name_fa": "مُهر خرد",
+      "name_en": "Seal of Wisdom",
+      "min_level": 3,
+      "unlocked_by_default": false,
+      "focus_cost": 28.0,
+      "hp_cost": 0,
+      "stamina_cost": 8.0,
+      "cooldown_sec": 12.0,
+      "damage_type": "SEAL",
+      "base_power": 14,
+      "effect_id": "WISDOM_SLOW",
+      "desc_fa": "خوانش میدان: دشمنان پیرامون را ۵ ثانیه کُند (SLOW) کرده و حالت الهام (INSPIRED) را برای ۱۵ ثانیه فعال می‌سازد.",
+      "visual_note": "پرتو نقره‌ای-خاکی کوتاه با لرزش ملایم."
+    },
+    {
+      "id": "SEAL-SHADOW",
+      "order": 6,
+      "name_fa": "مُهر سایه",
+      "name_en": "Seal of Shadow",
+      "min_level": 4,
+      "unlocked_by_default": false,
+      "focus_cost": 32.0,
+      "hp_cost": 0,
+      "stamina_cost": 14.0,
+      "cooldown_sec": 11.0,
+      "damage_type": "PIERCING",
+      "base_power": 34,
+      "effect_id": "SHADOW_VEIL",
+      "desc_fa": "پرده غبار: ۰.۸ ثانیه مصونیت در حرکت سریع و ضربه نافذ غافلگیرکننده به نزدیک‌ترین دشمن.",
+      "visual_note": "سایه‌روشن غبارآلود هماهنگ با پالت هخامنشی."
+    },
+    {
+      "id": "SEAL-FATE",
+      "order": 7,
+      "name_fa": "مُهر سرنوشت",
+      "name_en": "Seal of Fate",
+      "min_level": 5,
+      "unlocked_by_default": false,
+      "focus_cost": 50.0,
+      "hp_cost": 8,
+      "stamina_cost": 16.0,
+      "cooldown_sec": 20.0,
+      "damage_type": "SEAL",
+      "base_power": 48,
+      "effect_id": "FATE_SHATTER",
+      "desc_fa": "شکستن گره نبرد: دشمنان نزدیک را مبهوت (STUN) و زره آنان را شکسته (ARMOR_BREAK) می‌کند (اوج کتاب اول بدون افشای راز بی‌نام).",
+      "visual_note": "موج دایره‌ای طلایی-سیاه سنگین با فریز کوتاه ضربه."
+    }
+  ]
+}

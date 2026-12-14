@@ -1,0 +1,62 @@
+{
+  "description": "Read-only runtime mirror of canonical Game/Content/book1/ JSON files for Android-safe res:// loading",
+  "authoritative_source": "Game/Content/book1/",
+  "synced_at": "2026-12-09T05:16:00-07:00",
+  "files": [
+    {
+      "path": "characters.json",
+      "sha256": "137f5e8bf545779126fd3eea7ad4425c7eed03ebbaec93690cd27786d95d9c6a",
+      "size_bytes": 11621
+    },
+    {
+      "path": "factions.json",
+      "sha256": "e176b0b337e57b7002d7437444834f2f7de6e7e8fa0ad177336eb571806ac811",
+      "size_bytes": 8152
+    },
+    {
+      "path": "items.json",
+      "sha256": "004686801a63436c6281ce3ccb85071045dfe1269aaf04af9f3f55cbd25ca122",
+      "size_bytes": 7418
+    },
+    {
+      "path": "quests.json",
+      "sha256": "4fc1f7c0b5e97d0b3f53d4e2435f0e7e73768de7ada7dc90a67a49d59a519bc6",
+      "size_bytes": 12911
+    },
+    {
+      "path": "enemies.json",
+      "sha256": "5ce2deea9663143ccd213fad65c145dc8b3c1d74f5fdb0eca7eef91f2f40ca73",
+      "size_bytes": 6682
+    },
+    {
+      "path": "vfx.json",
+      "sha256": "d843d1ee13cecd796783ed6d6fa27a8f41aaed0f4815187057c1f469f5d8d117",
+      "size_bytes": 6977
+    },
+    {
+      "path": "narrative_references.json",
+      "sha256": "d47364e4941a652975aa1ba23db16549d96b67bbdce394d3808944e66b7e8fc1",
+      "size_bytes": 21021
+    },
+    {
+      "path": "historical_references.json",
+      "sha256": "6fa5c37ecaf2dd74c2566228d232d8b75e48580f26196ab9f7b8184c19db13b8",
+      "size_bytes": 3800
+    },
+    {
+      "path": "locations.json",
+      "sha256": "438f199d9fe8fa91f366c8967c481a6582423f443234fd2e29b348da7b9e2536",
+      "size_bytes": 7353
+    },
+    {
+      "path": "assets/asset_register_master.json",
+      "sha256": "78dd6739be4b6a90d9011d00ee10aeefd544ec8a1a2b161f553f03fefd9f66de",
+      "size_bytes": 709439
+    },
+    {
+      "path": "assets/asset_id_mapping.json",
+      "sha256": "907dd30506277c62489eff7b783fc2ca2c732f66308956824f3daeabb518fc24",
+      "size_bytes": 74273
+    }
+  ]
+}

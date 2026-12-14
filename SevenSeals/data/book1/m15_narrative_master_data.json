@@ -1,0 +1,525 @@
+{
+  "schema_version": "1.0.0",
+  "milestone": "M15",
+  "book_scope": "Book I — The First Seal (~500–330 BCE)",
+  "canon_safeguards": {
+    "nameless_motive_hidden_book1": true,
+    "no_zoroastrian_doctrine": true,
+    "historical_tags_required": [
+      "FACT",
+      "TRADITION",
+      "HYPOTHESIS",
+      "FICTION",
+      "DESIGN",
+      "TODO"
+    ],
+    "canonical_characters_preserved": [
+      "CHR-FIC-001",
+      "CHR-FIC-002",
+      "CHR-FIC-003",
+      "CHR-MEM-001",
+      "CHR-FIC-004"
+    ]
+  },
+  "knowledge_reliability_labels": {
+    "VERIFIED": {
+      "fa": "اطلاعات تأییدشده",
+      "en": "Verified Information"
+    },
+    "TESTIMONY": {
+      "fa": "شهادت شخصیت",
+      "en": "Character Testimony"
+    },
+    "RUMOR": {
+      "fa": "شایعه محلی",
+      "en": "Local Rumor"
+    },
+    "INCOMPLETE": {
+      "fa": "مدرک ناقص",
+      "en": "Incomplete Evidence"
+    },
+    "CONTRADICTORY": {
+      "fa": "روایت متناقض",
+      "en": "Contradictory Account"
+    },
+    "FICTIONAL_SEAL": {
+      "fa": "نشانه مُهری (افسانه بازی)",
+      "en": "Fictional Seal Evidence"
+    }
+  },
+  "chapters_production": [
+    {
+      "id": "C1",
+      "quest_id": "QST-B1-001",
+      "region_key": "persis",
+      "title_fa": "فصل ۱: سنگی بی‌نام",
+      "title_en": "The Stone Without a Name",
+      "era_anchor": "~500 BCE [FACT: Early Achaemenid Persis]",
+      "central_question_fa": "چرا نامی از روی سنگِ مرزی پارس تراشیده شده و چه کسی می‌خواهد فراموش شود؟",
+      "seal_link": "SEAL-MEMORY",
+      "nameless_rule": "Only erased traces and conflicting villager accounts; zero explanation of Nameless motive.",
+      "emotional_turning_point_fa": "انتخاب میان حفظ سند تراشیده‌شده برای بایگانی یا پنهان‌کردن آن برای حفظ جان خانواده دبیر."
+    },
+    {
+      "id": "C2",
+      "quest_id": "QST-B1-002",
+      "region_key": "persis",
+      "title_fa": "فصل ۲: وارثان خاک",
+      "title_en": "Heirs of the Soil",
+      "era_anchor": "~500 BCE [FACT: Qanat irrigation economy of Persis]",
+      "central_question_fa": "وقتی آب قنات و مالیات شاهی روبه‌روی هم قرار می‌گیرند، وفاداری به خاک چه معنایی دارد؟",
+      "seal_link": "SEAL-OATH",
+      "nameless_rule": "Subtle archive discrepancies only.",
+      "emotional_turning_point_fa": "دفاع از آبراهه روستا در برابر غارتگران و تعهد مهرآیین به خاک."
+    },
+    {
+      "id": "C3",
+      "quest_id": "QST-B1-003",
+      "region_key": "royal_road",
+      "title_fa": "فصل ۳: راه شاهی",
+      "title_en": "The Royal Road",
+      "era_anchor": "~495 BCE [FACT: Achaemenid Royal Road relay stations]",
+      "central_question_fa": "در شبکه ارتباطی شاهنشاهی، حقیقت در کدام مهر پنهان است؟",
+      "seal_link": "SEAL-SHADOW",
+      "nameless_rule": "The Three-Shadow Man speaks in partial truths; never clarifies Nameless origin.",
+      "emotional_turning_point_fa": "برخورد نخست با مرد سه‌سایه و تصمیم بر سر پیام رمزی کاروان."
+    },
+    {
+      "id": "C4",
+      "quest_id": "QST-B1-004",
+      "region_key": "nameless_ruin",
+      "title_fa": "فصل ۴: آتش زیر خاکستر",
+      "title_en": "Fire Under Ash",
+      "era_anchor": "[FICTION: Pre-imperial forgotten ruin in Zagros foothills]",
+      "central_question_fa": "کدام خاطره آن‌قدر خطرناک بوده که زیر خاکستر مدفون شده است؟",
+      "seal_link": "SEAL-FIRE",
+      "nameless_rule": "Ruin inscriptions contradict each other; Nameless remains an unanswered enigma.",
+      "emotional_turning_point_fa": "رویارویی با بهای واقعی مُهر آتش در ویرانه بی‌نام."
+    },
+    {
+      "id": "C5",
+      "quest_id": "QST-B1-005",
+      "region_key": "royal_court",
+      "title_fa": "فصل ۵: شاه و سایه",
+      "title_en": "King and Shadow",
+      "era_anchor": "[FACT: Persepolis Fortification administrative tablets]",
+      "central_question_fa": "آیا افشای جعل دیوانی به عدالت می‌انجامد یا ثبات منطقه را می‌شکند؟",
+      "seal_link": "SEAL-WISDOM",
+      "nameless_rule": "Missing folio numbers in court ledger suggest systematic erasure, motive unknown.",
+      "emotional_turning_point_fa": "تصمیم سرنوشت‌ساز درباره سند جعلی در دیوان پارس."
+    },
+    {
+      "id": "C6",
+      "quest_id": "QST-B1-006",
+      "region_key": "red_pass",
+      "title_fa": "فصل ۶: خون در مرز",
+      "title_en": "Blood at the Frontier",
+      "era_anchor": "[HYPOTHESIS: Zagros mountain pass garrison defense]",
+      "central_question_fa": "در گذرگاه محاصره‌شده، بهای نجات کاروان یا حفظ دژ چیست؟",
+      "seal_link": "SEAL-BLOOD",
+      "nameless_rule": "Frontier rumors mention a figure who leaves no footsteps in ash.",
+      "emotional_turning_point_fa": "افروختن آتش‌های هشدار و تجربه سنگینی مُهر خون."
+    },
+    {
+      "id": "C7",
+      "quest_id": "QST-B1-007",
+      "region_key": "west_watchpost",
+      "title_fa": "فصل ۷: مردی از غرب",
+      "title_en": "The Man from the West",
+      "era_anchor": "~334–331 BCE [FACT: Western campaign approach toward Persia]",
+      "central_question_fa": "وقتی طوفان تاریخ نزدیک می‌شود، چگونه می‌توان حافظه یک سرزمین را نجات داد؟",
+      "seal_link": "SEAL-WISDOM",
+      "nameless_rule": "CHR-MEM-001 hints at recurring cycles of forgetting without naming Nameless' goal.",
+      "emotional_turning_point_fa": "انتخاب راهبردی در دیده‌بانی غربی پیش از سقوط."
+    },
+    {
+      "id": "C8",
+      "quest_id": "QST-B1-008",
+      "region_key": "crown_in_dust",
+      "title_fa": "فصل ۸: تاجی در غبار",
+      "title_en": "A Crown in the Dust",
+      "era_anchor": "330 BCE [FACT: Fall of Persepolis / end of Achaemenid rule]",
+      "central_question_fa": "از میان خاکستر تخت‌جمشید، چه چیزی را نجات می‌دهی: جان مردم یا بایگانی حافظه؟",
+      "seal_link": "SEAL-FATE",
+      "nameless_rule": "Book I ends with the Second Seal stirring and the Nameless' true motive still deliberately concealed.",
+      "emotional_turning_point_fa": "گفت‌وگو با زن سپیدپوش و انتخاب میان نجات غیرنظامیان و نجات بایگانی در آتش."
+    }
+  ],
+  "character_intelligence": {
+    "CHR-FIC-001": {
+      "id": "CHR-FIC-001",
+      "name_fa": "آذربد",
+      "name_en": "Azarbod",
+      "classification": "FICTION",
+      "role_fa": "دبیر و حافظ لوح‌های بایگانی پارس",
+      "origin_fa": "خاندان دبیران محلی پارس",
+      "immediate_goal_fa": "جلوگیری از ناپدیدشدن لوح‌های ثبت‌شده و کشف عامل تراشیدن نام‌ها.",
+      "long_term_goal_fa": "پاسداری از حافظه مکتوب پارس حتی اگر دیوان شاهی حقیقت را پنهان کند.",
+      "fear_fa": "اینکه نسل بعدی حتی نداند چه چیزی از تاریخ حذف شده است.",
+      "contradiction_fa": "به نظم دیوان وفادار است، اما می‌داند بخشی از همان دیوان اسناد را پاک می‌کند.",
+      "knowledge_boundary_fa": "خط میخی و بایگانی پارس را می‌شناسد؛ از شبکه راه شاهی و هویت بی‌نام بی‌خبر است.",
+      "voice_tone_fa": "دقیق، محتاط، اندکی خسته اما استوار در دفاع از سند.",
+      "initial_relationships": {
+        "trust": 15,
+        "respect": 10,
+        "suspicion": 5,
+        "fear": 0,
+        "obligation": 0
+      }
+    },
+    "CHR-FIC-002": {
+      "id": "CHR-FIC-002",
+      "name_fa": "مهرآیین",
+      "name_en": "Mehrayin",
+      "classification": "FICTION",
+      "role_fa": "نگهبان قنات و سرپرست آبادی پارس",
+      "origin_fa": "کشاورزان و مقنیان کهن پارس",
+      "immediate_goal_fa": "حفظ آب قنات و محافظت از خانواده‌های آبادی در برابر فشار مالیاتی و راهزنان.",
+      "long_term_goal_fa": "بقای جامعه زنده پارس؛ باور دارد جان زندگان بر سنگ‌های گذشته مقدم است.",
+      "fear_fa": "خشک‌شدن قنات و متهم‌شدن خانواده‌های بی‌گناه به جرم اسناد مرموز.",
+      "contradiction_fa": "به گذشته احترام می‌گذارد، اما حاضر است سندی را پنهان کند تا کسی آسیب نبیند.",
+      "knowledge_boundary_fa": "زمین، قنات، راه‌های محلی و حال مردم را می‌شناسد؛ خواندن خط دیوانی را بلد نیست.",
+      "voice_tone_fa": "گرم، عملی، صریح و محافظه‌کار در برابر مأموران دیوان.",
+      "initial_relationships": {
+        "trust": 20,
+        "respect": 15,
+        "suspicion": 0,
+        "fear": 0,
+        "obligation": 5
+      }
+    },
+    "CHR-FIC-003": {
+      "id": "CHR-FIC-003",
+      "name_fa": "مرد سه‌سایه",
+      "name_en": "The Three-Shadow Man",
+      "classification": "FICTION",
+      "role_fa": "واسطه مرموز راه شاهی و گردآورنده اطلاعات",
+      "origin_fa": "نامعلوم (ردپایش از سارد تا شوش دیده شده)",
+      "immediate_goal_fa": "سنجیدن واکنش بازیکن در برابر رازهای پاک‌شده و هدایت غیرمستقیم مسیر او.",
+      "long_term_goal_fa": "حفظ تعادل میان کسانی که می‌خواهند به یاد بیاورند و کسانی که می‌خواهند پاک کنند.",
+      "fear_fa": "بیدارشدن بی‌موقع مُهرها به دست کسی که بهای آن را نمی‌فهمد.",
+      "contradiction_fa": "اطلاعات می‌دهد تا اعتماد بخرد، اما هرگز کل نقشه را فاش نمی‌کند.",
+      "knowledge_boundary_fa": "از مسیر کاروان‌ها و بازیگران سیاسی آگاه است؛ انگیزه واقعی بی‌نام را فاش نمی‌کند.",
+      "voice_tone_fa": "کوتاه، سنجیده، گاهی کنایه‌آمیز اما هرگز شعاری نیست.",
+      "initial_relationships": {
+        "trust": 0,
+        "respect": 10,
+        "suspicion": 25,
+        "fear": 0,
+        "obligation": 0
+      }
+    },
+    "CHR-MEM-001": {
+      "id": "CHR-MEM-001",
+      "name_fa": "مردی که فراموش نمی‌شود",
+      "name_en": "The Man Who Is Not Forgotten",
+      "classification": "FICTION",
+      "role_fa": "شاهد کهن مرزهای حافظه و گذر زمان",
+      "origin_fa": "نامشخص — در گزارش‌های دوره‌های مختلف با یک چهره توصیف شده",
+      "immediate_goal_fa": "آزمودن فهم بازیکن از تفاوت میان «خاطره» و «حقیقت».",
+      "long_term_goal_fa": "نگاه‌داشتن پیوند کتاب اول با راز بزرگ‌تر هفت مُهر.",
+      "fear_fa": "تکرار چرخه فراموشی بدون آنکه کسی درسش را بیاموزد.",
+      "contradiction_fa": "همه چیز را به یاد می‌آورد، اما نمی‌تواند به جای دیگران تصمیم بگیرد.",
+      "knowledge_boundary_fa": "از چرخه‌های تاریخی آگاه است؛ به عمد از افشای راز بی‌نام در کتاب اول خودداری می‌کند.",
+      "voice_tone_fa": "آرام، اندوهگین، پرسشگر و بدون اغراق.",
+      "initial_relationships": {
+        "trust": 5,
+        "respect": 20,
+        "suspicion": 10,
+        "fear": 0,
+        "obligation": 0
+      }
+    },
+    "CHR-FIC-004": {
+      "id": "CHR-FIC-004",
+      "name_fa": "زن سپیدپوش",
+      "name_en": "White-Clad Woman",
+      "classification": "FICTION",
+      "role_fa": "نگهبان سکوت و شاهد روزهای پایانی تخت‌جمشید",
+      "origin_fa": "حلقه نگهبانان خاموش بایگانی کهن [FICTION]",
+      "immediate_goal_fa": "همراهی بازیکن در آخرین انتخاب کتاب اول میان نجات مردم و نجات اسناد.",
+      "long_term_goal_fa": "انتقال شعله حافظه به فراسوی سقوط ۳۳۰ پیش از میلاد.",
+      "fear_fa": "اینکه در لحظه سقوط، نفرت جای حافظه را بگیرد.",
+      "contradiction_fa": "به بی‌طرفی سوگند خورده اما در برابر رنج مردم سکوتش می‌شکند.",
+      "knowledge_boundary_fa": "از ساختار هفت مُهر و خطر سقوط آگاه است؛ انگیزه نهایی بی‌نام را نمی‌داند یا پنهان می‌دارد.",
+      "voice_tone_fa": "متین، روشن، بی‌ادعا و سرشار از وقار.",
+      "initial_relationships": {
+        "trust": 10,
+        "respect": 25,
+        "suspicion": 5,
+        "fear": 0,
+        "obligation": 0
+      }
+    }
+  },
+  "vertical_slice_quests": {
+    "M15-MAIN-C1": {
+      "id": "M15-MAIN-C1",
+      "type": "MAIN_CHAIN",
+      "chapter": "C1",
+      "region_key": "persis",
+      "title_fa": "سنگ بی‌نام و لوح تراشیده‌شده",
+      "summary_fa": "در حاشیه قنات پارس، لوح گِلی نیمه‌تراشیده‌ای پیدا شده که نام یک دبیر گمشده را پاک کرده است. آذربد خواستار ثبت آن در بایگانی است و مهرآیین نگران امنیت خانواده آن دبیر.",
+      "classification": "FICTION",
+      "decision_id": "DEC-PERSIS-TABLET",
+      "stages": [
+        {
+          "stage": 1,
+          "text_fa": "بررسی لوح تراشیده‌شده و مقایسه شهادت آذربد و مهرآیین"
+        },
+        {
+          "stage": 2,
+          "text_fa": "تصمیم سرنوشت‌ساز: ثبت در بایگانی، پنهان‌کردن برای حفظ خانواده، یا خوانش با مُهر حافظه"
+        },
+        {
+          "stage": 3,
+          "text_fa": "پیامد فوری و فعال‌شدن پیامد تأخیری در دیوان و آبادی پارس"
+        }
+      ]
+    },
+    "M15-CHAR-AZARBOD": {
+      "id": "M15-CHAR-AZARBOD",
+      "type": "CHARACTER_CHAIN",
+      "character_id": "CHR-FIC-001",
+      "region_key": "persis",
+      "title_fa": "حافظه سنگ و بهای سکوت (آذربد)",
+      "summary_fa": "آذربد دریافته سه لوح ثبت مالیات کارگاه سفال پارس عمداً جابه‌جا شده است. آیا حقیقت را بدون نابودی کارگاه آشکار می‌کنی؟",
+      "classification": "FICTION"
+    },
+    "M15-CHAR-MEHRAYIN": {
+      "id": "M15-CHAR-MEHRAYIN",
+      "type": "CHARACTER_CHAIN",
+      "character_id": "CHR-FIC-002",
+      "region_key": "persis",
+      "title_fa": "آبراهه و پیمان خاک (مهرآیین)",
+      "summary_fa": "مهرآیین باید میان تحویل سهمیه اضطراری کاروان شاهی یا ذخیره آب و غله برای زمستان آبادی تصمیم بگیرد و از تو میانجی‌گری می‌خواهد.",
+      "classification": "FICTION"
+    },
+    "M15-REG-PERSIS-LEDGER": {
+      "id": "M15-REG-PERSIS-LEDGER",
+      "type": "REGIONAL_ACTIVITY",
+      "region_key": "persis",
+      "title_fa": "مقایسه لوح‌های متناقض آبادی پارس",
+      "objective_type": "IDENTIFY_FORGED_RECORD",
+      "summary_fa": "مقایسه دو فهرست تحویل غله در پارس برای شناسایی مهر جعلی بدون درگیری مسلحانه.",
+      "classification": "FACT_INSPIRED_FICTION"
+    },
+    "M15-REG-ROYAL-CARAVAN": {
+      "id": "M15-REG-ROYAL-CARAVAN",
+      "type": "REGIONAL_ACTIVITY",
+      "region_key": "royal_road",
+      "title_fa": "ردیابی و میانجی‌گری کاروان متوقف‌شده شاهراه",
+      "objective_type": "NEGOTIATE_OR_TRACK",
+      "summary_fa": "یافتن نشانه چرخ ارابه در حاشیه شاهراه و حل اختلاف باربر و نگهبان بدون خونریزی.",
+      "classification": "FICTION"
+    },
+    "M15-REG-RUIN-ECHO": {
+      "id": "M15-REG-RUIN-ECHO",
+      "type": "REGIONAL_ACTIVITY",
+      "region_key": "nameless_ruin",
+      "title_fa": "بازسازی شهادت‌های متناقض ویرانه بی‌نام",
+      "objective_type": "RECONSTRUCT_TESTIMONY",
+      "summary_fa": "تطبیق سه سنگ‌نوشته ناقص در ویرانه بی‌نام با ثبت برچسب قطعیت در دفترچه دانش.",
+      "classification": "FICTION"
+    }
+  },
+  "branching_dialogues": {
+    "DLG-M15-PERSIS-TABLET": {
+      "id": "DLG-M15-PERSIS-TABLET",
+      "quest_id": "M15-MAIN-C1",
+      "decision_id": "DEC-PERSIS-TABLET",
+      "speaker_id": "CHR-FIC-001",
+      "speaker_fa": "آذربد و مهرآیین — بر سر لوح تراشیده‌شده",
+      "prompt_fa": "آذربد با صدای آرام می‌گوید: «اگر این لوح در بایگانی ثبت نشود، فردا هیچ‌کس نخواهد دانست نام این دبیر چرا پاک شده است.»\nمهرآیین میان حرفش می‌آید: «و اگر امروز به دست بازرسان بیفتد، خانواده‌اش تا غروب آواره می‌شوند. انتخاب با توست مسافر.»",
+      "choices": [
+        {
+          "id": "CH-ARCHIVE-PRESERVE",
+          "text_fa": "لوح را به بایگانی آذربد بسپار تا حقیقت ثبت بماند (+۱۵ بایگانی، اعتماد آذربد، تردید مهرآیین)",
+          "tone": "PRINCIPLED_TRUTH",
+          "requires_seal": "",
+          "requires_focus": 0,
+          "reversible": false,
+          "response_fa": "آذربد لوح را در پارچه کتان می‌پیچد: «حقیقت بهای سنگینی دارد، اما دیگر پاک نخواهد شد.» مهرآیین سر تکان می‌دهد و دور می‌شود.",
+          "rel_changes": {
+            "CHR-FIC-001": {
+              "trust": 20,
+              "respect": 15,
+              "suspicion": -5
+            },
+            "CHR-FIC-002": {
+              "trust": -10,
+              "suspicion": 15
+            }
+          },
+          "faction_changes": {
+            "FACTION-ARCHIVE": 15,
+            "FACTION-LOCAL": -5
+          },
+          "m13_region_effect": {
+            "region_key": "persis",
+            "trade_delta": 8,
+            "security_delta": -4
+          },
+          "delayed_consequence": "DELAYED-COURT-AUDIT-PERSIS",
+          "codex_entry_id": "CDX-M15-ARCHIVE-RECORD",
+          "reward_xp": 80,
+          "reward_siglos": 25
+        },
+        {
+          "id": "CH-PROTECT-FAMILY",
+          "text_fa": "لوح را نزد مهرآیین پنهان کن تا جان خانواده دبیر محفوظ بماند (+۱۸ محلی، امنیت پارس +۱۰)",
+          "tone": "COMPASSIONATE_PROTECTION",
+          "requires_seal": "",
+          "requires_focus": 0,
+          "reversible": false,
+          "response_fa": "مهرآیین نفس راحتی می‌کشد: «آبادی امشب آرام می‌خوابد. این امانت را فراموش نخواهیم کرد.» آذربد با اندوه می‌گوید: «باز هم سکوت پیروز شد.»",
+          "rel_changes": {
+            "CHR-FIC-002": {
+              "trust": 22,
+              "respect": 18,
+              "obligation": 15
+            },
+            "CHR-FIC-001": {
+              "trust": -8,
+              "suspicion": 15
+            }
+          },
+          "faction_changes": {
+            "FACTION-LOCAL": 18,
+            "FACTION-ARCHIVE": -5
+          },
+          "m13_region_effect": {
+            "region_key": "persis",
+            "trade_delta": 4,
+            "security_delta": 10
+          },
+          "delayed_consequence": "DELAYED-LOCAL-SHELTER-ALLY",
+          "codex_entry_id": "CDX-M15-FAMILY-TESTIMONY",
+          "reward_xp": 80,
+          "reward_siglos": 20
+        },
+        {
+          "id": "CH-INVOKE-SEAL-MEMORY",
+          "text_fa": "[مُهر حافظه — ۲۵ تمرکز] لایه پاک‌شده لوح را بخوان و نسخه بی‌نام را به هر دو بده",
+          "tone": "SEAL_INSIGHT",
+          "requires_seal": "SEAL-MEMORY",
+          "requires_focus": 25,
+          "reversible": false,
+          "response_fa": "در پرتو آرام لاجوردی مُهر حافظه، خطی کوتاه آشکار می‌شود بی‌آنکه نام خانواده فاش شود: «آنچه پاک شد، نام نبود؛ پیمانی بود که نباید به یاد آورده می‌شد.» هر دو در سکوت به تو می‌نگرند.",
+          "rel_changes": {
+            "CHR-FIC-001": {
+              "trust": 14,
+              "respect": 22,
+              "suspicion": 8
+            },
+            "CHR-FIC-002": {
+              "trust": 14,
+              "respect": 20,
+              "fear": 5
+            }
+          },
+          "faction_changes": {
+            "FACTION-ARCHIVE": 12,
+            "FACTION-LOCAL": 12
+          },
+          "m13_region_effect": {
+            "region_key": "persis",
+            "trade_delta": 6,
+            "security_delta": 6
+          },
+          "delayed_consequence": "DELAYED-SEAL-ECHO-NAMELESS",
+          "codex_entry_id": "CDX-M15-SEAL-ECHO-FRAGMENT",
+          "reward_xp": 105,
+          "reward_siglos": 30
+        }
+      ]
+    }
+  },
+  "environmental_discoveries": [
+    {
+      "id": "ENV-M15-01",
+      "region_key": "persis",
+      "pos": [
+        760,
+        740
+      ],
+      "title_fa": "کوره خاموش سفالگری پارس",
+      "classification": "FACT",
+      "reliability": "VERIFIED",
+      "desc_fa": "کوره سفالگری هنوز بوی خاکستر سرد می‌دهد؛ توقف کاروان تدارکات باعث شد ده‌ها لوح خام نپخته بماند [FICTION در بستر تاریخی پارس]."
+    },
+    {
+      "id": "ENV-M15-02",
+      "region_key": "persis",
+      "pos": [
+        1160,
+        790
+      ],
+      "title_fa": "سنگ مرزی با نام تراشیده‌شده",
+      "classification": "FICTION",
+      "reliability": "INCOMPLETE",
+      "desc_fa": "سطر سوم این سنگ مرزی با قلم آهنی تمیز تراشیده شده است. هیچ نشانی از عامل آن نیست؛ تنها تاریخ تقریبی ۵۰۰ پیش از میلاد باقی مانده است."
+    },
+    {
+      "id": "ENV-M15-03",
+      "region_key": "royal_road",
+      "pos": [
+        720,
+        820
+      ],
+      "title_fa": "سنگ فرسنگ‌شمار آسیب‌دیده راه شاهی",
+      "classification": "FACT",
+      "reliability": "TESTIMONY",
+      "desc_fa": "فاصله‌نمای راه شاهی [FACT] با خط‌خوردگی تازه دست‌کاری شده؛ کاروان‌داران می‌گویند کسی می‌خواهد زمان رسیدن پیک‌ها را به تأخیر بیندازد [RUMOR]."
+    },
+    {
+      "id": "ENV-M15-04",
+      "region_key": "nameless_ruin",
+      "pos": [
+        980,
+        1280
+      ],
+      "title_fa": "دو کتیبه متناقض در خاکستر ویرانه",
+      "classification": "FICTION",
+      "reliability": "CONTRADICTORY",
+      "desc_fa": "کتیبه چپ از «پیمانی برای نگاه‌داشتن نام» می‌گوید و کتیبه راست از «سوگندی برای فراموشی». هیچ‌یک انگیزه بی‌نام را روشن نمی‌کنند."
+    }
+  ],
+  "codex_entries": {
+    "CDX-M15-ARCHIVE-RECORD": {
+      "id": "CDX-M15-ARCHIVE-RECORD",
+      "title_fa": "ثبت لوح تراشیده‌شده در بایگانی پارس",
+      "reliability": "VERIFIED",
+      "classification": "FICTION",
+      "body_fa": "لوح به آذربد تحویل شد. سطر پاک‌شده نشان می‌دهد حذفیات مشابهی در اسناد دیوان پارس نیز رخ داده است."
+    },
+    "CDX-M15-FAMILY-TESTIMONY": {
+      "id": "CDX-M15-FAMILY-TESTIMONY",
+      "title_fa": "شهادت پنهان خانواده دبیر پارس",
+      "reliability": "TESTIMONY",
+      "classification": "FICTION",
+      "body_fa": "مهرآیین خانواده را از بازرسی ایمن نگه داشت. به گفته آنان، مأموری بدون نشان شاهی پیش از غروب به دنبال لوح آمده بود."
+    },
+    "CDX-M15-SEAL-ECHO-FRAGMENT": {
+      "id": "CDX-M15-SEAL-ECHO-FRAGMENT",
+      "title_fa": "پژواک مُهر حافظه بر لوح پارس",
+      "reliability": "FICTIONAL_SEAL",
+      "classification": "FICTION",
+      "body_fa": "مُهر حافظه سطر محوشده را بی‌نام آشکار کرد: «پیمانی که نباید به یاد آورده شود». دلیل واقعی وجود بی‌نام همچنان در پرده ابهام است."
+    },
+    "CDX-M15-ROYAL-ROAD-FACT": {
+      "id": "CDX-M15-ROYAL-ROAD-FACT",
+      "title_fa": "راه شاهی هخامنشی [FACT]",
+      "reliability": "VERIFIED",
+      "classification": "FACT",
+      "body_fa": "شبکه ایستگاه‌های چاپاری و کاروان‌سراهای هخامنشی از شوش تا سارد ارتباط اداری و بازرگانی امپراتوری را در سده پنجم پیش از میلاد ممکن می‌کرد [FACT]."
+    },
+    "CDX-M15-NAMELESS-MYSTERY": {
+      "id": "CDX-M15-NAMELESS-MYSTERY",
+      "title_fa": "پرسش باز: «بی‌نام» کیست و چه می‌خواهد؟",
+      "reliability": "INCOMPLETE",
+      "classification": "FICTION",
+      "body_fa": "شواهد پراکنده در پارس و ویرانه بی‌نام با هم سازگار نیستند. هنوز هیچ مدرک قطعی درباره انگیزه واقعی بی‌نام در دست نیست."
+    }
+  }
+}

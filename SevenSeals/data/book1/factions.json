@@ -1,0 +1,282 @@
+{
+  "schema_version": "1.0.0",
+  "book_scope": "Book I: The First Seal (~500-330 BCE)",
+  "records": [
+    {
+      "id": "FACTION-ROYAL",
+      "entity_type": "FACTION",
+      "name": {
+        "key": "fac.royal.name",
+        "fa": "نهادهای شاهی و مأموران شاهنشاهی",
+        "en": "Imperial Institutions & Royal Agents"
+      },
+      "canon_status": "PROVISIONAL",
+      "description": {
+        "key": "fac.royal.desc",
+        "fa": "نهادهای اداری و مأموران شاهنشاهی هخامنشی.",
+        "en": "Imperial institutions and royal agents."
+      },
+      "reputation_axes": [
+        "trust",
+        "fear",
+        "debt",
+        "respect",
+        "rivalry",
+        "influence",
+        "hostility"
+      ],
+      "leadership": null,
+      "territory_refs": [
+        "LOC-REG-PERSIS"
+      ],
+      "provenance": {
+        "source_document": "07_Characters_Factions.txt",
+        "source_section": "FACTION SEEDS: FACTION-ROYAL",
+        "truth_label": "DESIGN",
+        "verification_status": "PROVISIONAL_SOURCE",
+        "missing_info_status": "NEEDS_RESEARCH",
+        "missing_fields": [
+          "leadership",
+          "period_specific_titles"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "FACTION-LOCAL",
+      "entity_type": "FACTION",
+      "name": {
+        "key": "fac.local.name",
+        "fa": "خاندان‌های محلی و منافع منطقه‌ای",
+        "en": "Local Houses & Regional Interests"
+      },
+      "canon_status": "PROVISIONAL",
+      "description": {
+        "key": "fac.local.desc",
+        "fa": "خاندان‌های محلی و ساختارهای بومی منطقه.",
+        "en": "Local houses and regional interests."
+      },
+      "reputation_axes": [
+        "trust",
+        "fear",
+        "debt",
+        "respect",
+        "rivalry",
+        "influence",
+        "hostility"
+      ],
+      "leadership": null,
+      "territory_refs": [
+        "LOC-REG-PERSIS",
+        "LOC-SET-START"
+      ],
+      "provenance": {
+        "source_document": "07_Characters_Factions.txt",
+        "source_section": "FACTION SEEDS: FACTION-LOCAL",
+        "truth_label": "DESIGN",
+        "verification_status": "PROVISIONAL_SOURCE",
+        "missing_info_status": "TODO",
+        "missing_fields": [
+          "leadership",
+          "internal_conflicts"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "FACTION-TRADE",
+      "entity_type": "FACTION",
+      "name": {
+        "key": "fac.trade.name",
+        "fa": "بازرگانان و شبکه‌های کاروانی",
+        "en": "Merchants & Caravan Networks"
+      },
+      "canon_status": "PROVISIONAL",
+      "description": {
+        "key": "fac.trade.desc",
+        "fa": "بازرگانان، کاروان‌سالاران و شبکه‌های تجاری راه شاهی.",
+        "en": "Merchants and caravan networks."
+      },
+      "reputation_axes": [
+        "trust",
+        "fear",
+        "debt",
+        "respect",
+        "rivalry",
+        "influence",
+        "hostility"
+      ],
+      "leadership": null,
+      "territory_refs": [
+        "LOC-RTE-ROYAL"
+      ],
+      "provenance": {
+        "source_document": "07_Characters_Factions.txt",
+        "source_section": "FACTION SEEDS: FACTION-TRADE",
+        "truth_label": "DESIGN",
+        "verification_status": "PROVISIONAL_SOURCE",
+        "missing_info_status": "TODO",
+        "missing_fields": [
+          "leadership",
+          "trade_routes"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "FACTION-ARCHIVE",
+      "entity_type": "FACTION",
+      "name": {
+        "key": "fac.archive.name",
+        "fa": "کاتبان، بایگانان و پژوهشگران",
+        "en": "Scribes, Record Keepers & Researchers"
+      },
+      "canon_status": "PROVISIONAL",
+      "description": {
+        "key": "fac.archive.desc",
+        "fa": "دبیران، نگهدارندگان اسناد و پژوهشگران تاریخ و کتیبه‌ها.",
+        "en": "Scribes, record keepers and researchers."
+      },
+      "reputation_axes": [
+        "trust",
+        "fear",
+        "debt",
+        "respect",
+        "rivalry",
+        "influence",
+        "hostility"
+      ],
+      "leadership": null,
+      "territory_refs": [
+        "LOC-REG-PERSIS",
+        "LOC-FIN-ARCHIVE"
+      ],
+      "provenance": {
+        "source_document": "07_Characters_Factions.txt",
+        "source_section": "FACTION SEEDS: FACTION-ARCHIVE",
+        "truth_label": "DESIGN",
+        "verification_status": "PROVISIONAL_SOURCE",
+        "missing_info_status": "TODO",
+        "missing_fields": [
+          "leadership",
+          "archive_locations"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "FACTION-VEIL",
+      "entity_type": "FACTION",
+      "name": {
+        "key": "fac.veil.name",
+        "fa": "گروه پرده (مرتبط با هفت مهر)",
+        "en": "Veil Group (Linked to the Seals)"
+      },
+      "canon_status": "PROVISIONAL",
+      "description": {
+        "key": "fac.veil.desc",
+        "fa": "گروه داستانی مرتبط با راز هفت مهر.",
+        "en": "Fictional group linked to the Seals."
+      },
+      "reputation_axes": [
+        "trust",
+        "fear",
+        "debt",
+        "respect",
+        "rivalry",
+        "influence",
+        "hostility"
+      ],
+      "leadership": null,
+      "territory_refs": [],
+      "provenance": {
+        "source_document": "07_Characters_Factions.txt",
+        "source_section": "FACTION SEEDS: FACTION-VEIL",
+        "truth_label": "FICTION",
+        "verification_status": "PROVISIONAL_SOURCE",
+        "missing_info_status": "TODO",
+        "missing_fields": [
+          "leadership",
+          "structure",
+          "motives"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "FACTION-NOMAD",
+      "entity_type": "FACTION",
+      "name": {
+        "key": "fac.nomad.name",
+        "fa": "جوامع کوچ‌رو و متحرک",
+        "en": "Mobile & Nomadic Communities"
+      },
+      "canon_status": "PROVISIONAL",
+      "description": {
+        "key": "fac.nomad.desc",
+        "fa": "جوامع متحرک که باید با شواهد دقیق دوره‌ای طراحی شوند.",
+        "en": "Mobile communities, designed with period-specific evidence."
+      },
+      "reputation_axes": [
+        "trust",
+        "fear",
+        "debt",
+        "respect",
+        "rivalry",
+        "influence",
+        "hostility"
+      ],
+      "leadership": null,
+      "territory_refs": [
+        "LOC-REG-PERSIS"
+      ],
+      "provenance": {
+        "source_document": "07_Characters_Factions.txt",
+        "source_section": "FACTION SEEDS: FACTION-NOMAD",
+        "truth_label": "DESIGN",
+        "verification_status": "NEEDS_RESEARCH",
+        "missing_info_status": "NEEDS_RESEARCH",
+        "missing_fields": [
+          "period_specific_evidence",
+          "leadership"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "FACTION-PLAYER",
+      "entity_type": "FACTION",
+      "name": {
+        "key": "fac.player.name",
+        "fa": "انجمن‌ها و اتحادهای بازیکنان",
+        "en": "Player Guilds & Alliances"
+      },
+      "canon_status": "CANON",
+      "description": {
+        "key": "fac.player.desc",
+        "fa": "انجمن‌ها و اتحادهای تشکیل‌شده توسط بازیکنان.",
+        "en": "Player guilds and alliances."
+      },
+      "reputation_axes": [
+        "trust",
+        "fear",
+        "debt",
+        "respect",
+        "rivalry",
+        "influence",
+        "hostility"
+      ],
+      "leadership": null,
+      "territory_refs": [],
+      "provenance": {
+        "source_document": "07_Characters_Factions.txt",
+        "source_section": "FACTION SEEDS: FACTION-PLAYER",
+        "truth_label": "DESIGN",
+        "verification_status": "VERIFIED_FROM_SOURCE",
+        "missing_info_status": "COMPLETE_FOR_SCHEMA",
+        "missing_fields": [],
+        "revision": "1.0.0"
+      }
+    }
+  ]
+}

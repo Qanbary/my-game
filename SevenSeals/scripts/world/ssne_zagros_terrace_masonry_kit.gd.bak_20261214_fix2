@@ -1,0 +1,181 @@
+extends RefCounted
+class_name SSNEZagrosTerraceMasonryKit
+## Book I — مرحله ۲ (نسخه Master Plan v3): دیوارهای حائل سنگی خشکه‌چین و راه‌پله‌های عریض دو کرانه رودخانه
+## هماهنگ کامل با کدهای ارتفاعی EL-0 تا EL-6 در پلان بزرگ‌شده ۲۲۰×۱۸۰ متر
+
+const TERRACE_TERRAIN = preload("res://scripts/world/ssne_zagros_terrace_terrain.gd")
+const PLAN_CENTER_X: float = 110.0
+const PLAN_CENTER_Y: float = 90.0
+
+static var _stone_mats: Array = []
+static var _current_day: int = 196
+static var _current_weather: String = "clear"
+
+
+static func _make_stone_mat(col: Color, rough: float = 0.90) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = col
+	m.roughness = rough
+	_stone_mats.append(m)
+	return m
+
+
+static func _add_box(parent: Node3D, pos: Vector3, sz: Vector3, mat: Material, yaw_deg: float = 0.0, pitch_deg: float = 0.0) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = sz
+	mi.mesh = bm
+	mi.material_override = mat
+	mi.position = pos
+	mi.rotation_degrees = Vector3(pitch_deg, yaw_deg, 0.0)
+	parent.add_child(mi)
+	return mi
+
+
+static func _plan_x_to_wx(px: float) -> float:
+	return px - PLAN_CENTER_X
+
+
+static func _plan_y_to_wz(py: float) -> float:
+	return -(py - PLAN_CENTER_Y)
+
+
+## Wide walkable Persian dry-stone staircase between plan (px, py_bot) and (px, py_top)
+static func _build_stone_staircase_plan(parent: Node3D, px: float, py_bot: float, py_top: float, width: float, step_mat: Material, wall_mat: Material, cap_mat: Material) -> void:
+	var wx: float = _plan_x_to_wx(px)
+	var z_bot: float = _plan_y_to_wz(py_bot)
+	var z_top: float = _plan_y_to_wz(py_top)
+	var h_bot: float = TERRACE_TERRAIN.get_height(wx, z_bot)
+	var h_top: float = TERRACE_TERRAIN.get_height(wx, z_top)
+	var rise: float = h_top - h_bot
+	if rise < 0.45:
+		return
+
+	var run: float = absf(z_bot - z_top)
+	var steps: int = clampi(int(round(rise / 0.28)), 6, 18)
+	var step_h: float = rise / float(steps)
+	var step_d: float = run / float(steps)
+
+	var root := Node3D.new()
+	root.name = "TerraceStair_%.0f_%.0f" % [px, py_bot]
+	parent.add_child(root)
+
+	for i in range(steps):
+		var frac: float = (float(i) + 0.5) / float(steps)
+		var sz_pos: float = lerpf(z_bot, z_top, frac)
+		var top_y: float = h_bot + float(i + 1) * step_h
+		var block_h: float = step_h + 0.40
+		_add_box(root, Vector3(wx, top_y - block_h * 0.5, sz_pos), Vector3(width, block_h, step_d + 0.08), step_mat)
+
+	var mid_z: float = (z_bot + z_top) * 0.5
+	var mid_y: float = (h_bot + h_top) * 0.5
+	var slope_len: float = sqrt(run * run + rise * rise)
+	var pitch_deg: float = rad_to_deg(atan2(rise, run))
+
+	for side in [-1.0, 1.0]:
+		var sx: float = wx + side * (width * 0.5 + 0.24)
+		_add_box(root, Vector3(sx, mid_y + 0.25, mid_z), Vector3(0.46, 0.96, slope_len + 0.4), wall_mat, 0.0, pitch_deg)
+		_add_box(root, Vector3(sx, mid_y + 0.76, mid_z), Vector3(0.54, 0.12, slope_len + 0.45), cap_mat, 0.0, pitch_deg)
+
+	# Smooth walkable ramp collider
+	var ramp_sb := StaticBody3D.new()
+	var ramp_cs := CollisionShape3D.new()
+	var ramp_box := BoxShape3D.new()
+	ramp_box.size = Vector3(width + 0.12, 0.25, slope_len + 0.35)
+	ramp_cs.shape = ramp_box
+	ramp_sb.position = Vector3(wx, mid_y - 0.10, mid_z)
+	ramp_sb.rotation_degrees = Vector3(pitch_deg, 0.0, 0.0)
+	ramp_sb.add_child(ramp_cs)
+	root.add_child(ramp_sb)
+
+
+## Curved Zagros dry-stone retaining wall along a plan-Y terrace contour
+static func _build_terrace_wall_plan(parent: Node3D, py_base: float, px_min: float, px_max: float, stair_openings: Array, wall_mat: Material, cap_mat: Material) -> void:
+	var seg_len: float = 4.5
+	var px: float = px_min
+	while px < px_max:
+		var px_mid: float = minf(px + seg_len * 0.5, px_max)
+		var cur_len: float = minf(seg_len, px_max - px)
+		if cur_len < 1.2:
+			break
+
+		var in_opening: bool = false
+		for op_var in stair_openings:
+			var op: Vector2 = op_var as Vector2 # (center_px, half_width)
+			if absf(px_mid - op.x) < op.y + 0.9:
+				in_opening = true
+				break
+
+		if not in_opening:
+			# Follow amphitheater bowl curvature of TERRACE_TERRAIN v3
+			var py_curve: float = py_base - ((px_mid - 118.0) * (px_mid - 118.0)) * 0.0018
+			var py_next: float = py_base - (((px_mid + 1.0) - 118.0) * ((px_mid + 1.0) - 118.0)) * 0.0018
+			var wx: float = _plan_x_to_wx(px_mid)
+			var wz: float = _plan_y_to_wz(py_curve)
+			var wz_next: float = _plan_y_to_wz(py_next)
+			var yaw_deg: float = -rad_to_deg(atan2(wz_next - wz, 1.0))
+
+			var h_low: float = TERRACE_TERRAIN.get_height(wx, wz + 3.2)
+			var h_high: float = TERRACE_TERRAIN.get_height(wx, wz - 3.2)
+			if h_high - h_low > 0.75:
+				var wall_h: float = maxf(1.3, (h_high - h_low) + 0.65)
+				var base_y: float = h_low - 0.35
+				_add_box(parent, Vector3(wx, base_y + wall_h * 0.5, wz), Vector3(cur_len + 0.20, wall_h, 0.85), wall_mat, yaw_deg)
+				_add_box(parent, Vector3(wx, base_y + wall_h + 0.08, wz), Vector3(cur_len + 0.26, 0.16, 0.98), cap_mat, yaw_deg)
+		px += seg_len
+
+
+static func build_terrace_masonry(world_root: Node3D) -> Node3D:
+	_stone_mats.clear()
+	var container := Node3D.new()
+	container.name = "ZagrosTerraceMasonry3D"
+	world_root.add_child(container)
+
+	var wall_mat := _make_stone_mat(Color(0.58, 0.52, 0.44), 0.92)
+	var step_mat := _make_stone_mat(Color(0.72, 0.66, 0.55), 0.86)
+	var cap_mat := _make_stone_mat(Color(0.80, 0.74, 0.62), 0.84)
+
+	# 1. Five Curved Dry-Stone Retaining Walls separating EL-1 through EL-6 on East/North hillside
+	# EL-1 -> EL-2 (Southern Rim below Maidan & Caravanserai, py ~ 72.5)
+	_build_terrace_wall_plan(container, 72.5, 76.0, 174.0, [Vector2(108.0, 3.2), Vector2(154.0, 2.8)], wall_mat, cap_mat)
+	# EL-2 -> EL-3 (North of Maidan & Caravanserai rising to Workshops & Lower Houses, py ~ 107.0)
+	_build_terrace_wall_plan(container, 107.0, 74.0, 182.0, [Vector2(112.0, 3.2), Vector2(92.0, 2.4), Vector2(138.0, 2.4), Vector2(162.0, 2.2)], wall_mat, cap_mat)
+	# EL-3 -> EL-4 (Rising to 2nd Residential Terrace — H01, H02, H03, H11, py ~ 125.5)
+	_build_terrace_wall_plan(container, 125.5, 74.0, 178.0, [Vector2(114.0, 3.0), Vector2(90.0, 2.2), Vector2(138.0, 2.2)], wall_mat, cap_mat)
+	# EL-4 -> EL-5 (Rising to 3rd Upper Residential Terrace — H10, H13, H14, py ~ 141.5)
+	_build_terrace_wall_plan(container, 141.5, 78.0, 174.0, [Vector2(116.0, 3.0), Vector2(94.0, 2.2), Vector2(152.0, 2.2)], wall_mat, cap_mat)
+	# EL-5 -> EL-6 (Rising to Northern Sanctuary — Nameless Black Stone L01, py ~ 158.0)
+	_build_terrace_wall_plan(container, 158.0, 96.0, 154.0, [Vector2(120.0, 3.2)], wall_mat, cap_mat)
+
+	# 2. Central Grand Stone Stairway Axis (South Orchards -> Maidan -> Workshops -> Houses -> L01)
+	_build_stone_staircase_plan(container, 108.0, 68.0, 77.5, 5.2, step_mat, wall_mat, cap_mat)
+	_build_stone_staircase_plan(container, 112.0, 102.5, 111.5, 5.0, step_mat, wall_mat, cap_mat)
+	_build_stone_staircase_plan(container, 114.0, 121.0, 130.0, 4.6, step_mat, wall_mat, cap_mat)
+	_build_stone_staircase_plan(container, 116.0, 137.0, 146.0, 4.6, step_mat, wall_mat, cap_mat)
+	_build_stone_staircase_plan(container, 120.0, 153.5, 162.5, 5.0, step_mat, wall_mat, cap_mat)
+
+	# 3. Secondary Side-Alley Stone Stairways (East & West Village Circulation)
+	_build_stone_staircase_plan(container, 154.0, 68.0, 77.5, 4.0, step_mat, wall_mat, cap_mat)
+	_build_stone_staircase_plan(container, 92.0, 102.5, 111.5, 3.4, step_mat, wall_mat, cap_mat)
+	_build_stone_staircase_plan(container, 138.0, 102.5, 111.5, 3.4, step_mat, wall_mat, cap_mat)
+	_build_stone_staircase_plan(container, 162.0, 102.5, 111.5, 3.2, step_mat, wall_mat, cap_mat)
+	_build_stone_staircase_plan(container, 90.0, 121.0, 130.0, 3.2, step_mat, wall_mat, cap_mat)
+	_build_stone_staircase_plan(container, 138.0, 121.0, 130.0, 3.2, step_mat, wall_mat, cap_mat)
+	_build_stone_staircase_plan(container, 94.0, 137.0, 146.0, 3.2, step_mat, wall_mat, cap_mat)
+	_build_stone_staircase_plan(container, 152.0, 137.0, 146.0, 3.2, step_mat, wall_mat, cap_mat)
+
+	apply_day_of_year(_current_day)
+	set_weather_mode(_current_weather)
+	return container
+
+
+static func apply_day_of_year(day_of_year: int) -> void:
+	_current_day = clampi(day_of_year, 1, 365)
+
+
+static func set_weather_mode(mode: String) -> void:
+	_current_weather = mode
+	var r: float = 0.42 if mode == "rain" else 0.90
+	for m in _stone_mats:
+		if m is StandardMaterial3D:
+			(m as StandardMaterial3D).roughness = r

@@ -1,0 +1,397 @@
+{
+  "schema_version": "m12.world.topology.v1",
+  "book": "Book I — The First Seal",
+  "era": "ERA-01 (~500-330 BCE)",
+  "world_map_routes": [
+    {"from": "persis", "to": "royal_road", "type": "اصلی", "label": "شاهراه پارس به کاروانسرا"},
+    {"from": "royal_road", "to": "nameless_ruin", "type": "پنهان", "label": "کوره\u200cراه سنگی شمال"},
+    {"from": "royal_road", "to": "royal_court", "type": "اصلی", "label": "جاده دیوان شاهی"},
+    {"from": "royal_court", "to": "red_pass", "type": "مرزی", "label": "گذرگاه کوهستانی زاگرس"},
+    {"from": "red_pass", "to": "west_watchpost", "type": "مرزی", "label": "مسیر دیده‌بانی غرب"},
+    {"from": "west_watchpost", "to": "crown_in_dust", "type": "فرعی", "label": "راه تخت خاکستر"}
+  ],
+  "regions": {
+    "persis": {
+      "id": "LOC-SET-START",
+      "name_fa": "آبادی پارس",
+      "chapter": "فصل ۱ تا ۲",
+      "elevation_m": 1550,
+      "climate": "کوهپایه معتدل و قنات\u200cخیز",
+      "ground_tile": "res://assets/environments/env_courtyard_tile.png",
+      "ambient_tint": [1.0, 0.97, 0.92, 1.0],
+      "map_pos": [0.16, 0.74],
+      "summary_fa": "آبادی خشتی پارس با قنات زنده، بازارچه محلی، سروهای کهن و سنگ سیاه شمال حیاط.",
+      "landmarks": [
+        {"tex": "res://assets/environments/env_market_stall_m12.png", "pos": [610, 620], "scale": 0.92, "col": [126, 42], "name": "غرفه بازارچه پارس"},
+        {"tex": "res://assets/environments/env_qanat_well_m12.png", "pos": [1510, 590], "scale": 0.96, "col": [88, 36], "name": "مظهر قنات آبادی"},
+        {"tex": "res://assets/environments/env_cypress_tree.png", "pos": [440, 860], "scale": 0.95, "col": [34, 24], "name": "سرو کهن جنوب"},
+        {"tex": "res://assets/environments/env_fire_brazier_m11.png", "pos": [1340, 610], "scale": 0.78, "col": [28, 22], "name": "آتشدان مظهر قنات"}
+      ],
+      "interactables": [
+        {
+          "id": "M12-INT-PERSIS-LEDGER",
+          "label": "بررسی دفترچه بازارچه پارس",
+          "pos": [610, 670],
+          "kind": "storytelling",
+          "title_fa": "لوح حساب بازارچه پارس",
+          "body_fa": "مهرهای گلی نشان می‌دهد در دو هفته اخیر کاروان‌های جاده شاهی با تأخیر رسیده‌اند و قیمت روغن انار بالا رفته است. یک نشانه هفت‌خطی ناآشنا در حاشیه لوح حک شده است.",
+          "reward_xp": 20,
+          "reward_siglos": 8,
+          "faction": "FACTION-TRADE",
+          "faction_delta": 2
+        },
+        {
+          "id": "M12-DISC-PERSIS-SEAL",
+          "label": "کشف: سنگ‌نشانه پنهان باغ انار",
+          "pos": [450, 920],
+          "kind": "discovery",
+          "title_fa": "نشانه پنهان زیر سرو کهن",
+          "body_fa": "در ریشه سرو کهن، قطعه‌ای از مهر برنزی قدیمی با خطوطی همسان با سنگ سیاه حیاط پیدا کردید. به نظر می‌رسد پیش از بنای آبادی، نگهبانانی در این دره می‌زیسته‌اند.",
+          "reward_xp": 35,
+          "reward_siglos": 12,
+          "faction": "FACTION-PERSIS",
+          "faction_delta": 3
+        }
+      ],
+      "patrolling_npcs": [
+        {
+          "id": "NPC-M12-PERSIS-QANAT",
+          "name_fa": "آب‌بان قنات",
+          "tex": "res://assets/characters/chr_herding_family_ast_b1_021.png",
+          "waypoints": [[1440, 660], [1560, 680], [1480, 790]],
+          "night_pos": [1320, 650],
+          "speed": 42.0,
+          "line_fa": "آب قنات پارس شریان این آبادی است؛ هر وقت آب گل‌آلود شود، یعنی در کوهستان شمال خبری هست."
+        },
+        {
+          "id": "NPC-M12-PERSIS-WATCH",
+          "name_fa": "نگهبان راه شرقی",
+          "tex": "res://assets/characters/chr_baker_ast_b1_017.png",
+          "waypoints": [[1860, 740], [1980, 780], [1880, 880]],
+          "night_pos": [1740, 760],
+          "speed": 38.0,
+          "line_fa": "شب‌ها گرگ‌های زاگرس تا لبه جنوبی می‌آیند، اما جاده شاهی در شرق از هر خطری پرحادثه‌تر است."
+        }
+      ]
+    },
+    "royal_road": {
+      "id": "LOC-RTE-ROYAL",
+      "name_fa": "جاده شاهی",
+      "chapter": "فصل ۳",
+      "elevation_m": 1480,
+      "climate": "دشت خشک و شاهراه سنگفرش",
+      "ground_tile": "res://assets/environments/env_royal_road_tile_m12.png",
+      "ambient_tint": [1.0, 0.95, 0.88, 1.0],
+      "map_pos": [0.36, 0.66],
+      "summary_fa": "شاهراه سنگفرش هخامنشی با سنگ‌فرسنگ‌ها، چاپارخانه کاروانی و لاشه کاروان کمین‌خورده.",
+      "landmarks": [
+        {"tex": "res://assets/environments/env_broken_cart_m12.png", "pos": [1760, 910], "scale": 1.05, "col": [94, 42], "name": "ارابه شکسته کاروان"},
+        {"tex": "res://assets/environments/env_market_stall_m12.png", "pos": [840, 560], "scale": 0.90, "col": [122, 40], "name": "غرفه تدارکات چاپارخانه"},
+        {"tex": "res://assets/environments/env_fire_brazier_m11.png", "pos": [590, 730], "scale": 0.80, "col": [28, 22], "name": "آتشدان دروازه جاده"}
+      ],
+      "interactables": [
+        {
+          "id": "M12-INT-ROAD-WRECK",
+          "label": "بازرسی ارابه شکسته کاروان",
+          "pos": [1760, 965],
+          "kind": "storytelling",
+          "title_fa": "کیسه موم‌مهرشده پیک شاهی",
+          "body_fa": "میان چرخ‌های شکسته و خمره‌های ریخته، کیسه چرمی چاپار پیدا شد. موم مهر آن با خنجر بریده شده و فقط این جمله خواناست: «سنگ‌های شمال بیدار شده‌اند؛ به دیوان اطلاع دهید.»",
+          "reward_xp": 30,
+          "reward_siglos": 15,
+          "faction": "FACTION-TRADE",
+          "faction_delta": 3
+        },
+        {
+          "id": "M12-DISC-ROAD-MILESTONE",
+          "label": "کشف: کتیبه سنگ‌فرسنگ شمالی",
+          "pos": [1340, 435],
+          "kind": "discovery",
+          "title_fa": "سنگ‌فرسنگ فراموش‌شده",
+          "body_fa": "پشت ستون فرسنگ، نشانه‌ای قدیمی‌تر از هخامنشیان کنده شده که جهت دقیق ویرانه بی‌نام را در دل دره شمالی نشان می‌دهد.",
+          "reward_xp": 35,
+          "reward_siglos": 10,
+          "faction": "FACTION-PERSIS",
+          "faction_delta": 2
+        }
+      ],
+      "patrolling_npcs": [
+        {
+          "id": "NPC-M12-ROAD-COURIER",
+          "name_fa": "پیک چاپارخانه",
+          "tex": "res://assets/characters/chr_herding_family_ast_b1_021.png",
+          "waypoints": [[540, 820], [920, 820], [1160, 780]],
+          "night_pos": [610, 760],
+          "speed": 52.0,
+          "line_fa": "اسب‌های تازه در چاپارخانه آماده‌اند، ولی تا راهزنان شرق پاکسازی نشوند هیچ پیکی تنها حرکت نمی‌کند."
+        }
+      ]
+    },
+    "nameless_ruin": {
+      "id": "LOC-DNG-RUIN01",
+      "name_fa": "ویرانه بی‌نام",
+      "chapter": "فصل ۴",
+      "elevation_m": 1320,
+      "climate": "دره سنگی سایه‌دار و خاموش",
+      "ground_tile": "res://assets/environments/env_nameless_ruin_tile_m12.png",
+      "ambient_tint": [0.86, 0.90, 0.95, 1.0],
+      "map_pos": [0.36, 0.30],
+      "summary_fa": "بنای فرورفته پیشاهخامنشی با سنگ‌افراشت هفت‌خطی و سکوت اسرارآمیز مهر اول.",
+      "landmarks": [
+        {"tex": "res://assets/environments/env_ruin_monolith_m12.png", "pos": [980, 620], "scale": 1.10, "col": [78, 42], "name": "سنگ‌افراشت هفت‌خطی"},
+        {"tex": "res://assets/environments/env_shattered_column_m12.png", "pos": [640, 960], "scale": 0.88, "col": [88, 38], "name": "ستون فروریخته تالار"},
+        {"tex": "res://assets/environments/env_fire_brazier_m11.png", "pos": [860, 690], "scale": 0.78, "col": [28, 22], "name": "آتشدان خاموش‌نشده"}
+      ],
+      "interactables": [
+        {
+          "id": "M12-INT-RUIN-OBELISK",
+          "label": "لمس سنگ‌افراشت هفت‌خطی",
+          "pos": [980, 685],
+          "kind": "storytelling",
+          "title_fa": "پژواک سنگ‌افراشت بی‌نام",
+          "body_fa": "هفت خط عمودی روی بازالت سیاه با حرارتی ملایم می‌تپد. تنها نخستین سطر قابل درک است: «آتش به یاد می‌آورد آنچه خاکستر می‌پوشاند.» انگیزه واقعی بی‌نام هنوز در پرده ابهام است.",
+          "reward_xp": 45,
+          "reward_siglos": 15,
+          "faction": "FACTION-SCHOLARS",
+          "faction_delta": 4
+        },
+        {
+          "id": "M12-DISC-RUIN-NICHE",
+          "label": "کشف: تاقچه نذورات کهن",
+          "pos": [640, 1020],
+          "kind": "discovery",
+          "title_fa": "تاقچه فراموش‌شده ویرانه",
+          "body_fa": "در شکاف ستون فروریخته، مهره‌ای از سنگ لاجورد و چند سکه فرسوده پیش از داریوش یافتید.",
+          "reward_xp": 40,
+          "reward_siglos": 20,
+          "faction": "FACTION-SCHOLARS",
+          "faction_delta": 2
+        }
+      ],
+      "patrolling_npcs": [
+        {
+          "id": "NPC-M12-RUIN-SCHOLAR",
+          "name_fa": "پژوهشگر سنگ‌نبشته",
+          "tex": "res://assets/characters/chr_azarbod_ast_b1_001.png",
+          "waypoints": [[820, 1180], [980, 1120], [1120, 1180]],
+          "night_pos": [860, 1240],
+          "speed": 34.0,
+          "line_fa": "این سنگ‌تراشی از پارسه هم کهن‌تر است. هرگز بی‌احتیاط به تالار شمالی نزدیک نشوید."
+        }
+      ]
+    },
+    "royal_court": {
+      "id": "LOC-REG-PERSIS",
+      "name_fa": "دیوان اداری پارس",
+      "chapter": "فصل ۵",
+      "elevation_m": 1620,
+      "climate": "صفه سنگی شاهانه و نسیم کوهستان",
+      "ground_tile": "res://assets/environments/env_royal_court_tile_m12.png",
+      "ambient_tint": [1.0, 0.98, 0.93, 1.0],
+      "map_pos": [0.58, 0.62],
+      "summary_fa": "صفه آهکی صیقل‌خورده، بایگانی الواح گلی هخامنشی و حوض قنات تشریفاتی.",
+      "landmarks": [
+        {"tex": "res://assets/environments/env_qanat_well_m12.png", "pos": [680, 960], "scale": 0.98, "col": [88, 36], "name": "حوض قنات دیوان"},
+        {"tex": "res://assets/environments/env_fire_brazier_m11.png", "pos": [1120, 560], "scale": 0.85, "col": [28, 22], "name": "آتشدان برنزی تالار"},
+        {"tex": "res://assets/environments/env_cypress_tree.png", "pos": [1740, 560], "scale": 1.0, "col": [34, 24], "name": "سرو باغ دیوان"}
+      ],
+      "interactables": [
+        {
+          "id": "M12-INT-COURT-TABLETS",
+          "label": "بررسی بایگانی الواح بارو",
+          "pos": [1340, 540],
+          "kind": "storytelling",
+          "title_fa": "الواح گلی جیره‌بندی پارس",
+          "body_fa": "الواح خط میخی ایلامی و پارسی باستان نشان می‌دهد که ارسال تدارکات به گردنه سرخ به دستور یک مهر ناشناس دو هفته متوقف شده است.",
+          "reward_xp": 45,
+          "reward_siglos": 20,
+          "faction": "FACTION-COURT",
+          "faction_delta": 4
+        },
+        {
+          "id": "M12-DISC-COURT-SEAL",
+          "label": "کشف: مهر تراشیده‌شده ستون",
+          "pos": [680, 1020],
+          "kind": "discovery",
+          "title_fa": "نشان حذف‌شده از تاریخ",
+          "body_fa": "در لبه حوض سنگی، نام یکی از ساتراپ‌های پیشین با تیشه محو شده و زیر آن همان نشانه هفت‌خطی حک شده است.",
+          "reward_xp": 40,
+          "reward_siglos": 18,
+          "faction": "FACTION-SCHOLARS",
+          "faction_delta": 3
+        }
+      ],
+      "patrolling_npcs": [
+        {
+          "id": "NPC-M12-COURT-SCRIBE",
+          "name_fa": "دبیر بایگانی شاهی",
+          "tex": "res://assets/characters/chr_baker_ast_b1_017.png",
+          "waypoints": [[940, 620], [1260, 620], [1260, 820], [940, 820]],
+          "night_pos": [1120, 590],
+          "speed": 36.0,
+          "line_fa": "هر لوح گلی در این دیوان با دو مهر تأیید می‌شود؛ اما این روزها نامه‌هایی بدون نام فرستنده می‌رسد."
+        }
+      ]
+    },
+    "red_pass": {
+      "id": "LOC-REG-REDPASS",
+      "name_fa": "گردنه سرخ",
+      "chapter": "فصل ۶",
+      "elevation_m": 2150,
+      "climate": "تنگه کوهستانی سرخ و بادخیز",
+      "ground_tile": "res://assets/environments/env_red_pass_tile_m12.png",
+      "ambient_tint": [1.0, 0.90, 0.84, 1.0],
+      "map_pos": [0.58, 0.30],
+      "summary_fa": "تنگه صخره‌ای سرخ زاگرس با برج دیده‌بانی، کمینگاه تدارکات و مشعل‌های خبررسانی.",
+      "landmarks": [
+        {"tex": "res://assets/environments/env_frontier_tower_m12.png", "pos": [620, 520], "scale": 1.06, "col": [108, 48], "name": "برج دیده‌بانی گردنه سرخ"},
+        {"tex": "res://assets/environments/env_broken_cart_m12.png", "pos": [1680, 740], "scale": 1.02, "col": [94, 42], "name": "ارابه تدارکات آسیب‌دیده"},
+        {"tex": "res://assets/environments/env_fire_brazier_m11.png", "pos": [760, 570], "scale": 0.82, "col": [28, 22], "name": "مشعل پیام‌رسان تنگه"}
+      ],
+      "interactables": [
+        {
+          "id": "M12-INT-REDPASS-BEACON",
+          "label": "بررسی مشعل خبررسان گردنه",
+          "pos": [760, 625],
+          "kind": "storytelling",
+          "title_fa": "آتش پیام‌رسان کوهستان",
+          "body_fa": "خاکستر مشعل هنوز گرم است؛ نگهبانان گردنه شب گذشته علامت هشدار به پاسگاه مرز غربی فرستاده‌اند اما پاسخی دریافت نکرده‌اند.",
+          "reward_xp": 50,
+          "reward_siglos": 20,
+          "faction": "FACTION-GARRISON",
+          "faction_delta": 4
+        },
+        {
+          "id": "M12-DISC-REDPASS-CACHE",
+          "label": "کشف: مخفیگاه آذوقه صخره‌ای",
+          "pos": [1680, 800],
+          "kind": "discovery",
+          "title_fa": "صندوقچه تدارکات دژبانان",
+          "body_fa": "پشت ارابه واژگون، جیره خشک و پیکان‌های برنزی سالم برای سربازان مرز پیدا شد.",
+          "reward_xp": 45,
+          "reward_siglos": 25,
+          "faction": "FACTION-GARRISON",
+          "faction_delta": 3
+        }
+      ],
+      "patrolling_npcs": [
+        {
+          "id": "NPC-M12-REDPASS-LOOKOUT",
+          "name_fa": "دیده‌بان گردنه سرخ",
+          "tex": "res://assets/characters/chr_herding_family_ast_b1_021.png",
+          "waypoints": [[580, 640], [820, 640], [820, 820]],
+          "night_pos": [720, 610],
+          "speed": 44.0,
+          "line_fa": "در این تنگه اگر یک برج سقوط کند، کل راه غرب تا سارد بسته می‌شود."
+        }
+      ]
+    },
+    "west_watchpost": {
+      "id": "LOC-REG-WEST",
+      "name_fa": "پاسگاه مرز غربی",
+      "chapter": "فصل ۷",
+      "elevation_m": 1780,
+      "climate": "فلات سنگی خشک و پرباد",
+      "ground_tile": "res://assets/environments/env_west_watchpost_tile_m12.png",
+      "ambient_tint": [0.96, 0.94, 0.90, 1.0],
+      "map_pos": [0.80, 0.34],
+      "summary_fa": "دژ مرزی مشرف به جاده سارد با برج سنگی، غرفه تدارکات سپاه و سنگ‌نشانه مرز.",
+      "landmarks": [
+        {"tex": "res://assets/environments/env_frontier_tower_m12.png", "pos": [1620, 480], "scale": 1.08, "col": [108, 48], "name": "برج پاسگاه غربی"},
+        {"tex": "res://assets/environments/env_market_stall_m12.png", "pos": [720, 960], "scale": 0.92, "col": [122, 40], "name": "انبار جیره سپاه"},
+        {"tex": "res://assets/environments/env_fire_brazier_m11.png", "pos": [1500, 560], "scale": 0.82, "col": [28, 22], "name": "آتشدان برج غربی"}
+      ],
+      "interactables": [
+        {
+          "id": "M12-INT-WEST-LOG",
+          "label": "خواندن دفترچه دیده‌بانی غرب",
+          "pos": [1520, 615],
+          "kind": "storytelling",
+          "title_fa": "گزارش دیده‌بان جاده سارد",
+          "body_fa": "آخرین سطر با دست خطی شتاب‌زده نوشته شده: «دود از سمت صفه بزرگ برخاسته است. اگر این گزارش را می‌خوانید، بی‌درنگ به سوی تاج در غبار بتازید.»",
+          "reward_xp": 55,
+          "reward_siglos": 22,
+          "faction": "FACTION-GARRISON",
+          "faction_delta": 4
+        },
+        {
+          "id": "M12-DISC-WEST-MEDALLION",
+          "label": "کشف: نشان برنزی مرزبان",
+          "pos": [720, 1020],
+          "kind": "discovery",
+          "title_fa": "نشان خدمت مرز غربی",
+          "body_fa": "در صندوق جیره، نشان برنزی گردان مرزی همراه با نقشه کوتاه‌ترین راه به سوی صفه پارسه قرار دارد.",
+          "reward_xp": 45,
+          "reward_siglos": 25,
+          "faction": "FACTION-COURT",
+          "faction_delta": 3
+        }
+      ],
+      "patrolling_npcs": [
+        {
+          "id": "NPC-M12-WEST-SERGEANT",
+          "name_fa": "سرجوخه مرزبان",
+          "tex": "res://assets/characters/chr_baker_ast_b1_017.png",
+          "waypoints": [[1360, 620], [1640, 620], [1640, 820]],
+          "night_pos": [1480, 600],
+          "speed": 46.0,
+          "line_fa": "افق شرق سرخ شده... دیگر وقت تردید نیست؛ سرنوشت مهر اول در پارسه رقم می‌خورد."
+        }
+      ]
+    },
+    "crown_in_dust": {
+      "id": "LOC-REG-FINALE",
+      "name_fa": "تاج در غبار",
+      "chapter": "فصل ۸ — پایان‌بندی کتاب اول",
+      "elevation_m": 1630,
+      "climate": "صفه خاکسترگرفته و غبار آتش",
+      "ground_tile": "res://assets/environments/env_crown_dust_tile_m12.png",
+      "ambient_tint": [0.98, 0.86, 0.78, 1.0],
+      "map_pos": [0.82, 0.72],
+      "summary_fa": "صفه ویران و خاکسترگرفته پارسه با سرستون‌های شکسته گاو دوسر و محراب پایانی مهر اول.",
+      "landmarks": [
+        {"tex": "res://assets/environments/env_shattered_column_m12.png", "pos": [760, 640], "scale": 1.06, "col": [96, 42], "name": "سرستون شکسته گاو دوسر"},
+        {"tex": "res://assets/environments/env_shattered_column_m12.png", "pos": [1640, 640], "scale": 1.06, "col": [96, 42], "name": "ستون فروریخته شرق"},
+        {"tex": "res://assets/environments/env_ruin_monolith_m12.png", "pos": [1220, 480], "scale": 1.02, "col": [78, 42], "name": "سنگ‌افراشت خاکستر"},
+        {"tex": "res://assets/environments/env_fire_brazier_m11.png", "pos": [1080, 740], "scale": 0.85, "col": [28, 22], "name": "اخگر پایدار"}
+      ],
+      "interactables": [
+        {
+          "id": "M12-INT-CROWN-COLUMN",
+          "label": "بررسی کتیبه سرستون شکسته",
+          "pos": [760, 705],
+          "kind": "storytelling",
+          "title_fa": "یادگار صفه در آتش",
+          "body_fa": "در میان دوده آتش‌سوزی ۳۳۰ پیش از میلاد، بخشی از کتیبه سالم مانده است: «خاک فرو می‌ریزد، اما حافظه این سرزمین در مهرها زنده می‌ماند.»",
+          "reward_xp": 65,
+          "reward_siglos": 30,
+          "faction": "FACTION-PERSIS",
+          "faction_delta": 5
+        },
+        {
+          "id": "M12-DISC-CROWN-EMBER",
+          "label": "کشف: پژواک اخگر مهر اول",
+          "pos": [1220, 545],
+          "kind": "discovery",
+          "title_fa": "اخگر خاموش‌نشدنی",
+          "body_fa": "اخگر سردنشده در پای سنگ‌افراشت، مسیر شش مهر بعدی را در افق کتاب دوم نوید می‌دهد بی آنکه راز بی‌نام را فاش کند.",
+          "reward_xp": 75,
+          "reward_siglos": 35,
+          "faction": "FACTION-SCHOLARS",
+          "faction_delta": 5
+        }
+      ],
+      "patrolling_npcs": [
+        {
+          "id": "NPC-M12-CROWN-WITNESS",
+          "name_fa": "شاهد بازمانده",
+          "tex": "res://assets/characters/chr_azarbod_ast_b1_001.png",
+          "waypoints": [[620, 1080], [920, 1080], [1160, 1040]],
+          "night_pos": [740, 1120],
+          "speed": 30.0,
+          "line_fa": "ما شعله را دیدیم که بر ستون‌های سدر افتاد... تو تنها کسی هستی که می‌توانی حافظه مهر اول را نجات دهی."
+        }
+      ]
+    }
+  }
+}

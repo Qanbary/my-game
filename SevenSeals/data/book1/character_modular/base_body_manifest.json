@@ -1,0 +1,561 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "PHASE_01",
+  "character_id": "hero_persis_traveler",
+  "cell_size": [
+    128,
+    128
+  ],
+  "pixel_size": 0.0228,
+  "foot_pad_px": 4,
+  "directions_total": 16,
+  "directions_implemented": [
+    "S",
+    "SSW",
+    "SW",
+    "WSW",
+    "W",
+    "WNW",
+    "NW",
+    "NNW",
+    "N",
+    "NNE",
+    "NE",
+    "ENE",
+    "E",
+    "ESE",
+    "SE",
+    "SSE"
+  ],
+  "animations_implemented": [
+    "idle",
+    "walk",
+    "run",
+    "sprint",
+    "dodge",
+    "roll",
+    "backstep",
+    "hit_reaction",
+    "start_moving",
+    "stopping",
+    "direction_change",
+    "recovery"
+  ],
+  "animations_pending_future_phases": [
+    "run",
+    "sprint",
+    "move_start_stop",
+    "turn_pivot",
+    "attack_light_combo_1_2",
+    "attack_heavy_finisher",
+    "bow_aim_draw_release",
+    "block_and_parry",
+    "dodge_roll",
+    "hit_react_directional",
+    "stagger_knockdown_recover",
+    "death",
+    "interact_pickup_tool",
+    "equip_unequip_garments",
+    "weapon_draw_sheathe",
+    "shield_back_retrieve_stow",
+    "seal_cast_seven_seals"
+  ],
+  "sheets": [
+    {
+      "layer_id": "leg_l",
+      "animation": "idle",
+      "path": "res://assets/characters/modular/base_hero/sheets/base_hero_leg_l_idle_16dir.png",
+      "dims": [
+        512,
+        2048
+      ],
+      "grid": [
+        4,
+        16
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "directions_covered": 16,
+      "bytes": 11817
+    },
+    {
+      "layer_id": "leg_r",
+      "animation": "idle",
+      "path": "res://assets/characters/modular/base_hero/sheets/base_hero_leg_r_idle_16dir.png",
+      "dims": [
+        512,
+        2048
+      ],
+      "grid": [
+        4,
+        16
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "directions_covered": 16,
+      "bytes": 12371
+    },
+    {
+      "layer_id": "pelvis",
+      "animation": "idle",
+      "path": "res://assets/characters/modular/base_hero/sheets/base_hero_pelvis_idle_16dir.png",
+      "dims": [
+        512,
+        2048
+      ],
+      "grid": [
+        4,
+        16
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "directions_covered": 16,
+      "bytes": 8197
+    },
+    {
+      "layer_id": "torso",
+      "animation": "idle",
+      "path": "res://assets/characters/modular/base_hero/sheets/base_hero_torso_idle_16dir.png",
+      "dims": [
+        512,
+        2048
+      ],
+      "grid": [
+        4,
+        16
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "directions_covered": 16,
+      "bytes": 11053
+    },
+    {
+      "layer_id": "base_garment",
+      "animation": "idle",
+      "path": "res://assets/characters/modular/base_hero/sheets/base_hero_base_garment_idle_16dir.png",
+      "dims": [
+        512,
+        2048
+      ],
+      "grid": [
+        4,
+        16
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "directions_covered": 16,
+      "bytes": 13080
+    },
+    {
+      "layer_id": "arm_l",
+      "animation": "idle",
+      "path": "res://assets/characters/modular/base_hero/sheets/base_hero_arm_l_idle_16dir.png",
+      "dims": [
+        512,
+        2048
+      ],
+      "grid": [
+        4,
+        16
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "directions_covered": 16,
+      "bytes": 11995
+    },
+    {
+      "layer_id": "arm_r",
+      "animation": "idle",
+      "path": "res://assets/characters/modular/base_hero/sheets/base_hero_arm_r_idle_16dir.png",
+      "dims": [
+        512,
+        2048
+      ],
+      "grid": [
+        4,
+        16
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "directions_covered": 16,
+      "bytes": 11957
+    },
+    {
+      "layer_id": "neck_head",
+      "animation": "idle",
+      "path": "res://assets/characters/modular/base_hero/sheets/base_hero_neck_head_idle_16dir.png",
+      "dims": [
+        512,
+        2048
+      ],
+      "grid": [
+        4,
+        16
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "directions_covered": 16,
+      "bytes": 10415
+    },
+    {
+      "layer_id": "face",
+      "animation": "idle",
+      "path": "res://assets/characters/modular/base_hero/sheets/base_hero_face_idle_16dir.png",
+      "dims": [
+        512,
+        2048
+      ],
+      "grid": [
+        4,
+        16
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "directions_covered": 16,
+      "bytes": 4470
+    },
+    {
+      "layer_id": "hair",
+      "animation": "idle",
+      "path": "res://assets/characters/modular/base_hero/sheets/base_hero_hair_idle_16dir.png",
+      "dims": [
+        512,
+        2048
+      ],
+      "grid": [
+        4,
+        16
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "directions_covered": 16,
+      "bytes": 9621
+    },
+    {
+      "layer_id": "beard",
+      "animation": "idle",
+      "path": "res://assets/characters/modular/base_hero/sheets/base_hero_beard_idle_16dir.png",
+      "dims": [
+        512,
+        2048
+      ],
+      "grid": [
+        4,
+        16
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "directions_covered": 16,
+      "bytes": 6856
+    },
+    {
+      "layer_id": "leg_l",
+      "animation": "walk",
+      "path": "res://assets/characters/modular/base_hero/sheets/base_hero_leg_l_walk_16dir.png",
+      "dims": [
+        512,
+        2048
+      ],
+      "grid": [
+        4,
+        16
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "directions_covered": 16,
+      "bytes": 19866
+    },
+    {
+      "layer_id": "leg_r",
+      "animation": "walk",
+      "path": "res://assets/characters/modular/base_hero/sheets/base_hero_leg_r_walk_16dir.png",
+      "dims": [
+        512,
+        2048
+      ],
+      "grid": [
+        4,
+        16
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "directions_covered": 16,
+      "bytes": 19902
+    },
+    {
+      "layer_id": "pelvis",
+      "animation": "walk",
+      "path": "res://assets/characters/modular/base_hero/sheets/base_hero_pelvis_walk_16dir.png",
+      "dims": [
+        512,
+        2048
+      ],
+      "grid": [
+        4,
+        16
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "directions_covered": 16,
+      "bytes": 9143
+    },
+    {
+      "layer_id": "torso",
+      "animation": "walk",
+      "path": "res://assets/characters/modular/base_hero/sheets/base_hero_torso_walk_16dir.png",
+      "dims": [
+        512,
+        2048
+      ],
+      "grid": [
+        4,
+        16
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "directions_covered": 16,
+      "bytes": 11143
+    },
+    {
+      "layer_id": "base_garment",
+      "animation": "walk",
+      "path": "res://assets/characters/modular/base_hero/sheets/base_hero_base_garment_walk_16dir.png",
+      "dims": [
+        512,
+        2048
+      ],
+      "grid": [
+        4,
+        16
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "directions_covered": 16,
+      "bytes": 13490
+    },
+    {
+      "layer_id": "arm_l",
+      "animation": "walk",
+      "path": "res://assets/characters/modular/base_hero/sheets/base_hero_arm_l_walk_16dir.png",
+      "dims": [
+        512,
+        2048
+      ],
+      "grid": [
+        4,
+        16
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "directions_covered": 16,
+      "bytes": 15703
+    },
+    {
+      "layer_id": "arm_r",
+      "animation": "walk",
+      "path": "res://assets/characters/modular/base_hero/sheets/base_hero_arm_r_walk_16dir.png",
+      "dims": [
+        512,
+        2048
+      ],
+      "grid": [
+        4,
+        16
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "directions_covered": 16,
+      "bytes": 15780
+    },
+    {
+      "layer_id": "neck_head",
+      "animation": "walk",
+      "path": "res://assets/characters/modular/base_hero/sheets/base_hero_neck_head_walk_16dir.png",
+      "dims": [
+        512,
+        2048
+      ],
+      "grid": [
+        4,
+        16
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "directions_covered": 16,
+      "bytes": 10277
+    },
+    {
+      "layer_id": "face",
+      "animation": "walk",
+      "path": "res://assets/characters/modular/base_hero/sheets/base_hero_face_walk_16dir.png",
+      "dims": [
+        512,
+        2048
+      ],
+      "grid": [
+        4,
+        16
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "directions_covered": 16,
+      "bytes": 4469
+    },
+    {
+      "layer_id": "hair",
+      "animation": "walk",
+      "path": "res://assets/characters/modular/base_hero/sheets/base_hero_hair_walk_16dir.png",
+      "dims": [
+        512,
+        2048
+      ],
+      "grid": [
+        4,
+        16
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "directions_covered": 16,
+      "bytes": 9771
+    },
+    {
+      "layer_id": "beard",
+      "animation": "walk",
+      "path": "res://assets/characters/modular/base_hero/sheets/base_hero_beard_walk_16dir.png",
+      "dims": [
+        512,
+        2048
+      ],
+      "grid": [
+        4,
+        16
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "directions_covered": 16,
+      "bytes": 6947
+    }
+  ],
+  "phase03_move_atlases": {
+    "leg_l": "res://assets/characters/modular/base_hero/sheets/base_hero_leg_l_phase03_move_16dir.png",
+    "leg_r": "res://assets/characters/modular/base_hero/sheets/base_hero_leg_r_phase03_move_16dir.png",
+    "pelvis": "res://assets/characters/modular/base_hero/sheets/base_hero_pelvis_phase03_move_16dir.png",
+    "torso": "res://assets/characters/modular/base_hero/sheets/base_hero_torso_phase03_move_16dir.png",
+    "base_garment": "res://assets/characters/modular/base_hero/sheets/base_hero_base_garment_phase03_move_16dir.png",
+    "arm_l": "res://assets/characters/modular/base_hero/sheets/base_hero_arm_l_phase03_move_16dir.png",
+    "arm_r": "res://assets/characters/modular/base_hero/sheets/base_hero_arm_r_phase03_move_16dir.png",
+    "neck_head": "res://assets/characters/modular/base_hero/sheets/base_hero_neck_head_phase03_move_16dir.png",
+    "face": "res://assets/characters/modular/base_hero/sheets/base_hero_face_phase03_move_16dir.png",
+    "hair": "res://assets/characters/modular/base_hero/sheets/base_hero_hair_phase03_move_16dir.png",
+    "beard": "res://assets/characters/modular/base_hero/sheets/base_hero_beard_phase03_move_16dir.png"
+  },
+  "phase04_dress_atlases": {
+    "leg_l": "res://assets/characters/modular/base_hero/sheets/base_hero_leg_l_phase04_dress_16dir.png",
+    "leg_r": "res://assets/characters/modular/base_hero/sheets/base_hero_leg_r_phase04_dress_16dir.png",
+    "pelvis": "res://assets/characters/modular/base_hero/sheets/base_hero_pelvis_phase04_dress_16dir.png",
+    "torso": "res://assets/characters/modular/base_hero/sheets/base_hero_torso_phase04_dress_16dir.png",
+    "base_garment": "res://assets/characters/modular/base_hero/sheets/base_hero_base_garment_phase04_dress_16dir.png",
+    "arm_l": "res://assets/characters/modular/base_hero/sheets/base_hero_arm_l_phase04_dress_16dir.png",
+    "arm_r": "res://assets/characters/modular/base_hero/sheets/base_hero_arm_r_phase04_dress_16dir.png",
+    "neck_head": "res://assets/characters/modular/base_hero/sheets/base_hero_neck_head_phase04_dress_16dir.png",
+    "face": "res://assets/characters/modular/base_hero/sheets/base_hero_face_phase04_dress_16dir.png",
+    "hair": "res://assets/characters/modular/base_hero/sheets/base_hero_hair_phase04_dress_16dir.png",
+    "beard": "res://assets/characters/modular/base_hero/sheets/base_hero_beard_phase04_dress_16dir.png"
+  },
+  "animations_produced": [
+    "armed_ready_finisher",
+    "block_guard",
+    "bow_draw_aim",
+    "bow_release",
+    "dress_back",
+    "dress_cloak",
+    "dress_footwear",
+    "dress_gloves",
+    "dress_headwear",
+    "dress_lower",
+    "dress_upper",
+    "dress_waist",
+    "guard_break",
+    "heavy_overhead",
+    "light_slash",
+    "parry_riposte",
+    "seal_channel_a",
+    "seal_channel_b",
+    "seal_channel_c",
+    "shield_draw_return",
+    "thrust_attack",
+    "tool_interact",
+    "tool_pickup_use",
+    "weapon_draw_sheath"
+  ],
+  "phase05_combat_a_atlases": {
+    "leg_l": "res://assets/characters/modular/base_hero/sheets/base_hero_leg_l_phase05_combat_a_16dir.png",
+    "leg_r": "res://assets/characters/modular/base_hero/sheets/base_hero_leg_r_phase05_combat_a_16dir.png",
+    "pelvis": "res://assets/characters/modular/base_hero/sheets/base_hero_pelvis_phase05_combat_a_16dir.png",
+    "torso": "res://assets/characters/modular/base_hero/sheets/base_hero_torso_phase05_combat_a_16dir.png",
+    "base_garment": "res://assets/characters/modular/base_hero/sheets/base_hero_base_garment_phase05_combat_a_16dir.png",
+    "arm_l": "res://assets/characters/modular/base_hero/sheets/base_hero_arm_l_phase05_combat_a_16dir.png",
+    "arm_r": "res://assets/characters/modular/base_hero/sheets/base_hero_arm_r_phase05_combat_a_16dir.png",
+    "neck_head": "res://assets/characters/modular/base_hero/sheets/base_hero_neck_head_phase05_combat_a_16dir.png",
+    "face": "res://assets/characters/modular/base_hero/sheets/base_hero_face_phase05_combat_a_16dir.png",
+    "hair": "res://assets/characters/modular/base_hero/sheets/base_hero_hair_phase05_combat_a_16dir.png",
+    "beard": "res://assets/characters/modular/base_hero/sheets/base_hero_beard_phase05_combat_a_16dir.png"
+  },
+  "phase05_combat_b_atlases": {
+    "leg_l": "res://assets/characters/modular/base_hero/sheets/base_hero_leg_l_phase05_combat_b_16dir.png",
+    "leg_r": "res://assets/characters/modular/base_hero/sheets/base_hero_leg_r_phase05_combat_b_16dir.png",
+    "pelvis": "res://assets/characters/modular/base_hero/sheets/base_hero_pelvis_phase05_combat_b_16dir.png",
+    "torso": "res://assets/characters/modular/base_hero/sheets/base_hero_torso_phase05_combat_b_16dir.png",
+    "base_garment": "res://assets/characters/modular/base_hero/sheets/base_hero_base_garment_phase05_combat_b_16dir.png",
+    "arm_l": "res://assets/characters/modular/base_hero/sheets/base_hero_arm_l_phase05_combat_b_16dir.png",
+    "arm_r": "res://assets/characters/modular/base_hero/sheets/base_hero_arm_r_phase05_combat_b_16dir.png",
+    "neck_head": "res://assets/characters/modular/base_hero/sheets/base_hero_neck_head_phase05_combat_b_16dir.png",
+    "face": "res://assets/characters/modular/base_hero/sheets/base_hero_face_phase05_combat_b_16dir.png",
+    "hair": "res://assets/characters/modular/base_hero/sheets/base_hero_hair_phase05_combat_b_16dir.png",
+    "beard": "res://assets/characters/modular/base_hero/sheets/base_hero_beard_phase05_combat_b_16dir.png"
+  }
+}

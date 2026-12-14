@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0.0",
+  "book_scope": "Book I: The First Seal (~500-330 BCE)",
+  "records": [
+    {
+      "id": "HIST-ERA-001",
+      "entity_type": "HISTORICAL_REFERENCE",
+      "name": {
+        "key": "hist.era01",
+        "fa": "دوره هخامنشی (ERA-01)",
+        "en": "Achaemenid Era (ERA-01)"
+      },
+      "canon_status": "CANON",
+      "event_classification": "ANCHOR",
+      "approx_date_range": "~550–330 BCE (Book I focus ~500–330 BCE)",
+      "date_confidence": "HIGH",
+      "is_fixed_anchor": true,
+      "summary": {
+        "key": "hist.era01.sum",
+        "fa": "دوره هخامنشی به‌عنوان بستر تاریخی کتاب اول؛ هر منطقه باید جداگانه بر اساس تاریخ بررسی شود.",
+        "en": "Achaemenid era forming Book I historical backdrop; each region mapped independently by date."
+      },
+      "provenance": {
+        "source_document": "04_Historical_Timeline_Research.txt",
+        "source_section": "ERA-01",
+        "truth_label": "FACT",
+        "verification_status": "VERIFIED_FROM_SOURCE",
+        "missing_info_status": "NEEDS_RESEARCH",
+        "missing_fields": [
+          "regional_date_granularity"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "HIST-ANCHOR-001",
+      "entity_type": "HISTORICAL_REFERENCE",
+      "name": {
+        "key": "hist.anchor.500bce",
+        "fa": "آغاز پیشنهادی کتاب اول در پارس (~۵۰۰ ق.م)",
+        "en": "Book I Proposed Start in Persis (~500 BCE)"
+      },
+      "canon_status": "PROVISIONAL",
+      "event_classification": "FLEX",
+      "approx_date_range": "~500 BCE",
+      "date_confidence": "APPROXIMATE",
+      "is_fixed_anchor": false,
+      "summary": {
+        "key": "hist.anchor.500bce.sum",
+        "fa": "نقطه شروع پیشنهادی کتاب اول در پارس حدود ۵۰۰ ق.م؛ تاریخ دقیق فصل‌ها نیازمند پژوهش است.",
+        "en": "Proposed Book I start around 500 BCE in Persis; exact chapter dates require research."
+      },
+      "provenance": {
+        "source_document": "08_Book_I_First_Seal.txt; 01_PRODUCT_VISION_AND_GUARDRAILS.md",
+        "source_section": "TITLE; Preserve source canon",
+        "truth_label": "HYPOTHESIS",
+        "verification_status": "NEEDS_RESEARCH",
+        "missing_info_status": "NEEDS_RESEARCH",
+        "missing_fields": [
+          "exact_start_year"
+        ],
+        "revision": "1.0.0"
+      }
+    },
+    {
+      "id": "HIST-ANCHOR-002",
+      "entity_type": "HISTORICAL_REFERENCE",
+      "name": {
+        "key": "hist.anchor.330bce",
+        "fa": "گذار تاریخی سقوط شاهنشاهی هخامنشی (۳۳۰ ق.م)",
+        "en": "Achaemenid Historical Transition (330 BCE)"
+      },
+      "canon_status": "CANON",
+      "event_classification": "ANCHOR",
+      "approx_date_range": "330 BCE",
+      "date_confidence": "HIGH",
+      "is_fixed_anchor": true,
+      "summary": {
+        "key": "hist.anchor.330bce.sum",
+        "fa": "لنگر تاریخی ثابت پایان کتاب اول؛ رویداد تاریخی تغییر نمی‌کند اما پیامدهای محلی و بایگانی داستانی می‌تواند شاخه‌بندی شود.",
+        "en": "Fixed historical anchor ending Book I; historical outcome remains fixed while local/fictional consequences branch."
+      },
+      "provenance": {
+        "source_document": "04_Historical_Timeline_Research.txt; 08_Book_I_First_Seal.txt",
+        "source_section": "ERA-01; CHAPTER 8",
+        "truth_label": "FACT",
+        "verification_status": "VERIFIED_FROM_SOURCE",
+        "missing_info_status": "COMPLETE_FOR_SCHEMA",
+        "missing_fields": [],
+        "revision": "1.0.0"
+      }
+    }
+  ]
+}

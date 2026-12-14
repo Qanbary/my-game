@@ -1,0 +1,12 @@
+{
+  "backup_file": "SevenSeals_Backup_Pre_M7_Online_MMO_2026-12-09.zip",
+  "code_data_zip": "SevenSeals_Backup_Pre_M7_Code_Data_2026-12-09.zip",
+  "milestone_before": "M6_COMPLETE",
+  "milestone_next": "M7_SEVEN_SEALS_ONLINE_MMORPG_FOUNDATION",
+  "created_utc": "2026-12-09T17:45:49.778431+00:00",
+  "file_count": 536,
+  "full_size_bytes": 18952417,
+  "full_sha256": "9adc59d336a9f8aa7d438d0c01e0b3ff74bd96964d94b36317b1efd6e9071b28",
+  "code_size_bytes": 366809,
+  "code_sha256": "729efe694a9be58e3631ef27a77da57fd086347d2f7edf0545555ef79bba50bc"
+}

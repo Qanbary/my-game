@@ -1,0 +1,442 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "PHASE_00",
+  "camera_reference": {
+    "projection": "Orthographic 3/4 Isometric",
+    "pitch_deg": -38.0,
+    "yaw_deg": 35.264,
+    "mapping_rule": "Camera-relative screen-space azimuth (0 deg = South/Screen-Down toward camera, clockwise in 22.5 deg steps). World velocity is projected via camera basis into screen_dir_2d, then quantized to nearest of 16 sectors with +/-4 deg hysteresis to prevent boundary jitter."
+  },
+  "directions_16": [
+    {
+      "idx": 0,
+      "code": "S",
+      "deg": 0.0,
+      "desc": "Front toward camera"
+    },
+    {
+      "idx": 1,
+      "code": "SSW",
+      "deg": 22.5,
+      "desc": "Front-slightly-left"
+    },
+    {
+      "idx": 2,
+      "code": "SW",
+      "deg": 45.0,
+      "desc": "Front-left 3/4"
+    },
+    {
+      "idx": 3,
+      "code": "WSW",
+      "deg": 67.5,
+      "desc": "Left-slightly-front"
+    },
+    {
+      "idx": 4,
+      "code": "W",
+      "deg": 90.0,
+      "desc": "Pure left profile"
+    },
+    {
+      "idx": 5,
+      "code": "WNW",
+      "deg": 112.5,
+      "desc": "Left-slightly-back"
+    },
+    {
+      "idx": 6,
+      "code": "NW",
+      "deg": 135.0,
+      "desc": "Back-left 3/4"
+    },
+    {
+      "idx": 7,
+      "code": "NNW",
+      "deg": 157.5,
+      "desc": "Back-slightly-left"
+    },
+    {
+      "idx": 8,
+      "code": "N",
+      "deg": 180.0,
+      "desc": "Pure back away from camera"
+    },
+    {
+      "idx": 9,
+      "code": "NNE",
+      "deg": 202.5,
+      "desc": "Back-slightly-right"
+    },
+    {
+      "idx": 10,
+      "code": "NE",
+      "deg": 225.0,
+      "desc": "Back-right 3/4"
+    },
+    {
+      "idx": 11,
+      "code": "ENE",
+      "deg": 247.5,
+      "desc": "Right-slightly-back"
+    },
+    {
+      "idx": 12,
+      "code": "E",
+      "deg": 270.0,
+      "desc": "Pure right profile"
+    },
+    {
+      "idx": 13,
+      "code": "ESE",
+      "deg": 292.5,
+      "desc": "Right-slightly-front"
+    },
+    {
+      "idx": 14,
+      "code": "SE",
+      "deg": 315.0,
+      "desc": "Front-right 3/4"
+    },
+    {
+      "idx": 15,
+      "code": "SSE",
+      "deg": 337.5,
+      "desc": "Front-slightly-right"
+    }
+  ],
+  "mirroring_policy": {
+    "allowed_symmetric_parts": [
+      "base_torso_neutral",
+      "symmetrical_tunic",
+      "symmetrical_boots",
+      "symmetrical_helm",
+      "symmetrical_cloak_idle"
+    ],
+    "strictly_prohibited_mirroring": [
+      "main_hand_weapon (right-handedness MUST never invert)",
+      "off_hand_shield (left-arm shield MUST never jump to right arm)",
+      "hip_sheath_l and hip_pouch_r (asymmetric waist attachments)",
+      "quiver_strap and bow_draw_pose (bow in left hand, string draw with right)",
+      "all_attack_combo_swings_and_parries"
+    ],
+    "rotation_transition_rule": "When target sector differs by >2 steps (45 deg), step through intermediate direction sector for 1-2 frames (40-70ms) during locomotion, or snap directly on combat attack/block lock-on."
+  },
+  "animation_families": [
+    {
+      "id": "idle_breathe",
+      "dirs": 16,
+      "reuse_mode": "16_authored_or_9_sym_base+16_gear",
+      "frames": 6,
+      "fps": 6,
+      "interruptible": true,
+      "layers": [
+        "all_body",
+        "all_equipped"
+      ],
+      "vfx_sfx": [
+        "subtle_cloth_ambient"
+      ]
+    },
+    {
+      "id": "walk",
+      "dirs": 16,
+      "reuse_mode": "full_16_independent",
+      "frames": 8,
+      "fps": 10,
+      "interruptible": true,
+      "layers": [
+        "all_body",
+        "all_equipped"
+      ],
+      "vfx_sfx": [
+        "footstep_sfx_f2_f6",
+        "dust_puff_light"
+      ]
+    },
+    {
+      "id": "run",
+      "dirs": 16,
+      "reuse_mode": "full_16_independent",
+      "frames": 8,
+      "fps": 13,
+      "interruptible": true,
+      "layers": [
+        "all_body",
+        "all_equipped"
+      ],
+      "vfx_sfx": [
+        "footstep_sfx_f1_f5",
+        "sandstone_dust"
+      ]
+    },
+    {
+      "id": "sprint",
+      "dirs": 16,
+      "reuse_mode": "full_16_independent",
+      "frames": 8,
+      "fps": 16,
+      "interruptible": true,
+      "layers": [
+        "all_body",
+        "all_equipped"
+      ],
+      "vfx_sfx": [
+        "footstep_heavy",
+        "cloak_trail"
+      ]
+    },
+    {
+      "id": "move_start_stop",
+      "dirs": 8,
+      "reuse_mode": "8_cardinal_diagonal_snapped",
+      "frames": 3,
+      "fps": 14,
+      "interruptible": true,
+      "layers": [
+        "legs",
+        "torso",
+        "cloak"
+      ],
+      "vfx_sfx": [
+        "scuff_dust"
+      ]
+    },
+    {
+      "id": "turn_pivot",
+      "dirs": 16,
+      "reuse_mode": "sector_stepping_2f",
+      "frames": 2,
+      "fps": 18,
+      "interruptible": true,
+      "layers": [
+        "all_body",
+        "all_equipped"
+      ],
+      "vfx_sfx": [
+        "boot_pivot"
+      ]
+    },
+    {
+      "id": "attack_light_combo_1_2",
+      "dirs": 16,
+      "reuse_mode": "full_16_no_mirror_weapons",
+      "frames": 6,
+      "fps": 16,
+      "interruptible": "cancel_window_f5",
+      "layers": [
+        "all_body",
+        "weapon_held",
+        "weapon_smear"
+      ],
+      "vfx_sfx": [
+        "swing_sfx_f2",
+        "hit_impact_f3",
+        "hitstop"
+      ]
+    },
+    {
+      "id": "attack_heavy_finisher",
+      "dirs": 16,
+      "reuse_mode": "full_16_no_mirror_weapons",
+      "frames": 8,
+      "fps": 14,
+      "interruptible": "recovery_f7",
+      "layers": [
+        "all_body",
+        "weapon_held",
+        "weapon_smear"
+      ],
+      "vfx_sfx": [
+        "heavy_whoosh_f3",
+        "heavy_impact_f4",
+        "cam_shake"
+      ]
+    },
+    {
+      "id": "bow_aim_draw_release",
+      "dirs": 16,
+      "reuse_mode": "full_16_no_mirror_weapons",
+      "frames": 7,
+      "fps": 12,
+      "interruptible": "cancel_before_release",
+      "layers": [
+        "all_body",
+        "bow_l",
+        "arrow_r",
+        "quiver_back"
+      ],
+      "vfx_sfx": [
+        "quiver_draw_f1",
+        "bowstring_creak_f3",
+        "arrow_loose_f5"
+      ]
+    },
+    {
+      "id": "block_and_parry",
+      "dirs": 16,
+      "reuse_mode": "full_16_no_mirror_shield",
+      "frames": 5,
+      "fps": 15,
+      "interruptible": "parry_counter_f3",
+      "layers": [
+        "all_body",
+        "shield_held",
+        "weapon_held"
+      ],
+      "vfx_sfx": [
+        "shield_raise_f1",
+        "parry_spark_sfx"
+      ]
+    },
+    {
+      "id": "dodge_roll",
+      "dirs": 8,
+      "reuse_mode": "8_dir_locomotion_vector",
+      "frames": 6,
+      "fps": 18,
+      "interruptible": false,
+      "layers": [
+        "all_body",
+        "cloak",
+        "stowed_gear"
+      ],
+      "vfx_sfx": [
+        "dodge_whoosh",
+        "afterimage_f2_f4"
+      ]
+    },
+    {
+      "id": "hit_react_directional",
+      "dirs": 8,
+      "reuse_mode": "front_back_left_right_x_facing",
+      "frames": 4,
+      "fps": 14,
+      "interruptible": false,
+      "layers": [
+        "all_body",
+        "all_equipped"
+      ],
+      "vfx_sfx": [
+        "hit_grunt",
+        "blood_or_armor_spark"
+      ]
+    },
+    {
+      "id": "stagger_knockdown_recover",
+      "dirs": 8,
+      "reuse_mode": "8_dir_controlled",
+      "frames": 8,
+      "fps": 10,
+      "interruptible": false,
+      "layers": [
+        "all_body",
+        "all_equipped"
+      ],
+      "vfx_sfx": [
+        "body_thud_f4",
+        "dust_ring"
+      ]
+    },
+    {
+      "id": "death",
+      "dirs": 4,
+      "reuse_mode": "4_quadrant_collapse",
+      "frames": 6,
+      "fps": 8,
+      "interruptible": false,
+      "layers": [
+        "all_body",
+        "all_equipped"
+      ],
+      "vfx_sfx": [
+        "death_collapse"
+      ]
+    },
+    {
+      "id": "interact_pickup_tool",
+      "dirs": 8,
+      "reuse_mode": "8_dir_reach_crouch",
+      "frames": 6,
+      "fps": 12,
+      "interruptible": true,
+      "layers": [
+        "all_body",
+        "hand_r_tool"
+      ],
+      "vfx_sfx": [
+        "pickup_chime"
+      ]
+    },
+    {
+      "id": "equip_unequip_garments",
+      "dirs": 4,
+      "reuse_mode": "4_primary_3_4_views",
+      "frames": 8,
+      "fps": 11,
+      "interruptible": true,
+      "layers": [
+        "upper_body_overlay",
+        "target_equip_layer"
+      ],
+      "vfx_sfx": [
+        "cloth_rustle",
+        "buckle_click",
+        "armor_clink"
+      ]
+    },
+    {
+      "id": "weapon_draw_sheathe",
+      "dirs": 16,
+      "reuse_mode": "upper_body_overlay_16_dir",
+      "frames": 7,
+      "fps": 15,
+      "interruptible": true,
+      "layers": [
+        "upper_body_overlay",
+        "hand_r",
+        "sheath_or_back",
+        "weapon"
+      ],
+      "vfx_sfx": [
+        "blade_draw_shing_f3",
+        "sheathe_click_f5"
+      ]
+    },
+    {
+      "id": "shield_back_retrieve_stow",
+      "dirs": 16,
+      "reuse_mode": "upper_body_overlay_16_dir",
+      "frames": 8,
+      "fps": 14,
+      "interruptible": true,
+      "layers": [
+        "upper_body_overlay",
+        "arm_l",
+        "back_shield_mount",
+        "shield"
+      ],
+      "vfx_sfx": [
+        "leather_strap_f3",
+        "bronze_clack_f6"
+      ]
+    },
+    {
+      "id": "seal_cast_seven_seals",
+      "dirs": 8,
+      "reuse_mode": "8_dir_channeling",
+      "frames": 6,
+      "fps": 12,
+      "interruptible": false,
+      "layers": [
+        "all_body",
+        "seal_vfx_overlay"
+      ],
+      "vfx_sfx": [
+        "seal_stamp_f3",
+        "seal_shockwave"
+      ]
+    }
+  ],
+  "upper_lower_body_layering_rule": "Weapon draw/sheathe, shield retrieve/stow, arrow nock, and garment equip animations run as upper-body additive/override layers over lower-body Idle or Walk cycles when moving slowly, preventing foot sliding or limb dislocation."
+}

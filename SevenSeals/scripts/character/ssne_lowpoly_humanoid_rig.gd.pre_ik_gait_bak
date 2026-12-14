@@ -1,0 +1,1358 @@
+extends Node3D
+class_name SSNELowPolyHumanoidRig
+## ==============================================================================
+## SEVEN SEALS — 26-JOINT ANATOMICAL HUMANOID RIG & BIOMECHANICAL ANIMATION ENGINE
+## ==============================================================================
+## Sculptural Persian Low-Poly aesthetic with complete human anatomical skeleton:
+##   Axial Core (6): Pelvis -> SpineLower (Lumbar) -> SpineUpper (Thoracic)
+##                   -> Chest -> Neck -> Head
+##   Upper Limbs (12): Clavicle L/R (2-DOF) -> Shoulder L/R (3-DOF) ->
+##                     Elbow L/R (1-DOF hinge) -> ForearmTwist L/R (1-DOF pronation) ->
+##                     Wrist L/R (2-DOF) -> Fingers L/R (1-DOF grip/open-palm)
+##   Lower Limbs (8):  Hip L/R (3-DOF) -> Knee L/R (1-DOF hinge) ->
+##                     Ankle L/R (2-DOF) -> Toe/Forefoot L/R (1-DOF push-off)
+## Biomechanical Procedural Engine:
+##   - Anatomical ROM clamping (elbows/knees strictly 1-DOF hinges, clavicles 2-DOF)
+##   - Separate Walk (double-support, pelvic Trendelenburg list, heel-strike/toe-off)
+##     vs. Run (airborne bounce, forward lean, high knee drive, opposite arm pump)
+##   - Expressive Talk body language (supinated open-palm gestures, nods, weight shifts)
+##   - 3-Phase Martial Arts Kinetic Chain (Anticipation -> Hip-to-Wrist Strike -> Recovery)
+##     for attack_1, attack_2, attack_3, active block, parry riposte, dodge, & seal_cast
+## ==============================================================================
+
+static var _sculptural_shader: Shader = null
+
+var _is_built: bool = false
+var _anim_t: float = 0.0
+var _stride_phase: float = 0.0
+var _state_time: float = 0.0
+var _last_state_name: String = ""
+var _hurt_flash: float = 0.0
+var _palette: Dictionary = {}
+
+# --- 26 ANATOMICAL HUMAN JOINTS ---
+# Axial Core (6)
+var _pelvis: Node3D = null
+var _spine_lower: Node3D = null
+var _spine_upper: Node3D = null
+var _chest: Node3D = null
+var _neck: Node3D = null
+var _head: Node3D = null
+
+# Upper Limbs L/R (12)
+var _clav_l: Node3D = null
+var _sh_l: Node3D = null
+var _el_l: Node3D = null
+var _fa_l: Node3D = null
+var _wr_l: Node3D = null
+var _fg_l: Node3D = null
+
+var _clav_r: Node3D = null
+var _sh_r: Node3D = null
+var _el_r: Node3D = null
+var _fa_r: Node3D = null
+var _wr_r: Node3D = null
+var _fg_r: Node3D = null
+
+# Lower Limbs L/R (8)
+var _hip_l: Node3D = null
+var _kn_l: Node3D = null
+var _an_l: Node3D = null
+var _toe_l: Node3D = null
+
+var _hip_r: Node3D = null
+var _kn_r: Node3D = null
+var _an_r: Node3D = null
+var _toe_r: Node3D = null
+
+# Dynamic Clothing & Equipment Sockets
+var _skirt_front: Node3D = null
+var _skirt_back: Node3D = null
+var _cloak_holder: Node3D = null
+var _cloak_seg1: Node3D = null
+var _cloak_seg2: Node3D = null
+var _cloak_seg3: Node3D = null
+
+var _weapon_socket: Node3D = null
+var _shield_socket: Node3D = null
+var _weapon_meshes: Dictionary = {}
+var _shield_mesh: Node3D = null
+var _armor_mesh: Node3D = null
+var _hood_mesh: Node3D = null
+var _headband_mesh: Node3D = null
+var _current_weapon_type: String = "sword"
+
+
+# ==============================================================================
+# SCULPTURAL FLAT-FACETED PBR SHADER (ES 3.0 SAFE — / PI NORMALIZED)
+# ==============================================================================
+static func _get_sculptural_shader() -> Shader:
+	if _sculptural_shader != null:
+		return _sculptural_shader
+	var sh := Shader.new()
+	sh.code = """shader_type spatial;
+render_mode cull_disabled, diffuse_lambert, specular_schlick_ggx;
+
+uniform float roughness_val : hint_range(0.2, 1.0) = 0.86;
+uniform float metallic_val : hint_range(0.0, 1.0) = 0.0;
+uniform float rim_strength : hint_range(0.0, 0.5) = 0.16;
+uniform float facet_contrast : hint_range(0.0, 0.35) = 0.14;
+uniform vec3 warm_rim_col : source_color = vec3(1.0, 0.86, 0.62);
+uniform vec3 cool_shadow_tint : source_color = vec3(0.46, 0.44, 0.54);
+
+varying vec3 v_col;
+varying vec3 v_obj_n;
+
+void vertex() {
+	v_col = COLOR.rgb;
+	v_obj_n = NORMAL;
+}
+
+void fragment() {
+	if (!FRONT_FACING) {
+		NORMAL = -NORMAL;
+	}
+	float up_grad = clamp(v_obj_n.y * 0.5 + 0.5, 0.0, 1.0);
+	vec3 grad_col = mix(v_col * (1.0 - facet_contrast), v_col * (1.0 + facet_contrast * 0.45), up_grad);
+	ALBEDO = clamp(grad_col, vec3(0.03), vec3(0.92));
+	ROUGHNESS = roughness_val;
+	METALLIC = metallic_val;
+	SPECULAR = mix(0.22, 0.55, metallic_val);
+}
+
+void light() {
+	float ndl = dot(NORMAL, LIGHT);
+	float wrapped = clamp((ndl + 0.14) / 1.14, 0.0, 1.0);
+	float stepped = mix(wrapped, smoothstep(0.08, 0.72, wrapped), 0.28);
+	vec3 lit = ALBEDO * LIGHT_COLOR * ATTENUATION * stepped * 0.31831;
+	vec3 shadow_fill = ALBEDO * cool_shadow_tint * (1.0 - stepped) * 0.06 * 0.31831;
+	float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.4);
+	vec3 rim = warm_rim_col * fres * rim_strength * clamp(ndl * 0.5 + 0.5, 0.0, 1.0) * 0.31831;
+	DIFFUSE_LIGHT += lit + shadow_fill + rim;
+}
+"""
+	_sculptural_shader = sh
+	return _sculptural_shader
+
+
+static func _make_sculptural_mat(roughness: float = 0.86, metallic: float = 0.0, rim_str: float = 0.16) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = _get_sculptural_shader()
+	m.set_shader_parameter("roughness_val", roughness)
+	m.set_shader_parameter("metallic_val", metallic)
+	m.set_shader_parameter("rim_strength", rim_str)
+	return m
+
+
+# ==============================================================================
+# PROCEDURAL FLAT-SHADED SCULPTED GEOMETRY GENERATORS
+# ==============================================================================
+static func _build_faceted_prism(
+	sides: int,
+	rx_bot: float, rz_bot: float,
+	rx_top: float, rz_top: float,
+	y_bot: float, y_top: float,
+	base_col: Color,
+	seed_val: int = 17,
+	top_offset_z: float = 0.0
+) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_val
+
+	var bot_ring: Array[Vector3] = []
+	var top_ring: Array[Vector3] = []
+	for i in range(sides):
+		var ang: float = (TAU * float(i)) / float(sides) + PI / float(sides)
+		var ca: float = cos(ang)
+		var sa: float = sin(ang)
+		bot_ring.append(Vector3(ca * rx_bot, y_bot, sa * rz_bot))
+		top_ring.append(Vector3(ca * rx_top, y_top, sa * rz_top + top_offset_z))
+
+	var emit_tri := func(a: Vector3, b: Vector3, c: Vector3, shade_bias: float) -> void:
+		var n: Vector3 = (b - a).cross(c - a).normalized()
+		if n.length_squared() < 0.001:
+			n = Vector3.UP
+		var j: float = rng.randf_range(-0.055, 0.055) + shade_bias
+		var col := Color(
+			clampf(base_col.r + j, 0.03, 0.96),
+			clampf(base_col.g + j * 0.95, 0.03, 0.96),
+			clampf(base_col.b + j * 0.88, 0.03, 0.96),
+			1.0
+		)
+		st.set_normal(n); st.set_color(col); st.add_vertex(a)
+		st.set_normal(n); st.set_color(col); st.add_vertex(b)
+		st.set_normal(n); st.set_color(col); st.add_vertex(c)
+
+	for i in range(sides):
+		var ni: int = (i + 1) % sides
+		var b0 := bot_ring[i]
+		var b1 := bot_ring[ni]
+		var t0 := top_ring[i]
+		var t1 := top_ring[ni]
+		emit_tri.call(b0, t0, t1, 0.015)
+		emit_tri.call(b0, t1, b1, -0.018)
+
+	var top_c := Vector3(0.0, y_top + 0.012, top_offset_z)
+	var bot_c := Vector3(0.0, y_bot - 0.010, 0.0)
+	for i in range(sides):
+		var ni: int = (i + 1) % sides
+		emit_tri.call(top_c, top_ring[ni], top_ring[i], 0.045)
+		emit_tri.call(bot_c, bot_ring[i], bot_ring[ni], -0.055)
+
+	return st.commit()
+
+
+static func _build_faceted_box(size: Vector3, center: Vector3, base_col: Color, seed_val: int = 31) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_val
+	var hx: float = size.x * 0.5
+	var hy: float = size.y * 0.5
+	var hz: float = size.z * 0.5
+	var p := [
+		center + Vector3(-hx, -hy, -hz), center + Vector3( hx, -hy, -hz),
+		center + Vector3( hx,  hy, -hz), center + Vector3(-hx,  hy, -hz),
+		center + Vector3(-hx, -hy,  hz), center + Vector3( hx, -hy,  hz),
+		center + Vector3( hx,  hy,  hz), center + Vector3(-hx,  hy,  hz),
+	]
+	var quads := [
+		[0, 1, 2, 3, -0.02], [5, 4, 7, 6, 0.02],
+		[4, 0, 3, 7, -0.01], [1, 5, 6, 2, 0.01],
+		[3, 2, 6, 7, 0.05],  [4, 5, 1, 0, -0.05],
+	]
+	for q in quads:
+		var a: Vector3 = p[q[0]]
+		var b: Vector3 = p[q[1]]
+		var c: Vector3 = p[q[2]]
+		var d: Vector3 = p[q[3]]
+		var bias: float = float(q[4])
+		for tri in [[a, b, c], [a, c, d]]:
+			var v0: Vector3 = tri[0]
+			var v1: Vector3 = tri[1]
+			var v2: Vector3 = tri[2]
+			var n: Vector3 = (v1 - v0).cross(v2 - v0).normalized()
+			var j: float = rng.randf_range(-0.045, 0.045) + bias
+			var col := Color(
+				clampf(base_col.r + j, 0.03, 0.96),
+				clampf(base_col.g + j * 0.95, 0.03, 0.96),
+				clampf(base_col.b + j * 0.90, 0.03, 0.96),
+				1.0
+			)
+			st.set_normal(n); st.set_color(col); st.add_vertex(v0)
+			st.set_normal(n); st.set_color(col); st.add_vertex(v1)
+			st.set_normal(n); st.set_color(col); st.add_vertex(v2)
+	return st.commit()
+
+
+static func _build_cloak_segment(w_top: float, w_bot: float, seg_len: float, thickness: float, col_main: Color, col_trim: Color, has_trim: bool, seed_val: int) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_val
+
+	var cols_x: int = 4
+	var top_pts: Array[Vector3] = []
+	var bot_pts: Array[Vector3] = []
+	for i in range(cols_x + 1):
+		var u: float = float(i) / float(cols_x) - 0.5
+		var arch_z: float = -absf(u) * 0.085
+		var ripple_z: float = (0.025 if (i % 2 == 1) else -0.015)
+		top_pts.append(Vector3(u * w_top, 0.0, arch_z + ripple_z * 0.5))
+		bot_pts.append(Vector3(u * w_bot, -seg_len, arch_z + ripple_z + 0.02))
+
+	var emit_face := func(a: Vector3, b: Vector3, c: Vector3, base_c: Color) -> void:
+		var n: Vector3 = (b - a).cross(c - a).normalized()
+		if n.length_squared() < 0.001:
+			n = Vector3(0.0, 0.0, 1.0)
+		var j: float = rng.randf_range(-0.04, 0.04)
+		var col := Color(
+			clampf(base_c.r + j, 0.02, 0.95),
+			clampf(base_c.g + j, 0.02, 0.95),
+			clampf(base_c.b + j, 0.02, 0.95),
+			1.0
+		)
+		st.set_normal(n); st.set_color(col); st.add_vertex(a)
+		st.set_normal(n); st.set_color(col); st.add_vertex(b)
+		st.set_normal(n); st.set_color(col); st.add_vertex(c)
+
+	var off := Vector3(0.0, 0.0, -thickness)
+	for i in range(cols_x):
+		var t0 := top_pts[i]
+		var t1 := top_pts[i + 1]
+		var b0 := bot_pts[i]
+		var b1 := bot_pts[i + 1]
+		var use_c: Color = col_trim if has_trim else col_main
+		emit_face.call(t0, b0, b1, use_c)
+		emit_face.call(t0, b1, t1, use_c.lightened(0.05))
+		emit_face.call(t0 + off, b1 + off, b0 + off, use_c.darkened(0.22))
+		emit_face.call(t0 + off, t1 + off, b1 + off, use_c.darkened(0.18))
+	return st.commit()
+
+
+func _add_part(parent: Node3D, part_name: String, mesh: ArrayMesh, mat: Material, pos: Vector3 = Vector3.ZERO, rot_deg: Vector3 = Vector3.ZERO) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	mi.name = part_name
+	mi.mesh = mesh
+	mi.material_override = mat
+	mi.position = pos
+	mi.rotation_degrees = rot_deg
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	parent.add_child(mi)
+	return mi
+
+
+# ==============================================================================
+# BUILD 26-JOINT ANATOMICAL HUMANOID CHARACTER
+# ==============================================================================
+func build_character(cfg: Dictionary = {}) -> void:
+	if _is_built:
+		return
+	_is_built = true
+	set_meta("sculptural_glb", true)
+
+	var skin_col: Color = cfg.get("skin", Color(0.84, 0.65, 0.50)) as Color
+	var tunic_col: Color = cfg.get("tunic", Color(0.88, 0.82, 0.70)) as Color
+	var cloak_col: Color = cfg.get("cloak", Color(0.16, 0.28, 0.56)) as Color
+	var trim_col: Color = cfg.get("trim", Color(0.86, 0.68, 0.30)) as Color
+	var boot_col: Color = cfg.get("boot", Color(0.38, 0.24, 0.16)) as Color
+	var belt_col: Color = cfg.get("belt", Color(0.42, 0.25, 0.14)) as Color
+	var hair_col: Color = cfg.get("hair", Color(0.24, 0.16, 0.12)) as Color
+	var has_cloak: bool = bool(cfg.get("has_cloak", true))
+	var has_hood: bool = bool(cfg.get("has_hood", false))
+	var is_hero: bool = bool(cfg.get("is_hero", true))
+	var seed_base: int = int(cfg.get("seed", 101))
+
+	_palette = cfg.duplicate()
+
+	var matte_mat := _make_sculptural_mat(0.86, 0.0, 0.20)
+	var cloth_mat := _make_sculptural_mat(0.92, 0.0, 0.18)
+	var metal_mat := _make_sculptural_mat(0.38, 0.68, 0.32)
+
+	# 1. PELVIS / HIPS ROOT (Joint 1/26 — y = 0.92m for ~1.78m human height)
+	_pelvis = Node3D.new()
+	_pelvis.name = "Joint_Pelvis"
+	_pelvis.position = Vector3(0.0, 0.92, 0.0)
+	add_child(_pelvis)
+
+	_add_part(_pelvis, "PelvisMesh", _build_faceted_prism(6, 0.155, 0.115, 0.165, 0.12, -0.07, 0.09, tunic_col.darkened(0.06), seed_base + 1), cloth_mat)
+	_add_part(_pelvis, "BeltMesh", _build_faceted_prism(8, 0.175, 0.132, 0.172, 0.128, 0.04, 0.13, belt_col, seed_base + 2), matte_mat)
+	_add_part(_pelvis, "BeltStrapCrossL", _build_faceted_box(Vector3(0.35, 0.038, 0.275), Vector3(0.0, 0.075, 0.0), belt_col.darkened(0.14), seed_base + 24), matte_mat, Vector3.ZERO, Vector3(0.0, 0.0, 12.0))
+	_add_part(_pelvis, "BeltStrapCrossR", _build_faceted_box(Vector3(0.35, 0.034, 0.272), Vector3(0.0, 0.092, 0.0), belt_col.lightened(0.06), seed_base + 25), matte_mat, Vector3.ZERO, Vector3(0.0, 0.0, -10.0))
+	_add_part(_pelvis, "BeltBuckle", _build_faceted_box(Vector3(0.065, 0.065, 0.03), Vector3(0.0, 0.085, -0.142), trim_col, seed_base + 3), metal_mat)
+
+	if is_hero:
+		var scab := _add_part(_pelvis, "HipScabbard", _build_faceted_prism(4, 0.036, 0.024, 0.018, 0.014, -0.34, 0.08, belt_col.darkened(0.12), seed_base + 23), matte_mat, Vector3(-0.18, 0.02, 0.02), Vector3(24.0, 0.0, -28.0))
+		_add_part(scab, "ScabbardTip", _build_faceted_prism(4, 0.019, 0.015, 0.008, 0.008, -0.40, -0.33, trim_col, seed_base + 26), metal_mat)
+		_add_part(scab, "SheathedGuard", _build_faceted_box(Vector3(0.11, 0.024, 0.036), Vector3(0.0, 0.09, 0.0), trim_col, seed_base + 27), metal_mat)
+		_add_part(scab, "SheathedHilt", _build_faceted_prism(6, 0.018, 0.018, 0.022, 0.022, 0.10, 0.21, belt_col.darkened(0.18), seed_base + 28), matte_mat)
+		_add_part(scab, "SheathedPommel", _build_faceted_box(Vector3(0.036, 0.028, 0.032), Vector3(0.0, 0.225, 0.0), trim_col, seed_base + 29), metal_mat)
+
+	# Articulated Tunic Skirt Flaps
+	_skirt_front = Node3D.new()
+	_skirt_front.name = "SkirtFront"
+	_skirt_front.position = Vector3(0.0, 0.04, -0.08)
+	_pelvis.add_child(_skirt_front)
+	_add_part(_skirt_front, "SkirtFrontMesh", _build_faceted_box(Vector3(0.28, 0.32, 0.05), Vector3(0.0, -0.16, -0.02), tunic_col, seed_base + 4), cloth_mat)
+
+	_skirt_back = Node3D.new()
+	_skirt_back.name = "SkirtBack"
+	_skirt_back.position = Vector3(0.0, 0.04, 0.08)
+	_pelvis.add_child(_skirt_back)
+	_add_part(_skirt_back, "SkirtBackMesh", _build_faceted_box(Vector3(0.29, 0.33, 0.05), Vector3(0.0, -0.165, 0.02), tunic_col.darkened(0.04), seed_base + 5), cloth_mat)
+
+	# 2-4. LUMBAR SPINE -> THORACIC SPINE -> CHEST (Joints 2, 3, 4 / 26)
+	_spine_lower = Node3D.new()
+	_spine_lower.name = "Joint_SpineLower"
+	_spine_lower.position = Vector3(0.0, 0.09, 0.0)
+	_pelvis.add_child(_spine_lower)
+	_add_part(_spine_lower, "LumbarTorso", _build_faceted_prism(6, 0.158, 0.114, 0.172, 0.122, -0.02, 0.13, tunic_col.darkened(0.03), seed_base + 61), cloth_mat)
+
+	_spine_upper = Node3D.new()
+	_spine_upper.name = "Joint_SpineUpper"
+	_spine_upper.position = Vector3(0.0, 0.11, 0.0)
+	_spine_lower.add_child(_spine_upper)
+
+	_chest = Node3D.new()
+	_chest.name = "Joint_Chest"
+	_chest.position = Vector3(0.0, 0.09, 0.0)
+	_spine_upper.add_child(_chest)
+
+	# Sculpted V-tapered upper chest tunic + crossed Persian linen lapels
+	_add_part(_chest, "TorsoMesh", _build_faceted_prism(6, 0.172, 0.122, 0.215, 0.138, -0.08, 0.24, tunic_col, seed_base + 6), cloth_mat)
+	_add_part(_chest, "TunicLapelL", _build_faceted_box(Vector3(0.055, 0.28, 0.032), Vector3(-0.055, 0.06, -0.132), tunic_col.darkened(0.09), seed_base + 21), cloth_mat, Vector3.ZERO, Vector3(0.0, 0.0, -24.0))
+	_add_part(_chest, "TunicLapelR", _build_faceted_box(Vector3(0.055, 0.28, 0.032), Vector3(0.055, 0.06, -0.132), tunic_col.darkened(0.07), seed_base + 22), cloth_mat, Vector3.ZERO, Vector3(0.0, 0.0, 24.0))
+	_armor_mesh = _add_part(_chest, "BronzeChestOverlay", _build_faceted_prism(6, 0.175, 0.128, 0.222, 0.145, -0.04, 0.22, Color(0.66, 0.50, 0.28), seed_base + 7), metal_mat)
+	_armor_mesh.visible = false
+
+	# Cloak Mantle + 3-Segment Dynamic Flowing Faceted Cape
+	_cloak_holder = Node3D.new()
+	_cloak_holder.name = "CloakRig"
+	_cloak_holder.position = Vector3(0.0, 0.23, 0.02)
+	_cloak_holder.visible = has_cloak
+	_chest.add_child(_cloak_holder)
+
+	_add_part(_cloak_holder, "CloakCollar", _build_faceted_prism(8, 0.245, 0.165, 0.16, 0.13, -0.08, 0.04, cloak_col, seed_base + 8), cloth_mat)
+	_add_part(_cloak_holder, "CloakCollarTrim", _build_faceted_prism(8, 0.250, 0.170, 0.242, 0.164, -0.088, -0.064, trim_col, seed_base + 31), metal_mat)
+	_add_part(_cloak_holder, "CloakClasp", _build_faceted_box(Vector3(0.062, 0.062, 0.042), Vector3(-0.11, -0.01, -0.158), trim_col, seed_base + 9), metal_mat, Vector3.ZERO, Vector3(0.0, 0.0, 45.0))
+
+	_cloak_seg1 = Node3D.new()
+	_cloak_seg1.name = "CloakSeg1"
+	_cloak_seg1.position = Vector3(0.0, -0.02, 0.15)
+	_cloak_holder.add_child(_cloak_seg1)
+	_add_part(_cloak_seg1, "CloakMesh1", _build_cloak_segment(0.42, 0.50, 0.36, 0.028, cloak_col, trim_col, false, seed_base + 10), cloth_mat)
+
+	_cloak_seg2 = Node3D.new()
+	_cloak_seg2.name = "CloakSeg2"
+	_cloak_seg2.position = Vector3(0.0, -0.35, 0.02)
+	_cloak_seg1.add_child(_cloak_seg2)
+	_add_part(_cloak_seg2, "CloakMesh2", _build_cloak_segment(0.50, 0.62, 0.38, 0.024, cloak_col.darkened(0.05), trim_col, false, seed_base + 11), cloth_mat)
+
+	_cloak_seg3 = Node3D.new()
+	_cloak_seg3.name = "CloakSeg3"
+	_cloak_seg3.position = Vector3(0.0, -0.37, 0.02)
+	_cloak_seg2.add_child(_cloak_seg3)
+	_add_part(_cloak_seg3, "CloakMesh3", _build_cloak_segment(0.62, 0.72, 0.24, 0.022, cloak_col.darkened(0.09), trim_col, false, seed_base + 12), cloth_mat)
+	_add_part(_cloak_seg3, "CloakHemTrim", _build_cloak_segment(0.71, 0.73, 0.045, 0.026, trim_col, trim_col, true, seed_base + 13), metal_mat, Vector3(0.0, -0.22, 0.0))
+
+	# 5-6. NECK -> FACELESS SCULPTED HEAD (Joints 5, 6 / 26)
+	_neck = Node3D.new()
+	_neck.name = "Joint_Neck"
+	_neck.position = Vector3(0.0, 0.25, 0.0)
+	_chest.add_child(_neck)
+	_add_part(_neck, "NeckMesh", _build_faceted_prism(6, 0.062, 0.062, 0.056, 0.056, 0.0, 0.09, skin_col.darkened(0.05), seed_base + 14), matte_mat)
+
+	_head = Node3D.new()
+	_head.name = "Joint_Head"
+	_head.position = Vector3(0.0, 0.08, 0.0)
+	_neck.add_child(_head)
+	_add_part(_head, "HeadCranium", _build_faceted_prism(6, 0.088, 0.102, 0.105, 0.116, 0.02, 0.22, skin_col, seed_base + 15), matte_mat)
+	_add_part(_head, "HeadChin", _build_faceted_prism(6, 0.052, 0.065, 0.088, 0.100, -0.02, 0.05, skin_col.darkened(0.04), seed_base + 16, -0.01), matte_mat)
+	_add_part(_head, "HairCap", _build_faceted_prism(7, 0.112, 0.122, 0.085, 0.095, 0.14, 0.26, hair_col, seed_base + 17, 0.012), matte_mat)
+
+	_headband_mesh = _add_part(_head, "LapisHeadband", _build_faceted_prism(8, 0.116, 0.124, 0.114, 0.122, 0.155, 0.198, cloak_col.lightened(0.10), seed_base + 18), cloth_mat)
+	_add_part(_headband_mesh, "HeadbandGem", _build_faceted_box(Vector3(0.042, 0.042, 0.025), Vector3(0.0, 0.178, -0.124), trim_col, seed_base + 19), metal_mat, Vector3.ZERO, Vector3(0.0, 0.0, 45.0))
+
+	_hood_mesh = _add_part(_head, "TravelerHood", _build_faceted_prism(7, 0.145, 0.155, 0.095, 0.125, -0.01, 0.29, cloak_col, seed_base + 20, 0.03), cloth_mat)
+	_hood_mesh.visible = has_hood
+	if has_hood:
+		_headband_mesh.visible = false
+
+	# 7-18. ARTICULATED UPPER LIMBS (Clavicle -> Shoulder -> Elbow -> ForearmTwist -> Wrist -> Fingers)
+	var arm_l := _build_arm_chain(_chest, -1.0, skin_col, tunic_col, seed_base + 30, matte_mat, cloth_mat)
+	_clav_l = arm_l["clavicle"] as Node3D
+	_sh_l = arm_l["shoulder"] as Node3D
+	_el_l = arm_l["elbow"] as Node3D
+	_fa_l = arm_l["forearm"] as Node3D
+	_wr_l = arm_l["wrist"] as Node3D
+	_fg_l = arm_l["fingers"] as Node3D
+
+	var arm_r := _build_arm_chain(_chest, 1.0, skin_col, tunic_col, seed_base + 40, matte_mat, cloth_mat)
+	_clav_r = arm_r["clavicle"] as Node3D
+	_sh_r = arm_r["shoulder"] as Node3D
+	_el_r = arm_r["elbow"] as Node3D
+	_fa_r = arm_r["forearm"] as Node3D
+	_wr_r = arm_r["wrist"] as Node3D
+	_fg_r = arm_r["fingers"] as Node3D
+
+	# 19-26. ARTICULATED LOWER LIMBS (Hip -> Knee -> Ankle -> Toe/Forefoot)
+	var leg_l := _build_leg_chain(_pelvis, -1.0, skin_col, boot_col, seed_base + 50, matte_mat)
+	_hip_l = leg_l["hip"] as Node3D
+	_kn_l = leg_l["knee"] as Node3D
+	_an_l = leg_l["ankle"] as Node3D
+	_toe_l = leg_l["toe"] as Node3D
+
+	var leg_r := _build_leg_chain(_pelvis, 1.0, skin_col, boot_col, seed_base + 60, matte_mat)
+	_hip_r = leg_r["hip"] as Node3D
+	_kn_r = leg_r["knee"] as Node3D
+	_an_r = leg_r["ankle"] as Node3D
+	_toe_r = leg_r["toe"] as Node3D
+
+	# WEAPON & SHIELD SOCKETS
+	_weapon_socket = Node3D.new()
+	_weapon_socket.name = "WeaponSocket"
+	_weapon_socket.position = Vector3(0.0, -0.075, -0.03)
+	_wr_r.add_child(_weapon_socket)
+
+	_shield_socket = Node3D.new()
+	_shield_socket.name = "ShieldSocket"
+	_shield_socket.position = Vector3(-0.06, -0.08, 0.0)
+	_fa_l.add_child(_shield_socket)
+
+	if is_hero:
+		_build_hero_weapons_and_shield(metal_mat, matte_mat, cloak_col, trim_col)
+
+
+func _build_arm_chain(chest_parent: Node3D, side: float, skin_col: Color, tunic_col: Color, seed_v: int, skin_mat: Material, cloth_mat: Material) -> Dictionary:
+	var s_tag: String = "R" if side > 0.0 else "L"
+	# 1. Clavicle (2-DOF shoulder girdle)
+	var clav := Node3D.new()
+	clav.name = "Joint_Clavicle_" + s_tag
+	clav.position = Vector3(side * 0.09, 0.20, 0.0)
+	chest_parent.add_child(clav)
+
+	# 2. Shoulder (3-DOF glenohumeral ball-and-socket)
+	var sh := Node3D.new()
+	sh.name = "Joint_Shoulder_" + s_tag
+	sh.position = Vector3(side * 0.155, -0.01, 0.0)
+	clav.add_child(sh)
+
+	# Sculpted short tunic sleeve + wooden-doll-inspired faceted joint sphere
+	_add_part(sh, "Sleeve", _build_faceted_prism(6, 0.072, 0.072, 0.086, 0.086, -0.14, 0.04, tunic_col, seed_v + 1), cloth_mat)
+	_add_part(sh, "UpperArm", _build_faceted_prism(6, 0.052, 0.052, 0.062, 0.062, -0.29, -0.11, skin_col, seed_v + 2), skin_mat)
+
+	# 3. Elbow (1-DOF anatomical hinge)
+	var el := Node3D.new()
+	el.name = "Joint_Elbow_" + s_tag
+	el.position = Vector3(0.0, -0.29, 0.0)
+	sh.add_child(el)
+	_add_part(el, "ElbowJointCap", _build_faceted_prism(6, 0.048, 0.048, 0.050, 0.050, -0.032, 0.032, skin_col.darkened(0.11), seed_v + 3), skin_mat)
+
+	# 4. Forearm Radioulnar Twist (1-DOF pronation/supination)
+	var fa := Node3D.new()
+	fa.name = "Joint_ForearmTwist_" + s_tag
+	fa.position = Vector3(0.0, -0.02, 0.0)
+	el.add_child(fa)
+	_add_part(fa, "Forearm", _build_faceted_prism(6, 0.042, 0.044, 0.052, 0.052, -0.25, 0.0, skin_col.darkened(0.02), seed_v + 4), skin_mat)
+
+	# 5. Wrist (2-DOF flexion/extension + deviation)
+	var wr := Node3D.new()
+	wr.name = "Joint_Wrist_" + s_tag
+	wr.position = Vector3(0.0, -0.25, 0.0)
+	fa.add_child(wr)
+	_add_part(wr, "Palm", _build_faceted_box(Vector3(0.062, 0.072, 0.044), Vector3(0.0, -0.036, 0.0), skin_col.darkened(0.03), seed_v + 5), skin_mat)
+	# Articulated thumb stub on inner edge
+	_add_part(wr, "Thumb", _build_faceted_box(Vector3(0.024, 0.048, 0.026), Vector3(-side * 0.036, -0.040, -0.016), skin_col.darkened(0.05), seed_v + 6), skin_mat, Vector3.ZERO, Vector3(-18.0, 0.0, side * 24.0))
+
+	# 6. Fingers Group (1-DOF curl: open palm for talk vs. fist for combat)
+	var fg := Node3D.new()
+	fg.name = "Joint_Fingers_" + s_tag
+	fg.position = Vector3(0.0, -0.072, 0.0)
+	wr.add_child(fg)
+	_add_part(fg, "FingersBlock", _build_faceted_box(Vector3(0.058, 0.062, 0.032), Vector3(0.0, -0.031, 0.0), skin_col.darkened(0.04), seed_v + 7), skin_mat)
+
+	return {"clavicle": clav, "shoulder": sh, "elbow": el, "forearm": fa, "wrist": wr, "fingers": fg}
+
+
+func _build_leg_chain(pelvis_parent: Node3D, side: float, skin_col: Color, boot_col: Color, seed_v: int, mat: Material) -> Dictionary:
+	var s_tag: String = "R" if side > 0.0 else "L"
+	# 1. Hip (3-DOF acetabulofemoral ball-and-socket — +X flexion forward, -X extension back)
+	var hip := Node3D.new()
+	hip.name = "Joint_Hip_" + s_tag
+	hip.position = Vector3(side * 0.108, -0.04, 0.0)
+	pelvis_parent.add_child(hip)
+	_add_part(hip, "HipSocketCap", _build_faceted_prism(6, 0.072, 0.074, 0.072, 0.074, -0.045, 0.042, skin_col.darkened(0.11), seed_v + 11), mat)
+	# Anatomically tapered femur / quadriceps (upper muscular taper -> lower thigh)
+	_add_part(hip, "ThighUpper", _build_faceted_prism(6, 0.076, 0.082, 0.090, 0.094, -0.22, -0.01, skin_col, seed_v + 1), mat)
+	_add_part(hip, "ThighLower", _build_faceted_prism(6, 0.064, 0.068, 0.076, 0.082, -0.405, -0.21, skin_col.darkened(0.03), seed_v + 12), mat)
+
+	# 2. Knee (1-DOF anatomical hinge — STRICTLY -X flexion backward, NEVER +X!)
+	var kn := Node3D.new()
+	kn.name = "Joint_Knee_" + s_tag
+	kn.position = Vector3(0.0, -0.41, 0.0)
+	hip.add_child(kn)
+	_add_part(kn, "KneeJointCap", _build_faceted_prism(6, 0.058, 0.060, 0.062, 0.064, -0.042, 0.042, skin_col.darkened(0.12), seed_v + 2), mat)
+	_add_part(kn, "PatellaFacet", _build_faceted_box(Vector3(0.064, 0.068, 0.032), Vector3(0.0, 0.006, -0.056), skin_col.lightened(0.04), seed_v + 13), mat)
+	# Anatomically tapered calf + Achaemenid wrapped leather boot shin
+	_add_part(kn, "BootCalfUpper", _build_faceted_prism(6, 0.064, 0.072, 0.074, 0.078, -0.20, -0.035, boot_col, seed_v + 3), mat)
+	_add_part(kn, "BootShinLower", _build_faceted_prism(6, 0.050, 0.054, 0.064, 0.070, -0.39, -0.19, boot_col.darkened(0.05), seed_v + 14), mat)
+	_add_part(kn, "BootWrapTop", _build_faceted_prism(6, 0.076, 0.080, 0.077, 0.081, -0.115, -0.055, boot_col.darkened(0.22), seed_v + 5), mat)
+	_add_part(kn, "BootWrapMid", _build_faceted_prism(6, 0.066, 0.071, 0.068, 0.073, -0.25, -0.20, boot_col.darkened(0.20), seed_v + 6), mat)
+
+	# 3. Ankle (2-DOF talocrural + subtalar — +X dorsiflexion toes UP, -X plantarflexion toes DOWN)
+	var an := Node3D.new()
+	an.name = "Joint_Ankle_" + s_tag
+	an.position = Vector3(0.0, -0.395, 0.0)
+	kn.add_child(an)
+	_add_part(an, "AnkleMalleolus", _build_faceted_prism(6, 0.054, 0.052, 0.052, 0.052, -0.025, 0.028, boot_col.darkened(0.16), seed_v + 15), mat)
+	_add_part(an, "BootHeelMid", _build_faceted_box(Vector3(0.102, 0.078, 0.148), Vector3(0.0, -0.038, -0.012), boot_col.darkened(0.07), seed_v + 4), mat)
+
+	# 4. Toe / Forefoot (1-DOF MTP hinge — +X dorsiflexion during Heel-Off / Push-Off!)
+	var toe := Node3D.new()
+	toe.name = "Joint_Toe_" + s_tag
+	toe.position = Vector3(0.0, -0.058, -0.084)
+	an.add_child(toe)
+	_add_part(toe, "BootForefoot", _build_faceted_box(Vector3(0.100, 0.052, 0.098), Vector3(0.0, 0.012, -0.046), boot_col.darkened(0.03), seed_v + 7), mat)
+
+	return {"hip": hip, "knee": kn, "ankle": an, "toe": toe}
+
+
+func _build_hero_weapons_and_shield(metal_mat: Material, wood_mat: Material, cloak_col: Color, trim_col: Color) -> void:
+	var bronze_col := Color(0.76, 0.60, 0.34)
+	var steel_col := Color(0.78, 0.80, 0.84)
+	var wood_col := Color(0.42, 0.26, 0.15)
+
+	# Sword (Persian Akinakes)
+	var sw := Node3D.new()
+	sw.name = "Weapon_sword"
+	_add_part(sw, "Hilt", _build_faceted_box(Vector3(0.032, 0.16, 0.032), Vector3(0.0, 0.0, 0.0), wood_col, 201), wood_mat)
+	_add_part(sw, "Guard", _build_faceted_box(Vector3(0.14, 0.032, 0.045), Vector3(0.0, 0.09, 0.0), trim_col, 202), metal_mat)
+	_add_part(sw, "Blade", _build_faceted_prism(4, 0.040, 0.015, 0.008, 0.006, 0.10, 0.72, bronze_col, 203), metal_mat)
+	sw.rotation_degrees = Vector3(-78.0, 0.0, 0.0)
+	_weapon_socket.add_child(sw)
+	_weapon_meshes["sword"] = sw
+
+	# Spear (Arshtish)
+	var sp := Node3D.new()
+	sp.name = "Weapon_spear"
+	_add_part(sp, "Shaft", _build_faceted_prism(6, 0.022, 0.022, 0.020, 0.020, -0.58, 0.95, wood_col, 211), wood_mat)
+	_add_part(sp, "Tip", _build_faceted_prism(4, 0.042, 0.018, 0.005, 0.005, 0.94, 1.32, steel_col, 212), metal_mat)
+	sp.rotation_degrees = Vector3(-68.0, 0.0, 0.0)
+	sp.visible = false
+	_weapon_socket.add_child(sp)
+	_weapon_meshes["spear"] = sp
+
+	# Axe (Sagaris)
+	var ax := Node3D.new()
+	ax.name = "Weapon_axe"
+	_add_part(ax, "Handle", _build_faceted_prism(6, 0.024, 0.024, 0.022, 0.022, -0.10, 0.58, wood_col, 221), wood_mat)
+	_add_part(ax, "AxeHead", _build_faceted_box(Vector3(0.24, 0.16, 0.035), Vector3(0.08, 0.50, 0.0), steel_col, 222), metal_mat)
+	ax.rotation_degrees = Vector3(-76.0, 0.0, 0.0)
+	ax.visible = false
+	_weapon_socket.add_child(ax)
+	_weapon_meshes["axe"] = ax
+
+	# Mace (Gorz)
+	var mc := Node3D.new()
+	mc.name = "Weapon_mace"
+	_add_part(mc, "Handle", _build_faceted_prism(6, 0.024, 0.024, 0.022, 0.022, -0.08, 0.50, wood_col, 231), wood_mat)
+	_add_part(mc, "MaceHead", _build_faceted_prism(6, 0.095, 0.095, 0.075, 0.075, 0.46, 0.64, bronze_col, 232), metal_mat)
+	mc.rotation_degrees = Vector3(-76.0, 0.0, 0.0)
+	mc.visible = false
+	_weapon_socket.add_child(mc)
+	_weapon_meshes["mace"] = mc
+
+	# Dagger
+	var dg := Node3D.new()
+	dg.name = "Weapon_dagger"
+	_add_part(dg, "Hilt", _build_faceted_box(Vector3(0.028, 0.12, 0.028), Vector3(0.0, 0.0, 0.0), wood_col, 241), wood_mat)
+	_add_part(dg, "Blade", _build_faceted_prism(4, 0.032, 0.012, 0.005, 0.005, 0.06, 0.38, steel_col, 242), metal_mat)
+	dg.rotation_degrees = Vector3(-82.0, 0.0, 0.0)
+	dg.visible = false
+	_weapon_socket.add_child(dg)
+	_weapon_meshes["dagger"] = dg
+
+	# Faceted Lapis-and-Bronze Spara Shield
+	_shield_mesh = _add_part(_shield_socket, "SparaShield", _build_faceted_box(Vector3(0.045, 0.56, 0.38), Vector3(-0.03, -0.08, -0.02), cloak_col.lightened(0.06), 251), wood_mat)
+	_add_part(_shield_mesh, "ShieldBoss", _build_faceted_box(Vector3(0.055, 0.16, 0.16), Vector3(-0.02, -0.08, -0.02), trim_col, 252), metal_mat, Vector3.ZERO, Vector3(45.0, 0.0, 0.0))
+
+
+func sync_visual_gear(visual_gear: Dictionary, weapon_type: String) -> void:
+	if not _is_built:
+		return
+	_current_weapon_type = weapon_type
+	var has_weapon: bool = not str(visual_gear.get("weapon", "")).is_empty()
+	for wt in _weapon_meshes.keys():
+		var wn: Node3D = _weapon_meshes[wt] as Node3D
+		if wn != null:
+			wn.visible = has_weapon and (str(wt) == weapon_type)
+	if _shield_mesh != null:
+		_shield_mesh.visible = not str(visual_gear.get("shield", "")).is_empty()
+	if _cloak_holder != null:
+		_cloak_holder.visible = not str(visual_gear.get("accessory", "")).is_empty()
+	if _headband_mesh != null and (_hood_mesh == null or not _hood_mesh.visible):
+		_headband_mesh.visible = not str(visual_gear.get("head", "")).is_empty()
+	if _armor_mesh != null:
+		_armor_mesh.visible = not str(visual_gear.get("armor", "")).is_empty()
+
+
+func set_hurt_flash(val: float) -> void:
+	_hurt_flash = clampf(val, 0.0, 1.0)
+
+
+# ==============================================================================
+# CLINICAL HUMAN GAIT KINEMATICS (PERRY / WINTER 8-PHASE CURVES & 3 FOOT ROCKERS)
+# ==============================================================================
+# Verified Godot 4 Right-Handed Coordinate Signs (-Z forward, -Y limb down):
+#   Hip X:   +deg = Flexion (thigh forward -Z)  | -deg = Extension (thigh back +Z)
+#   Knee X:  -deg = Flexion (shin bends BACK!)  | 0deg = Full Extension (NEVER +X!)
+#   Ankle X: +deg = Dorsiflexion (toes UP +Y)   | -deg = Plantarflexion (toes DOWN)
+#   Toe X:   +deg = MTP Dorsiflexion (ball-of-foot push-off bend UP)
+#   Elbow X: +deg = Flexion (forearm bends FORWARD toward chest!)
+# ==============================================================================
+const WALK_HIP_X: Array = [
+	[0.00, 28.0], [0.12, 22.0], [0.30, 0.0], [0.50, -14.5],
+	[0.60, -5.0], [0.73, 16.5], [0.86, 31.0], [0.95, 29.5]
+]
+const WALK_KNEE_X: Array = [
+	# Double-peak clinical knee flexion: 1st peak -17° shock absorption (12%), 2nd peak -62° swing clearance (73%)!
+	[0.00, -4.0], [0.12, -17.0], [0.32, -5.0], [0.50, -6.5],
+	[0.60, -38.0], [0.73, -62.0], [0.86, -26.0], [0.96, -3.5]
+]
+const WALK_ANKLE_X: Array = [
+	# 3 Foot Rockers: Heel Rocker (-8° at 8%), Ankle Rocker (+11° at 48%), Forefoot Push-Off (-20° at 62%)!
+	[0.00, 2.0], [0.08, -8.5], [0.28, 5.0], [0.48, 11.5],
+	[0.62, -20.0], [0.74, -5.0], [0.86, 2.5], [0.96, 2.0]
+]
+const WALK_TOE_X: Array = [
+	# Windlass MTP dorsiflexion during Heel-Off (45%) & Pre-Swing Push-Off (58%)
+	[0.00, 4.0], [0.10, 0.0], [0.34, 0.0], [0.46, 22.0],
+	[0.58, 46.0], [0.68, 8.0], [0.85, 2.0], [0.96, 4.0]
+]
+const WALK_HIP_Z: Array = [
+	# Frontal plane hip adduction (+ in stance) / abduction (- in swing) for pelvic stability
+	[0.00, 1.5], [0.15, 4.2], [0.45, 2.0], [0.62, -2.5], [0.78, -3.5], [0.95, 0.5]
+]
+
+# Running Gait Curves (0.0 -> 1.0: 36% Stance Spring / 64% Flight & High Heel-Kick Recovery)
+const RUN_HIP_X: Array = [
+	[0.00, 38.0], [0.18, 12.0], [0.36, -22.0], [0.56, 12.0], [0.80, 56.0], [0.94, 44.0]
+]
+const RUN_KNEE_X: Array = [
+	# Pre-flexed strike (-18°), stance absorption (-44°), propulsion (-16°), athletic heel-kick (-104°)!
+	[0.00, -18.0], [0.18, -44.0], [0.36, -16.0], [0.58, -104.0], [0.82, -46.0], [0.95, -20.0]
+]
+const RUN_ANKLE_X: Array = [
+	[0.00, 6.0], [0.18, 18.0], [0.36, -26.0], [0.58, -12.0], [0.82, 4.0], [0.95, 6.0]
+]
+const RUN_TOE_X: Array = [
+	[0.00, 6.0], [0.18, 2.0], [0.34, 50.0], [0.52, 10.0], [0.82, 4.0], [0.95, 6.0]
+]
+
+
+static func _clamp_vec(v: Vector3, mn: Vector3, mx: Vector3) -> Vector3:
+	return Vector3(clampf(v.x, mn.x, mx.x), clampf(v.y, mn.y, mx.y), clampf(v.z, mn.z, mx.z))
+
+
+static func _sample_cyclic_curve(t_norm: float, keys: Array) -> float:
+	# Smooth periodic Catmull-Rom interpolation across clinical 0..1 gait keyframes
+	var t: float = fposmod(t_norm, 1.0)
+	var n: int = keys.size()
+	var idx: int = n - 1
+	for i in range(n):
+		if float(keys[i][0]) <= t:
+			idx = i
+		else:
+			break
+	var i0: int = (idx - 1 + n) % n
+	var i1: int = idx
+	var i2: int = (idx + 1) % n
+	var i3: int = (idx + 2) % n
+
+	var t1: float = float(keys[i1][0])
+	var t2: float = float(keys[i2][0])
+	var span: float = (t2 - t1) if t2 > t1 else ((t2 + 1.0) - t1)
+	var dt: float = (t - t1) if t >= t1 else ((t + 1.0) - t1)
+	var u: float = clampf(dt / maxf(0.0001, span), 0.0, 1.0)
+
+	var p0: float = float(keys[i0][1])
+	var p1: float = float(keys[i1][1])
+	var p2: float = float(keys[i2][1])
+	var p3: float = float(keys[i3][1])
+	var u2: float = u * u
+	var u3: float = u2 * u
+	return 0.5 * (
+		(2.0 * p1) +
+		(-p0 + p2) * u +
+		(2.0 * p0 - 5.0 * p1 + 4.0 * p2 - p3) * u2 +
+		(-p0 + 3.0 * p1 - 3.0 * p2 + p3) * u3
+	)
+
+
+static func _compute_leg_reach_down(hip_x_deg: float, knee_x_deg: float, ankle_x_deg: float) -> float:
+	# Exact sagittal-plane forward kinematics from Pelvis (hip offset -0.04) to sole of boot
+	# Ensures planted stance foot stays grounded at y = 0.0 (zero floating, zero floor sink!)
+	var th_rad: float = deg_to_rad(hip_x_deg)
+	var sh_rad: float = deg_to_rad(hip_x_deg + knee_x_deg)
+	var ft_rad: float = deg_to_rad(hip_x_deg + knee_x_deg + ankle_x_deg)
+	var thigh_y: float = 0.41 * cos(th_rad)
+	var shin_y: float = 0.395 * cos(sh_rad)
+	# Foot sole vertical offset (heel vs forefoot lowest point)
+	var heel_y: float = 0.076 * cos(ft_rad) + 0.058 * sin(ft_rad)
+	var ball_y: float = 0.076 * cos(ft_rad) - 0.125 * sin(ft_rad)
+	return 0.04 + thigh_y + shin_y + maxf(heel_y, ball_y)
+
+
+# ==============================================================================
+# BIOMECHANICAL 26-JOINT PROCEDURAL ANIMATION ENGINE
+# ==============================================================================
+func update_pose(delta: float, state_name: String, speed_ratio: float = 0.0, turn_lean: float = 0.0, wind_time: float = 0.0) -> void:
+	if not _is_built:
+		return
+	_anim_t += delta
+	if state_name != _last_state_name:
+		_last_state_name = state_name
+		_state_time = 0.0
+	else:
+		_state_time += delta
+
+	var w_spd: float = clampf(speed_ratio, 0.0, 1.4)
+	# _stride_phase is now normalized cycle progress (0..1 = 1 full double-step gait cycle!)
+	if state_name == "run":
+		# Human running cadence: ~1.35 to 1.65 full cycles/sec (162-198 steps/min)
+		_stride_phase = fposmod(_stride_phase + delta * (1.25 + w_spd * 0.38), 1.0)
+	elif state_name == "walk":
+		# Human walking cadence: ~0.82 to 1.05 full cycles/sec (98-126 steps/min)
+		_stride_phase = fposmod(_stride_phase + delta * (0.76 + w_spd * 0.42), 1.0)
+	elif state_name == "work":
+		_stride_phase = fposmod(_stride_phase + delta * 0.85, 1.0)
+	else:
+		_stride_phase = fposmod(_stride_phase + delta * 0.25, 1.0)
+
+	var is_combat_snap: bool = state_name in ["attack_1", "attack_2", "attack_3", "parry", "dodge", "hurt"]
+	var blend: float = minf(1.0, delta * (22.0 if is_combat_snap else 15.0))
+
+	# Neutral anatomical pose (verified signs: Knee <= -2°, Elbow >= +2°)
+	var pelv_pos := Vector3(0.0, 0.92, 0.0)
+	var pelv_rot := Vector3.ZERO
+	var sp_low_rot := Vector3.ZERO
+	var sp_up_rot := Vector3.ZERO
+	var chest_rot := Vector3.ZERO
+	var neck_rot := Vector3.ZERO
+	var head_rot := Vector3.ZERO
+
+	var clav_l_rot := Vector3.ZERO
+	var sh_l_rot := Vector3(3.0, 0.0, 8.0)
+	var el_l_rot := Vector3(14.0, 0.0, 0.0)
+	var fa_l_rot := Vector3.ZERO
+	var wr_l_rot := Vector3.ZERO
+	var fg_l_rot := Vector3(18.0, 0.0, 0.0)
+
+	var clav_r_rot := Vector3.ZERO
+	var sh_r_rot := Vector3(3.0, 0.0, -8.0)
+	var el_r_rot := Vector3(16.0, 0.0, 0.0)
+	var fa_r_rot := Vector3.ZERO
+	var wr_r_rot := Vector3.ZERO
+	var fg_r_rot := Vector3(22.0, 0.0, 0.0)
+
+	var hip_l_rot := Vector3.ZERO
+	var kn_l_rot := Vector3(-4.0, 0.0, 0.0)
+	var an_l_rot := Vector3.ZERO
+	var toe_l_rot := Vector3.ZERO
+
+	var hip_r_rot := Vector3.ZERO
+	var kn_r_rot := Vector3(-4.0, 0.0, 0.0)
+	var an_r_rot := Vector3.ZERO
+	var toe_r_rot := Vector3.ZERO
+
+	var c1_x: float = 8.0 + sin(_anim_t * 2.1 + wind_time) * 3.5
+	var c2_x: float = 5.0 + sin(_anim_t * 2.5 + wind_time - 0.8) * 4.5
+	var c3_x: float = 4.0 + sin(_anim_t * 2.9 + wind_time - 1.6) * 5.5
+	var c_sway_z: float = sin(_anim_t * 1.4 + wind_time) * 3.0 + turn_lean * 12.0
+
+	match state_name:
+		"idle":
+			var br: float = sin(_anim_t * 2.1)
+			var shift: float = sin(_anim_t * 0.48)
+			pelv_pos = Vector3(shift * 0.018, 0.92 + br * 0.008, 0.0)
+			pelv_rot = Vector3(0.0, shift * 3.2, -shift * 2.4)
+			sp_low_rot = Vector3(br * 1.0, -shift * 1.8, shift * 1.8)
+			sp_up_rot = Vector3(br * 1.2, -shift * 1.4, shift * 0.8)
+			chest_rot = Vector3(br * 1.8, sin(_anim_t * 0.75) * 2.4, 0.0)
+			neck_rot = Vector3(-br * 1.2, sin(_anim_t * 0.62) * 3.2, 0.0)
+			head_rot = Vector3(-br * 1.0, sin(_anim_t * 0.55) * 4.8, sin(_anim_t * 0.35) * 2.2)
+			clav_l_rot = Vector3(0.0, 0.0, br * 2.5)
+			clav_r_rot = Vector3(0.0, 0.0, -br * 2.5)
+			sh_l_rot = Vector3(4.0 + br * 1.6, 0.0, 8.5)
+			sh_r_rot = Vector3(5.0 - br * 1.6, 0.0, -8.5)
+			el_l_rot = Vector3(16.0 + br * 2.0, 0.0, 0.0)
+			el_r_rot = Vector3(20.0 + br * 2.0, 0.0, 0.0)
+			fa_l_rot = Vector3(0.0, 12.0, 0.0)
+			fa_r_rot = Vector3(0.0, -14.0, 0.0)
+			# Subtle relaxed knee micro-flex on unloaded contrapposto leg
+			kn_l_rot = Vector3(-maxf(3.0, 6.0 - shift * 4.5), 0.0, 0.0)
+			kn_r_rot = Vector3(-maxf(3.0, 6.0 + shift * 4.5), 0.0, 0.0)
+
+		"walk":
+			# ==================================================================
+			# CLINICAL 8-PHASE HUMAN WALKING GAIT (PERRY / 3 FOOT ROCKERS)
+			# ==================================================================
+			var tL: float = _stride_phase
+			var tR: float = fposmod(_stride_phase + 0.5, 1.0)
+			var amp: float = clampf(maxf(0.55, w_spd * 1.28), 0.55, 1.08)
+
+			# Sample exact clinical sagittal curves for Left & Right legs
+			var l_hip_x: float = _sample_cyclic_curve(tL, WALK_HIP_X) * amp
+			var l_kn_x: float  = _sample_cyclic_curve(tL, WALK_KNEE_X) * amp
+			var l_an_x: float  = _sample_cyclic_curve(tL, WALK_ANKLE_X) * amp
+			var l_toe_x: float = _sample_cyclic_curve(tL, WALK_TOE_X) * amp
+			var l_hip_z: float = _sample_cyclic_curve(tL, WALK_HIP_Z) * amp
+
+			var r_hip_x: float = _sample_cyclic_curve(tR, WALK_HIP_X) * amp
+			var r_kn_x: float  = _sample_cyclic_curve(tR, WALK_KNEE_X) * amp
+			var r_an_x: float  = _sample_cyclic_curve(tR, WALK_ANKLE_X) * amp
+			var r_toe_x: float = _sample_cyclic_curve(tR, WALK_TOE_X) * amp
+			var r_hip_z: float = -_sample_cyclic_curve(tR, WALK_HIP_Z) * amp
+
+			# Natural slight external foot progression (3° turnout) + stance-to-swing micro-twist
+			hip_l_rot = Vector3(l_hip_x, -3.5 - sin(tL * TAU) * 3.0, l_hip_z)
+			kn_l_rot  = Vector3(l_kn_x, 0.0, 0.0)
+			an_l_rot  = Vector3(l_an_x, 0.0, -l_hip_z * 0.45)
+			toe_l_rot = Vector3(l_toe_x, 0.0, 0.0)
+
+			hip_r_rot = Vector3(r_hip_x, 3.5 + sin(tR * TAU) * 3.0, r_hip_z)
+			kn_r_rot  = Vector3(r_kn_x, 0.0, 0.0)
+			an_r_rot  = Vector3(r_an_x, 0.0, -r_hip_z * 0.45)
+			toe_r_rot = Vector3(r_toe_x, 0.0, 0.0)
+
+			# EXACT FORWARD-KINEMATIC GROUNDING: Pelvis Y tracks lowest planted foot (zero float/sink!)
+			var reach_l: float = _compute_leg_reach_down(l_hip_x, l_kn_x, l_an_x)
+			var reach_r: float = _compute_leg_reach_down(r_hip_x, r_kn_x, r_an_x)
+			var ground_pelv_y: float = clampf(maxf(reach_l, reach_r), 0.84, 0.96)
+
+			# Lateral CoM weight shift over stance leg + Pelvic Yaw + Trendelenburg Pelvic List
+			var s_cyc: float = sin(tL * TAU)
+			var c_cyc: float = cos(tL * TAU)
+			pelv_pos = Vector3(-s_cyc * 0.024 * amp, ground_pelv_y, 0.0)
+			pelv_rot = Vector3(-2.5 * amp, -c_cyc * 7.5 * amp, s_cyc * 4.0 * amp + turn_lean * 3.0)
+
+			# Counter-rotating spine & ribcage (cancels pelvic yaw for smooth forward gaze!)
+			sp_low_rot = Vector3(-1.8 * amp, c_cyc * 4.2 * amp, -s_cyc * 2.4 * amp)
+			sp_up_rot  = Vector3(-1.2 * amp, c_cyc * 5.2 * amp, -s_cyc * 1.6 * amp)
+			chest_rot  = Vector3(-0.8 * amp, c_cyc * 4.0 * amp, 0.0)
+			neck_rot   = Vector3(2.0 * amp, -c_cyc * 3.8 * amp, 0.0)
+			head_rot   = Vector3(2.2 * amp, -c_cyc * 3.2 * amp, -turn_lean * 2.5)
+
+			# Counter-phase natural arm pendulum (opposite leg drives opposite arm with elbow lag)
+			var arm_l_sw: float = -c_cyc * 22.0 * amp
+			var arm_r_sw: float =  c_cyc * 22.0 * amp
+			var lag_l: float = -cos((tL - 0.07) * TAU)
+			var lag_r: float =  cos((tL - 0.07) * TAU)
+			clav_l_rot = Vector3(0.0, -c_cyc * 3.8 * amp, 1.5)
+			clav_r_rot = Vector3(0.0,  c_cyc * 3.8 * amp, -1.5)
+			sh_l_rot = Vector3(arm_l_sw, 0.0, 9.0)
+			el_l_rot = Vector3(16.0 + maxf(0.0, lag_l) * 26.0 * amp, 0.0, 0.0)
+			fa_l_rot = Vector3(0.0, 14.0, 0.0)
+			wr_l_rot = Vector3(lag_l * 7.0 * amp, 0.0, 0.0)
+
+			sh_r_rot = Vector3(arm_r_sw, 0.0, -9.0)
+			el_r_rot = Vector3(16.0 + maxf(0.0, lag_r) * 26.0 * amp, 0.0, 0.0)
+			fa_r_rot = Vector3(0.0, -14.0, 0.0)
+			wr_r_rot = Vector3(lag_r * 7.0 * amp, 0.0, 0.0)
+
+			c1_x = 12.0 + amp * 9.0 + absf(s_cyc) * 3.5
+			c2_x = 8.0 + amp * 6.5 + absf(c_cyc) * 4.0
+			c3_x = 6.0 + amp * 5.0
+
+		"run":
+			# ==================================================================
+			# CLINICAL ATHLETIC RUNNING GAIT (36% STANCE SPRING + 64% FLIGHT!)
+			# ==================================================================
+			var tL: float = _stride_phase
+			var tR: float = fposmod(_stride_phase + 0.5, 1.0)
+			var amp: float = clampf(w_spd, 0.72, 1.28)
+			# Blend smoothly from brisk walk to full sprint between w_spd 0.58 and 0.90
+			var run_blend: float = clampf((w_spd - 0.52) / 0.38, 0.0, 1.0)
+
+			var l_hip_x: float = lerpf(_sample_cyclic_curve(tL, WALK_HIP_X), _sample_cyclic_curve(tL, RUN_HIP_X), run_blend) * minf(1.12, amp)
+			var l_kn_x: float  = lerpf(_sample_cyclic_curve(tL, WALK_KNEE_X), _sample_cyclic_curve(tL, RUN_KNEE_X), run_blend) * minf(1.08, amp)
+			var l_an_x: float  = lerpf(_sample_cyclic_curve(tL, WALK_ANKLE_X), _sample_cyclic_curve(tL, RUN_ANKLE_X), run_blend)
+			var l_toe_x: float = lerpf(_sample_cyclic_curve(tL, WALK_TOE_X), _sample_cyclic_curve(tL, RUN_TOE_X), run_blend)
+
+			var r_hip_x: float = lerpf(_sample_cyclic_curve(tR, WALK_HIP_X), _sample_cyclic_curve(tR, RUN_HIP_X), run_blend) * minf(1.12, amp)
+			var r_kn_x: float  = lerpf(_sample_cyclic_curve(tR, WALK_KNEE_X), _sample_cyclic_curve(tR, RUN_KNEE_X), run_blend) * minf(1.08, amp)
+			var r_an_x: float  = lerpf(_sample_cyclic_curve(tR, WALK_ANKLE_X), _sample_cyclic_curve(tR, RUN_ANKLE_X), run_blend)
+			var r_toe_x: float = lerpf(_sample_cyclic_curve(tR, WALK_TOE_X), _sample_cyclic_curve(tR, RUN_TOE_X), run_blend)
+
+			hip_l_rot = Vector3(l_hip_x, -2.5, -2.5)
+			kn_l_rot  = Vector3(l_kn_x, 0.0, 0.0)
+			an_l_rot  = Vector3(l_an_x, 0.0, 0.0)
+			toe_l_rot = Vector3(l_toe_x, 0.0, 0.0)
+
+			hip_r_rot = Vector3(r_hip_x, 2.5, 2.5)
+			kn_r_rot  = Vector3(r_kn_x, 0.0, 0.0)
+			an_r_rot  = Vector3(r_an_x, 0.0, 0.0)
+			toe_r_rot = Vector3(r_toe_x, 0.0, 0.0)
+
+			# Dynamic ground reach + true airborne flight arc during double-float phase!
+			var reach_l: float = _compute_leg_reach_down(l_hip_x, l_kn_x, l_an_x)
+			var reach_r: float = _compute_leg_reach_down(r_hip_x, r_kn_x, r_an_x)
+			var flight_arc: float = maxf(0.0, -sin(tL * TAU * 2.0)) * 0.055 * run_blend
+			var run_pelv_y: float = clampf(maxf(reach_l, reach_r) + flight_arc, 0.80, 0.99)
+
+			var c_cyc: float = cos(tL * TAU)
+			var s_cyc: float = sin(tL * TAU)
+			pelv_pos = Vector3(-s_cyc * 0.016, run_pelv_y, 0.0)
+			pelv_rot = Vector3(-7.5 * amp, -c_cyc * 11.0, turn_lean * 5.5)
+			sp_low_rot = Vector3(-6.0 * amp, c_cyc * 7.0, turn_lean * 3.5)
+			sp_up_rot  = Vector3(-5.0 * amp, c_cyc * 8.5, turn_lean * 2.5)
+			chest_rot  = Vector3(-3.0 * amp, c_cyc * 6.0, 0.0)
+			neck_rot   = Vector3(7.5 * amp, -c_cyc * 4.5, 0.0)
+			head_rot   = Vector3(9.0 * amp, -c_cyc * 4.5, -turn_lean * 3.5)
+
+			clav_l_rot = Vector3(0.0, -c_cyc * 9.0 * amp, 4.0)
+			clav_r_rot = Vector3(0.0,  c_cyc * 9.0 * amp, -4.0)
+			sh_l_rot = Vector3(-c_cyc * 50.0 * amp, 0.0, 12.0)
+			el_l_rot = Vector3(72.0 + maxf(0.0, -c_cyc) * 32.0, 0.0, 0.0)
+			fa_l_rot = Vector3(0.0, 24.0, 0.0)
+			wr_l_rot = Vector3(8.0, 0.0, 0.0)
+			fg_l_rot = Vector3(72.0, 0.0, 0.0)
+
+			sh_r_rot = Vector3(c_cyc * 50.0 * amp, 0.0, -12.0)
+			el_r_rot = Vector3(72.0 + maxf(0.0, c_cyc) * 32.0, 0.0, 0.0)
+			fa_r_rot = Vector3(0.0, -24.0, 0.0)
+			wr_r_rot = Vector3(8.0, 0.0, 0.0)
+			fg_r_rot = Vector3(75.0, 0.0, 0.0)
+
+			c1_x = 24.0 + amp * 24.0 + absf(s_cyc) * 5.0
+			c2_x = 15.0 + amp * 17.0 + absf(c_cyc) * 7.0
+			c3_x = 10.0 + amp * 13.0
+
+		"talk":
+			var g1: float = sin(_anim_t * 2.7)
+			var g2: float = sin(_anim_t * 4.3 + 1.1)
+			var g3: float = sin(_anim_t * 1.15)
+			var beat: float = maxf(0.0, sin(_anim_t * 3.4))
+
+			pelv_pos = Vector3(g3 * 0.025, 0.912 + absf(g1) * 0.008, 0.0)
+			pelv_rot = Vector3(0.0, g3 * 5.0, -g3 * 3.0)
+			sp_low_rot = Vector3(-3.0 - beat * 2.5, -g3 * 3.5, g3 * 2.0)
+			sp_up_rot = Vector3(-2.5, g1 * 4.0, g3 * 1.5)
+			chest_rot = Vector3(-2.0 + beat * 2.0, g1 * 4.5, 0.0)
+			neck_rot = Vector3(2.0 + g2 * 5.5, g1 * 4.0, g3 * 3.5)
+			head_rot = Vector3(3.0 + g2 * 7.5, g1 * 7.0, g3 * 5.5)
+
+			clav_r_rot = Vector3(0.0, 4.0 + beat * 5.0, -4.0 - beat * 5.0)
+			sh_r_rot = Vector3(38.0 + g1 * 18.0, 12.0 + g2 * 10.0, -16.0 - beat * 12.0)
+			el_r_rot = Vector3(76.0 + g2 * 18.0, 0.0, 0.0)
+			fa_r_rot = Vector3(0.0, 58.0 + g1 * 16.0, 0.0)
+			wr_r_rot = Vector3(-14.0 - g2 * 16.0, 0.0, -8.0)
+			fg_r_rot = Vector3(8.0 + beat * 10.0, 0.0, 0.0)
+
+			clav_l_rot = Vector3(0.0, -2.0 + maxf(0.0, -g1) * 4.0, 3.0 + maxf(0.0, -g1) * 4.0)
+			sh_l_rot = Vector3(26.0 - g1 * 14.0, -10.0 - g3 * 8.0, 14.0 + maxf(0.0, -g1) * 10.0)
+			el_l_rot = Vector3(68.0 - g1 * 16.0, 0.0, 0.0)
+			fa_l_rot = Vector3(0.0, -52.0 - g2 * 14.0, 0.0)
+			wr_l_rot = Vector3(-10.0 + g1 * 12.0, 0.0, 8.0)
+			fg_l_rot = Vector3(10.0, 0.0, 0.0)
+
+			hip_l_rot = Vector3(4.0, -8.0, -4.0); kn_l_rot = Vector3(-8.0, 0.0, 0.0); an_l_rot = Vector3(4.0, 0.0, 0.0)
+			hip_r_rot = Vector3(-4.0, 10.0, 4.0); kn_r_rot = Vector3(-9.0, 0.0, 0.0); an_r_rot = Vector3(5.0, 0.0, 0.0)
+
+		"attack_1":
+			var p: float = clampf(_state_time / 0.44, 0.0, 1.0)
+			if p < 0.28:
+				var k: float = p / 0.28
+				pelv_pos = Vector3(0.0, 0.90 - k * 0.06, 0.0)
+				pelv_rot = Vector3(-6.0 * k, -26.0 * k, 0.0)
+				sp_low_rot = Vector3(-4.0 * k, -14.0 * k, 0.0)
+				sp_up_rot = Vector3(4.0 * k, -18.0 * k, 0.0)
+				chest_rot = Vector3(6.0 * k, -14.0 * k, 0.0)
+				head_rot = Vector3(0.0, 46.0 * k, 0.0)
+				clav_r_rot = Vector3(0.0, -14.0 * k, -14.0 * k)
+				sh_r_rot = Vector3(126.0 * k, -28.0 * k, -32.0 * k)
+				el_r_rot = Vector3(64.0 * k, 0.0, 0.0)
+				fa_r_rot = Vector3(0.0, -25.0 * k, 0.0)
+				wr_r_rot = Vector3(-26.0 * k, 0.0, -14.0 * k)
+				fg_r_rot = Vector3(86.0, 0.0, 0.0)
+				sh_l_rot = Vector3(42.0 * k, 22.0 * k, 24.0 * k); el_l_rot = Vector3(72.0 * k, 0.0, 0.0)
+				hip_l_rot = Vector3(24.0 * k, -10.0, -6.0); kn_l_rot = Vector3(-28.0 * k, 0.0, 0.0); an_l_rot = Vector3(8.0 * k, 0.0, 0.0)
+				hip_r_rot = Vector3(-22.0 * k, 12.0, 6.0); kn_r_rot = Vector3(-22.0 * k, 0.0, 0.0); toe_r_rot = Vector3(24.0 * k, 0.0, 0.0)
+				c1_x = 18.0; c_sway_z = -18.0 * k
+			elif p < 0.64:
+				var k: float = (p - 0.28) / 0.36
+				var ease_k: float = 1.0 - pow(1.0 - k, 3.0)
+				pelv_pos = Vector3(0.0, 0.84, -0.06 * ease_k)
+				pelv_rot = Vector3(-10.0, lerpf(-26.0, 24.0, ease_k), 4.0)
+				sp_low_rot = Vector3(-8.0, lerpf(-14.0, 16.0, ease_k), 0.0)
+				sp_up_rot = Vector3(-6.0, lerpf(-18.0, 22.0, ease_k), 0.0)
+				chest_rot = Vector3(-4.0, lerpf(-14.0, 18.0, ease_k), 0.0)
+				head_rot = Vector3(8.0, lerpf(46.0, -34.0, ease_k), 0.0)
+				clav_r_rot = Vector3(0.0, lerpf(-14.0, 16.0, ease_k), lerpf(-14.0, 6.0, ease_k))
+				sh_r_rot = Vector3(lerpf(126.0, 24.0, ease_k), lerpf(-28.0, 52.0, ease_k), lerpf(-32.0, -14.0, ease_k))
+				el_r_rot = Vector3(lerpf(64.0, 14.0, ease_k), 0.0, 0.0)
+				fa_r_rot = Vector3(0.0, lerpf(-25.0, 55.0, ease_k), 0.0)
+				wr_r_rot = Vector3(lerpf(-26.0, 38.0, ease_k), 0.0, 14.0 * ease_k)
+				fg_r_rot = Vector3(88.0, 0.0, 0.0)
+				sh_l_rot = Vector3(-18.0 * ease_k, -20.0 * ease_k, 32.0); el_l_rot = Vector3(54.0, 0.0, 0.0)
+				hip_l_rot = Vector3(34.0, -8.0, -6.0); kn_l_rot = Vector3(-38.0, 0.0, 0.0); an_l_rot = Vector3(12.0, 0.0, 0.0)
+				hip_r_rot = Vector3(-28.0, 14.0, 6.0); kn_r_rot = Vector3(-22.0, 0.0, 0.0); toe_r_rot = Vector3(36.0, 0.0, 0.0)
+				c1_x = 38.0; c2_x = 24.0; c_sway_z = 24.0 * ease_k
+			else:
+				var k: float = (p - 0.64) / 0.36
+				pelv_pos = Vector3(0.0, lerpf(0.84, 0.90, k), 0.0)
+				pelv_rot = Vector3(-6.0 * (1.0 - k), 20.0 * (1.0 - k), 0.0)
+				sp_up_rot = Vector3(-4.0 * (1.0 - k), 16.0 * (1.0 - k), 0.0)
+				sh_r_rot = Vector3(lerpf(24.0, 18.0, k), lerpf(48.0, 10.0, k), -14.0)
+				el_r_rot = Vector3(lerpf(16.0, 34.0, k), 0.0, 0.0)
+				fg_r_rot = Vector3(78.0, 0.0, 0.0)
+				sh_l_rot = Vector3(28.0, 14.0, 18.0); el_l_rot = Vector3(62.0, 0.0, 0.0)
+				hip_l_rot = Vector3(18.0 * (1.0 - k), 0.0, -4.0); kn_l_rot = Vector3(-18.0, 0.0, 0.0)
+				hip_r_rot = Vector3(-16.0 * (1.0 - k), 0.0, 4.0); kn_r_rot = Vector3(-16.0, 0.0, 0.0)
+				c1_x = 22.0; c2_x = 14.0
+
+		"attack_2":
+			var p: float = clampf(_state_time / 0.44, 0.0, 1.0)
+			if p < 0.26:
+				var k: float = p / 0.26
+				pelv_pos = Vector3(0.0, 0.85, 0.0)
+				pelv_rot = Vector3(-8.0, 28.0 * k, 0.0)
+				sp_low_rot = Vector3(-6.0, 16.0 * k, 0.0)
+				sp_up_rot = Vector3(-4.0, 22.0 * k, 0.0)
+				head_rot = Vector3(4.0, -48.0 * k, 0.0)
+				clav_r_rot = Vector3(0.0, 16.0 * k, 4.0)
+				sh_r_rot = Vector3(56.0 * k, 58.0 * k, -18.0)
+				el_r_rot = Vector3(78.0 * k, 0.0, 0.0)
+				fa_r_rot = Vector3(0.0, 62.0 * k, 0.0)
+				fg_r_rot = Vector3(86.0, 0.0, 0.0)
+				hip_l_rot = Vector3(-18.0 * k, 0.0, -6.0); kn_l_rot = Vector3(-24.0 * k, 0.0, 0.0)
+				hip_r_rot = Vector3(26.0 * k, 0.0, 6.0); kn_r_rot = Vector3(-30.0 * k, 0.0, 0.0); an_r_rot = Vector3(8.0 * k, 0.0, 0.0)
+				c1_x = 26.0; c_sway_z = 16.0 * k
+			elif p < 0.66:
+				var k: float = (p - 0.26) / 0.40
+				var ease_k: float = 1.0 - pow(1.0 - k, 3.0)
+				pelv_pos = Vector3(0.0, 0.84, -0.05 * ease_k)
+				pelv_rot = Vector3(-10.0, lerpf(28.0, -28.0, ease_k), -4.0)
+				sp_low_rot = Vector3(-6.0, lerpf(16.0, -18.0, ease_k), 0.0)
+				sp_up_rot = Vector3(-4.0, lerpf(22.0, -24.0, ease_k), 0.0)
+				chest_rot = Vector3(-2.0, lerpf(12.0, -18.0, ease_k), 0.0)
+				head_rot = Vector3(8.0, lerpf(-48.0, 38.0, ease_k), 0.0)
+				clav_r_rot = Vector3(0.0, lerpf(16.0, -16.0, ease_k), -6.0)
+				sh_r_rot = Vector3(64.0, lerpf(58.0, -48.0, ease_k), -58.0 * ease_k)
+				el_r_rot = Vector3(lerpf(78.0, 12.0, ease_k), 0.0, 0.0)
+				fa_r_rot = Vector3(0.0, lerpf(62.0, -45.0, ease_k), 0.0)
+				wr_r_rot = Vector3(28.0 * ease_k, 0.0, -16.0 * ease_k)
+				fg_r_rot = Vector3(88.0, 0.0, 0.0)
+				sh_l_rot = Vector3(32.0, 18.0, 26.0); el_l_rot = Vector3(66.0, 0.0, 0.0)
+				hip_l_rot = Vector3(-24.0, -10.0, -6.0); kn_l_rot = Vector3(-22.0, 0.0, 0.0); toe_l_rot = Vector3(30.0, 0.0, 0.0)
+				hip_r_rot = Vector3(32.0, 12.0, 6.0); kn_r_rot = Vector3(-34.0, 0.0, 0.0); an_r_rot = Vector3(10.0, 0.0, 0.0)
+				c1_x = 40.0; c2_x = 26.0; c_sway_z = -24.0 * ease_k
+			else:
+				var k: float = (p - 0.66) / 0.34
+				pelv_pos = Vector3(0.0, lerpf(0.84, 0.90, k), 0.0)
+				pelv_rot = Vector3(-6.0 * (1.0 - k), -20.0 * (1.0 - k), 0.0)
+				sh_r_rot = Vector3(lerpf(58.0, 16.0, k), -24.0 * (1.0 - k), -22.0)
+				el_r_rot = Vector3(lerpf(16.0, 34.0, k), 0.0, 0.0)
+				fg_r_rot = Vector3(78.0, 0.0, 0.0)
+				c1_x = 24.0; c2_x = 14.0
+
+		"attack_3":
+			var p: float = clampf(_state_time / 0.52, 0.0, 1.0)
+			if p < 0.34:
+				var k: float = p / 0.34
+				pelv_pos = Vector3(0.0, 0.92 - k * 0.04, 0.04 * k)
+				pelv_rot = Vector3(6.0 * k, -14.0 * k, 0.0)
+				sp_low_rot = Vector3(8.0 * k, -8.0 * k, 0.0)
+				sp_up_rot = Vector3(10.0 * k, -8.0 * k, 0.0)
+				chest_rot = Vector3(8.0 * k, 0.0, 0.0)
+				head_rot = Vector3(-10.0 * k, 14.0 * k, 0.0)
+				clav_r_rot = Vector3(0.0, -8.0 * k, -18.0 * k)
+				clav_l_rot = Vector3(0.0, 8.0 * k, 14.0 * k)
+				sh_r_rot = Vector3(156.0 * k, -10.0 * k, -14.0 * k)
+				el_r_rot = Vector3(52.0 * k, 0.0, 0.0)
+				wr_r_rot = Vector3(-32.0 * k, 0.0, 0.0)
+				fg_r_rot = Vector3(88.0, 0.0, 0.0)
+				sh_l_rot = Vector3(118.0 * k, 18.0 * k, 18.0 * k); el_l_rot = Vector3(58.0 * k, 0.0, 0.0)
+				hip_l_rot = Vector3(20.0 * k, 0.0, -6.0); kn_l_rot = Vector3(-26.0 * k, 0.0, 0.0)
+				hip_r_rot = Vector3(-22.0 * k, 0.0, 6.0); kn_r_rot = Vector3(-26.0 * k, 0.0, 0.0)
+				c1_x = 16.0
+			elif p < 0.68:
+				var k: float = (p - 0.34) / 0.34
+				var ease_k: float = 1.0 - pow(1.0 - k, 3.0)
+				pelv_pos = Vector3(0.0, lerpf(0.88, 0.76, ease_k), -0.10 * ease_k)
+				pelv_rot = Vector3(lerpf(6.0, -18.0, ease_k), 12.0 * ease_k, 0.0)
+				sp_low_rot = Vector3(lerpf(8.0, -16.0, ease_k), 8.0 * ease_k, 0.0)
+				sp_up_rot = Vector3(lerpf(10.0, -14.0, ease_k), 10.0 * ease_k, 0.0)
+				head_rot = Vector3(18.0 * ease_k, -12.0 * ease_k, 0.0)
+				clav_r_rot = Vector3(0.0, 14.0 * ease_k, 8.0 * ease_k)
+				sh_r_rot = Vector3(lerpf(156.0, 18.0, ease_k), 16.0 * ease_k, -12.0)
+				el_r_rot = Vector3(lerpf(52.0, 10.0, ease_k), 0.0, 0.0)
+				wr_r_rot = Vector3(lerpf(-32.0, 44.0, ease_k), 0.0, 0.0)
+				fg_r_rot = Vector3(90.0, 0.0, 0.0)
+				sh_l_rot = Vector3(-28.0 * ease_k, -14.0, 26.0); el_l_rot = Vector3(48.0, 0.0, 0.0)
+				hip_l_rot = Vector3(46.0 * ease_k, 0.0, -6.0); kn_l_rot = Vector3(-56.0 * ease_k, 0.0, 0.0); an_l_rot = Vector3(16.0 * ease_k, 0.0, 0.0)
+				hip_r_rot = Vector3(-40.0 * ease_k, 0.0, 6.0); kn_r_rot = Vector3(-26.0, 0.0, 0.0); toe_r_rot = Vector3(44.0 * ease_k, 0.0, 0.0)
+				c1_x = 52.0; c2_x = 32.0; c3_x = 20.0
+			else:
+				var k: float = (p - 0.68) / 0.32
+				pelv_pos = Vector3(0.0, lerpf(0.76, 0.90, k), -0.10 * (1.0 - k))
+				pelv_rot = Vector3(-18.0 * (1.0 - k), 12.0 * (1.0 - k), 0.0)
+				sp_low_rot = Vector3(-14.0 * (1.0 - k), 0.0, 0.0)
+				sh_r_rot = Vector3(18.0, 12.0 * (1.0 - k), -14.0)
+				el_r_rot = Vector3(lerpf(14.0, 34.0, k), 0.0, 0.0)
+				fg_r_rot = Vector3(78.0, 0.0, 0.0)
+				c1_x = 28.0; c2_x = 18.0
+
+		"block":
+			var br: float = sin(_anim_t * 3.2)
+			pelv_pos = Vector3(0.0, 0.83 + br * 0.008, 0.0)
+			pelv_rot = Vector3(-8.0, 24.0, 0.0)
+			sp_low_rot = Vector3(-6.0, 8.0, 0.0)
+			sp_up_rot = Vector3(-4.0, 8.0, 0.0)
+			chest_rot = Vector3(-2.0, 6.0, 0.0)
+			neck_rot = Vector3(6.0, -18.0, 0.0)
+			head_rot = Vector3(6.0, -24.0, 0.0)
+			clav_l_rot = Vector3(0.0, 12.0, 6.0)
+			sh_l_rot = Vector3(78.0, -34.0, 10.0); el_l_rot = Vector3(84.0, 0.0, 0.0); fa_l_rot = Vector3(0.0, -24.0, 0.0); fg_l_rot = Vector3(85.0, 0.0, 0.0)
+			clav_r_rot = Vector3(0.0, -10.0, -6.0)
+			sh_r_rot = Vector3(34.0, -24.0, -26.0); el_r_rot = Vector3(68.0, 0.0, 0.0); wr_r_rot = Vector3(-14.0, 0.0, 0.0); fg_r_rot = Vector3(86.0, 0.0, 0.0)
+			hip_l_rot = Vector3(28.0, -12.0, -8.0); kn_l_rot = Vector3(-34.0, 0.0, 0.0); an_l_rot = Vector3(12.0, 0.0, 0.0)
+			hip_r_rot = Vector3(-22.0, 16.0, 8.0); kn_r_rot = Vector3(-28.0, 0.0, 0.0); toe_r_rot = Vector3(20.0, 0.0, 0.0)
+			c1_x = 18.0; c2_x = 12.0
+
+		"parry":
+			var p: float = clampf(_state_time / 0.34, 0.0, 1.0)
+			var snap: float = sin(p * PI)
+			pelv_pos = Vector3(0.0, 0.84, -0.04 * snap)
+			pelv_rot = Vector3(-8.0, lerpf(22.0, -16.0, snap), 0.0)
+			sp_up_rot = Vector3(-4.0, lerpf(16.0, -20.0, snap), 0.0)
+			head_rot = Vector3(4.0, lerpf(-22.0, 16.0, snap), 0.0)
+			clav_l_rot = Vector3(0.0, lerpf(12.0, -14.0, snap), 10.0 * snap)
+			sh_l_rot = Vector3(86.0, lerpf(-32.0, 38.0, snap), 36.0 * snap)
+			el_l_rot = Vector3(lerpf(82.0, 32.0, snap), 0.0, 0.0)
+			fa_l_rot = Vector3(0.0, lerpf(-20.0, 48.0, snap), 0.0)
+			fg_l_rot = Vector3(86.0, 0.0, 0.0)
+			sh_r_rot = Vector3(68.0 * snap + 24.0, -18.0, -24.0); el_r_rot = Vector3(48.0, 0.0, 0.0); fg_r_rot = Vector3(88.0, 0.0, 0.0)
+			hip_l_rot = Vector3(26.0, -10.0, -8.0); kn_l_rot = Vector3(-30.0, 0.0, 0.0); an_l_rot = Vector3(10.0, 0.0, 0.0)
+			hip_r_rot = Vector3(-20.0, 14.0, 8.0); kn_r_rot = Vector3(-24.0, 0.0, 0.0)
+			c1_x = 34.0; c2_x = 22.0; c_sway_z = -22.0 * snap
+
+		"dodge":
+			pelv_pos = Vector3(0.0, 0.70, 0.0)
+			pelv_rot = Vector3(-22.0, 0.0, turn_lean * 12.0)
+			sp_low_rot = Vector3(-16.0, 0.0, 0.0)
+			sp_up_rot = Vector3(-12.0, 0.0, 0.0)
+			neck_rot = Vector3(16.0, 0.0, 0.0); head_rot = Vector3(18.0, 0.0, 0.0)
+			clav_l_rot = Vector3(0.0, -10.0, 6.0); clav_r_rot = Vector3(0.0, -10.0, -6.0)
+			sh_l_rot = Vector3(-44.0, 0.0, 22.0); el_l_rot = Vector3(52.0, 0.0, 0.0)
+			sh_r_rot = Vector3(-44.0, 0.0, -22.0); el_r_rot = Vector3(52.0, 0.0, 0.0)
+			fg_l_rot = Vector3(75.0, 0.0, 0.0); fg_r_rot = Vector3(75.0, 0.0, 0.0)
+			hip_l_rot = Vector3(52.0, 0.0, -4.0); kn_l_rot = Vector3(-74.0, 0.0, 0.0); an_l_rot = Vector3(18.0, 0.0, 0.0)
+			hip_r_rot = Vector3(-36.0, 0.0, 4.0); kn_r_rot = Vector3(-54.0, 0.0, 0.0); toe_r_rot = Vector3(42.0, 0.0, 0.0)
+			c1_x = 58.0; c2_x = 34.0; c3_x = 22.0
+
+		"seal_cast":
+			var p: float = clampf(_state_time / 0.55, 0.0, 1.0)
+			if p < 0.42:
+				var k: float = p / 0.42
+				pelv_pos = Vector3(0.0, 0.87, 0.0)
+				sp_low_rot = Vector3(-8.0 * k, 0.0, 0.0)
+				sh_l_rot = Vector3(52.0 * k, -24.0 * k, 12.0); el_l_rot = Vector3(92.0 * k, 0.0, 0.0)
+				sh_r_rot = Vector3(52.0 * k, 24.0 * k, -12.0); el_r_rot = Vector3(92.0 * k, 0.0, 0.0)
+				fa_l_rot = Vector3(0.0, -42.0 * k, 0.0); fa_r_rot = Vector3(0.0, 42.0 * k, 0.0)
+				fg_l_rot = Vector3(12.0, 0.0, 0.0); fg_r_rot = Vector3(12.0, 0.0, 0.0)
+				kn_l_rot = Vector3(-18.0 * k, 0.0, 0.0); kn_r_rot = Vector3(-18.0 * k, 0.0, 0.0)
+				c1_x = 20.0
+			else:
+				var k: float = clampf((p - 0.42) / 0.38, 0.0, 1.0)
+				pelv_pos = Vector3(0.0, 0.93, 0.0)
+				sp_low_rot = Vector3(6.0 * k, 0.0, 0.0); sp_up_rot = Vector3(8.0 * k, 0.0, 0.0); chest_rot = Vector3(6.0 * k, 0.0, 0.0)
+				head_rot = Vector3(-14.0 * k, 0.0, 0.0)
+				clav_l_rot = Vector3(0.0, 10.0 * k, 14.0 * k); clav_r_rot = Vector3(0.0, -10.0 * k, -14.0 * k)
+				sh_l_rot = Vector3(124.0 * k, 24.0 * k, 34.0 * k); el_l_rot = Vector3(18.0, 0.0, 0.0)
+				sh_r_rot = Vector3(124.0 * k, -24.0 * k, -34.0 * k); el_r_rot = Vector3(18.0, 0.0, 0.0)
+				fa_l_rot = Vector3(0.0, -64.0 * k, 0.0); fa_r_rot = Vector3(0.0, 64.0 * k, 0.0)
+				wr_l_rot = Vector3(-24.0 * k, 0.0, 0.0); wr_r_rot = Vector3(-24.0 * k, 0.0, 0.0)
+				fg_l_rot = Vector3(4.0, 0.0, 0.0); fg_r_rot = Vector3(4.0, 0.0, 0.0)
+				c1_x = 38.0; c2_x = 24.0
+
+		"hurt":
+			pelv_pos = Vector3(0.0, 0.87, 0.05)
+			pelv_rot = Vector3(10.0, 0.0, 0.0)
+			sp_low_rot = Vector3(12.0, 0.0, 0.0); sp_up_rot = Vector3(14.0, 0.0, 0.0)
+			neck_rot = Vector3(12.0, 0.0, 0.0); head_rot = Vector3(16.0, 0.0, 0.0)
+			sh_l_rot = Vector3(18.0, 0.0, 36.0); el_l_rot = Vector3(42.0, 0.0, 0.0)
+			sh_r_rot = Vector3(18.0, 0.0, -36.0); el_r_rot = Vector3(42.0, 0.0, 0.0)
+			kn_l_rot = Vector3(-18.0, 0.0, 0.0); kn_r_rot = Vector3(-18.0, 0.0, 0.0)
+			c1_x = 26.0
+
+		"death":
+			pelv_pos = Vector3(0.0, 0.24, 0.0)
+			pelv_rot = Vector3(-86.0, 0.0, 0.0)
+			sh_l_rot = Vector3(20.0, 0.0, 42.0); el_l_rot = Vector3(24.0, 0.0, 0.0)
+			sh_r_rot = Vector3(20.0, 0.0, -42.0); el_r_rot = Vector3(24.0, 0.0, 0.0)
+			kn_l_rot = Vector3(-14.0, 0.0, 0.0); kn_r_rot = Vector3(-20.0, 0.0, 0.0)
+
+		"work":
+			var wp: float = sin(_stride_phase * TAU)
+			pelv_pos = Vector3(0.0, 0.90 - absf(wp) * 0.018, 0.0)
+			sp_low_rot = Vector3(-8.0 - wp * 4.0, wp * 4.0, 0.0)
+			sp_up_rot = Vector3(-6.0 - wp * 3.0, wp * 5.0, 0.0)
+			head_rot = Vector3(14.0, 0.0, 0.0)
+			clav_r_rot = Vector3(0.0, wp * 6.0, -wp * 6.0)
+			sh_r_rot = Vector3(62.0 - wp * 36.0, -8.0, -14.0)
+			el_r_rot = Vector3(52.0 + wp * 26.0, 0.0, 0.0)
+			wr_r_rot = Vector3(wp * 24.0, 0.0, 0.0)
+			fg_r_rot = Vector3(80.0, 0.0, 0.0)
+			sh_l_rot = Vector3(38.0, 12.0, 14.0); el_l_rot = Vector3(54.0, 0.0, 0.0)
+
+	# --- STRICT REAL HUMAN ANATOMICAL JOINT ROM LIMITS (VERIFIED RIGHT-HAND SIGNS!) ---
+	sp_low_rot = _clamp_vec(sp_low_rot, Vector3(-32.0, -28.0, -18.0), Vector3(24.0, 28.0, 18.0))
+	sp_up_rot  = _clamp_vec(sp_up_rot,  Vector3(-28.0, -32.0, -16.0), Vector3(22.0, 32.0, 16.0))
+	chest_rot  = _clamp_vec(chest_rot,  Vector3(-18.0, -24.0, -12.0), Vector3(18.0, 24.0, 12.0))
+	neck_rot   = _clamp_vec(neck_rot,   Vector3(-26.0, -38.0, -20.0), Vector3(28.0, 38.0, 20.0))
+	head_rot   = _clamp_vec(head_rot,   Vector3(-32.0, -52.0, -26.0), Vector3(32.0, 52.0, 26.0))
+
+	# Clavicles: strictly 2-DOF
+	clav_l_rot = Vector3(0.0, clampf(clav_l_rot.y, -18.0, 18.0), clampf(clav_l_rot.z, -12.0, 22.0))
+	clav_r_rot = Vector3(0.0, clampf(clav_r_rot.y, -18.0, 18.0), clampf(clav_r_rot.z, -22.0, 12.0))
+
+	# Elbows: strictly 1-DOF hinge (+2° straight to +142° forward bend — NEVER bends backward!)
+	el_l_rot = Vector3(clampf(el_l_rot.x, 2.0, 142.0), 0.0, 0.0)
+	el_r_rot = Vector3(clampf(el_r_rot.x, 2.0, 142.0), 0.0, 0.0)
+
+	# Forearms: strictly 1-DOF radioulnar pronation/supination (Y)
+	fa_l_rot = Vector3(0.0, clampf(fa_l_rot.y, -85.0, 85.0), 0.0)
+	fa_r_rot = Vector3(0.0, clampf(fa_r_rot.y, -85.0, 85.0), 0.0)
+
+	# Wrists: 2-DOF & Fingers: 1-DOF curl (+X curls inward)
+	wr_l_rot = Vector3(clampf(wr_l_rot.x, -60.0, 60.0), 0.0, clampf(wr_l_rot.z, -28.0, 28.0))
+	wr_r_rot = Vector3(clampf(wr_r_rot.x, -60.0, 60.0), 0.0, clampf(wr_r_rot.z, -28.0, 28.0))
+	fg_l_rot = Vector3(clampf(fg_l_rot.x, 0.0, 92.0), 0.0, 0.0)
+	fg_r_rot = Vector3(clampf(fg_r_rot.x, 0.0, 92.0), 0.0, 0.0)
+
+	# Hips: 3-DOF (-28° extension to +120° flexion)
+	hip_l_rot = _clamp_vec(hip_l_rot, Vector3(-32.0, -35.0, -30.0), Vector3(120.0, 35.0, 20.0))
+	hip_r_rot = _clamp_vec(hip_r_rot, Vector3(-32.0, -35.0, -20.0), Vector3(120.0, 35.0, 30.0))
+
+	# Knees: strictly 1-DOF hinge (-142° max backward bend to -2° straight — NEVER bends forward!)
+	kn_l_rot = Vector3(clampf(kn_l_rot.x, -142.0, -2.0), 0.0, 0.0)
+	kn_r_rot = Vector3(clampf(kn_r_rot.x, -142.0, -2.0), 0.0, 0.0)
+
+	# Ankles: 2-DOF (-42° plantarflexion to +28° dorsiflexion) & Toes: 1-DOF MTP (+X push-off)
+	an_l_rot  = Vector3(clampf(an_l_rot.x, -42.0, 28.0), 0.0, clampf(an_l_rot.z, -16.0, 16.0))
+	an_r_rot  = Vector3(clampf(an_r_rot.x, -42.0, 28.0), 0.0, clampf(an_r_rot.z, -16.0, 16.0))
+	toe_l_rot = Vector3(clampf(toe_l_rot.x, -10.0, 56.0), 0.0, 0.0)
+	toe_r_rot = Vector3(clampf(toe_r_rot.x, -10.0, 56.0), 0.0, 0.0)
+
+	# --- SMOOTHLY INTERPOLATE ALL 26 ANATOMICAL JOINTS ---
+	_pelvis.position = _pelvis.position.lerp(pelv_pos, blend)
+	_pelvis.rotation_degrees = _pelvis.rotation_degrees.lerp(pelv_rot, blend)
+	_spine_lower.rotation_degrees = _spine_lower.rotation_degrees.lerp(sp_low_rot, blend)
+	_spine_upper.rotation_degrees = _spine_upper.rotation_degrees.lerp(sp_up_rot, blend)
+	_chest.rotation_degrees = _chest.rotation_degrees.lerp(chest_rot, blend)
+	_neck.rotation_degrees = _neck.rotation_degrees.lerp(neck_rot, blend)
+	_head.rotation_degrees = _head.rotation_degrees.lerp(head_rot, blend)
+
+	_clav_l.rotation_degrees = _clav_l.rotation_degrees.lerp(clav_l_rot, blend)
+	_sh_l.rotation_degrees = _sh_l.rotation_degrees.lerp(sh_l_rot, blend)
+	_el_l.rotation_degrees = _el_l.rotation_degrees.lerp(el_l_rot, blend)
+	_fa_l.rotation_degrees = _fa_l.rotation_degrees.lerp(fa_l_rot, blend)
+	_wr_l.rotation_degrees = _wr_l.rotation_degrees.lerp(wr_l_rot, blend)
+	_fg_l.rotation_degrees = _fg_l.rotation_degrees.lerp(fg_l_rot, blend)
+
+	_clav_r.rotation_degrees = _clav_r.rotation_degrees.lerp(clav_r_rot, blend)
+	_sh_r.rotation_degrees = _sh_r.rotation_degrees.lerp(sh_r_rot, blend)
+	_el_r.rotation_degrees = _el_r.rotation_degrees.lerp(el_r_rot, blend)
+	_fa_r.rotation_degrees = _fa_r.rotation_degrees.lerp(fa_r_rot, blend)
+	_wr_r.rotation_degrees = _wr_r.rotation_degrees.lerp(wr_r_rot, blend)
+	_fg_r.rotation_degrees = _fg_r.rotation_degrees.lerp(fg_r_rot, blend)
+
+	_hip_l.rotation_degrees = _hip_l.rotation_degrees.lerp(hip_l_rot, blend)
+	_kn_l.rotation_degrees = _kn_l.rotation_degrees.lerp(kn_l_rot, blend)
+	_an_l.rotation_degrees = _an_l.rotation_degrees.lerp(an_l_rot, blend)
+	_toe_l.rotation_degrees = _toe_l.rotation_degrees.lerp(toe_l_rot, blend)
+
+	_hip_r.rotation_degrees = _hip_r.rotation_degrees.lerp(hip_r_rot, blend)
+	_kn_r.rotation_degrees = _kn_r.rotation_degrees.lerp(kn_r_rot, blend)
+	_an_r.rotation_degrees = _an_r.rotation_degrees.lerp(an_r_rot, blend)
+	_toe_r.rotation_degrees = _toe_r.rotation_degrees.lerp(toe_r_rot, blend)
+
+	# Dynamic tunic flaps (push forward when front thigh flexes +X)
+	var max_fwd_leg: float = maxf(maxf(0.0, hip_l_rot.x), maxf(0.0, hip_r_rot.x))
+	var max_bck_leg: float = maxf(maxf(0.0, -hip_l_rot.x), maxf(0.0, -hip_r_rot.x))
+	_skirt_front.rotation_degrees.x = lerpf(_skirt_front.rotation_degrees.x, max_fwd_leg * 0.45, blend)
+	_skirt_back.rotation_degrees.x = lerpf(_skirt_back.rotation_degrees.x, -max_bck_leg * 0.42, blend)
+
+	# Dynamic 3-segment flowing faceted cloak (trailing BACKWARD along +Z via negative X rotation!)
+	if _cloak_seg1 != null:
+		_cloak_seg1.rotation_degrees.x = lerpf(_cloak_seg1.rotation_degrees.x, -c1_x, blend * 0.82)
+		_cloak_seg1.rotation_degrees.z = lerpf(_cloak_seg1.rotation_degrees.z, c_sway_z * 0.45, blend * 0.72)
+	if _cloak_seg2 != null:
+		_cloak_seg2.rotation_degrees.x = lerpf(_cloak_seg2.rotation_degrees.x, -c2_x, blend * 0.68)
+		_cloak_seg2.rotation_degrees.z = lerpf(_cloak_seg2.rotation_degrees.z, c_sway_z * 0.65, blend * 0.58)
+	if _cloak_seg3 != null:
+		_cloak_seg3.rotation_degrees.x = lerpf(_cloak_seg3.rotation_degrees.x, -c3_x, blend * 0.55)
+		_cloak_seg3.rotation_degrees.z = lerpf(_cloak_seg3.rotation_degrees.z, c_sway_z * 0.85, blend * 0.48)

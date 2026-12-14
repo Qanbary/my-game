@@ -1,0 +1,1551 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "PHASE_02",
+  "total_slots": 43,
+  "slots": {
+    "head_hair": {
+      "slot_id": "head_hair",
+      "region": "head",
+      "compatible_categories": [
+        "hair"
+      ],
+      "attachment_anchors": [
+        "head_top"
+      ],
+      "render_layers": [
+        "hair"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": null
+    },
+    "head_beard": {
+      "slot_id": "head_beard",
+      "region": "head",
+      "compatible_categories": [
+        "beard"
+      ],
+      "attachment_anchors": [
+        "face"
+      ],
+      "render_layers": [
+        "beard"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": null
+    },
+    "head_headband": {
+      "slot_id": "head_headband",
+      "region": "head",
+      "compatible_categories": [
+        "headband"
+      ],
+      "attachment_anchors": [
+        "forehead"
+      ],
+      "render_layers": [
+        "helmet"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [
+        "head_helmet",
+        "head_cap",
+        "head_crown"
+      ],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": "head"
+    },
+    "head_cap": {
+      "slot_id": "head_cap",
+      "region": "head",
+      "compatible_categories": [
+        "cap"
+      ],
+      "attachment_anchors": [
+        "head_top"
+      ],
+      "render_layers": [
+        "helmet"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": true,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [
+        "head_helmet",
+        "head_headband",
+        "head_crown"
+      ],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": "head"
+    },
+    "head_helmet": {
+      "slot_id": "head_helmet",
+      "region": "head",
+      "compatible_categories": [
+        "helmet"
+      ],
+      "attachment_anchors": [
+        "head",
+        "head_top"
+      ],
+      "render_layers": [
+        "helmet"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": true,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [
+        "head_cap",
+        "head_headband",
+        "head_crown"
+      ],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": true,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": "head"
+    },
+    "head_crown": {
+      "slot_id": "head_crown",
+      "region": "head",
+      "compatible_categories": [
+        "crown"
+      ],
+      "attachment_anchors": [
+        "forehead",
+        "head_top"
+      ],
+      "render_layers": [
+        "helmet"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [
+        "head_helmet",
+        "head_cap",
+        "head_headband"
+      ],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": "head"
+    },
+    "head_face_protection": {
+      "slot_id": "head_face_protection",
+      "region": "head",
+      "compatible_categories": [
+        "face_protection",
+        "mask",
+        "scarf"
+      ],
+      "attachment_anchors": [
+        "face"
+      ],
+      "render_layers": [
+        "helmet"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": null
+    },
+    "torso_undergarment": {
+      "slot_id": "torso_undergarment",
+      "region": "torso",
+      "compatible_categories": [
+        "undergarment"
+      ],
+      "attachment_anchors": [
+        "chest",
+        "waist"
+      ],
+      "render_layers": [
+        "base_garment"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": null
+    },
+    "torso_tunic": {
+      "slot_id": "torso_tunic",
+      "region": "torso",
+      "compatible_categories": [
+        "tunic"
+      ],
+      "attachment_anchors": [
+        "chest",
+        "waist",
+        "shoulder_l",
+        "shoulder_r"
+      ],
+      "render_layers": [
+        "tunic"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": true,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [
+        "torso_shirt",
+        "torso_robe"
+      ],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": null
+    },
+    "torso_shirt": {
+      "slot_id": "torso_shirt",
+      "region": "torso",
+      "compatible_categories": [
+        "shirt"
+      ],
+      "attachment_anchors": [
+        "chest",
+        "waist"
+      ],
+      "render_layers": [
+        "tunic"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": true,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [
+        "torso_tunic"
+      ],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": null
+    },
+    "torso_robe": {
+      "slot_id": "torso_robe",
+      "region": "torso",
+      "compatible_categories": [
+        "robe"
+      ],
+      "attachment_anchors": [
+        "chest",
+        "waist",
+        "pelvis"
+      ],
+      "render_layers": [
+        "tunic"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": true,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [
+        "torso_tunic",
+        "torso_outer_garment"
+      ],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": "armor"
+    },
+    "torso_outer_garment": {
+      "slot_id": "torso_outer_garment",
+      "region": "torso",
+      "compatible_categories": [
+        "outer_garment",
+        "coat"
+      ],
+      "attachment_anchors": [
+        "chest",
+        "waist"
+      ],
+      "render_layers": [
+        "tunic"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": true,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [
+        "torso_robe"
+      ],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": "armor"
+    },
+    "torso_leather_armor": {
+      "slot_id": "torso_leather_armor",
+      "region": "torso",
+      "compatible_categories": [
+        "leather_armor"
+      ],
+      "attachment_anchors": [
+        "chest",
+        "shoulder_l",
+        "shoulder_r"
+      ],
+      "render_layers": [
+        "tunic"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": true,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [
+        "torso_metal_armor"
+      ],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": "armor"
+    },
+    "torso_metal_armor": {
+      "slot_id": "torso_metal_armor",
+      "region": "torso",
+      "compatible_categories": [
+        "metal_armor",
+        "lamellar",
+        "scale"
+      ],
+      "attachment_anchors": [
+        "chest",
+        "shoulder_l",
+        "shoulder_r"
+      ],
+      "render_layers": [
+        "tunic"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": true,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [
+        "torso_leather_armor"
+      ],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": "armor"
+    },
+    "torso_cloak": {
+      "slot_id": "torso_cloak",
+      "region": "torso",
+      "compatible_categories": [
+        "cloak",
+        "cape",
+        "mantle"
+      ],
+      "attachment_anchors": [
+        "neck",
+        "shoulder_l",
+        "shoulder_r",
+        "back"
+      ],
+      "render_layers": [
+        "cloak_back",
+        "cloak_front_collar"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": "accessory"
+    },
+    "arms_gloves": {
+      "slot_id": "arms_gloves",
+      "region": "arms_and_hands",
+      "compatible_categories": [
+        "gloves"
+      ],
+      "attachment_anchors": [
+        "hand_l",
+        "hand_r"
+      ],
+      "render_layers": [
+        "gloves_l",
+        "gloves_r"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": null
+    },
+    "arms_bracers": {
+      "slot_id": "arms_bracers",
+      "region": "arms_and_hands",
+      "compatible_categories": [
+        "bracers"
+      ],
+      "attachment_anchors": [
+        "elbow_l",
+        "elbow_r",
+        "hand_l",
+        "hand_r"
+      ],
+      "render_layers": [
+        "gloves_l",
+        "gloves_r"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": null
+    },
+    "arms_wrist_guards": {
+      "slot_id": "arms_wrist_guards",
+      "region": "arms_and_hands",
+      "compatible_categories": [
+        "wrist_guards"
+      ],
+      "attachment_anchors": [
+        "hand_l",
+        "hand_r"
+      ],
+      "render_layers": [
+        "gloves_l",
+        "gloves_r"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": null
+    },
+    "arms_rings": {
+      "slot_id": "arms_rings",
+      "region": "arms_and_hands",
+      "compatible_categories": [
+        "rings"
+      ],
+      "attachment_anchors": [
+        "hand_l",
+        "hand_r"
+      ],
+      "render_layers": [
+        "gloves_l",
+        "gloves_r"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": null
+    },
+    "arms_protection": {
+      "slot_id": "arms_protection",
+      "region": "arms_and_hands",
+      "compatible_categories": [
+        "arm_protection",
+        "pauldrons"
+      ],
+      "attachment_anchors": [
+        "shoulder_l",
+        "shoulder_r"
+      ],
+      "render_layers": [
+        "tunic"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": null
+    },
+    "legs_trousers": {
+      "slot_id": "legs_trousers",
+      "region": "legs_and_feet",
+      "compatible_categories": [
+        "trousers"
+      ],
+      "attachment_anchors": [
+        "hip_l",
+        "hip_r",
+        "knee_l",
+        "knee_r"
+      ],
+      "render_layers": [
+        "trousers_l",
+        "trousers_r"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [
+        "legs_shorts"
+      ],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": null
+    },
+    "legs_shorts": {
+      "slot_id": "legs_shorts",
+      "region": "legs_and_feet",
+      "compatible_categories": [
+        "shorts"
+      ],
+      "attachment_anchors": [
+        "hip_l",
+        "hip_r"
+      ],
+      "render_layers": [
+        "trousers_l",
+        "trousers_r"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [
+        "legs_trousers"
+      ],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": null
+    },
+    "legs_coverings": {
+      "slot_id": "legs_coverings",
+      "region": "legs_and_feet",
+      "compatible_categories": [
+        "leg_coverings",
+        "wraps"
+      ],
+      "attachment_anchors": [
+        "knee_l",
+        "knee_r",
+        "foot_l",
+        "foot_r"
+      ],
+      "render_layers": [
+        "trousers_l",
+        "trousers_r"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": null
+    },
+    "legs_knee_guards": {
+      "slot_id": "legs_knee_guards",
+      "region": "legs_and_feet",
+      "compatible_categories": [
+        "knee_guards"
+      ],
+      "attachment_anchors": [
+        "knee_l",
+        "knee_r"
+      ],
+      "render_layers": [
+        "trousers_l",
+        "trousers_r"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": null
+    },
+    "legs_greaves": {
+      "slot_id": "legs_greaves",
+      "region": "legs_and_feet",
+      "compatible_categories": [
+        "greaves"
+      ],
+      "attachment_anchors": [
+        "knee_l",
+        "knee_r",
+        "foot_l",
+        "foot_r"
+      ],
+      "render_layers": [
+        "boots_l",
+        "boots_r"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": null
+    },
+    "feet_shoes": {
+      "slot_id": "feet_shoes",
+      "region": "legs_and_feet",
+      "compatible_categories": [
+        "shoes"
+      ],
+      "attachment_anchors": [
+        "foot_l",
+        "foot_r"
+      ],
+      "render_layers": [
+        "boots_l",
+        "boots_r"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [
+        "feet_sandals",
+        "feet_boots"
+      ],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": null
+    },
+    "feet_sandals": {
+      "slot_id": "feet_sandals",
+      "region": "legs_and_feet",
+      "compatible_categories": [
+        "sandals"
+      ],
+      "attachment_anchors": [
+        "foot_l",
+        "foot_r"
+      ],
+      "render_layers": [
+        "boots_l",
+        "boots_r"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [
+        "feet_shoes",
+        "feet_boots"
+      ],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": null
+    },
+    "feet_boots": {
+      "slot_id": "feet_boots",
+      "region": "legs_and_feet",
+      "compatible_categories": [
+        "boots"
+      ],
+      "attachment_anchors": [
+        "foot_l",
+        "foot_r"
+      ],
+      "render_layers": [
+        "boots_l",
+        "boots_r"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [
+        "feet_shoes",
+        "feet_sandals"
+      ],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": null
+    },
+    "waist_belt": {
+      "slot_id": "waist_belt",
+      "region": "waist",
+      "compatible_categories": [
+        "belt"
+      ],
+      "attachment_anchors": [
+        "waist",
+        "belt_buckle"
+      ],
+      "render_layers": [
+        "belt"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": null
+    },
+    "waist_pouch": {
+      "slot_id": "waist_pouch",
+      "region": "waist",
+      "compatible_categories": [
+        "pouch"
+      ],
+      "attachment_anchors": [
+        "hip_pouch_r"
+      ],
+      "render_layers": [
+        "pouch_hip"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": null
+    },
+    "waist_coin_bag": {
+      "slot_id": "waist_coin_bag",
+      "region": "waist",
+      "compatible_categories": [
+        "coin_bag"
+      ],
+      "attachment_anchors": [
+        "hip_pouch_r",
+        "hip_r"
+      ],
+      "render_layers": [
+        "pouch_hip"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": null
+    },
+    "waist_tool": {
+      "slot_id": "waist_tool",
+      "region": "waist",
+      "compatible_categories": [
+        "waist_tool"
+      ],
+      "attachment_anchors": [
+        "hip_r",
+        "waist"
+      ],
+      "render_layers": [
+        "pouch_hip"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": null
+    },
+    "waist_rope": {
+      "slot_id": "waist_rope",
+      "region": "waist",
+      "compatible_categories": [
+        "rope"
+      ],
+      "attachment_anchors": [
+        "waist",
+        "hip_l"
+      ],
+      "render_layers": [
+        "belt"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": null
+    },
+    "waist_sheath": {
+      "slot_id": "waist_sheath",
+      "region": "waist",
+      "compatible_categories": [
+        "sheath",
+        "waist_accessory"
+      ],
+      "attachment_anchors": [
+        "hip_sheath_l"
+      ],
+      "render_layers": [
+        "sheath_hip",
+        "sheath_hip_hilt"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": true
+      },
+      "legacy_slot_bridge": null
+    },
+    "back_backpack": {
+      "slot_id": "back_backpack",
+      "region": "back",
+      "compatible_categories": [
+        "backpack",
+        "container"
+      ],
+      "attachment_anchors": [
+        "back_equipment",
+        "back"
+      ],
+      "render_layers": [
+        "back_pack"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": null
+    },
+    "back_quiver": {
+      "slot_id": "back_quiver",
+      "region": "back",
+      "compatible_categories": [
+        "quiver"
+      ],
+      "attachment_anchors": [
+        "quiver_back"
+      ],
+      "render_layers": [
+        "back_pack"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": null
+    },
+    "back_bow": {
+      "slot_id": "back_bow",
+      "region": "back",
+      "compatible_categories": [
+        "bow_stowed"
+      ],
+      "attachment_anchors": [
+        "back_sheath",
+        "back_equipment"
+      ],
+      "render_layers": [
+        "back_shield"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": null
+    },
+    "back_shield": {
+      "slot_id": "back_shield",
+      "region": "back",
+      "compatible_categories": [
+        "shield_stowed"
+      ],
+      "attachment_anchors": [
+        "shield_back"
+      ],
+      "render_layers": [
+        "back_shield"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": true
+      },
+      "legacy_slot_bridge": "shield"
+    },
+    "back_weapon": {
+      "slot_id": "back_weapon",
+      "region": "back",
+      "compatible_categories": [
+        "weapon_stowed"
+      ],
+      "attachment_anchors": [
+        "back_sheath"
+      ],
+      "render_layers": [
+        "back_shield"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": "weapon"
+    },
+    "hand_main_weapon": {
+      "slot_id": "hand_main_weapon",
+      "region": "hand_equipment",
+      "compatible_categories": [
+        "sword",
+        "spear",
+        "hammer",
+        "axe",
+        "dagger",
+        "main_hand_weapon"
+      ],
+      "attachment_anchors": [
+        "hand_r"
+      ],
+      "render_layers": [
+        "weapon_main_hand"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": true
+      },
+      "legacy_slot_bridge": "weapon"
+    },
+    "hand_off_weapon": {
+      "slot_id": "hand_off_weapon",
+      "region": "hand_equipment",
+      "compatible_categories": [
+        "off_hand_weapon"
+      ],
+      "attachment_anchors": [
+        "hand_l"
+      ],
+      "render_layers": [
+        "shield_off_hand"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [
+        "hand_shield"
+      ],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": null
+    },
+    "hand_shield": {
+      "slot_id": "hand_shield",
+      "region": "hand_equipment",
+      "compatible_categories": [
+        "shield"
+      ],
+      "attachment_anchors": [
+        "hand_l",
+        "elbow_l"
+      ],
+      "render_layers": [
+        "shield_off_hand"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [
+        "hand_off_weapon"
+      ],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": true
+      },
+      "legacy_slot_bridge": "shield"
+    },
+    "hand_tool": {
+      "slot_id": "hand_tool",
+      "region": "hand_equipment",
+      "compatible_categories": [
+        "hand_tool",
+        "held_object"
+      ],
+      "attachment_anchors": [
+        "hand_r"
+      ],
+      "render_layers": [
+        "weapon_main_hand"
+      ],
+      "occlusion_rules": {
+        "masks_base_hair": false,
+        "masks_base_garment": false,
+        "direction_aware_sorting": true
+      },
+      "conflicting_slots": [
+        "hand_main_weapon"
+      ],
+      "directional_asset_requirements": {
+        "directions": 16,
+        "cell_size": [
+          128,
+          128
+        ],
+        "transparent_rgba": true
+      },
+      "visibility_conditions": {
+        "hide_when_stored": true,
+        "respects_hide_helmet_setting": false,
+        "supports_carried_vs_held_state": false
+      },
+      "legacy_slot_bridge": null
+    }
+  }
+}

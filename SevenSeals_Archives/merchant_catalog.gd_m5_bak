@@ -1,0 +1,183 @@
+class_name SSNEMerchantCatalog
+extends RefCounted
+## Authentic ~500-420 BCE Persis, Royal Road & Red Pass Equipment, Consumables, and FACTION-TRADE Pricing.
+## Separates [FACT] Achaemenid material culture from [FICTION] Seven Seals items.
+
+const ITEMS := {
+	"EQP-WPN-AKINAKES": {
+		"id": "EQP-WPN-AKINAKES",
+		"name_fa": "آکیناکس برنزی کاروان",
+		"name_en": "Bronze Akinakes Short-Sword",
+		"slot": "weapon",
+		"rarity": "COMMON",
+		"era": "~500 BCE [FACT]",
+		"base_price": 30,
+		"melee_bonus": 10,
+		"ranged_bonus": 0,
+		"hp_bonus": 0,
+		"desc_fa": "خنجر-شمشیر کوتاه مادی-پارسی با تیغه برنزی (+۱۰ ضربه نزدیک)."
+	},
+	"EQP-WPN-ROYAL-SPEAR": {
+		"id": "EQP-WPN-ROYAL-SPEAR",
+		"name_fa": "نیزه برنزی نگهبان راه شاهی",
+		"name_en": "Royal Road Bronze Spear",
+		"slot": "weapon",
+		"rarity": "RARE",
+		"era": "~490 BCE [FACT]",
+		"base_price": 65,
+		"melee_bonus": 20,
+		"ranged_bonus": 4,
+		"hp_bonus": 0,
+		"desc_fa": "نیزه کوتاه با پاشنه برنزی مخصوص نگهبانان ایستگاه‌های راه شاهی (+۲۰ ضربه نزدیک)."
+	},
+	"EQP-WPN-FRONTIER-PIKE": {
+		"id": "EQP-WPN-FRONTIER-PIKE",
+		"name_fa": "نیزه سنگین دژ گذرگاه سرخ",
+		"name_en": "Red Pass Garrison Heavy Spear",
+		"slot": "weapon",
+		"rarity": "EPIC",
+		"era": "~420 BCE [FACT]",
+		"base_price": 105,
+		"melee_bonus": 32,
+		"ranged_bonus": 8,
+		"hp_bonus": 0,
+		"desc_fa": "نیزه مرزی آهن-برنز برای درهم شکستن سپر مهاجمان مرزی (+۳۲ نزدیک / +۸ دوربرد)."
+	},
+	"EQP-WPN-RECURVE-SLING": {
+		"id": "EQP-WPN-RECURVE-SLING",
+		"name_fa": "فلاخن بافته پارس با سنگ سربی",
+		"name_en": "Braided Persian Lead-Shot Sling",
+		"slot": "weapon",
+		"rarity": "UNCOMMON",
+		"era": "~490 BCE [FACT]",
+		"base_price": 45,
+		"melee_bonus": 4,
+		"ranged_bonus": 16,
+		"hp_bonus": 0,
+		"desc_fa": "فلاخن چرمی-کتانی کاروانی برای پرتاب دقیق از راه دور (+۱۶ ضربه دوربرد)."
+	},
+	"EQP-ARM-LINEN-CUIRASS": {
+		"id": "EQP-ARM-LINEN-CUIRASS",
+		"name_fa": "زره کتانی چندلایه پارس",
+		"name_en": "Layered Linen Cuirass",
+		"slot": "armor",
+		"rarity": "COMMON",
+		"era": "~500 BCE [FACT]",
+		"base_price": 35,
+		"melee_bonus": 0,
+		"ranged_bonus": 0,
+		"hp_bonus": 35,
+		"desc_fa": "تن‌پوش کتانی فشرده و سبک برای سفر در گرمای فلات (+۳۵ حداکثر سلامت)."
+	},
+	"EQP-ARM-BRONZE-SCALE": {
+		"id": "EQP-ARM-BRONZE-SCALE",
+		"name_fa": "جوشن پولک‌برنزی کاروان",
+		"name_en": "Bronze Scale Corselet",
+		"slot": "armor",
+		"rarity": "RARE",
+		"era": "~485 BCE [FACT]",
+		"base_price": 75,
+		"melee_bonus": 0,
+		"ranged_bonus": 0,
+		"hp_bonus": 70,
+		"desc_fa": "جوشن پولکی دوخته‌شده روی چرم، محافظ در برابر ضربات ویرانه (+۷۰ حداکثر سلامت)."
+	},
+	"EQP-ARM-FRONTIER-SCALE": {
+		"id": "EQP-ARM-FRONTIER-SCALE",
+		"name_fa": "زره پولکی دژبان گذرگاه سرخ",
+		"name_en": "Frontier Garrison Reinforced Corselet",
+		"slot": "armor",
+		"rarity": "EPIC",
+		"era": "~420 BCE [FACT]",
+		"base_price": 120,
+		"melee_bonus": 0,
+		"ranged_bonus": 0,
+		"hp_bonus": 115,
+		"desc_fa": "جوشن تقویت‌شده با بندهای چرمی و شانه‌بند برنزی برای نبرد مرزی (+۱۱۵ حداکثر سلامت)."
+	},
+	"CON-DATE-BREAD": {
+		"id": "CON-DATE-BREAD",
+		"name_fa": "نان جو و خرمای کاروان",
+		"name_en": "Caravan Barley & Date Ration",
+		"slot": "consumable",
+		"rarity": "COMMON",
+		"era": "~500 BCE [FACT]",
+		"base_price": 12,
+		"heal_amount": 45,
+		"desc_fa": "توشه رایج جاده شاهی؛ ۴۵ واحد سلامت بازیابی می‌کند."
+	},
+	"CON-HERB-INFUSION": {
+		"id": "CON-HERB-INFUSION",
+		"name_fa": "دم‌نوش آویشن و انار کوهی",
+		"name_en": "Wild Thyme & Pomegranate Draught",
+		"slot": "consumable",
+		"rarity": "UNCOMMON",
+		"era": "~490 BCE [FACT]",
+		"base_price": 24,
+		"heal_amount": 95,
+		"desc_fa": "داروی گیاهی کاروانسرا؛ ۹۵ واحد سلامت بازیابی می‌کند."
+	},
+	"CON-FRONTIER-SALVE": {
+		"id": "CON-FRONTIER-SALVE",
+		"name_fa": "مرهم زخم دژبانان مرزی",
+		"name_en": "Frontier Garrison Herbal Salve",
+		"slot": "consumable",
+		"rarity": "RARE",
+		"era": "~420 BCE [FACT]",
+		"base_price": 36,
+		"heal_amount": 150,
+		"desc_fa": "مرهم رزمی برای بازیابی فوری ۱۵۰ واحد سلامت در نبرد گذرگاه سرخ."
+	}
+}
+
+const SELL_VALUES := {
+	"EQP-WPN-AKINAKES": 15,
+	"EQP-WPN-ROYAL-SPEAR": 32,
+	"EQP-WPN-FRONTIER-PIKE": 52,
+	"EQP-WPN-RECURVE-SLING": 22,
+	"EQP-ARM-LINEN-CUIRASS": 18,
+	"EQP-ARM-BRONZE-SCALE": 38,
+	"EQP-ARM-FRONTIER-SCALE": 60,
+	"CON-DATE-BREAD": 6,
+	"CON-HERB-INFUSION": 12,
+	"CON-FRONTIER-SALVE": 18,
+	"LOOT-ASH-SHARD": 18,
+	"LOOT-BANDIT-TOKEN": 14,
+	"LOOT-RAIDER-INSIGNIA": 26,
+}
+
+
+static func get_item(item_id: String) -> Dictionary:
+	return ITEMS.get(item_id, {})
+
+
+static func get_merchant_stock_ids() -> Array[String]:
+	return [
+		"EQP-WPN-AKINAKES",
+		"EQP-WPN-RECURVE-SLING",
+		"EQP-WPN-ROYAL-SPEAR",
+		"EQP-WPN-FRONTIER-PIKE",
+		"EQP-ARM-LINEN-CUIRASS",
+		"EQP-ARM-BRONZE-SCALE",
+		"EQP-ARM-FRONTIER-SCALE",
+		"CON-DATE-BREAD",
+		"CON-HERB-INFUSION",
+		"CON-FRONTIER-SALVE",
+	]
+
+
+static func get_buy_price(item_id: String, trade_rep: int) -> int:
+	var item := get_item(item_id)
+	if item.is_empty():
+		return 999
+	var base := float(item.get("base_price", 20))
+	var mod := clampf(1.0 - (float(trade_rep) * 0.004), 0.80, 1.20)
+	return maxi(1, int(roundf(base * mod)))
+
+
+static func get_sell_price(item_id: String, trade_rep: int) -> int:
+	if item_id.begins_with("ITM-FIC-"):
+		return 0
+	var base := float(SELL_VALUES.get(item_id, 8))
+	var mod := clampf(1.0 + (float(trade_rep) * 0.003), 0.85, 1.25)
+	return maxi(1, int(roundf(base * mod)))

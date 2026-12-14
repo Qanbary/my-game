@@ -1,0 +1,816 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "PHASE_04",
+  "atlas_layout": {
+    "base_atlas_pattern": "res://assets/characters/modular/base_hero/sheets/base_hero_{layer}_phase04_dress_16dir.png",
+    "equip_atlas_pattern": "res://assets/characters/modular/equipment/pilot/pilot_{layer}_phase04_dress_16dir.png",
+    "held_props_sheet": "res://assets/characters/modular/equipment/pilot/pilot_held_props_phase04.png",
+    "atlas_dims": [
+      4096,
+      2048
+    ],
+    "hframes": 32,
+    "vframes": 16,
+    "cell_size": [
+      128,
+      128
+    ],
+    "held_props_cols": 12
+  },
+  "temporary_item_states": [
+    "IN_INVENTORY",
+    "IN_HAND",
+    "BEING_EQUIPPED",
+    "EQUIPPED",
+    "BEING_REMOVED",
+    "BEING_STORED",
+    "CARRIED",
+    "HIDDEN"
+  ],
+  "animation_events": [
+    "on_grab_item",
+    "on_attach_item",
+    "on_adjust_fit",
+    "on_detach_item",
+    "on_store_item",
+    "on_transaction_commit",
+    "on_transaction_rollback"
+  ],
+  "full_dressing_order": [
+    "pilot_trousers_persian",
+    "pilot_tunic_achaemenid",
+    "pilot_boots_leather",
+    "pilot_gloves_leather",
+    "pilot_belt_bronze",
+    "pilot_pouch_belt",
+    "pilot_sheath_akinakes",
+    "pilot_cloak_lapis",
+    "pilot_helmet_bronze",
+    "pilot_backpack_traveler",
+    "pilot_sword_akinakes",
+    "pilot_shield_spara"
+  ],
+  "full_undressing_order": [
+    "pilot_shield_spara",
+    "pilot_sword_akinakes",
+    "pilot_backpack_traveler",
+    "pilot_helmet_bronze",
+    "pilot_cloak_lapis",
+    "pilot_sheath_akinakes",
+    "pilot_pouch_belt",
+    "pilot_belt_bronze",
+    "pilot_gloves_leather",
+    "pilot_boots_leather",
+    "pilot_tunic_achaemenid",
+    "pilot_trousers_persian"
+  ],
+  "families": {
+    "dress_upper": {
+      "col_offset": 0,
+      "frame_count": 4,
+      "directional_coverage": 16,
+      "description": "Upper-body clothing and torso armor: hold garment, lift over head/shoulders, pull down, smooth and fasten.",
+      "equip_phases": {
+        "EQUIP_PREPARE": {
+          "frame": 0,
+          "duration": 0.16,
+          "event": "on_grab_item"
+        },
+        "EQUIP_HOLD_ITEM": {
+          "frame": 1,
+          "duration": 0.22,
+          "event": ""
+        },
+        "EQUIP_APPLY": {
+          "frame": 2,
+          "duration": 0.24,
+          "event": "on_attach_item"
+        },
+        "EQUIP_ADJUST": {
+          "frame": 3,
+          "duration": 0.22,
+          "event": "on_adjust_fit"
+        },
+        "EQUIP_COMPLETE": {
+          "frame": 3,
+          "duration": 0.1,
+          "event": "on_transaction_commit"
+        }
+      },
+      "unequip_phases": {
+        "UNEQUIP_PREPARE": {
+          "frame": 3,
+          "duration": 0.16,
+          "event": ""
+        },
+        "UNEQUIP_REMOVE": {
+          "frame": 1,
+          "duration": 0.24,
+          "event": "on_detach_item"
+        },
+        "UNEQUIP_HOLD_ITEM": {
+          "frame": 0,
+          "duration": 0.22,
+          "event": "on_store_item"
+        },
+        "UNEQUIP_COMPLETE": {
+          "frame": 0,
+          "duration": 0.1,
+          "event": "on_transaction_commit"
+        }
+      }
+    },
+    "dress_lower": {
+      "col_offset": 4,
+      "frame_count": 4,
+      "directional_coverage": 16,
+      "description": "Lower-body trousers: prepare garment, step in with knee lift, pull up over hips, adjust waist.",
+      "equip_phases": {
+        "EQUIP_PREPARE": {
+          "frame": 0,
+          "duration": 0.16,
+          "event": "on_grab_item"
+        },
+        "EQUIP_HOLD_ITEM": {
+          "frame": 1,
+          "duration": 0.24,
+          "event": ""
+        },
+        "EQUIP_APPLY": {
+          "frame": 2,
+          "duration": 0.24,
+          "event": "on_attach_item"
+        },
+        "EQUIP_ADJUST": {
+          "frame": 3,
+          "duration": 0.2,
+          "event": "on_adjust_fit"
+        },
+        "EQUIP_COMPLETE": {
+          "frame": 3,
+          "duration": 0.1,
+          "event": "on_transaction_commit"
+        }
+      },
+      "unequip_phases": {
+        "UNEQUIP_PREPARE": {
+          "frame": 3,
+          "duration": 0.16,
+          "event": ""
+        },
+        "UNEQUIP_REMOVE": {
+          "frame": 1,
+          "duration": 0.24,
+          "event": "on_detach_item"
+        },
+        "UNEQUIP_HOLD_ITEM": {
+          "frame": 0,
+          "duration": 0.2,
+          "event": "on_store_item"
+        },
+        "UNEQUIP_COMPLETE": {
+          "frame": 0,
+          "duration": 0.1,
+          "event": "on_transaction_commit"
+        }
+      }
+    },
+    "dress_footwear": {
+      "col_offset": 8,
+      "frame_count": 4,
+      "directional_coverage": 16,
+      "description": "Boots and footwear: bend down toward foot, slide boot onto foot, fasten cuff, rise to standing.",
+      "equip_phases": {
+        "EQUIP_PREPARE": {
+          "frame": 0,
+          "duration": 0.18,
+          "event": "on_grab_item"
+        },
+        "EQUIP_HOLD_ITEM": {
+          "frame": 1,
+          "duration": 0.26,
+          "event": ""
+        },
+        "EQUIP_APPLY": {
+          "frame": 2,
+          "duration": 0.26,
+          "event": "on_attach_item"
+        },
+        "EQUIP_ADJUST": {
+          "frame": 3,
+          "duration": 0.2,
+          "event": "on_adjust_fit"
+        },
+        "EQUIP_COMPLETE": {
+          "frame": 3,
+          "duration": 0.1,
+          "event": "on_transaction_commit"
+        }
+      },
+      "unequip_phases": {
+        "UNEQUIP_PREPARE": {
+          "frame": 0,
+          "duration": 0.16,
+          "event": ""
+        },
+        "UNEQUIP_REMOVE": {
+          "frame": 1,
+          "duration": 0.26,
+          "event": "on_detach_item"
+        },
+        "UNEQUIP_HOLD_ITEM": {
+          "frame": 3,
+          "duration": 0.22,
+          "event": "on_store_item"
+        },
+        "UNEQUIP_COMPLETE": {
+          "frame": 3,
+          "duration": 0.1,
+          "event": "on_transaction_commit"
+        }
+      }
+    },
+    "dress_gloves": {
+      "col_offset": 12,
+      "frame_count": 4,
+      "directional_coverage": 16,
+      "description": "Gloves and gauntlets: raise hands to chest, pull glove onto hand, flex and adjust wrist.",
+      "equip_phases": {
+        "EQUIP_PREPARE": {
+          "frame": 0,
+          "duration": 0.14,
+          "event": "on_grab_item"
+        },
+        "EQUIP_HOLD_ITEM": {
+          "frame": 1,
+          "duration": 0.18,
+          "event": ""
+        },
+        "EQUIP_APPLY": {
+          "frame": 2,
+          "duration": 0.2,
+          "event": "on_attach_item"
+        },
+        "EQUIP_ADJUST": {
+          "frame": 3,
+          "duration": 0.16,
+          "event": "on_adjust_fit"
+        },
+        "EQUIP_COMPLETE": {
+          "frame": 3,
+          "duration": 0.08,
+          "event": "on_transaction_commit"
+        }
+      },
+      "unequip_phases": {
+        "UNEQUIP_PREPARE": {
+          "frame": 0,
+          "duration": 0.14,
+          "event": ""
+        },
+        "UNEQUIP_REMOVE": {
+          "frame": 1,
+          "duration": 0.18,
+          "event": "on_detach_item"
+        },
+        "UNEQUIP_HOLD_ITEM": {
+          "frame": 2,
+          "duration": 0.16,
+          "event": "on_store_item"
+        },
+        "UNEQUIP_COMPLETE": {
+          "frame": 3,
+          "duration": 0.08,
+          "event": "on_transaction_commit"
+        }
+      }
+    },
+    "dress_headwear": {
+      "col_offset": 16,
+      "frame_count": 4,
+      "directional_coverage": 16,
+      "description": "Helmet and headwear: hold at chest, lift above crown, seat on head and adjust, lower hands.",
+      "equip_phases": {
+        "EQUIP_PREPARE": {
+          "frame": 0,
+          "duration": 0.16,
+          "event": "on_grab_item"
+        },
+        "EQUIP_HOLD_ITEM": {
+          "frame": 1,
+          "duration": 0.22,
+          "event": ""
+        },
+        "EQUIP_APPLY": {
+          "frame": 2,
+          "duration": 0.24,
+          "event": "on_attach_item"
+        },
+        "EQUIP_ADJUST": {
+          "frame": 3,
+          "duration": 0.18,
+          "event": "on_adjust_fit"
+        },
+        "EQUIP_COMPLETE": {
+          "frame": 3,
+          "duration": 0.1,
+          "event": "on_transaction_commit"
+        }
+      },
+      "unequip_phases": {
+        "UNEQUIP_PREPARE": {
+          "frame": 2,
+          "duration": 0.16,
+          "event": ""
+        },
+        "UNEQUIP_REMOVE": {
+          "frame": 1,
+          "duration": 0.22,
+          "event": "on_detach_item"
+        },
+        "UNEQUIP_HOLD_ITEM": {
+          "frame": 0,
+          "duration": 0.2,
+          "event": "on_store_item"
+        },
+        "UNEQUIP_COMPLETE": {
+          "frame": 0,
+          "duration": 0.1,
+          "event": "on_transaction_commit"
+        }
+      }
+    },
+    "dress_waist": {
+      "col_offset": 20,
+      "frame_count": 4,
+      "directional_coverage": 16,
+      "description": "Belt, hip pouch, sheath and hip-drawn weapons: position at waist, wrap/fasten buckle or clip, adjust.",
+      "equip_phases": {
+        "EQUIP_PREPARE": {
+          "frame": 0,
+          "duration": 0.14,
+          "event": "on_grab_item"
+        },
+        "EQUIP_HOLD_ITEM": {
+          "frame": 1,
+          "duration": 0.18,
+          "event": ""
+        },
+        "EQUIP_APPLY": {
+          "frame": 2,
+          "duration": 0.18,
+          "event": "on_attach_item"
+        },
+        "EQUIP_ADJUST": {
+          "frame": 3,
+          "duration": 0.14,
+          "event": "on_adjust_fit"
+        },
+        "EQUIP_COMPLETE": {
+          "frame": 3,
+          "duration": 0.08,
+          "event": "on_transaction_commit"
+        }
+      },
+      "unequip_phases": {
+        "UNEQUIP_PREPARE": {
+          "frame": 2,
+          "duration": 0.14,
+          "event": ""
+        },
+        "UNEQUIP_REMOVE": {
+          "frame": 1,
+          "duration": 0.18,
+          "event": "on_detach_item"
+        },
+        "UNEQUIP_HOLD_ITEM": {
+          "frame": 0,
+          "duration": 0.16,
+          "event": "on_store_item"
+        },
+        "UNEQUIP_COMPLETE": {
+          "frame": 0,
+          "duration": 0.08,
+          "event": "on_transaction_commit"
+        }
+      }
+    },
+    "dress_back": {
+      "col_offset": 24,
+      "frame_count": 4,
+      "directional_coverage": 16,
+      "description": "Backpack and back-slung shields: lift pack, swing over shoulders, tug straps tight, settle weight.",
+      "equip_phases": {
+        "EQUIP_PREPARE": {
+          "frame": 0,
+          "duration": 0.2,
+          "event": "on_grab_item"
+        },
+        "EQUIP_HOLD_ITEM": {
+          "frame": 1,
+          "duration": 0.28,
+          "event": ""
+        },
+        "EQUIP_APPLY": {
+          "frame": 2,
+          "duration": 0.26,
+          "event": "on_attach_item"
+        },
+        "EQUIP_ADJUST": {
+          "frame": 3,
+          "duration": 0.22,
+          "event": "on_adjust_fit"
+        },
+        "EQUIP_COMPLETE": {
+          "frame": 3,
+          "duration": 0.12,
+          "event": "on_transaction_commit"
+        }
+      },
+      "unequip_phases": {
+        "UNEQUIP_PREPARE": {
+          "frame": 2,
+          "duration": 0.18,
+          "event": ""
+        },
+        "UNEQUIP_REMOVE": {
+          "frame": 1,
+          "duration": 0.26,
+          "event": "on_detach_item"
+        },
+        "UNEQUIP_HOLD_ITEM": {
+          "frame": 0,
+          "duration": 0.22,
+          "event": "on_store_item"
+        },
+        "UNEQUIP_COMPLETE": {
+          "frame": 0,
+          "duration": 0.12,
+          "event": "on_transaction_commit"
+        }
+      }
+    },
+    "dress_cloak": {
+      "col_offset": 28,
+      "frame_count": 4,
+      "directional_coverage": 16,
+      "description": "Cloak and mantle: spread fabric wide, drape over shoulders, fasten front collar clasp, let fabric settle.",
+      "equip_phases": {
+        "EQUIP_PREPARE": {
+          "frame": 0,
+          "duration": 0.18,
+          "event": "on_grab_item"
+        },
+        "EQUIP_HOLD_ITEM": {
+          "frame": 1,
+          "duration": 0.24,
+          "event": ""
+        },
+        "EQUIP_APPLY": {
+          "frame": 2,
+          "duration": 0.24,
+          "event": "on_attach_item"
+        },
+        "EQUIP_ADJUST": {
+          "frame": 3,
+          "duration": 0.2,
+          "event": "on_adjust_fit"
+        },
+        "EQUIP_COMPLETE": {
+          "frame": 3,
+          "duration": 0.1,
+          "event": "on_transaction_commit"
+        }
+      },
+      "unequip_phases": {
+        "UNEQUIP_PREPARE": {
+          "frame": 2,
+          "duration": 0.16,
+          "event": ""
+        },
+        "UNEQUIP_REMOVE": {
+          "frame": 1,
+          "duration": 0.24,
+          "event": "on_detach_item"
+        },
+        "UNEQUIP_HOLD_ITEM": {
+          "frame": 0,
+          "duration": 0.2,
+          "event": "on_store_item"
+        },
+        "UNEQUIP_COMPLETE": {
+          "frame": 0,
+          "duration": 0.1,
+          "event": "on_transaction_commit"
+        }
+      }
+    }
+  },
+  "pilot_items": {
+    "pilot_tunic_achaemenid": {
+      "family": "dress_upper",
+      "slot": "torso_tunic",
+      "speed_scale": 1.0,
+      "weight_class": "light",
+      "prop_col": 0,
+      "target_visual_state": "EQUIPPED"
+    },
+    "pilot_trousers_persian": {
+      "family": "dress_lower",
+      "slot": "legs_trousers",
+      "speed_scale": 1.0,
+      "weight_class": "light",
+      "prop_col": 1,
+      "target_visual_state": "EQUIPPED"
+    },
+    "pilot_helmet_bronze": {
+      "family": "dress_headwear",
+      "slot": "head_helmet",
+      "speed_scale": 0.92,
+      "weight_class": "medium",
+      "prop_col": 2,
+      "target_visual_state": "EQUIPPED"
+    },
+    "pilot_gloves_leather": {
+      "family": "dress_gloves",
+      "slot": "arms_gloves",
+      "speed_scale": 1.08,
+      "weight_class": "light",
+      "prop_col": 3,
+      "target_visual_state": "EQUIPPED"
+    },
+    "pilot_boots_leather": {
+      "family": "dress_footwear",
+      "slot": "feet_boots",
+      "speed_scale": 0.95,
+      "weight_class": "medium",
+      "prop_col": 4,
+      "target_visual_state": "EQUIPPED"
+    },
+    "pilot_belt_bronze": {
+      "family": "dress_waist",
+      "slot": "waist_belt",
+      "speed_scale": 1.05,
+      "weight_class": "light",
+      "prop_col": 5,
+      "target_visual_state": "EQUIPPED"
+    },
+    "pilot_pouch_belt": {
+      "family": "dress_waist",
+      "slot": "waist_pouch",
+      "speed_scale": 1.25,
+      "weight_class": "light",
+      "prop_col": 6,
+      "target_visual_state": "EQUIPPED"
+    },
+    "pilot_backpack_traveler": {
+      "family": "dress_back",
+      "slot": "back_backpack",
+      "speed_scale": 0.88,
+      "weight_class": "heavy",
+      "prop_col": 7,
+      "target_visual_state": "CARRIED"
+    },
+    "pilot_cloak_lapis": {
+      "family": "dress_cloak",
+      "slot": "torso_cloak",
+      "speed_scale": 0.96,
+      "weight_class": "light",
+      "prop_col": 8,
+      "target_visual_state": "EQUIPPED"
+    },
+    "pilot_sword_akinakes": {
+      "family": "dress_waist",
+      "slot": "hand_main_weapon",
+      "speed_scale": 1.15,
+      "weight_class": "medium",
+      "prop_col": 9,
+      "target_visual_state": "HELD"
+    },
+    "pilot_sheath_akinakes": {
+      "family": "dress_waist",
+      "slot": "waist_sheath",
+      "speed_scale": 1.12,
+      "weight_class": "light",
+      "prop_col": 10,
+      "target_visual_state": "CARRIED"
+    },
+    "pilot_shield_spara": {
+      "family": "dress_back",
+      "slot": "hand_shield",
+      "speed_scale": 0.94,
+      "weight_class": "medium",
+      "prop_col": 11,
+      "target_visual_state": "HELD"
+    }
+  },
+  "legacy_items": {
+    "bronze_akinakes": {
+      "family": "dress_waist",
+      "pilot_item_id": "pilot_sword_akinakes",
+      "slot": "hand_main_weapon",
+      "speed_scale": 1.15,
+      "weight_class": "medium",
+      "prop_col": 9,
+      "target_visual_state": "HELD"
+    },
+    "steel_shamshir": {
+      "family": "dress_waist",
+      "pilot_item_id": "pilot_sword_akinakes",
+      "slot": "hand_main_weapon",
+      "speed_scale": 1.15,
+      "weight_class": "medium",
+      "prop_col": 9,
+      "target_visual_state": "HELD"
+    },
+    "fire_seal_blade": {
+      "family": "dress_waist",
+      "pilot_item_id": "pilot_sword_akinakes",
+      "slot": "hand_main_weapon",
+      "speed_scale": 1.15,
+      "weight_class": "medium",
+      "prop_col": 9,
+      "target_visual_state": "HELD"
+    },
+    "bronze_spear": {
+      "family": "dress_waist",
+      "pilot_item_id": "pilot_sword_akinakes",
+      "slot": "hand_main_weapon",
+      "speed_scale": 1.15,
+      "weight_class": "medium",
+      "prop_col": 9,
+      "target_visual_state": "HELD"
+    },
+    "immortal_spear": {
+      "family": "dress_waist",
+      "pilot_item_id": "pilot_sword_akinakes",
+      "slot": "hand_main_weapon",
+      "speed_scale": 0.78,
+      "weight_class": "heavy",
+      "prop_col": 9,
+      "target_visual_state": "HELD"
+    },
+    "iron_war_hammer": {
+      "family": "dress_waist",
+      "pilot_item_id": "pilot_sword_akinakes",
+      "slot": "hand_main_weapon",
+      "speed_scale": 0.78,
+      "weight_class": "heavy",
+      "prop_col": 9,
+      "target_visual_state": "HELD"
+    },
+    "royal_gorz_hammer": {
+      "family": "dress_waist",
+      "pilot_item_id": "pilot_sword_akinakes",
+      "slot": "hand_main_weapon",
+      "speed_scale": 0.88,
+      "weight_class": "heavy",
+      "prop_col": 9,
+      "target_visual_state": "HELD"
+    },
+    "sagaris_axe": {
+      "family": "dress_waist",
+      "pilot_item_id": "pilot_sword_akinakes",
+      "slot": "hand_main_weapon",
+      "speed_scale": 0.88,
+      "weight_class": "heavy",
+      "prop_col": 9,
+      "target_visual_state": "HELD"
+    },
+    "crimson_sagaris": {
+      "family": "dress_waist",
+      "pilot_item_id": "pilot_sword_akinakes",
+      "slot": "hand_main_weapon",
+      "speed_scale": 1.15,
+      "weight_class": "medium",
+      "prop_col": 9,
+      "target_visual_state": "HELD"
+    },
+    "persian_khanjar": {
+      "family": "dress_waist",
+      "pilot_item_id": "pilot_sword_akinakes",
+      "slot": "hand_main_weapon",
+      "speed_scale": 1.15,
+      "weight_class": "medium",
+      "prop_col": 9,
+      "target_visual_state": "HELD"
+    },
+    "shadow_khanjar": {
+      "family": "dress_waist",
+      "pilot_item_id": "pilot_sword_akinakes",
+      "slot": "hand_main_weapon",
+      "speed_scale": 1.15,
+      "weight_class": "medium",
+      "prop_col": 9,
+      "target_visual_state": "HELD"
+    },
+    "bronze_lamellar": {
+      "family": "dress_upper",
+      "pilot_item_id": "pilot_tunic_achaemenid",
+      "slot": "torso_tunic",
+      "speed_scale": 1.0,
+      "weight_class": "light",
+      "prop_col": 0,
+      "target_visual_state": "EQUIPPED"
+    },
+    "iron_frontier": {
+      "family": "dress_upper",
+      "pilot_item_id": "pilot_tunic_achaemenid",
+      "slot": "torso_tunic",
+      "speed_scale": 0.78,
+      "weight_class": "heavy",
+      "prop_col": 0,
+      "target_visual_state": "EQUIPPED"
+    },
+    "immortal_gold": {
+      "family": "dress_upper",
+      "pilot_item_id": "pilot_tunic_achaemenid",
+      "slot": "torso_tunic",
+      "speed_scale": 0.78,
+      "weight_class": "heavy",
+      "prop_col": 0,
+      "target_visual_state": "EQUIPPED"
+    },
+    "spara_lapis": {
+      "family": "dress_back",
+      "pilot_item_id": "pilot_shield_spara",
+      "slot": "hand_shield",
+      "speed_scale": 0.94,
+      "weight_class": "medium",
+      "prop_col": 11,
+      "target_visual_state": "HELD"
+    },
+    "spara_crimson": {
+      "family": "dress_back",
+      "pilot_item_id": "pilot_shield_spara",
+      "slot": "hand_shield",
+      "speed_scale": 0.94,
+      "weight_class": "medium",
+      "prop_col": 11,
+      "target_visual_state": "HELD"
+    },
+    "spara_gold": {
+      "family": "dress_back",
+      "pilot_item_id": "pilot_shield_spara",
+      "slot": "hand_shield",
+      "speed_scale": 0.94,
+      "weight_class": "medium",
+      "prop_col": 11,
+      "target_visual_state": "HELD"
+    },
+    "headband_lapis": {
+      "family": "dress_headwear",
+      "pilot_item_id": "pilot_helmet_bronze",
+      "slot": "head_helmet",
+      "speed_scale": 1.22,
+      "weight_class": "light",
+      "prop_col": 2,
+      "target_visual_state": "EQUIPPED"
+    },
+    "headband_crimson": {
+      "family": "dress_headwear",
+      "pilot_item_id": "pilot_helmet_bronze",
+      "slot": "head_helmet",
+      "speed_scale": 1.22,
+      "weight_class": "light",
+      "prop_col": 2,
+      "target_visual_state": "EQUIPPED"
+    },
+    "crown_bronze": {
+      "family": "dress_headwear",
+      "pilot_item_id": "pilot_helmet_bronze",
+      "slot": "head_helmet",
+      "speed_scale": 0.92,
+      "weight_class": "medium",
+      "prop_col": 2,
+      "target_visual_state": "EQUIPPED"
+    },
+    "cloak_lapis": {
+      "family": "dress_cloak",
+      "pilot_item_id": "pilot_cloak_lapis",
+      "slot": "torso_cloak",
+      "speed_scale": 0.96,
+      "weight_class": "light",
+      "prop_col": 8,
+      "target_visual_state": "EQUIPPED"
+    },
+    "cloak_crimson": {
+      "family": "dress_cloak",
+      "pilot_item_id": "pilot_cloak_lapis",
+      "slot": "torso_cloak",
+      "speed_scale": 0.96,
+      "weight_class": "light",
+      "prop_col": 8,
+      "target_visual_state": "EQUIPPED"
+    },
+    "cloak_desert": {
+      "family": "dress_cloak",
+      "pilot_item_id": "pilot_cloak_lapis",
+      "slot": "torso_cloak",
+      "speed_scale": 0.96,
+      "weight_class": "light",
+      "prop_col": 8,
+      "target_visual_state": "EQUIPPED"
+    }
+  }
+}

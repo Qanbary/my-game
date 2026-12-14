@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "PHASE_05",
+  "atlas_layouts": {
+    "phase05_combat_a": {
+      "base_pattern": "res://assets/characters/modular/base_hero/sheets/base_hero_{layer}_phase05_combat_a_16dir.png",
+      "equip_pattern": "res://assets/characters/modular/equipment/pilot/pilot_{layer}_phase05_combat_a_16dir.png",
+      "dims": [
+        4096,
+        2048
+      ],
+      "hframes": 32,
+      "vframes": 16,
+      "families": {
+        "weapon_draw_sheath": 0,
+        "light_slash": 4,
+        "heavy_overhead": 8,
+        "thrust_attack": 12,
+        "shield_draw_return": 16,
+        "block_guard": 20,
+        "parry_riposte": 24,
+        "guard_break": 28
+      }
+    },
+    "phase05_combat_b": {
+      "base_pattern": "res://assets/characters/modular/base_hero/sheets/base_hero_{layer}_phase05_combat_b_16dir.png",
+      "equip_pattern": "res://assets/characters/modular/equipment/pilot/pilot_{layer}_phase05_combat_b_16dir.png",
+      "dims": [
+        4096,
+        2048
+      ],
+      "hframes": 32,
+      "vframes": 16,
+      "families": {
+        "bow_draw_aim": 0,
+        "bow_release": 4,
+        "seal_channel_a": 8,
+        "seal_channel_b": 12,
+        "seal_channel_c": 16,
+        "tool_pickup_use": 20,
+        "tool_interact": 24,
+        "armed_ready_finisher": 28
+      }
+    },
+    "combat_props_sheet": {
+      "path": "res://assets/characters/modular/equipment/pilot/pilot_combat_props_phase05.png",
+      "dims": [
+        1536,
+        128
+      ],
+      "hframes": 12,
+      "vframes": 1
+    }
+  },
+  "seven_seals": {
+    "memory": {
+      "name_fa": "مُهر حافظه",
+      "family": "seal_channel_a",
+      "prop_col": 3,
+      "vfx_key": "memory",
+      "duration_scale": 1.0
+    },
+    "oath": {
+      "name_fa": "مُهر پیمان",
+      "family": "seal_channel_a",
+      "prop_col": 4,
+      "vfx_key": "oath",
+      "duration_scale": 0.95
+    },
+    "fire": {
+      "name_fa": "مُهر آتش",
+      "family": "seal_channel_b",
+      "prop_col": 5,
+      "vfx_key": "fire",
+      "duration_scale": 1.05
+    },
+    "blood": {
+      "name_fa": "مُهر خون",
+      "family": "seal_channel_b",
+      "prop_col": 6,
+      "vfx_key": "blood",
+      "duration_scale": 0.92
+    },
+    "wisdom": {
+      "name_fa": "مُهر خرد",
+      "family": "seal_channel_a",
+      "prop_col": 7,
+      "vfx_key": "wisdom",
+      "duration_scale": 1.0
+    },
+    "shadow": {
+      "name_fa": "مُهر سایه",
+      "family": "seal_channel_c",
+      "prop_col": 8,
+      "vfx_key": "shadow",
+      "duration_scale": 1.12
+    },
+    "fate": {
+      "name_fa": "مُهر سرنوشت",
+      "family": "seal_channel_c",
+      "prop_col": 9,
+      "vfx_key": "fate",
+      "duration_scale": 0.9
+    }
+  },
+  "events": {
+    "on_weapon_draw_grip": "Swap weapon from CARRIED (sheathed) to HELD (in hand); sheath becomes visibly empty.",
+    "on_weapon_sheath_store": "Swap weapon from HELD to CARRIED (sheathed); sheath becomes visibly occupied.",
+    "on_shield_draw_grip": "Swap shield from CARRIED (back) to HELD (arm guard) with zero duplication.",
+    "on_shield_return_back": "Swap shield from HELD to CARRIED (back).",
+    "on_attack_startup": "Begin attack anticipation; lock ordinary locomotion overwrite.",
+    "on_attack_active": "Authoritative melee hitbox window opens (single hit per swing); show crisp slash arc.",
+    "on_attack_recovery": "Hitbox closes; enter follow-through and recovery.",
+    "on_block_active": "Active shield guard mitigation window synchronized with M14 block_chance.",
+    "on_shield_impact": "Directional shield block impact feedback and VFX trigger.",
+    "on_parry_window_open": "Timed parry deflection window synchronized with M14 parry logic.",
+    "on_parry_success": "Distinguishable parry flash, riposte readiness, and enemy stagger hook.",
+    "on_parry_failure": "Exposed failed parry recovery window.",
+    "on_guard_break": "Staggered guard-break state when defense is overwhelmed.",
+    "on_bow_nock": "Display recurve bow with nocked arrow anchored to character hands.",
+    "on_projectile_release": "Single deterministic arrow spawn event — fires once per release, never duplicates.",
+    "on_seal_prepare": "Begin Seal focus; validate cooldown/resource before committing.",
+    "on_seal_activate": "Display Seal-specific sigil overlay and commit gameplay resource.",
+    "on_seal_release": "Trigger authoritative M14/M16 Seal effect via SSNE3DCombatVFX.spawn_seal_effect.",
+    "on_tool_use": "Execute physical tool/environmental interaction contact moment.",
+    "on_recovery_complete": "Clear combat overlays and unlock movement/follow-up input."
+  }
+}

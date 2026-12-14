@@ -1,0 +1,3371 @@
+{
+  "audit_version": "1.0",
+  "generated_at": "2026-12-10",
+  "total_register_entries": 416,
+  "total_disk_assets": 377,
+  "classification_counts": {
+    "IMPROVE": 32,
+    "REWORK": 23,
+    "REPLACE": 32,
+    "KEEP": 121,
+    "MISSING": 208
+  },
+  "unregistered_phase7_8_assets_count": 169,
+  "unregistered_phase7_8_sample": [
+    "assets/audio/amb_desert_wind.wav",
+    "assets/audio/amb_red_pass_wind.wav",
+    "assets/audio/combat/sfx_block_heavy.wav",
+    "assets/audio/combat/sfx_block_shield.wav",
+    "assets/audio/combat/sfx_hit_axe.wav",
+    "assets/audio/combat/sfx_hit_dagger.wav",
+    "assets/audio/combat/sfx_hit_hammer.wav",
+    "assets/audio/combat/sfx_hit_spear.wav",
+    "assets/audio/combat/sfx_hit_sword.wav",
+    "assets/audio/combat/sfx_hit_unarmed.wav",
+    "assets/audio/combat/sfx_parry_steel.wav",
+    "assets/audio/combat/sfx_swing_axe_1.wav",
+    "assets/audio/combat/sfx_swing_axe_2.wav",
+    "assets/audio/combat/sfx_swing_axe_3.wav",
+    "assets/audio/combat/sfx_swing_dagger_1.wav",
+    "assets/audio/combat/sfx_swing_dagger_2.wav",
+    "assets/audio/combat/sfx_swing_dagger_3.wav",
+    "assets/audio/combat/sfx_swing_hammer_1.wav",
+    "assets/audio/combat/sfx_swing_hammer_2.wav",
+    "assets/audio/combat/sfx_swing_hammer_3.wav",
+    "assets/audio/combat/sfx_swing_spear_1.wav",
+    "assets/audio/combat/sfx_swing_spear_2.wav",
+    "assets/audio/combat/sfx_swing_spear_3.wav",
+    "assets/audio/combat/sfx_swing_sword_1.wav",
+    "assets/audio/combat/sfx_swing_sword_2.wav"
+  ],
+  "entries": [
+    {
+      "canonical_asset_id": "AST-B1-001",
+      "category": "Characters",
+      "region": "Persis / exact location TBD",
+      "classification": "IMPROVE",
+      "disk_paths": [
+        "assets/characters/chr_azarbod_ast_b1_001.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-002",
+      "category": "Characters",
+      "region": "Persis / exact location TBD",
+      "classification": "IMPROVE",
+      "disk_paths": [
+        "assets/characters/chr_mehrayin_ast_b1_002.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-003",
+      "category": "Characters",
+      "region": "Persis / exact location TBD",
+      "classification": "IMPROVE",
+      "disk_paths": [
+        "assets/characters/chr_threeshadow_ast_b1_003.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-004",
+      "category": "Characters",
+      "region": "Persis / exact location TBD",
+      "classification": "IMPROVE",
+      "disk_paths": [
+        "assets/characters/chr_wanderer_ast_b1_004.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-005",
+      "category": "Characters",
+      "region": "Persis / exact location TBD",
+      "classification": "IMPROVE",
+      "disk_paths": [
+        "assets/characters/chr_white_clad_ast_b1_005.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-006",
+      "category": "Characters",
+      "region": "Persis / exact location TBD",
+      "classification": "IMPROVE",
+      "disk_paths": [
+        "assets/characters/chr_caravan_traveler_ast_b1_006.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-007",
+      "category": "Characters",
+      "region": "Persis / exact location TBD",
+      "classification": "IMPROVE",
+      "disk_paths": [
+        "assets/characters/chr_unmarked_rider_a_ast_b1_007.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-008",
+      "category": "Characters",
+      "region": "Persis / exact location TBD",
+      "classification": "IMPROVE",
+      "disk_paths": [
+        "assets/characters/chr_unmarked_rider_b_ast_b1_008.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-009",
+      "category": "Characters",
+      "region": "Persis / exact location TBD",
+      "classification": "IMPROVE",
+      "disk_paths": [
+        "assets/characters/chr_caravan_guard_ast_b1_009.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-010",
+      "category": "Characters",
+      "region": "Persis / exact location TBD",
+      "classification": "IMPROVE",
+      "disk_paths": [
+        "assets/characters/chr_court_scribe_ast_b1_010.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-011",
+      "category": "Characters",
+      "region": "Persis / exact location TBD",
+      "classification": "IMPROVE",
+      "disk_paths": [
+        "assets/characters/chr_water_farmer_ast_b1_011.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-012",
+      "category": "Characters",
+      "region": "Persis / exact location TBD",
+      "classification": "IMPROVE",
+      "disk_paths": [
+        "assets/characters/chr_frontier_guard_ast_b1_012.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-013",
+      "category": "Characters",
+      "region": "Persis / exact location TBD",
+      "classification": "IMPROVE",
+      "disk_paths": [
+        "assets/characters/chr_west_merchant_ast_b1_013.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-014",
+      "category": "Characters",
+      "region": "Persis / exact location TBD",
+      "classification": "IMPROVE",
+      "disk_paths": [
+        "assets/characters/chr_craftsperson_ast_b1_014.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-015",
+      "category": "Characters",
+      "region": "Persis / exact location TBD",
+      "classification": "IMPROVE",
+      "disk_paths": [
+        "assets/characters/chr_healer_ast_b1_015.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-016",
+      "category": "Characters",
+      "region": "Persis / exact location TBD",
+      "classification": "IMPROVE",
+      "disk_paths": [
+        "assets/characters/chr_porter_ast_b1_016.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-017",
+      "category": "Characters",
+      "region": "Persis / exact location TBD",
+      "classification": "IMPROVE",
+      "disk_paths": [
+        "assets/characters/chr_baker_ast_b1_017.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-018",
+      "category": "Characters",
+      "region": "Persis / exact location TBD",
+      "classification": "IMPROVE",
+      "disk_paths": [
+        "assets/characters/chr_potter_ast_b1_018.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-019",
+      "category": "Characters",
+      "region": "Persis / exact location TBD",
+      "classification": "IMPROVE",
+      "disk_paths": [
+        "assets/characters/chr_smith_ast_b1_019.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-020",
+      "category": "Characters",
+      "region": "Persis / exact location TBD",
+      "classification": "IMPROVE",
+      "disk_paths": [
+        "assets/characters/chr_weaver_ast_b1_020.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-021",
+      "category": "Characters",
+      "region": "Persis / exact location TBD",
+      "classification": "IMPROVE",
+      "disk_paths": [
+        "assets/characters/chr_herding_family_ast_b1_021.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-022",
+      "category": "Characters",
+      "region": "Persis; origins broader only after research",
+      "classification": "IMPROVE",
+      "disk_paths": [
+        "assets/characters/chr_player_base_ast_b1_022.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-023",
+      "category": "Characters",
+      "region": "Persis; origins broader only after research",
+      "classification": "IMPROVE",
+      "disk_paths": [
+        "assets/characters/chr_player_heads_ast_b1_023.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-024",
+      "category": "Characters",
+      "region": "Persis; origins broader only after research",
+      "classification": "IMPROVE",
+      "disk_paths": [
+        "assets/characters/chr_player_hair_headwear_ast_b1_024.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-025",
+      "category": "Characters",
+      "region": "Persis; origins broader only after research",
+      "classification": "IMPROVE",
+      "disk_paths": [
+        "assets/characters/chr_player_clothing_ast_b1_025.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-026",
+      "category": "Characters",
+      "region": "Persis; origins broader only after research",
+      "classification": "IMPROVE",
+      "disk_paths": [
+        "assets/characters/chr_player_gear_ast_b1_026.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-027",
+      "category": "Animation",
+      "region": "All approved regions",
+      "classification": "REWORK",
+      "disk_paths": [
+        "assets/animations/anim_player_idle_ast_b1_027.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-028",
+      "category": "Animation",
+      "region": "All approved regions",
+      "classification": "REWORK",
+      "disk_paths": [
+        "assets/animations/anim_player_walk_ast_b1_028.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-029",
+      "category": "Animation",
+      "region": "All approved regions",
+      "classification": "REWORK",
+      "disk_paths": [
+        "assets/animations/anim_player_run_ast_b1_029.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-030",
+      "category": "Animation",
+      "region": "All approved regions",
+      "classification": "REWORK",
+      "disk_paths": [
+        "assets/animations/anim_player_turn_ast_b1_030.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-031",
+      "category": "Animation",
+      "region": "All approved regions",
+      "classification": "REWORK",
+      "disk_paths": [
+        "assets/animations/anim_player_attack_1_ast_b1_031.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-032",
+      "category": "Animation",
+      "region": "All approved regions",
+      "classification": "REWORK",
+      "disk_paths": [
+        "assets/animations/anim_player_attack_2_ast_b1_032.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-033",
+      "category": "Animation",
+      "region": "All approved regions",
+      "classification": "REWORK",
+      "disk_paths": [
+        "assets/animations/anim_player_heavy_attack_ast_b1_033.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-034",
+      "category": "Animation",
+      "region": "All approved regions",
+      "classification": "REWORK",
+      "disk_paths": [
+        "assets/animations/anim_player_dodge_ast_b1_034.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-035",
+      "category": "Animation",
+      "region": "All approved regions",
+      "classification": "REWORK",
+      "disk_paths": [
+        "assets/animations/anim_player_block_ast_b1_035.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-036",
+      "category": "Animation",
+      "region": "All approved regions",
+      "classification": "REWORK",
+      "disk_paths": [
+        "assets/animations/anim_player_hit_ast_b1_036.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-037",
+      "category": "Animation",
+      "region": "All approved regions",
+      "classification": "REWORK",
+      "disk_paths": [
+        "assets/animations/anim_player_death_ast_b1_037.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-038",
+      "category": "Animation",
+      "region": "All approved regions",
+      "classification": "REWORK",
+      "disk_paths": [
+        "assets/animations/anim_player_interact_ast_b1_038.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-039",
+      "category": "Animation",
+      "region": "All approved regions",
+      "classification": "REWORK",
+      "disk_paths": [
+        "assets/animations/anim_player_gather_ast_b1_039.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-040",
+      "category": "Animation",
+      "region": "All approved regions",
+      "classification": "REWORK",
+      "disk_paths": [
+        "assets/animations/anim_player_craft_ast_b1_040.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-041",
+      "category": "Animation",
+      "region": "All approved regions",
+      "classification": "REWORK",
+      "disk_paths": [
+        "assets/animations/anim_player_emote_ast_b1_041.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-042",
+      "category": "Enemies",
+      "region": "Persis / fictional ruin / frontier TBD",
+      "classification": "IMPROVE",
+      "disk_paths": [
+        "assets/enemies/eny_road_bandit_ast_b1_042.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-043",
+      "category": "Enemies",
+      "region": "Persis / fictional ruin / frontier TBD",
+      "classification": "IMPROVE",
+      "disk_paths": [
+        "assets/enemies/eny_unmarked_rider_ast_b1_043.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-044",
+      "category": "Enemies",
+      "region": "Persis / fictional ruin / frontier TBD",
+      "classification": "IMPROVE",
+      "disk_paths": [
+        "assets/enemies/eny_ruin_alpha_ast_b1_044.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-045",
+      "category": "Enemies",
+      "region": "Persis / fictional ruin / frontier TBD",
+      "classification": "IMPROVE",
+      "disk_paths": [
+        "assets/enemies/eny_ruin_beta_ast_b1_045.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-046",
+      "category": "Enemies",
+      "region": "Persis / fictional ruin / frontier TBD",
+      "classification": "IMPROVE",
+      "disk_paths": [
+        "assets/enemies/eny_faceless_guardian_ast_b1_046.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-047",
+      "category": "Enemies",
+      "region": "Persis / fictional ruin / frontier TBD",
+      "classification": "IMPROVE",
+      "disk_paths": [
+        "assets/enemies/eny_frontier_hostile_ast_b1_047.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-048",
+      "category": "Architecture",
+      "region": "Persis / location TBD",
+      "classification": "REPLACE",
+      "disk_paths": [
+        "assets/environments/bld_settlement_overview_ast_b1_048.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-049",
+      "category": "Architecture",
+      "region": "Persis / location TBD",
+      "classification": "REPLACE",
+      "disk_paths": [
+        "assets/environments/bld_simple_dwelling_ast_b1_049.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-050",
+      "category": "Architecture",
+      "region": "Persis / location TBD",
+      "classification": "REPLACE",
+      "disk_paths": [
+        "assets/environments/env_prosperous_dwelling_ast_b1_050.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-051",
+      "category": "Architecture",
+      "region": "Persis / location TBD",
+      "classification": "REPLACE",
+      "disk_paths": [
+        "assets/environments/env_bakery_oven_ast_b1_051.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-052",
+      "category": "Architecture",
+      "region": "Persis / location TBD",
+      "classification": "REPLACE",
+      "disk_paths": [
+        "assets/environments/env_pottery_workshop_ast_b1_052.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-053",
+      "category": "Architecture",
+      "region": "Persis / location TBD",
+      "classification": "REPLACE",
+      "disk_paths": [
+        "assets/environments/env_metal_workshop_ast_b1_053.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-054",
+      "category": "Architecture",
+      "region": "Persis / location TBD",
+      "classification": "REPLACE",
+      "disk_paths": [
+        "assets/environments/env_weaving_workshop_ast_b1_054.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-055",
+      "category": "Architecture",
+      "region": "Persis / location TBD",
+      "classification": "REPLACE",
+      "disk_paths": [
+        "assets/environments/bld_market_stalls_ast_b1_055.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-056",
+      "category": "Architecture",
+      "region": "Persis / location TBD",
+      "classification": "REPLACE",
+      "disk_paths": [
+        "assets/environments/bld_scribe_archive_ast_b1_056.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-057",
+      "category": "Architecture",
+      "region": "Persis / location TBD",
+      "classification": "REPLACE",
+      "disk_paths": [
+        "assets/environments/bld_caravan_rest_ast_b1_057.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-058",
+      "category": "Architecture",
+      "region": "Persis / location TBD",
+      "classification": "REPLACE",
+      "disk_paths": [
+        "assets/environments/bld_watchtower_barrier_ast_b1_058.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-059",
+      "category": "Architecture",
+      "region": "Persis / location TBD",
+      "classification": "REPLACE",
+      "disk_paths": [
+        "assets/environments/bld_ruin_dungeon_ast_b1_059.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-060",
+      "category": "Architecture",
+      "region": "Persis / location TBD",
+      "classification": "REPLACE",
+      "disk_paths": [
+        "assets/environments/bld_finale_archive_ast_b1_060.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-061",
+      "category": "Nature",
+      "region": "Persis; exact biome TBD",
+      "classification": "REPLACE",
+      "disk_paths": [
+        "assets/environments/nat_dry_soil_ast_b1_061.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-062",
+      "category": "Nature",
+      "region": "Persis; exact biome TBD",
+      "classification": "REPLACE",
+      "disk_paths": [
+        "assets/environments/nat_rocky_ground_ast_b1_062.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-063",
+      "category": "Nature",
+      "region": "Persis; exact biome TBD",
+      "classification": "REPLACE",
+      "disk_paths": [
+        "assets/environments/nat_path_track_ast_b1_063.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-064",
+      "category": "Nature",
+      "region": "Persis; exact biome TBD",
+      "classification": "REPLACE",
+      "disk_paths": [
+        "assets/environments/nat_boulder_ast_b1_064.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-065",
+      "category": "Nature",
+      "region": "Persis; exact biome TBD",
+      "classification": "REPLACE",
+      "disk_paths": [
+        "assets/environments/nat_dry_shrub_ast_b1_065.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-066",
+      "category": "Nature",
+      "region": "Persis; exact biome TBD",
+      "classification": "REPLACE",
+      "disk_paths": [
+        "assets/environments/nat_native_tree_ast_b1_066.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-067",
+      "category": "Nature",
+      "region": "Persis; exact biome TBD",
+      "classification": "REPLACE",
+      "disk_paths": [
+        "assets/environments/nat_water_plants_ast_b1_067.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-068",
+      "category": "Nature",
+      "region": "Persis; exact biome TBD",
+      "classification": "REPLACE",
+      "disk_paths": [
+        "assets/environments/nat_spring_water_ast_b1_068.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-069",
+      "category": "Nature",
+      "region": "Persis; exact biome TBD",
+      "classification": "REPLACE",
+      "disk_paths": [
+        "assets/environments/nat_pond_reflection_ast_b1_069.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-070",
+      "category": "Nature",
+      "region": "Persis; exact biome TBD",
+      "classification": "REPLACE",
+      "disk_paths": [
+        "assets/environments/nat_wind_dust_ast_b1_070.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-071",
+      "category": "Nature",
+      "region": "Persis; exact biome TBD",
+      "classification": "REPLACE",
+      "disk_paths": [
+        "assets/environments/nat_sky_cycle_ast_b1_071.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-072",
+      "category": "Props",
+      "region": "Persis / exact location TBD",
+      "classification": "REPLACE",
+      "disk_paths": [
+        "assets/environments/prp_caravan_pack_ast_b1_072.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-073",
+      "category": "Props",
+      "region": "Persis / exact location TBD",
+      "classification": "REPLACE",
+      "disk_paths": [
+        "assets/environments/prp_water_vessel_ast_b1_073.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-074",
+      "category": "Props",
+      "region": "Persis / exact location TBD",
+      "classification": "REPLACE",
+      "disk_paths": [
+        "assets/environments/prp_writing_tablet_ast_b1_074.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-075",
+      "category": "Props",
+      "region": "Persis / exact location TBD",
+      "classification": "REPLACE",
+      "disk_paths": [
+        "assets/environments/prp_scroll_bundle_ast_b1_075.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-076",
+      "category": "Props",
+      "region": "Persis / exact location TBD",
+      "classification": "REPLACE",
+      "disk_paths": [
+        "assets/environments/prp_forged_seal_ast_b1_076.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-077",
+      "category": "Props",
+      "region": "Persis / exact location TBD",
+      "classification": "REPLACE",
+      "disk_paths": [
+        "assets/environments/prp_caravan_camp_ast_b1_077.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-078",
+      "category": "Props",
+      "region": "Persis / exact location TBD",
+      "classification": "REPLACE",
+      "disk_paths": [
+        "assets/environments/prp_craft_station_ast_b1_078.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-079",
+      "category": "Props",
+      "region": "Persis / exact location TBD",
+      "classification": "REPLACE",
+      "disk_paths": [
+        "assets/environments/prp_archive_storage_ast_b1_079.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-080",
+      "category": "Items",
+      "region": "Persis / fictional sites",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/items/itm_black_stone_ast_b1_080.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-081",
+      "category": "Items",
+      "region": "Persis / fictional sites",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/items/itm_clue_ledger_ast_b1_081.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-082",
+      "category": "Items",
+      "region": "Persis / fictional sites",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/items/itm_inscription_copy_ast_b1_082.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-083",
+      "category": "Items",
+      "region": "Persis / fictional sites",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/items/itm_coded_message_ast_b1_083.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-084",
+      "category": "Items",
+      "region": "Persis / fictional sites",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/items/itm_forged_document_ast_b1_084.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-085",
+      "category": "Items",
+      "region": "Persis / fictional sites",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/items/itm_last_archive_ast_b1_085.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-086",
+      "category": "Equipment",
+      "region": "Persis; exact origin TBD",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/items/eqp_melee_set_ast_b1_086.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-087",
+      "category": "Equipment",
+      "region": "Persis; exact origin TBD",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/items/eq_ranged_sling_ast_b1_087.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-088",
+      "category": "Equipment",
+      "region": "Persis; exact origin TBD",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/items/eq_shield_bronze_ast_b1_088.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-089",
+      "category": "Equipment",
+      "region": "Persis; exact origin TBD",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/items/eq_agri_tools_ast_b1_089.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-090",
+      "category": "Equipment",
+      "region": "Persis; exact origin TBD",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/items/eq_smith_tools_ast_b1_090.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-091",
+      "category": "Equipment",
+      "region": "Persis; exact origin TBD",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/items/eq_pottery_tools_ast_b1_091.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-092",
+      "category": "Equipment",
+      "region": "Persis; exact origin TBD",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/items/eq_weaving_tools_ast_b1_092.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-093",
+      "category": "Equipment",
+      "region": "Persis; exact origin TBD",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/items/eq_writing_tools_ast_b1_093.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-094",
+      "category": "Equipment",
+      "region": "Persis; exact origin TBD",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/items/eq_travel_pack_ast_b1_094.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-095",
+      "category": "Equipment",
+      "region": "Persis; exact origin TBD",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/items/eq_civilian_cloth_ast_b1_095.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-096",
+      "category": "Equipment",
+      "region": "Persis; exact origin TBD",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/items/eq_workwear_ast_b1_096.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-097",
+      "category": "Equipment",
+      "region": "Persis; exact origin TBD",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/items/eq_travel_cloth_ast_b1_097.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-098",
+      "category": "Equipment",
+      "region": "Persis; exact origin TBD",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/enemies/eny_western_vanguard_ast_b1_098.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-099",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_skill_dust_step_ast_b1_099.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-100",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_skill_shield_brace_ast_b1_100.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-101",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_skill_sunder_ast_b1_101.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-102",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_skill_cripple_shot_ast_b1_102.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-103",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_skill_stone_focus_ast_b1_103.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-104",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_skill_forager_eye_ast_b1_104.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-105",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_skill_field_mend_ast_b1_105.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-106",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_skill_diplomat_seal_ast_b1_106.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-107",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_skill_heavy_strike_ast_b1_107.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-108",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_skill_rally_horn_ast_b1_108.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-109",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_skill_seal_focus_ast_b1_109.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-110",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-111",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-112",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-113",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-114",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-115",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-116",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-117",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-118",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-119",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-120",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-121",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-122",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-123",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-124",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-125",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-126",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-127",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-128",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-129",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_wpn_spear_ast_b1_129.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-130",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_wpn_sword_ast_b1_130.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-131",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_wpn_sling_ast_b1_131.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-132",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_wpn_dagger_ast_b1_132.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-133",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-134",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-135",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-136",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-137",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-138",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-139",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-140",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-141",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-142",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-143",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-144",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-145",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-146",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-147",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-148",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-149",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_arm_linen_tunic_ast_b1_149.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-150",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_arm_leather_ast_b1_150.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-151",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_arm_bronze_scale_ast_b1_151.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-152",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_arm_shield_ast_b1_152.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-153",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-154",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-155",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-156",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-157",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-158",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-159",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-160",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-161",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-162",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-163",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-164",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-165",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-166",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-167",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-168",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-169",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-170",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-171",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-172",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-173",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_sword_ast_b1_173.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-174",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_spear_ast_b1_174.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-175",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_bow_ast_b1_175.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-176",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_shield_ast_b1_176.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-177",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_armor_ast_b1_177.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-178",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_potion_ast_b1_178.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-179",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_coin_ast_b1_179.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-180",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_scroll_ast_b1_180.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-181",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_seal_ast_b1_181.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-182",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_quest_ast_b1_182.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-183",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_journal_ast_b1_183.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-184",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_faction_ast_b1_184.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-185",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_map_ast_b1_185.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-186",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_settings_ast_b1_186.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-187",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_save_ast_b1_187.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-188",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_rarity_ast_b1_188.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-189",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-190",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-191",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-192",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-193",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-194",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-195",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-196",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-197",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-198",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-199",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-200",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-201",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-202",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-203",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-204",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-205",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-206",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-207",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-208",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-209",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-210",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-211",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-212",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-213",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-214",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-215",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-216",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-217",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-218",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-219",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-220",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-221",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-222",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-223",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_qst_available_ast_b1_223.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-224",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_qst_active_ast_b1_224.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-225",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_qst_complete_ast_b1_225.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-226",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-227",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-228",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-229",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-230",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-231",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-232",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-233",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-234",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-235",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_stat_bleed_ast_b1_235.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-236",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_stat_slow_ast_b1_236.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-237",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_stat_guard_ast_b1_237.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-238",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_stat_stagger_ast_b1_238.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-239",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-240",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-241",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-242",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-243",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-244",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-245",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-246",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-247",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-248",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-249",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-250",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-251",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-252",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-253",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-254",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-255",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-256",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-257",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-258",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-259",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_map_settlement_ast_b1_259.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-260",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_map_ruin_boss_ast_b1_260.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-261",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_map_trade_ast_b1_261.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-262",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-263",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-264",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-265",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-266",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-267",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-268",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-269",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-270",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-271",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-272",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-273",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-274",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-275",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-276",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-277",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-278",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-279",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-280",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-281",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-282",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-283",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_soc_party_ast_b1_283.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-284",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_soc_guild_ast_b1_284.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-285",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_soc_chat_ast_b1_285.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-286",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_soc_trade_pvp_ast_b1_286.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-287",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-288",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-289",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-290",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-291",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-292",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-293",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-294",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-295",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-296",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-297",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-298",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-299",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-300",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-301",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-302",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-303",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_sys_save_ast_b1_303.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-304",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_sys_settings_ast_b1_304.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-305",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_sys_online_ast_b1_305.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-306",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-307",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-308",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-309",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-310",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-311",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-312",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-313",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-314",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-315",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-316",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-317",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-318",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-319",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-320",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-321",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-322",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-323",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-324",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-325",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-326",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-327",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_prof_smith_ast_b1_327.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-328",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_prof_pottery_ast_b1_328.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-329",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_prof_weaving_ast_b1_329.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-330",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ico_prof_foraging_ast_b1_330.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-331",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-332",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-333",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-334",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-335",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-336",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-337",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-338",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-339",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-340",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-341",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-342",
+      "category": "Icons",
+      "region": "UI",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "AST-B1-343",
+      "category": "UI",
+      "region": "Android",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ui_splash_loading_ast_b1_343.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-344",
+      "category": "UI",
+      "region": "Android",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ui_login_account_ast_b1_344.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-345",
+      "category": "UI",
+      "region": "Android",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ui_char_select_ast_b1_345.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-346",
+      "category": "UI",
+      "region": "Android",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ui_char_create_ast_b1_346.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-347",
+      "category": "UI",
+      "region": "Android",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ui_origin_select_ast_b1_347.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-348",
+      "category": "UI",
+      "region": "Android",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ui_hud_exploration_ast_b1_348.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-349",
+      "category": "UI",
+      "region": "Android",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ui_hud_combat_ast_b1_349.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-350",
+      "category": "UI",
+      "region": "Android",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ui_skill_bar_ast_b1_350.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-351",
+      "category": "UI",
+      "region": "Android",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ui_inventory_panel_ast_b1_351.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-352",
+      "category": "UI",
+      "region": "Android",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ui_equipment_panel_ast_b1_352.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-353",
+      "category": "UI",
+      "region": "Android",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ui_quest_journal_ast_b1_353.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-354",
+      "category": "UI",
+      "region": "Android",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ui_world_map_frame_ast_b1_354.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-355",
+      "category": "UI",
+      "region": "Android",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ui_minimap_ast_b1_355.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-356",
+      "category": "UI",
+      "region": "Android",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ui_codex_ast_b1_356.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-357",
+      "category": "UI",
+      "region": "Android",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ui_prophecy_ledger_ast_b1_357.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-358",
+      "category": "UI",
+      "region": "Android",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ui_world_chronicle_ast_b1_358.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-359",
+      "category": "UI",
+      "region": "Android",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ui_dialogue_choices_ast_b1_359.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-360",
+      "category": "UI",
+      "region": "Android",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ui_crafting_ast_b1_360.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-361",
+      "category": "UI",
+      "region": "Android",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ui_trade_ast_b1_361.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-362",
+      "category": "UI",
+      "region": "Android",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ui_party_screen_ast_b1_362.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-363",
+      "category": "UI",
+      "region": "Android",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ui_guild_screen_ast_b1_363.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-364",
+      "category": "UI",
+      "region": "Android",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ui_chat_social_ast_b1_364.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-365",
+      "category": "UI",
+      "region": "Android",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ui_world_event_emblem_ast_b1_365.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-366",
+      "category": "UI",
+      "region": "Android",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ui_pvp_warning_ast_b1_366.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-367",
+      "category": "UI",
+      "region": "Android",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ui_settings_access_ast_b1_367.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-368",
+      "category": "UI",
+      "region": "Android",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ui_reconnect_error_ast_b1_368.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-369",
+      "category": "UI",
+      "region": "Android",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ui_tutorial_overlay_ast_b1_369.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-370",
+      "category": "UI",
+      "region": "Android",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/ui_reward_chronicle_ast_b1_370.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-371",
+      "category": "VFX",
+      "region": "Game world",
+      "classification": "REWORK",
+      "disk_paths": [
+        "assets/vfx/vfx_ash_burst_ast_b1_371.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-372",
+      "category": "VFX",
+      "region": "Game world",
+      "classification": "REWORK",
+      "disk_paths": [
+        "assets/vfx/vfx_memory_distortion_ast_b1_372.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-373",
+      "category": "VFX",
+      "region": "Game world",
+      "classification": "REWORK",
+      "disk_paths": [
+        "assets/vfx/vfx_dream_apparition_ast_b1_373.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-374",
+      "category": "VFX",
+      "region": "Game world",
+      "classification": "REWORK",
+      "disk_paths": [
+        "assets/vfx/vfx_dust_gust_ast_b1_374.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-375",
+      "category": "VFX",
+      "region": "Game world",
+      "classification": "REWORK",
+      "disk_paths": [
+        "assets/vfx/vfx_water_ripple_ast_b1_375.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-376",
+      "category": "VFX",
+      "region": "Game world",
+      "classification": "REWORK",
+      "disk_paths": [
+        "assets/vfx/vfx_boss_telegraph_ast_b1_376.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-377",
+      "category": "VFX",
+      "region": "Game world",
+      "classification": "REWORK",
+      "disk_paths": [
+        "assets/vfx/vfx_puzzle_restore_ast_b1_377.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-378",
+      "category": "VFX",
+      "region": "Game world",
+      "classification": "REWORK",
+      "disk_paths": [
+        "assets/vfx/vfx_second_seal_pulse_ast_b1_378.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-379",
+      "category": "Audio",
+      "region": "N/A",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/audio/amb_settlement_ast_b1_379.wav"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-380",
+      "category": "Audio",
+      "region": "N/A",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/audio/amb_caravan_road_ast_b1_380.wav"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-381",
+      "category": "Audio",
+      "region": "N/A",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/audio/amb_workshop_ast_b1_381.wav"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-382",
+      "category": "Audio",
+      "region": "N/A",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/audio/amb_water_wind_ast_b1_382.wav"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-383",
+      "category": "Audio",
+      "region": "N/A",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/audio/sfx_combat_foley_ast_b1_383.wav"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-384",
+      "category": "Audio",
+      "region": "N/A",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/audio/sfx_ui_feedback_ast_b1_384.wav"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-385",
+      "category": "Audio",
+      "region": "N/A",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/audio/amb_memory_silence_ast_b1_385.wav"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-386",
+      "category": "Audio",
+      "region": "N/A",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/audio/mus_book1_finale_ast_b1_386.wav"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-387",
+      "category": "Maps",
+      "region": "Persis / region TBD",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/environments/map_royal_court_tileset_ast_b1_387.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-388",
+      "category": "Maps",
+      "region": "Persis / region TBD",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/environments/map_persis_settlement_tileset_ast_b1_388.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-389",
+      "category": "Maps",
+      "region": "Persis / region TBD",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/environments/map_royal_road_tileset_ast_b1_389.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-390",
+      "category": "Maps",
+      "region": "Persis / region TBD",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/environments/map_nameless_ruin_tileset_ast_b1_390.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-391",
+      "category": "Maps",
+      "region": "Persis / region TBD",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/environments/map_red_pass_tileset_ast_b1_391.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-392",
+      "category": "Maps",
+      "region": "Persis / region TBD",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/environments/map_finale_persepolis_ast_b1_392.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-393",
+      "category": "Cinematics",
+      "region": "Persis / region TBD",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/environments/cin_opening_storyboard_ast_b1_393.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-394",
+      "category": "Cinematics",
+      "region": "Persis / region TBD",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/environments/cin_seven_lines_reveal_ast_b1_394.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-395",
+      "category": "Cinematics",
+      "region": "Persis / region TBD",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/cine_book1_finale_ast_b1_395.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "AST-B1-396",
+      "category": "Portraits",
+      "region": "Persis / region TBD",
+      "classification": "KEEP",
+      "disk_paths": [
+        "assets/ui/por_npc_dialogue_set_ast_b1_396.png"
+      ]
+    },
+    {
+      "canonical_asset_id": "UNKNOWN",
+      "category": "environments",
+      "region": "",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "UNKNOWN",
+      "category": "environments",
+      "region": "",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "UNKNOWN",
+      "category": "environments",
+      "region": "",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "UNKNOWN",
+      "category": "environments",
+      "region": "",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "UNKNOWN",
+      "category": "environments",
+      "region": "",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "UNKNOWN",
+      "category": "environments",
+      "region": "",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "UNKNOWN",
+      "category": "environments",
+      "region": "",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "UNKNOWN",
+      "category": "environments",
+      "region": "",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "UNKNOWN",
+      "category": "environments",
+      "region": "",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "UNKNOWN",
+      "category": "environments",
+      "region": "",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "UNKNOWN",
+      "category": "environments",
+      "region": "",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "UNKNOWN",
+      "category": "environments",
+      "region": "",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "UNKNOWN",
+      "category": "environments",
+      "region": "",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "UNKNOWN",
+      "category": "environments",
+      "region": "",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "UNKNOWN",
+      "category": "environments",
+      "region": "",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "UNKNOWN",
+      "category": "environments",
+      "region": "",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "UNKNOWN",
+      "category": "environments",
+      "region": "",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "UNKNOWN",
+      "category": "environments",
+      "region": "",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "UNKNOWN",
+      "category": "environments",
+      "region": "",
+      "classification": "MISSING",
+      "disk_paths": []
+    },
+    {
+      "canonical_asset_id": "UNKNOWN",
+      "category": "environments",
+      "region": "",
+      "classification": "MISSING",
+      "disk_paths": []
+    }
+  ]
+}

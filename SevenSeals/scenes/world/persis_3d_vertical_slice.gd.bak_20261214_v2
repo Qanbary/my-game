@@ -1,0 +1,1005 @@
+extends Node3D
+## ==============================================================================
+## SEVEN SEALS — BOOK I: PERSIS 3D VERTICAL SLICE (ISOLATED DEVELOPMENT SCENE)
+## ==============================================================================
+## Stylized Low-Poly 3D Isometric RPG — Representative Benchmark (~500 BCE)
+## Completely isolated from production persis_starting_settlement.tscn & SSNE3DPlayer.
+## Includes:
+##  1. Real 3D Player Character (26-joint SSNELowPolyHumanoidRig + 22-socket SSNE3DModularEquipment)
+##     with smooth acceleration/deceleration, yaw turning, idle/walk/run/sprint, combo attacks,
+##     block, dodge, real directional shadows & live modular equipment attachment/detachment.
+##  2. Real 3D NPC (Master Scribe Azarbod — articulated 3D rig with idle/talk interaction).
+##  3. Representative Achaemenid Monumental Building (Persis Hypostyle Archive Hall).
+##  4. Representative Market & Mudbrick Residence (Kahgel walls, timber veranda, striped awning, well).
+##  5. Multi-material Persian stone courtyard, compacted-earth ground & animated Qanat channel + bridge.
+##  6. Native Zagros/Persis 3D flora (Cypress, Ancient Chenar, Pomegranate, shrubs & karst boulders).
+##  7. Warm golden Persian directional sunlight, cool sky fill & ACES tonemap (zero orange blowout).
+##  8. New Isometric Three-Quarter Camera (narrow-FOV perspective + optional orthographic A/B toggle).
+##  9. Mobile-ready Android touch controls + Persian RTL Modular Equipment & Animation Tester HUD.
+## ==============================================================================
+
+const HUMANOID_RIG = preload("res://scripts/character/ssne_lowpoly_humanoid_rig.gd")
+const MODULAR_EQUIP = preload("res://scripts/character/ssne_3d_modular_equipment.gd")
+const ARCH_PRES = preload("res://scripts/world/ssne_zagros_arch_presentation_kit.gd")
+const FLORA_KIT = preload("res://scripts/world/ssne_zagros_flora_kit.gd")
+
+# --- Isometric Camera Standard (MASTER_3D_CAMERA_SPEC.md) ---
+const ISO_PITCH_DEG: float = -38.0
+const ISO_YAW_DEG: float = 32.0
+const ISO_DEFAULT_DIST: float = 18.5
+const ISO_MIN_DIST: float = 13.5
+const ISO_MAX_DIST: float = 24.5
+const ISO_FOV_DEG: float = 34.0
+const ISO_ORTHO_SIZE: float = 13.5
+
+# --- Locomotion Physics (Smooth Acceleration, Deceleration & Turn Yaw) ---
+const WALK_SPEED: float = 3.2
+const RUN_SPEED: float = 6.2
+const SPRINT_SPEED: float = 8.4
+const ACCEL_RATE: float = 14.0
+const DECEL_RATE: float = 12.0
+const TURN_SPEED: float = 9.5
+
+var _world_root: Node3D = null
+var _camera: Camera3D = null
+var _sun_light: DirectionalLight3D = null
+var _sky_fill: DirectionalLight3D = null
+var _cam_dist: float = ISO_DEFAULT_DIST
+var _cam_ortho: bool = false
+var _cam_target_pos: Vector3 = Vector3.ZERO
+var _cam_lookahead: Vector3 = Vector3.ZERO
+
+# Player Character & Modular Equipment
+var _player_body: CharacterBody3D = null
+var _player_rig: Node3D = null
+var _player_equip: SSNE3DModularEquipment = null
+var _player_yaw: float = 0.0
+var _player_turn_lean: float = 0.0
+var _player_state: String = "idle"
+var _action_timer: float = 0.0
+var _combo_step: int = 0
+var _sprint_mode: bool = true
+
+# NPC (Master Scribe Azarbod)
+var _npc_root: Node3D = null
+var _npc_rig: Node3D = null
+var _npc_talk_timer: float = 0.0
+var _npc_prompt_lbl: Label3D = null
+
+# Animated Props
+var _brazier_flames: Array = []
+var _brazier_lights: Array = []
+var _sim_t: float = 0.0
+
+# Mobile Touch & UI
+var _touch_move_vec: Vector2 = Vector2.ZERO
+var _joy_touch_idx: int = -1
+var _joy_origin: Vector2 = Vector2.ZERO
+var _joy_bg: Panel = null
+var _joy_knob: Panel = null
+var _feedback_lbl: Label = null
+var _feedback_t: float = 0.0
+var _dlg_panel: PanelContainer = null
+var _dlg_body: Label = null
+var _equip_panel: PanelContainer = null
+var _cam_mode_btn: Button = null
+var _gait_btn: Button = null
+
+
+func _ready() -> void:
+	_world_root = Node3D.new()
+	_world_root.name = "PersisVerticalSliceWorld3D"
+	add_child(_world_root)
+
+	_setup_lighting_and_atmosphere()
+	_build_persis_ground_and_qanat()
+	_build_achaemenid_archive_hall(Vector3(0.0, 0.0, -11.5))
+	_build_market_residence(Vector3(-12.5, 0.0, 2.5))
+	_build_courtyard_props_and_flora()
+	_spawn_3d_player(Vector3(0.0, 0.05, 5.2))
+	_spawn_3d_npc(Vector3(4.6, 0.05, -2.2))
+	_setup_isometric_camera()
+	_build_vertical_slice_hud()
+	_show_feedback("برش عمودی سه‌بعدی پارس آماده است — با WASD یا جوی‌استیک حرکت کنید")
+
+
+# ==============================================================================
+# 1. LIGHTING & ATMOSPHERE (Warm Golden Persis Sunlight + Cool Sky Fill)
+# ==============================================================================
+func _setup_lighting_and_atmosphere() -> void:
+	var env := Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color(0.54, 0.66, 0.78, 1.0)
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(0.46, 0.49, 0.56, 1.0)
+	env.ambient_light_energy = 0.62
+	env.tonemap_mode = Environment.TONE_MAPPER_ACES
+	env.tonemap_exposure = 1.04
+	env.fog_enabled = true
+	env.fog_light_color = Color(0.84, 0.76, 0.64, 1.0)
+	env.fog_density = 0.0042
+	env.glow_enabled = true
+	env.glow_intensity = 0.22
+	env.glow_bloom = 0.08
+
+	var we := WorldEnvironment.new()
+	we.name = "PersisVSWorldEnvironment"
+	we.environment = env
+	add_child(we)
+
+	# Primary Warm Golden Key Sun casting crisp long directional shadows
+	_sun_light = DirectionalLight3D.new()
+	_sun_light.name = "PersisKeySun"
+	_sun_light.rotation_degrees = Vector3(-36.0, -42.0, 0.0)
+	_sun_light.light_color = Color(1.0, 0.90, 0.72)
+	_sun_light.light_energy = 1.15
+	_sun_light.shadow_enabled = true
+	_sun_light.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+	_sun_light.directional_shadow_max_distance = 58.0
+	_sun_light.shadow_bias = 0.05
+	_sun_light.shadow_normal_bias = 1.2
+	_sun_light.shadow_blur = 1.15
+	add_child(_sun_light)
+
+	# Opposing Cool Sky Fill (prevents crushed dark back-faces)
+	_sky_fill = DirectionalLight3D.new()
+	_sky_fill.name = "PersisSkyFill"
+	_sky_fill.rotation_degrees = Vector3(-28.0, 138.0, 0.0)
+	_sky_fill.light_color = Color(0.68, 0.78, 0.94)
+	_sky_fill.light_energy = 0.42
+	_sky_fill.shadow_enabled = false
+	add_child(_sky_fill)
+
+
+# ==============================================================================
+# 2. PERSIAN GROUND LAYERS & ANIMATED QANAT CHANNEL + LIMESTONE FOOTBRIDGE
+# ==============================================================================
+func _make_mat(col: Color, rough: float = 0.88, metal: float = 0.0) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = col
+	m.roughness = rough
+	m.metallic = metal
+	return m
+
+
+func _add_box(parent: Node3D, pos: Vector3, sz: Vector3, mat: Material, with_collider: bool = false, yaw_deg: float = 0.0, pitch_deg: float = 0.0) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = sz
+	mi.mesh = bm
+	mi.material_override = mat
+	mi.position = pos
+	mi.rotation_degrees = Vector3(pitch_deg, yaw_deg, 0.0)
+	parent.add_child(mi)
+	if with_collider:
+		var sb := StaticBody3D.new()
+		var cs := CollisionShape3D.new()
+		var bx := BoxShape3D.new()
+		bx.size = sz
+		cs.shape = bx
+		sb.position = pos
+		sb.rotation_degrees = Vector3(pitch_deg, yaw_deg, 0.0)
+		sb.add_child(cs)
+		parent.add_child(sb)
+	return mi
+
+
+func _add_cyl(parent: Node3D, pos: Vector3, r_top: float, r_bot: float, h: float, mat: Material, segs: int = 8) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = r_top
+	cm.bottom_radius = r_bot
+	cm.height = h
+	cm.radial_segments = segs
+	mi.mesh = cm
+	mi.material_override = mat
+	mi.position = pos
+	parent.add_child(mi)
+	return mi
+
+
+func _make_qanat_water_shader() -> ShaderMaterial:
+	var sh := Shader.new()
+	sh.code = """
+shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, diffuse_burley, specular_schlick_ggx;
+
+uniform vec3 deep_col : source_color = vec3(0.14, 0.46, 0.52);
+uniform vec3 shallow_col : source_color = vec3(0.28, 0.68, 0.72);
+uniform vec3 foam_col : source_color = vec3(0.92, 0.97, 0.98);
+
+void fragment() {
+	float edge = abs(UV.y - 0.5) * 2.0;
+	float flow = UV.x * 16.0 - TIME * 1.5;
+	float w = sin(flow + sin(UV.y * 10.0) * 1.2) * 0.5 + 0.5;
+	vec3 col = mix(deep_col, shallow_col, smoothstep(0.25, 0.92, edge) * 0.6 + w * 0.25);
+	float foam = smoothstep(0.76, 0.96, edge) * (0.55 + 0.45 * w);
+	col = mix(col, foam_col, foam);
+	ALBEDO = col;
+	ALPHA = 0.90;
+	ROUGHNESS = 0.12;
+	SPECULAR = 0.80;
+}
+"""
+	var m := ShaderMaterial.new()
+	m.shader = sh
+	return m
+
+
+func _build_persis_ground_and_qanat() -> void:
+	var earth_mat := ARCH_PRES.make_kahgel_shader(Color(0.76, 0.63, 0.45), 0.10)
+	var plaza_mat := ARCH_PRES.make_stone_plinth_shader()
+	var kerb_mat := _make_mat(Color(0.82, 0.76, 0.64), 0.84)
+	var mosaic_mat := _make_mat(Color(0.24, 0.38, 0.56), 0.76)
+	var gold_inlay := _make_mat(Color(0.84, 0.68, 0.32), 0.54, 0.35)
+	var water_mat := _make_qanat_water_shader()
+
+	# 1. Sun-baked Persis compacted-earth base (with walkable floor collider)
+	var ground := _add_box(_world_root, Vector3(0.0, -0.5, 0.0), Vector3(84.0, 1.0, 72.0), earth_mat, true)
+	ground.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+	# 2. Central Dressed Limestone Courtyard + Carved Stone Kerb Border
+	var plaza := _add_box(_world_root, Vector3(0.0, 0.015, 0.5), Vector3(17.5, 0.05, 16.5), plaza_mat, false)
+	plaza.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_add_box(_world_root, Vector3(0.0, 0.05, 8.85), Vector3(18.1, 0.12, 0.45), kerb_mat)
+	_add_box(_world_root, Vector3(-8.85, 0.05, 0.5), Vector3(0.45, 0.12, 16.9), kerb_mat)
+	_add_box(_world_root, Vector3(8.85, 0.05, 0.5), Vector3(0.45, 0.12, 16.9), kerb_mat)
+
+	# 3. Ceremonial Achaemenid Processional Runner leading North to the Archive Hall
+	var runner := _add_box(_world_root, Vector3(0.0, 0.042, -1.6), Vector3(3.6, 0.03, 11.4), kerb_mat, false)
+	runner.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var runner_inlay := _add_box(_world_root, Vector3(0.0, 0.058, -1.6), Vector3(2.2, 0.02, 10.6), mosaic_mat, false)
+	runner_inlay.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_add_box(_world_root, Vector3(-1.25, 0.062, -1.6), Vector3(0.14, 0.02, 10.8), gold_inlay, false).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_add_box(_world_root, Vector3(1.25, 0.062, -1.6), Vector3(0.14, 0.02, 10.8), gold_inlay, false).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+	# 4. Sunken Stone-Lined Qanat Waterway running East-West at z = +10.8 + Arched Limestone Footbridge
+	var q_water := _add_box(_world_root, Vector3(0.0, 0.04, 11.2), Vector3(42.0, 0.06, 2.4), water_mat, false)
+	q_water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_add_box(_world_root, Vector3(0.0, 0.18, 9.85), Vector3(42.0, 0.36, 0.48), kerb_mat)
+	_add_box(_world_root, Vector3(0.0, 0.18, 12.55), Vector3(42.0, 0.36, 0.48), kerb_mat)
+
+	# Arched Limestone Footbridge over the Qanat at x = 0.0
+	_add_box(_world_root, Vector3(0.0, 0.22, 11.2), Vector3(3.8, 0.24, 3.6), kerb_mat, true)
+	for side: float in [-1.0, 1.0]:
+		_add_box(_world_root, Vector3(side * 1.75, 0.56, 11.2), Vector3(0.32, 0.58, 3.5), kerb_mat, true)
+		_add_box(_world_root, Vector3(side * 1.75, 0.90, 11.2), Vector3(0.40, 0.12, 3.65), plaza_mat)
+
+	# Perimeter invisible collision bounds so player stays within the framed vertical slice
+	_add_box(_world_root, Vector3(0.0, 2.5, -18.5), Vector3(48.0, 5.0, 1.0), kerb_mat, true).visible = false
+	_add_box(_world_root, Vector3(0.0, 2.5, 17.5), Vector3(48.0, 5.0, 1.0), kerb_mat, true).visible = false
+	_add_box(_world_root, Vector3(-21.5, 2.5, 0.0), Vector3(1.0, 5.0, 40.0), kerb_mat, true).visible = false
+	_add_box(_world_root, Vector3(21.5, 2.5, 0.0), Vector3(1.0, 5.0, 40.0), kerb_mat, true).visible = false
+
+
+# ==============================================================================
+# 3. REPRESENTATIVE ACHAEMENID BUILDING: PERSIS HYPOSTYLE ARCHIVE HALL
+# ==============================================================================
+func _build_achaemenid_archive_hall(origin: Vector3) -> void:
+	var root := Node3D.new()
+	root.name = "AchaemenidArchiveHall3D"
+	root.position = origin
+	_world_root.add_child(root)
+
+	var stone_plinth := ARCH_PRES.make_stone_plinth_shader()
+	var limestone := _make_mat(Color(0.84, 0.78, 0.65), 0.82)
+	var kahgel := ARCH_PRES.make_kahgel_shader(Color(0.82, 0.70, 0.52), 0.18)
+	var lapis := _make_mat(Color(0.18, 0.34, 0.58), 0.52)
+	var gold := _make_mat(Color(0.88, 0.70, 0.30), 0.38, 0.62)
+	var timber := ARCH_PRES.make_timber_shader(Color(0.36, 0.24, 0.14))
+	var orosi := ARCH_PRES.make_orosi_window_shader()
+
+	# Grounded Stepped Limestone Platform (anchored below y=0.0)
+	_add_box(root, Vector3(0.0, -0.35, 0.0), Vector3(14.8, 1.50, 9.6), stone_plinth, true)
+	_add_box(root, Vector3(0.0, 0.52, 0.2), Vector3(13.8, 0.32, 8.8), limestone)
+	# Ceremonial Front Steps
+	_add_box(root, Vector3(0.0, 0.14, 5.05), Vector3(4.8, 0.28, 0.95), limestone, true)
+	_add_box(root, Vector3(0.0, 0.38, 4.55), Vector3(4.4, 0.26, 0.75), limestone, true)
+
+	# Main Inner Sanctuary Hall Volume
+	_add_box(root, Vector3(0.0, 3.05, -1.2), Vector3(11.6, 4.8, 5.8), kahgel, true)
+	# Lapis-Lazuli Glazed Entablature Frieze + Gold Moulding
+	_add_box(root, Vector3(0.0, 5.55, 0.2), Vector3(13.2, 0.65, 8.4), lapis)
+	_add_box(root, Vector3(0.0, 5.95, 0.2), Vector3(13.5, 0.18, 8.7), gold)
+	_add_box(root, Vector3(0.0, 6.22, 0.2), Vector3(13.0, 0.38, 8.2), limestone)
+
+	# Stepped Persepolis Merlons along the front cornice
+	for mi: int in range(9):
+		var mx: float = lerpf(-5.6, 5.6, float(mi) / 8.0)
+		_add_box(root, Vector3(mx, 6.56, 4.18), Vector3(0.68, 0.34, 0.24), limestone)
+		_add_box(root, Vector3(mx, 6.82, 4.18), Vector3(0.42, 0.26, 0.22), limestone)
+		_add_box(root, Vector3(mx, 7.02, 4.18), Vector3(0.18, 0.18, 0.20), gold)
+
+	# 4 Monumental Fluted Achaemenid Portico Columns with Bull-Horn Capitals
+	for cx: float in [-5.0, -2.0, 2.0, 5.0]:
+		_add_box(root, Vector3(cx, 0.84, 3.6), Vector3(0.95, 0.32, 0.95), limestone)
+		_add_cyl(root, Vector3(cx, 1.12, 3.6), 0.38, 0.44, 0.28, limestone, 10)
+		_add_cyl(root, Vector3(cx, 3.10, 3.6), 0.26, 0.30, 3.72, limestone, 12)
+		# Capital collar & twin bull-horn volutes
+		_add_box(root, Vector3(cx, 5.06, 3.6), Vector3(0.86, 0.28, 0.62), gold)
+		_add_box(root, Vector3(cx, 5.26, 3.6), Vector3(1.18, 0.22, 0.56), limestone)
+
+	# Recessed Monumental Double Oak Portal & Flanking Orosi Lattice Windows
+	_add_box(root, Vector3(0.0, 2.25, 1.76), Vector3(2.4, 3.15, 0.24), timber)
+	_add_box(root, Vector3(0.0, 3.92, 1.82), Vector3(3.1, 0.36, 0.38), gold)
+	for wx: float in [-3.5, 3.5]:
+		_add_box(root, Vector3(wx, 2.65, 1.74), Vector3(1.25, 1.55, 0.16), timber)
+		_add_box(root, Vector3(wx, 2.65, 1.80), Vector3(1.02, 1.32, 0.06), orosi)
+
+	# Twin Bronze Fire Braziers flanking the stairs
+	for bx: float in [-3.0, 3.0]:
+		_build_bronze_brazier(root, Vector3(bx, 0.68, 4.25))
+
+
+func _build_bronze_brazier(parent: Node3D, pos: Vector3) -> void:
+	var bronze := _make_mat(Color(0.62, 0.44, 0.24), 0.42, 0.68)
+	var flame_m := _make_mat(Color(1.0, 0.56, 0.16), 0.3)
+	flame_m.emission_enabled = true
+	flame_m.emission = Color(1.0, 0.46, 0.10)
+	flame_m.emission_energy_multiplier = 2.6
+	flame_m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+
+	var broot := Node3D.new()
+	broot.position = pos
+	parent.add_child(broot)
+	_add_cyl(broot, Vector3(0.0, 0.45, 0.0), 0.16, 0.24, 0.90, bronze, 8)
+	_add_cyl(broot, Vector3(0.0, 0.96, 0.0), 0.42, 0.22, 0.26, bronze, 8)
+	var fl := _add_cyl(broot, Vector3(0.0, 1.24, 0.0), 0.04, 0.22, 0.44, flame_m, 6)
+	fl.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_brazier_flames.append(fl)
+
+	var l := OmniLight3D.new()
+	l.position = Vector3(0.0, 1.45, 0.0)
+	l.light_color = Color(1.0, 0.64, 0.28)
+	l.light_energy = 1.15
+	l.omni_range = 6.5
+	l.shadow_enabled = false
+	broot.add_child(l)
+	_brazier_lights.append(l)
+
+
+# ==============================================================================
+# 4. REPRESENTATIVE MARKET & MUDBRICK RESIDENCE (Kahgel + Veranda + Bazaar Stall)
+# ==============================================================================
+func _build_market_residence(origin: Vector3) -> void:
+	var root := Node3D.new()
+	root.name = "PersisMarketResidence3D"
+	root.position = origin
+	root.rotation_degrees.y = 14.0
+	_world_root.add_child(root)
+
+	var stone_plinth := ARCH_PRES.make_stone_plinth_shader()
+	var kahgel := ARCH_PRES.make_kahgel_shader(Color(0.84, 0.71, 0.51), 0.16)
+	var timber := ARCH_PRES.make_timber_shader(Color(0.38, 0.25, 0.15))
+	var orosi := ARCH_PRES.make_orosi_window_shader()
+	var crimson := _make_mat(Color(0.68, 0.20, 0.16), 0.88)
+	var saffron := _make_mat(Color(0.88, 0.64, 0.18), 0.86)
+	var lapis := _make_mat(Color(0.18, 0.34, 0.56), 0.86)
+	var clay := _make_mat(Color(0.74, 0.42, 0.26), 0.84)
+
+	# Grounded Dry-Stone Plinth + Main Two-Tier Mudbrick Residence Volume
+	_add_box(root, Vector3(0.0, -0.5, 0.0), Vector3(8.6, 1.6, 6.8), stone_plinth, true)
+	_add_box(root, Vector3(0.0, 2.05, 0.0), Vector3(8.2, 3.8, 6.4), kahgel, true)
+	# Upper terraced roof chamber (authentic stepped Persian vernacular massing)
+	_add_box(root, Vector3(-1.4, 4.65, -0.8), Vector3(4.6, 1.8, 4.2), kahgel)
+
+	# Roof Parapets, Projecting Oak Roof Beams, Wooden Rain-Spouts & Chimney
+	_add_box(root, Vector3(0.0, 4.18, 3.06), Vector3(8.2, 0.48, 0.28), kahgel)
+	_add_box(root, Vector3(0.0, 4.18, -3.06), Vector3(8.2, 0.48, 0.28), kahgel)
+	for bi: int in range(6):
+		var bx: float = lerpf(-3.4, 3.4, float(bi) / 5.0)
+		_add_box(root, Vector3(bx, 3.76, 3.42), Vector3(0.14, 0.14, 0.56), timber)
+	for nx: float in [-2.6, 2.6]:
+		_add_box(root, Vector3(nx, 4.08, 3.55), Vector3(0.18, 0.12, 0.92), timber, 0.0, 8.0)
+	_add_box(root, Vector3(2.4, 4.55, -1.6), Vector3(0.74, 1.15, 0.74), kahgel)
+	_add_cyl(root, Vector3(2.4, 5.26, -1.6), 0.18, 0.22, 0.34, clay, 7)
+
+	# Timber Veranda (ایوان چوبی) + Draped Persian Kilim + Door & Orosi Windows
+	_add_box(root, Vector3(0.0, 3.78, 4.15), Vector3(8.0, 0.18, 2.1), timber)
+	for cx: float in [-3.6, -1.2, 1.2, 3.6]:
+		_add_cyl(root, Vector3(cx, 1.95, 4.95), 0.11, 0.13, 3.7, timber, 6)
+	_add_box(root, Vector3(0.0, 0.98, 4.95), Vector3(7.4, 0.10, 0.10), timber)
+	_add_box(root, Vector3(-2.2, 0.55, 5.02), Vector3(1.35, 0.92, 0.06), crimson)
+	_add_box(root, Vector3(0.0, 1.25, 3.24), Vector3(1.25, 2.25, 0.14), timber)
+	for wx: float in [-2.4, 2.4]:
+		_add_box(root, Vector3(wx, 2.35, 3.24), Vector3(1.05, 1.22, 0.12), timber)
+		_add_box(root, Vector3(wx, 2.35, 3.29), Vector3(0.84, 1.00, 0.05), orosi)
+
+	# Attached Colorful Bazaar Market Stall (East Flank facing Central Plaza)
+	var stall := Node3D.new()
+	stall.position = Vector3(5.6, 0.0, 1.6)
+	stall.rotation_degrees.y = 76.0
+	root.add_child(stall)
+	for px: float in [-1.5, 1.5]:
+		for pz: float in [-1.0, 1.0]:
+			var ph: float = 2.55 if pz < 0.0 else 2.20
+			_add_cyl(stall, Vector3(px, ph * 0.5, pz), 0.055, 0.065, ph, timber, 6)
+	_add_box(stall, Vector3(-0.78, 2.40, 0.0), Vector3(1.65, 0.08, 2.45), saffron, 0.0, 10.0)
+	_add_box(stall, Vector3(0.78, 2.40, 0.0), Vector3(1.65, 0.08, 2.45), lapis, 0.0, 10.0)
+	_add_box(stall, Vector3(0.0, 0.84, 0.35), Vector3(2.95, 0.10, 0.98), timber, true)
+	for ci: int in range(3):
+		var gx: float = -0.92 + float(ci) * 0.92
+		var gcol := crimson if ci == 0 else (saffron if ci == 1 else _make_mat(Color(0.32, 0.58, 0.22), 0.84))
+		_add_box(stall, Vector3(gx, 0.98, 0.35), Vector3(0.74, 0.22, 0.68), timber)
+		_add_box(stall, Vector3(gx, 1.12, 0.35), Vector3(0.62, 0.14, 0.58), gcol)
+
+
+# ==============================================================================
+# 5. COURTYARD PROPS & NATIVE PERSIAN FLORA
+# ==============================================================================
+func _build_courtyard_props_and_flora() -> void:
+	FLORA_KIT.prewarm_all()
+	FLORA_KIT.apply_day_of_year(185) # Warm early-autumn Persis sunlit foliage
+
+	# Curated Native Persian Trees (Cypress framing Archive Hall, Chenar & Pomegranate by Qanat)
+	var tree_specs: Array = [
+		["sarv", Vector3(-9.2, 0.0, -9.8), 1.12],
+		["sarv", Vector3(9.2, 0.0, -9.8), 1.14],
+		["sarv", Vector3(-11.4, 0.0, -7.2), 0.98],
+		["sarv", Vector3(11.4, 0.0, -7.2), 1.02],
+		["chenar", Vector3(12.2, 0.0, 6.4), 1.16],
+		["anar", Vector3(-8.8, 0.0, 14.2), 1.06],
+		["anar", Vector3(7.4, 0.0, 14.4), 1.04],
+		["baloot", Vector3(15.2, 0.0, -1.8), 1.08],
+	]
+	for ts_var in tree_specs:
+		var ts: Array = ts_var as Array
+		FLORA_KIT.spawn_tree(_world_root, str(ts[0]), ts[1] as Vector3, float(ts[2]))
+
+	# Native Zagros Shrubs & Limestone Outcrops along Qanat & Perimeter
+	var shrub_specs: Array = [
+		["zereshk", Vector3(-5.8, 0.0, 13.8), 1.10],
+		["nastaran", Vector3(5.2, 0.0, 13.6), 1.08],
+		["dermaneh", Vector3(11.6, 0.0, 1.8), 1.12],
+		["gavan", Vector3(13.8, 0.0, -4.4), 1.05],
+		["zereshk", Vector3(-14.6, 0.0, -5.2), 1.02],
+	]
+	for ss_var in shrub_specs:
+		var ss: Array = ss_var as Array
+		FLORA_KIT.spawn_shrub(_world_root, str(ss[0]), ss[1] as Vector3, float(ss[2]))
+
+	var rock_pts: Array[Vector3] = [Vector3(14.0, 0.0, 9.2), Vector3(-13.8, 0.0, 13.2), Vector3(12.8, 0.0, -11.4)]
+	for rpos_var: Vector3 in rock_pts:
+		FLORA_KIT.spawn_limestone_outcrop(_world_root, rpos_var, 1.18)
+
+	# Courtyard Stone Well + Terracotta Amphorae Cluster (East side of Plaza)
+	var stone_m := _make_mat(Color(0.76, 0.70, 0.58), 0.86)
+	var clay_m := _make_mat(Color(0.74, 0.44, 0.26), 0.82)
+	var well := Node3D.new()
+	well.position = Vector3(6.8, 0.0, 5.4)
+	_world_root.add_child(well)
+	_add_cyl(well, Vector3(0.0, 0.45, 0.0), 0.92, 0.98, 0.90, stone_m, 8)
+	_add_cyl(well, Vector3(0.0, 0.92, 0.0), 0.98, 0.98, 0.14, stone_m, 8)
+	for ai: int in range(3):
+		var a_off := Vector3(1.4 + float(ai) * 0.42, 0.34, -0.35 + float(ai % 2) * 0.48)
+		_add_cyl(well, a_off, 0.14, 0.22, 0.68, clay_m, 7)
+
+
+# ==============================================================================
+# 6. 3D PLAYER CHARACTER & 22-SOCKET MODULAR EQUIPMENT
+# ==============================================================================
+func _spawn_3d_player(spawn_pos: Vector3) -> void:
+	_player_body = CharacterBody3D.new()
+	_player_body.name = "PersisVSPlayer3D"
+	_player_body.position = spawn_pos
+	var cs := CollisionShape3D.new()
+	var cap := CapsuleShape3D.new()
+	cap.radius = 0.36
+	cap.height = 1.72
+	cs.shape = cap
+	cs.position = Vector3(0.0, 0.86, 0.0)
+	_player_body.add_child(cs)
+	_world_root.add_child(_player_body)
+
+	_player_rig = HUMANOID_RIG.new()
+	_player_rig.name = "HeroRig3D"
+	_player_body.add_child(_player_rig)
+	_player_rig.call("build_character", {
+		"skin": Color(0.84, 0.65, 0.50),
+		"tunic": Color(0.88, 0.82, 0.70),
+		"cloak": Color(0.16, 0.30, 0.56),
+		"trim": Color(0.88, 0.70, 0.30),
+		"boot": Color(0.36, 0.22, 0.14),
+		"belt": Color(0.42, 0.25, 0.14),
+		"hair": Color(0.20, 0.14, 0.10),
+		"has_cloak": true,
+		"has_hood": false,
+		"is_hero": true,
+		"seed": 101,
+	})
+
+	_player_equip = MODULAR_EQUIP.new()
+	_player_equip.attach_to_rig(_player_rig)
+	# Sync from authoritative SSNEPlayerState if available, else equip representative Persis starter kit
+	if not _player_equip.sync_from_player_state(self):
+		_player_equip.equip_slot("weapon", "bronze_akinakes")
+		_player_equip.equip_slot("shield", "spara_lapis")
+		_player_equip.equip_slot("cloak", "cloak_lapis")
+		_player_equip.equip_slot("chest_armor", "bronze_lamellar")
+		_player_equip.equip_slot("shoulders", "shoulders_bronze")
+		_player_equip.equip_slot("belt_accessory", "bag_leather_pouch")
+
+
+# ==============================================================================
+# 7. REPRESENTATIVE 3D NPC (MASTER SCRIBE AZARBOD)
+# ==============================================================================
+func _spawn_3d_npc(pos: Vector3) -> void:
+	_npc_root = Node3D.new()
+	_npc_root.name = "NPC_Azarbod_3D"
+	_npc_root.position = pos
+	_world_root.add_child(_npc_root)
+
+	_npc_rig = HUMANOID_RIG.new()
+	_npc_rig.name = "AzarbodRig3D"
+	_npc_rig.rotation_degrees.y = -28.0
+	_npc_root.add_child(_npc_rig)
+	_npc_rig.call("build_character", {
+		"skin": Color(0.80, 0.62, 0.48),
+		"tunic": Color(0.84, 0.76, 0.60),
+		"cloak": Color(0.58, 0.20, 0.18),
+		"trim": Color(0.90, 0.74, 0.34),
+		"boot": Color(0.32, 0.20, 0.14),
+		"belt": Color(0.38, 0.22, 0.14),
+		"hair": Color(0.58, 0.56, 0.54),
+		"has_cloak": true,
+		"has_hood": true,
+		"is_hero": false,
+		"seed": 404,
+	})
+
+	var npc_equip := MODULAR_EQUIP.new()
+	npc_equip.attach_to_rig(_npc_rig)
+	npc_equip.equip_slot("belt_accessory", "scribe_pouch")
+	npc_equip.equip_slot("utility_tool", "brass_lantern")
+
+	_npc_prompt_lbl = Label3D.new()
+	_npc_prompt_lbl.text = "آذربد — دبیر بایگانی پارس"
+	_npc_prompt_lbl.position = Vector3(0.0, 2.25, 0.0)
+	_npc_prompt_lbl.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	_npc_prompt_lbl.font_size = 20
+	_npc_prompt_lbl.outline_size = 5
+	_npc_prompt_lbl.modulate = Color(1.0, 0.92, 0.68, 0.95)
+	_npc_prompt_lbl.outline_modulate = Color(0.06, 0.04, 0.03, 0.95)
+	_npc_prompt_lbl.pixel_size = 0.0075
+	_npc_root.add_child(_npc_prompt_lbl)
+
+
+# ==============================================================================
+# 8. NEW ISOMETRIC THREE-QUARTER CAMERA
+# ==============================================================================
+func _setup_isometric_camera() -> void:
+	_camera = Camera3D.new()
+	_camera.name = "PersisIsometricCamera3D"
+	_camera.near = 0.4
+	_camera.far = 220.0
+	add_child(_camera)
+	_camera.current = true
+	_apply_camera_projection()
+	if _player_body != null:
+		_cam_target_pos = _player_body.global_position
+		_update_isometric_camera(1.0, true)
+
+
+func _apply_camera_projection() -> void:
+	if _camera == null:
+		return
+	if _cam_ortho:
+		_camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+		_camera.size = ISO_ORTHO_SIZE
+	else:
+		_camera.projection = Camera3D.PROJECTION_PERSPECTIVE
+		var vp_sz: Vector2 = get_viewport().get_visible_rect().size
+		_camera.fov = ISO_FOV_DEG if (vp_sz.x >= vp_sz.y) else (ISO_FOV_DEG + 6.0)
+
+
+func _update_isometric_camera(delta: float, snap: bool = false) -> void:
+	if _camera == null or _player_body == null:
+		return
+	var vel_xz := Vector3(_player_body.velocity.x, 0.0, _player_body.velocity.z)
+	var desired_la: Vector3 = (vel_xz * 0.22).limit_length(1.8)
+	var la_w: float = 1.0 if snap else (1.0 - exp(-4.5 * delta))
+	_cam_lookahead = _cam_lookahead.lerp(desired_la, la_w)
+
+	var desired_target: Vector3 = _player_body.global_position + _cam_lookahead
+	desired_target.x = clampf(desired_target.x, -16.5, 16.5)
+	desired_target.z = clampf(desired_target.z, -12.5, 13.5)
+
+	var follow_w: float = 1.0 if snap else (1.0 - exp(-8.5 * delta))
+	_cam_target_pos = _cam_target_pos.lerp(desired_target, follow_w)
+
+	var yaw_r: float = deg_to_rad(ISO_YAW_DEG)
+	var pitch_r: float = deg_to_rad(-ISO_PITCH_DEG)
+	var horiz_d: float = _cam_dist * cos(pitch_r)
+	var vert_y: float = _cam_dist * sin(pitch_r)
+	var offset := Vector3(sin(yaw_r) * horiz_d, vert_y, cos(yaw_r) * horiz_d)
+
+	_camera.global_position = _cam_target_pos + Vector3(0.0, 0.9, 0.0) + offset
+	_camera.look_at(_cam_target_pos + Vector3(0.0, 0.9, 0.0), Vector3.UP)
+
+
+# ==============================================================================
+# 9. INPUT, LOCOMOTION & ANIMATION LOOP
+# ==============================================================================
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		var mb: InputEventMouseButton = event as InputEventMouseButton
+		if mb.pressed:
+			if mb.button_index == MOUSE_BUTTON_WHEEL_UP:
+				_cam_dist = clampf(_cam_dist - 1.2, ISO_MIN_DIST, ISO_MAX_DIST)
+			elif mb.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+				_cam_dist = clampf(_cam_dist + 1.2, ISO_MIN_DIST, ISO_MAX_DIST)
+	elif event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo:
+		var kc: int = (event as InputEventKey).keycode
+		if kc == KEY_SPACE or kc == KEY_J:
+			_trigger_attack()
+		elif kc == KEY_K:
+			_trigger_block()
+		elif kc == KEY_L:
+			_trigger_dodge()
+		elif kc == KEY_E:
+			_trigger_interact()
+	elif event is InputEventScreenTouch:
+		var st: InputEventScreenTouch = event as InputEventScreenTouch
+		var vp: Vector2 = get_viewport().get_visible_rect().size
+		if st.pressed and _joy_touch_idx == -1 and st.position.x < vp.x * 0.42 and st.position.y > vp.y * 0.42:
+			_joy_touch_idx = st.index
+			_joy_origin = st.position
+			if _joy_bg != null:
+				_joy_bg.position = _joy_origin - Vector2(54.0, 54.0)
+				_joy_bg.visible = true
+		elif not st.pressed and st.index == _joy_touch_idx:
+			_joy_touch_idx = -1
+			_touch_move_vec = Vector2.ZERO
+			if _joy_bg != null:
+				_joy_bg.visible = false
+	elif event is InputEventScreenDrag:
+		var sd: InputEventScreenDrag = event as InputEventScreenDrag
+		if sd.index == _joy_touch_idx:
+			var d: Vector2 = sd.position - _joy_origin
+			var max_r: float = 54.0
+			if d.length() > max_r:
+				d = d.normalized() * max_r
+			_touch_move_vec = d / max_r
+			if _joy_knob != null:
+				_joy_knob.position = Vector2(36.0, 36.0) + d
+
+
+func _trigger_attack() -> void:
+	_combo_step = (_combo_step % 3) + 1
+	_player_state = "attack_%d" % _combo_step
+	_action_timer = 0.46 if _combo_step < 3 else 0.54
+
+
+func _trigger_block() -> void:
+	_player_state = "block"
+	_action_timer = 0.65
+
+
+func _trigger_dodge() -> void:
+	_player_state = "dodge"
+	_action_timer = 0.40
+
+
+func _trigger_interact() -> void:
+	if _player_body == null or _npc_root == null:
+		return
+	var dist: float = _player_body.global_position.distance_to(_npc_root.global_position)
+	if dist <= 4.2:
+		_npc_talk_timer = 5.0
+		_player_state = "talk"
+		_action_timer = 2.2
+		if _dlg_panel != null and _dlg_body != null:
+			_dlg_body.text = "آذربد (دبیر بایگانی پارس):\n«خوش آمدی مسافر! این برش عمودی سه‌بعدی پارس، استاندارد رسمی جدید جهان هفت مُهر است: ریگ ۲۶ مفصله، ۲۲ سوکت تجهیزات ماژولار، معماری هخامنشی و دوربین ایزومتریک.»"
+			_dlg_panel.visible = true
+	else:
+		_show_feedback("برای گفتگو به آذربد (کنار تالار بایگانی) نزدیک‌تر شوید")
+
+
+func _get_move_input() -> Vector2:
+	var kb := Vector2.ZERO
+	if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
+		kb.y -= 1.0
+	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
+		kb.y += 1.0
+	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
+		kb.x -= 1.0
+	if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
+		kb.x += 1.0
+	var combined: Vector2 = kb + _touch_move_vec
+	if combined.length() > 1.0:
+		combined = combined.normalized()
+	return combined
+
+
+func _physics_process(delta: float) -> void:
+	if _player_body == null or _player_rig == null:
+		return
+	var inp: Vector2 = _get_move_input()
+	var is_sprinting: bool = _sprint_mode or Input.is_key_pressed(KEY_SHIFT)
+	var max_spd: float = (SPRINT_SPEED if Input.is_key_pressed(KEY_SHIFT) else RUN_SPEED) if is_sprinting else WALK_SPEED
+
+	# Project 2D screen input onto Isometric Camera ground basis
+	var yaw_r: float = deg_to_rad(ISO_YAW_DEG)
+	var cam_right := Vector3(cos(yaw_r), 0.0, -sin(yaw_r))
+	var cam_fwd := Vector3(-sin(yaw_r), 0.0, -cos(yaw_r))
+	var move_dir: Vector3 = cam_right * inp.x - cam_fwd * inp.y
+	if move_dir.length() > 0.01:
+		move_dir = move_dir.normalized()
+
+	var target_vel: Vector3 = move_dir * (max_spd * inp.length())
+	if _action_timer > 0.0:
+		_action_timer = maxf(0.0, _action_timer - delta)
+		if _player_state == "dodge":
+			var fwd_d := Vector3(-sin(_player_yaw), 0.0, -cos(_player_yaw))
+			target_vel = fwd_d * 8.2
+		else:
+			target_vel *= 0.20
+
+	var accel: float = ACCEL_RATE if inp.length() > 0.05 else DECEL_RATE
+	_player_body.velocity.x = lerpf(_player_body.velocity.x, target_vel.x, minf(1.0, delta * accel))
+	_player_body.velocity.z = lerpf(_player_body.velocity.z, target_vel.z, minf(1.0, delta * accel))
+	if not _player_body.is_on_floor():
+		_player_body.velocity.y -= 24.0 * delta
+	else:
+		_player_body.velocity.y = 0.0
+	_player_body.move_and_slide()
+
+	# Smooth Yaw Rotation + Banking Lean (never snaps instantaneously!)
+	var h_speed: float = Vector2(_player_body.velocity.x, _player_body.velocity.z).length()
+	if move_dir.length() > 0.08:
+		var tgt_yaw: float = atan2(-move_dir.x, -move_dir.z)
+		var yaw_diff: float = wrapf(tgt_yaw - _player_yaw, -PI, PI)
+		_player_turn_lean = lerpf(_player_turn_lean, clampf(yaw_diff * 1.4, -1.0, 1.0), minf(1.0, delta * 8.0))
+		_player_yaw = lerp_angle(_player_yaw, tgt_yaw, minf(1.0, delta * TURN_SPEED))
+	else:
+		_player_turn_lean = lerpf(_player_turn_lean, 0.0, minf(1.0, delta * 8.0))
+	_player_rig.rotation.y = _player_yaw
+
+	# Select locomotion state when not locked in combat/interact action
+	var anim_state: String = _player_state
+	if _action_timer <= 0.0:
+		if h_speed < 0.25:
+			anim_state = "idle"
+		elif h_speed < 4.2:
+			anim_state = "walk"
+		else:
+			anim_state = "run"
+		_player_state = anim_state
+
+	var speed_ratio: float = clampf(h_speed / RUN_SPEED, 0.0, 1.35)
+	_player_rig.call("update_pose", delta, anim_state, speed_ratio, _player_turn_lean, _sim_t)
+
+
+func _process(delta: float) -> void:
+	_sim_t += delta
+	_update_isometric_camera(delta, false)
+
+	# Update NPC Azarbod 3D skeletal idle/talk animation & gaze toward player
+	if _npc_rig != null and _npc_root != null and _player_body != null:
+		var to_p: Vector3 = _player_body.global_position - _npc_root.global_position
+		var dist: float = Vector2(to_p.x, to_p.z).length()
+		if dist < 5.5:
+			var npc_tgt_yaw: float = atan2(-to_p.x, -to_p.z)
+			_npc_rig.rotation.y = lerp_angle(_npc_rig.rotation.y, npc_tgt_yaw, minf(1.0, delta * 5.0))
+		if _npc_talk_timer > 0.0:
+			_npc_talk_timer = maxf(0.0, _npc_talk_timer - delta)
+			_npc_rig.call("update_pose", delta, "talk", 0.0, 0.0, _sim_t)
+		else:
+			_npc_rig.call("update_pose", delta, "idle", 0.0, 0.0, _sim_t)
+
+	# Subtle warm brazier flame flicker
+	for i: int in range(_brazier_flames.size()):
+		var fl: MeshInstance3D = _brazier_flames[i] as MeshInstance3D
+		if fl != null and is_instance_valid(fl):
+			var f_sc: float = 0.90 + 0.16 * sin(_sim_t * 8.2 + float(i) * 1.9)
+			fl.scale = Vector3(f_sc, f_sc * 1.12, f_sc)
+	for i: int in range(_brazier_lights.size()):
+		var l: OmniLight3D = _brazier_lights[i] as OmniLight3D
+		if l != null and is_instance_valid(l):
+			l.light_energy = 1.05 + 0.22 * sin(_sim_t * 7.6 + float(i) * 2.1)
+
+	if _feedback_t > 0.0:
+		_feedback_t = maxf(0.0, _feedback_t - delta)
+		if _feedback_t <= 0.0 and _feedback_lbl != null:
+			_feedback_lbl.visible = false
+
+
+# ==============================================================================
+# 10. PERSIAN RTL VERTICAL SLICE HUD (Equipment Tester, Gait & Camera Controls)
+# ==============================================================================
+func _show_feedback(msg: String) -> void:
+	if _feedback_lbl != null:
+		_feedback_lbl.text = msg
+		_feedback_lbl.visible = true
+		_feedback_t = 3.8
+
+
+func _build_vertical_slice_hud() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 20
+	add_child(layer)
+
+	var root := Control.new()
+	root.layout_direction = Control.LAYOUT_DIRECTION_LTR
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(root)
+
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.10, 0.08, 0.06, 0.86)
+	sb.border_color = Color(0.82, 0.66, 0.34, 0.92)
+	sb.set_border_width_all(2)
+	sb.set_corner_radius_all(8)
+
+	# Top Title Bar
+	var top_bar := PanelContainer.new()
+	top_bar.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	top_bar.offset_left = 14.0
+	top_bar.offset_right = -14.0
+	top_bar.offset_top = 10.0
+	top_bar.offset_bottom = 46.0
+	top_bar.add_theme_stylebox_override("panel", sb)
+	root.add_child(top_bar)
+
+	var title_lbl := Label.new()
+	title_lbl.text = "هفت مُهر — برش عمودی سه‌بعدی پارس (Persis 3D Vertical Slice • ایزومتریک لوپلی)"
+	title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	title_lbl.add_theme_font_size_override("font_size", 13)
+	title_lbl.add_theme_color_override("font_color", Color(1.0, 0.90, 0.62))
+	top_bar.add_child(title_lbl)
+
+	# Collapsible Modular Equipment & Camera Inspector (Top-Right)
+	var toggle_btn := Button.new()
+	toggle_btn.text = "🛡 تجهیزات ماژولار و دوربین ▾"
+	toggle_btn.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	toggle_btn.offset_left = -228.0
+	toggle_btn.offset_right = -14.0
+	toggle_btn.offset_top = 56.0
+	toggle_btn.offset_bottom = 88.0
+	toggle_btn.add_theme_font_size_override("font_size", 11)
+	root.add_child(toggle_btn)
+
+	_equip_panel = PanelContainer.new()
+	_equip_panel.visible = false
+	_equip_panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_equip_panel.offset_left = -242.0
+	_equip_panel.offset_right = -14.0
+	_equip_panel.offset_top = 94.0
+	_equip_panel.offset_bottom = 434.0
+	_equip_panel.add_theme_stylebox_override("panel", sb)
+	root.add_child(_equip_panel)
+	toggle_btn.pressed.connect(func() -> void: _equip_panel.visible = not _equip_panel.visible)
+
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 4)
+	_equip_panel.add_child(vb)
+
+	var eq_buttons: Array = [
+		["کلاه‌خود برنزی هخامنشی", "helmet", "helmet_achaemenid"],
+		["زره سینه پولکی", "chest_armor", "bronze_lamellar"],
+		["زره‌های شانه", "shoulders", "shoulders_bronze"],
+		["شنل لاجوردی", "cloak", "cloak_lapis"],
+		["کوله‌پشتی کاروان", "backpack", "caravan_pack"],
+		["کمان و تیردان پشت", "bow_quiver", "persian_bow_quiver"],
+		["سپر اسپارا", "shield", "spara_lapis"],
+		["تغییر سلاح (شمشیر / دودستی)", "weapon_cycle", ""],
+	]
+	for eb_var in eq_buttons:
+		var eb: Array = eb_var as Array
+		var b := Button.new()
+		b.text = str(eb[0])
+		b.add_theme_font_size_override("font_size", 11)
+		var skey: String = str(eb[1])
+		var iid: String = str(eb[2])
+		b.pressed.connect(func() -> void: _on_toggle_equipment_slot(skey, iid, str(eb[0])))
+		vb.add_child(b)
+
+	_cam_mode_btn = Button.new()
+	_cam_mode_btn.text = "📷 دوربین: ایزومتریک پرسپکتیو ↻"
+	_cam_mode_btn.add_theme_font_size_override("font_size", 11)
+	_cam_mode_btn.pressed.connect(func() -> void:
+		_cam_ortho = not _cam_ortho
+		_apply_camera_projection()
+		_cam_mode_btn.text = "📷 دوربین: ایزومتریک اورتوگرافیک ↻" if _cam_ortho else "📷 دوربین: ایزومتریک پرسپکتیو ↻"
+	)
+	vb.add_child(_cam_mode_btn)
+
+	_gait_btn = Button.new()
+	_gait_btn.text = "🏃 حالت حرکت: دویدن (کلیک برای پیاده‌روی)"
+	_gait_btn.add_theme_font_size_override("font_size", 11)
+	_gait_btn.pressed.connect(func() -> void:
+		_sprint_mode = not _sprint_mode
+		_gait_btn.text = "🏃 حالت حرکت: دویدن" if _sprint_mode else "🚶 حالت حرکت: پیاده‌روی"
+	)
+	vb.add_child(_gait_btn)
+
+	# Bottom-Right Action Controls (Mobile-friendly)
+	var act_box := HBoxContainer.new()
+	act_box.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	act_box.offset_left = -334.0
+	act_box.offset_right = -16.0
+	act_box.offset_top = -72.0
+	act_box.offset_bottom = -18.0
+	act_box.add_theme_constant_override("separation", 8)
+	root.add_child(act_box)
+
+	var act_defs: Array = [["💬 تعامل", Callable(self, "_trigger_interact")], ["⚡ جاخالی", Callable(self, "_trigger_dodge")], ["🛡 دفاع", Callable(self, "_trigger_block")], ["⚔ ضربه", Callable(self, "_trigger_attack")]]
+	for act_var in act_defs:
+		var ab := Button.new()
+		ab.text = str((act_var as Array)[0])
+		ab.custom_minimum_size = Vector2(72.0, 48.0)
+		ab.pressed.connect((act_var as Array)[1] as Callable)
+		act_box.add_child(ab)
+
+	# Floating Virtual Thumbstick Visual (Bottom-Left)
+	_joy_bg = Panel.new()
+	_joy_bg.visible = false
+	_joy_bg.size = Vector2(108.0, 108.0)
+	_joy_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(_joy_bg)
+	_joy_knob = Panel.new()
+	_joy_knob.size = Vector2(36.0, 36.0)
+	_joy_knob.position = Vector2(36.0, 36.0)
+	_joy_knob.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_joy_bg.add_child(_joy_knob)
+
+	# Feedback Banner
+	_feedback_lbl = Label.new()
+	_feedback_lbl.visible = false
+	_feedback_lbl.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_feedback_lbl.offset_left = -240.0
+	_feedback_lbl.offset_right = 240.0
+	_feedback_lbl.offset_top = -114.0
+	_feedback_lbl.offset_bottom = -84.0
+	_feedback_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_feedback_lbl.add_theme_font_size_override("font_size", 13)
+	_feedback_lbl.add_theme_color_override("font_color", Color(1.0, 0.92, 0.64))
+	root.add_child(_feedback_lbl)
+
+	# NPC Dialogue Box
+	_dlg_panel = PanelContainer.new()
+	_dlg_panel.visible = false
+	_dlg_panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_dlg_panel.offset_left = -260.0
+	_dlg_panel.offset_right = 260.0
+	_dlg_panel.offset_top = -220.0
+	_dlg_panel.offset_bottom = -96.0
+	_dlg_panel.add_theme_stylebox_override("panel", sb)
+	root.add_child(_dlg_panel)
+
+	var dvb := VBoxContainer.new()
+	_dlg_panel.add_child(dvb)
+	_dlg_body = Label.new()
+	_dlg_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_dlg_body.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_dlg_body.add_theme_font_size_override("font_size", 12)
+	dvb.add_child(_dlg_body)
+	var close_btn := Button.new()
+	close_btn.text = "بستن"
+	close_btn.pressed.connect(func() -> void: _dlg_panel.visible = false)
+	dvb.add_child(close_btn)
+
+
+func _on_toggle_equipment_slot(slot_key: String, item_id: String, label_fa: String) -> void:
+	if _player_equip == null:
+		return
+	if slot_key == "weapon_cycle":
+		var cur_w: String = str(_player_equip.get_equipped_ids().get("weapon", ""))
+		if cur_w == "bronze_akinakes":
+			_player_equip.equip_slot("weapon", "steel_shamshir")
+			_show_feedback("سلاح تغییر کرد: شمشیر دودستی (غلاف پشت)")
+		elif cur_w == "steel_shamshir":
+			_player_equip.equip_slot("weapon", "sagaris_axe")
+			_show_feedback("سلاح تغییر کرد: تبر ساگاریس")
+		else:
+			_player_equip.equip_slot("weapon", "bronze_akinakes")
+			_show_feedback("سلاح تغییر کرد: شمشیر آکیناکس (غلاف کمری)")
+		return
+	var cur: Dictionary = _player_equip.get_equipped_ids()
+	if cur.has(slot_key):
+		_player_equip.unequip_slot(slot_key)
+		_show_feedback("جدا شد: " + label_fa)
+	else:
+		_player_equip.equip_slot(slot_key, item_id)
+		_show_feedback("متصل شد: " + label_fa)

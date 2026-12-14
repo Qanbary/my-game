@@ -1,0 +1,1288 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "PHASE_00",
+  "audit_timestamp_utc": "2026-12-10T18:55:00Z",
+  "engine": "Godot 4.7.2-stable (gl_compatibility)",
+  "verification_status": "INSPECTED_AND_CONFIRMED_FROM_DISK",
+  "summary_counts": {
+    "total_gd_scripts": 65,
+    "total_png_assets": 351,
+    "paperdoll_sheets": 22,
+    "character_static_and_legacy_pngs": 31,
+    "npc_animated_sheets_4x3": 20,
+    "enemy_boss_animated_sheets_4x5": 12,
+    "legacy_animation_strips_512x128": 15,
+    "item_world_icons_64x64": 18,
+    "inventory_item_icons_64x64": 24,
+    "exact_sha256_duplicate_pairs": 3,
+    "procedural_placeholder_character_pngs": 16
+  },
+  "exact_duplicate_files": {
+    "ce8cdbca4975": [
+      "assets/items/eq_shield_bronze_ast_b1_088.png",
+      "assets/ui/ico_shield_ast_b1_176.png"
+    ],
+    "d63fe22136d0": [
+      "assets/animations/anim_player_attack_1_ast_b1_031.png",
+      "assets/animations/anim_player_attack_2_ast_b1_032.png"
+    ],
+    "58fec1d0753e": [
+      "assets/animations/anim_player_craft_ast_b1_040.png",
+      "assets/animations/anim_player_gather_ast_b1_039.png"
+    ]
+  },
+  "paperdoll_sheets_forensics": [
+    {
+      "file": "assets/characters/paperdoll/hero_layer_armor_back.png",
+      "dims": [
+        1024,
+        1024
+      ],
+      "grid": "8x8",
+      "cell": [
+        128,
+        128
+      ],
+      "non_empty_frames": 64,
+      "row_frame_counts": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "min_foot_pad": 40,
+      "max_foot_pad": 76,
+      "avg_content_h": 19.9,
+      "classification": "missing_required_directions",
+      "reusable_for_ui_preview": true,
+      "notes": "Only front/back 3/4 views exist (2 views + flip_h = 4 effective angles; breaks handedness on left flip). Missing 14/16 directions and modular body/limb separation."
+    },
+    {
+      "file": "assets/characters/paperdoll/hero_layer_armor_front.png",
+      "dims": [
+        1024,
+        1024
+      ],
+      "grid": "8x8",
+      "cell": [
+        128,
+        128
+      ],
+      "non_empty_frames": 64,
+      "row_frame_counts": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "min_foot_pad": 20,
+      "max_foot_pad": 63,
+      "avg_content_h": 34.7,
+      "classification": "missing_required_directions",
+      "reusable_for_ui_preview": true,
+      "notes": "Only front/back 3/4 views exist (2 views + flip_h = 4 effective angles; breaks handedness on left flip). Missing 14/16 directions and modular body/limb separation."
+    },
+    {
+      "file": "assets/characters/paperdoll/hero_layer_body_back.png",
+      "dims": [
+        1024,
+        1024
+      ],
+      "grid": "8x8",
+      "cell": [
+        128,
+        128
+      ],
+      "non_empty_frames": 64,
+      "row_frame_counts": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "min_foot_pad": 0,
+      "max_foot_pad": 17,
+      "avg_content_h": 97.5,
+      "classification": "missing_required_directions",
+      "reusable_for_ui_preview": true,
+      "notes": "Only front/back 3/4 views exist (2 views + flip_h = 4 effective angles; breaks handedness on left flip). Missing 14/16 directions and modular body/limb separation."
+    },
+    {
+      "file": "assets/characters/paperdoll/hero_layer_body_front.png",
+      "dims": [
+        1024,
+        1024
+      ],
+      "grid": "8x8",
+      "cell": [
+        128,
+        128
+      ],
+      "non_empty_frames": 64,
+      "row_frame_counts": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "min_foot_pad": 0,
+      "max_foot_pad": 17,
+      "avg_content_h": 96.6,
+      "classification": "missing_required_directions",
+      "reusable_for_ui_preview": true,
+      "notes": "Only front/back 3/4 views exist (2 views + flip_h = 4 effective angles; breaks handedness on left flip). Missing 14/16 directions and modular body/limb separation."
+    },
+    {
+      "file": "assets/characters/paperdoll/hero_layer_cloak_back.png",
+      "dims": [
+        1024,
+        1024
+      ],
+      "grid": "8x8",
+      "cell": [
+        128,
+        128
+      ],
+      "non_empty_frames": 64,
+      "row_frame_counts": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "min_foot_pad": 16,
+      "max_foot_pad": 46,
+      "avg_content_h": 53.8,
+      "classification": "missing_required_directions",
+      "reusable_for_ui_preview": true,
+      "notes": "Only front/back 3/4 views exist (2 views + flip_h = 4 effective angles; breaks handedness on left flip). Missing 14/16 directions and modular body/limb separation."
+    },
+    {
+      "file": "assets/characters/paperdoll/hero_layer_cloak_front.png",
+      "dims": [
+        1024,
+        1024
+      ],
+      "grid": "8x8",
+      "cell": [
+        128,
+        128
+      ],
+      "non_empty_frames": 64,
+      "row_frame_counts": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "min_foot_pad": 20,
+      "max_foot_pad": 48,
+      "avg_content_h": 50.9,
+      "classification": "missing_required_directions",
+      "reusable_for_ui_preview": true,
+      "notes": "Only front/back 3/4 views exist (2 views + flip_h = 4 effective angles; breaks handedness on left flip). Missing 14/16 directions and modular body/limb separation."
+    },
+    {
+      "file": "assets/characters/paperdoll/hero_layer_head_back.png",
+      "dims": [
+        1024,
+        1024
+      ],
+      "grid": "8x8",
+      "cell": [
+        128,
+        128
+      ],
+      "non_empty_frames": 64,
+      "row_frame_counts": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "min_foot_pad": 16,
+      "max_foot_pad": 98,
+      "avg_content_h": 15.8,
+      "classification": "missing_required_directions",
+      "reusable_for_ui_preview": true,
+      "notes": "Only front/back 3/4 views exist (2 views + flip_h = 4 effective angles; breaks handedness on left flip). Missing 14/16 directions and modular body/limb separation."
+    },
+    {
+      "file": "assets/characters/paperdoll/hero_layer_head_front.png",
+      "dims": [
+        1024,
+        1024
+      ],
+      "grid": "8x8",
+      "cell": [
+        128,
+        128
+      ],
+      "non_empty_frames": 64,
+      "row_frame_counts": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "min_foot_pad": 12,
+      "max_foot_pad": 102,
+      "avg_content_h": 13.8,
+      "classification": "missing_required_directions",
+      "reusable_for_ui_preview": true,
+      "notes": "Only front/back 3/4 views exist (2 views + flip_h = 4 effective angles; breaks handedness on left flip). Missing 14/16 directions and modular body/limb separation."
+    },
+    {
+      "file": "assets/characters/paperdoll/hero_layer_shield_back.png",
+      "dims": [
+        1024,
+        1024
+      ],
+      "grid": "8x8",
+      "cell": [
+        128,
+        128
+      ],
+      "non_empty_frames": 64,
+      "row_frame_counts": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "min_foot_pad": 42,
+      "max_foot_pad": 59,
+      "avg_content_h": 30.6,
+      "classification": "missing_required_directions",
+      "reusable_for_ui_preview": true,
+      "notes": "Only front/back 3/4 views exist (2 views + flip_h = 4 effective angles; breaks handedness on left flip). Missing 14/16 directions and modular body/limb separation."
+    },
+    {
+      "file": "assets/characters/paperdoll/hero_layer_shield_front.png",
+      "dims": [
+        1024,
+        1024
+      ],
+      "grid": "8x8",
+      "cell": [
+        128,
+        128
+      ],
+      "non_empty_frames": 64,
+      "row_frame_counts": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "min_foot_pad": 42,
+      "max_foot_pad": 59,
+      "avg_content_h": 30.6,
+      "classification": "missing_required_directions",
+      "reusable_for_ui_preview": true,
+      "notes": "Only front/back 3/4 views exist (2 views + flip_h = 4 effective angles; breaks handedness on left flip). Missing 14/16 directions and modular body/limb separation."
+    },
+    {
+      "file": "assets/characters/paperdoll/hero_layer_weapon_axe_back.png",
+      "dims": [
+        1024,
+        1024
+      ],
+      "grid": "8x8",
+      "cell": [
+        128,
+        128
+      ],
+      "non_empty_frames": 64,
+      "row_frame_counts": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "min_foot_pad": 12,
+      "max_foot_pad": 80,
+      "avg_content_h": 39.1,
+      "classification": "missing_required_directions",
+      "reusable_for_ui_preview": true,
+      "notes": "Only front/back 3/4 views exist (2 views + flip_h = 4 effective angles; breaks handedness on left flip). Missing 14/16 directions and modular body/limb separation."
+    },
+    {
+      "file": "assets/characters/paperdoll/hero_layer_weapon_axe_front.png",
+      "dims": [
+        1024,
+        1024
+      ],
+      "grid": "8x8",
+      "cell": [
+        128,
+        128
+      ],
+      "non_empty_frames": 64,
+      "row_frame_counts": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "min_foot_pad": 12,
+      "max_foot_pad": 80,
+      "avg_content_h": 39.1,
+      "classification": "missing_required_directions",
+      "reusable_for_ui_preview": true,
+      "notes": "Only front/back 3/4 views exist (2 views + flip_h = 4 effective angles; breaks handedness on left flip). Missing 14/16 directions and modular body/limb separation."
+    },
+    {
+      "file": "assets/characters/paperdoll/hero_layer_weapon_back.png",
+      "dims": [
+        1024,
+        1024
+      ],
+      "grid": "8x8",
+      "cell": [
+        128,
+        128
+      ],
+      "non_empty_frames": 64,
+      "row_frame_counts": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "min_foot_pad": 15,
+      "max_foot_pad": 50,
+      "avg_content_h": 37.9,
+      "classification": "duplicate_or_obsolete",
+      "reusable_for_ui_preview": true,
+      "notes": "Legacy generic sword layer superseded by hero_layer_weapon_sword_front/back.png."
+    },
+    {
+      "file": "assets/characters/paperdoll/hero_layer_weapon_dagger_back.png",
+      "dims": [
+        1024,
+        1024
+      ],
+      "grid": "8x8",
+      "cell": [
+        128,
+        128
+      ],
+      "non_empty_frames": 64,
+      "row_frame_counts": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "min_foot_pad": 15,
+      "max_foot_pad": 89,
+      "avg_content_h": 22.2,
+      "classification": "missing_required_directions",
+      "reusable_for_ui_preview": true,
+      "notes": "Only front/back 3/4 views exist (2 views + flip_h = 4 effective angles; breaks handedness on left flip). Missing 14/16 directions and modular body/limb separation."
+    },
+    {
+      "file": "assets/characters/paperdoll/hero_layer_weapon_dagger_front.png",
+      "dims": [
+        1024,
+        1024
+      ],
+      "grid": "8x8",
+      "cell": [
+        128,
+        128
+      ],
+      "non_empty_frames": 64,
+      "row_frame_counts": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "min_foot_pad": 14,
+      "max_foot_pad": 89,
+      "avg_content_h": 22.3,
+      "classification": "missing_required_directions",
+      "reusable_for_ui_preview": true,
+      "notes": "Only front/back 3/4 views exist (2 views + flip_h = 4 effective angles; breaks handedness on left flip). Missing 14/16 directions and modular body/limb separation."
+    },
+    {
+      "file": "assets/characters/paperdoll/hero_layer_weapon_front.png",
+      "dims": [
+        1024,
+        1024
+      ],
+      "grid": "8x8",
+      "cell": [
+        128,
+        128
+      ],
+      "non_empty_frames": 64,
+      "row_frame_counts": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "min_foot_pad": 15,
+      "max_foot_pad": 50,
+      "avg_content_h": 37.6,
+      "classification": "duplicate_or_obsolete",
+      "reusable_for_ui_preview": true,
+      "notes": "Legacy generic sword layer superseded by hero_layer_weapon_sword_front/back.png."
+    },
+    {
+      "file": "assets/characters/paperdoll/hero_layer_weapon_hammer_back.png",
+      "dims": [
+        1024,
+        1024
+      ],
+      "grid": "8x8",
+      "cell": [
+        128,
+        128
+      ],
+      "non_empty_frames": 64,
+      "row_frame_counts": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "min_foot_pad": 7,
+      "max_foot_pad": 83,
+      "avg_content_h": 42.1,
+      "classification": "missing_required_directions",
+      "reusable_for_ui_preview": true,
+      "notes": "Only front/back 3/4 views exist (2 views + flip_h = 4 effective angles; breaks handedness on left flip). Missing 14/16 directions and modular body/limb separation."
+    },
+    {
+      "file": "assets/characters/paperdoll/hero_layer_weapon_hammer_front.png",
+      "dims": [
+        1024,
+        1024
+      ],
+      "grid": "8x8",
+      "cell": [
+        128,
+        128
+      ],
+      "non_empty_frames": 64,
+      "row_frame_counts": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "min_foot_pad": 7,
+      "max_foot_pad": 83,
+      "avg_content_h": 41.9,
+      "classification": "missing_required_directions",
+      "reusable_for_ui_preview": true,
+      "notes": "Only front/back 3/4 views exist (2 views + flip_h = 4 effective angles; breaks handedness on left flip). Missing 14/16 directions and modular body/limb separation."
+    },
+    {
+      "file": "assets/characters/paperdoll/hero_layer_weapon_spear_back.png",
+      "dims": [
+        1024,
+        1024
+      ],
+      "grid": "8x8",
+      "cell": [
+        128,
+        128
+      ],
+      "non_empty_frames": 64,
+      "row_frame_counts": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "min_foot_pad": 11,
+      "max_foot_pad": 79,
+      "avg_content_h": 52.8,
+      "classification": "missing_required_directions",
+      "reusable_for_ui_preview": true,
+      "notes": "Only front/back 3/4 views exist (2 views + flip_h = 4 effective angles; breaks handedness on left flip). Missing 14/16 directions and modular body/limb separation."
+    },
+    {
+      "file": "assets/characters/paperdoll/hero_layer_weapon_spear_front.png",
+      "dims": [
+        1024,
+        1024
+      ],
+      "grid": "8x8",
+      "cell": [
+        128,
+        128
+      ],
+      "non_empty_frames": 64,
+      "row_frame_counts": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "min_foot_pad": 11,
+      "max_foot_pad": 79,
+      "avg_content_h": 52.5,
+      "classification": "missing_required_directions",
+      "reusable_for_ui_preview": true,
+      "notes": "Only front/back 3/4 views exist (2 views + flip_h = 4 effective angles; breaks handedness on left flip). Missing 14/16 directions and modular body/limb separation."
+    },
+    {
+      "file": "assets/characters/paperdoll/hero_layer_weapon_sword_back.png",
+      "dims": [
+        1024,
+        1024
+      ],
+      "grid": "8x8",
+      "cell": [
+        128,
+        128
+      ],
+      "non_empty_frames": 64,
+      "row_frame_counts": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "min_foot_pad": 15,
+      "max_foot_pad": 50,
+      "avg_content_h": 36.9,
+      "classification": "missing_required_directions",
+      "reusable_for_ui_preview": true,
+      "notes": "Only front/back 3/4 views exist (2 views + flip_h = 4 effective angles; breaks handedness on left flip). Missing 14/16 directions and modular body/limb separation."
+    },
+    {
+      "file": "assets/characters/paperdoll/hero_layer_weapon_sword_front.png",
+      "dims": [
+        1024,
+        1024
+      ],
+      "grid": "8x8",
+      "cell": [
+        128,
+        128
+      ],
+      "non_empty_frames": 64,
+      "row_frame_counts": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "min_foot_pad": 15,
+      "max_foot_pad": 50,
+      "avg_content_h": 36.7,
+      "classification": "missing_required_directions",
+      "reusable_for_ui_preview": true,
+      "notes": "Only front/back 3/4 views exist (2 views + flip_h = 4 effective angles; breaks handedness on left flip). Missing 14/16 directions and modular body/limb separation."
+    }
+  ],
+  "character_pngs_forensics": [
+    {
+      "file": "assets/characters/chr_azarbod_ast_b1_001.png",
+      "dims": [
+        128,
+        128
+      ],
+      "bbox": [
+        32,
+        4,
+        96,
+        124
+      ],
+      "foot_pad": 4,
+      "content_h": 120,
+      "bytes": 12723,
+      "classification": "reusable_after_correction",
+      "notes": "High-craft 128x128 static portrait/base (12723B, foot_pad=4px); reusable as reference/static base, lacks 16-dir sheets."
+    },
+    {
+      "file": "assets/characters/chr_baker_ast_b1_017.png",
+      "dims": [
+        128,
+        128
+      ],
+      "bbox": [
+        13,
+        4,
+        114,
+        124
+      ],
+      "foot_pad": 4,
+      "content_h": 120,
+      "bytes": 13509,
+      "classification": "reusable_after_correction",
+      "notes": "High-craft 128x128 static portrait/base (13509B, foot_pad=4px); reusable as reference/static base, lacks 16-dir sheets."
+    },
+    {
+      "file": "assets/characters/chr_caravan_guard_ast_b1_009.png",
+      "dims": [
+        128,
+        128
+      ],
+      "bbox": [
+        37,
+        10,
+        90,
+        124
+      ],
+      "foot_pad": 4,
+      "content_h": 114,
+      "bytes": 802,
+      "classification": "procedural_placeholder",
+      "notes": "Tiny 802B flat procedural placeholder; requires full pixel-art replacement or modular composition."
+    },
+    {
+      "file": "assets/characters/chr_caravan_traveler_ast_b1_006.png",
+      "dims": [
+        128,
+        128
+      ],
+      "bbox": [
+        37,
+        10,
+        90,
+        124
+      ],
+      "foot_pad": 4,
+      "content_h": 114,
+      "bytes": 805,
+      "classification": "procedural_placeholder",
+      "notes": "Tiny 805B flat procedural placeholder; requires full pixel-art replacement or modular composition."
+    },
+    {
+      "file": "assets/characters/chr_court_scribe_ast_b1_010.png",
+      "dims": [
+        128,
+        128
+      ],
+      "bbox": [
+        35,
+        4,
+        92,
+        124
+      ],
+      "foot_pad": 4,
+      "content_h": 120,
+      "bytes": 10600,
+      "classification": "reusable_after_correction",
+      "notes": "High-craft 128x128 static portrait/base (10600B, foot_pad=4px); reusable as reference/static base, lacks 16-dir sheets."
+    },
+    {
+      "file": "assets/characters/chr_craftsperson_ast_b1_014.png",
+      "dims": [
+        128,
+        128
+      ],
+      "bbox": [
+        37,
+        10,
+        90,
+        124
+      ],
+      "foot_pad": 4,
+      "content_h": 114,
+      "bytes": 794,
+      "classification": "procedural_placeholder",
+      "notes": "Tiny 794B flat procedural placeholder; requires full pixel-art replacement or modular composition."
+    },
+    {
+      "file": "assets/characters/chr_frontier_guard_ast_b1_012.png",
+      "dims": [
+        128,
+        128
+      ],
+      "bbox": [
+        25,
+        5,
+        103,
+        124
+      ],
+      "foot_pad": 4,
+      "content_h": 119,
+      "bytes": 14300,
+      "classification": "reusable_after_correction",
+      "notes": "High-craft 128x128 static portrait/base (14300B, foot_pad=4px); reusable as reference/static base, lacks 16-dir sheets."
+    },
+    {
+      "file": "assets/characters/chr_healer_ast_b1_015.png",
+      "dims": [
+        128,
+        128
+      ],
+      "bbox": [
+        32,
+        12,
+        104,
+        124
+      ],
+      "foot_pad": 4,
+      "content_h": 112,
+      "bytes": 921,
+      "classification": "procedural_placeholder",
+      "notes": "Tiny 921B flat procedural placeholder; requires full pixel-art replacement or modular composition."
+    },
+    {
+      "file": "assets/characters/chr_herding_family_ast_b1_021.png",
+      "dims": [
+        128,
+        128
+      ],
+      "bbox": [
+        24,
+        4,
+        103,
+        124
+      ],
+      "foot_pad": 4,
+      "content_h": 120,
+      "bytes": 13827,
+      "classification": "reusable_after_correction",
+      "notes": "High-craft 128x128 static portrait/base (13827B, foot_pad=4px); reusable as reference/static base, lacks 16-dir sheets."
+    },
+    {
+      "file": "assets/characters/chr_mehrayin_ast_b1_002.png",
+      "dims": [
+        128,
+        128
+      ],
+      "bbox": [
+        36,
+        10,
+        92,
+        124
+      ],
+      "foot_pad": 4,
+      "content_h": 114,
+      "bytes": 10187,
+      "classification": "reusable_after_correction",
+      "notes": "High-craft 128x128 static portrait/base (10187B, foot_pad=4px); reusable as reference/static base, lacks 16-dir sheets."
+    },
+    {
+      "file": "assets/characters/chr_player_base_ast_b1_022.png",
+      "dims": [
+        128,
+        128
+      ],
+      "bbox": [
+        32,
+        20,
+        96,
+        124
+      ],
+      "foot_pad": 4,
+      "content_h": 104,
+      "bytes": 742,
+      "classification": "procedural_placeholder",
+      "notes": "Tiny 742B flat procedural placeholder; requires full pixel-art replacement or modular composition."
+    },
+    {
+      "file": "assets/characters/chr_player_clothing_ast_b1_025.png",
+      "dims": [
+        128,
+        128
+      ],
+      "bbox": [
+        32,
+        20,
+        96,
+        124
+      ],
+      "foot_pad": 4,
+      "content_h": 104,
+      "bytes": 812,
+      "classification": "procedural_placeholder",
+      "notes": "Tiny 812B flat procedural placeholder; requires full pixel-art replacement or modular composition."
+    },
+    {
+      "file": "assets/characters/chr_player_gear_ast_b1_026.png",
+      "dims": [
+        128,
+        128
+      ],
+      "bbox": [
+        32,
+        12,
+        116,
+        124
+      ],
+      "foot_pad": 4,
+      "content_h": 112,
+      "bytes": 947,
+      "classification": "procedural_placeholder",
+      "notes": "Tiny 947B flat procedural placeholder; requires full pixel-art replacement or modular composition."
+    },
+    {
+      "file": "assets/characters/chr_player_hair_headwear_ast_b1_024.png",
+      "dims": [
+        128,
+        128
+      ],
+      "bbox": [
+        32,
+        12,
+        96,
+        124
+      ],
+      "foot_pad": 4,
+      "content_h": 112,
+      "bytes": 804,
+      "classification": "procedural_placeholder",
+      "notes": "Tiny 804B flat procedural placeholder; requires full pixel-art replacement or modular composition."
+    },
+    {
+      "file": "assets/characters/chr_player_heads_ast_b1_023.png",
+      "dims": [
+        128,
+        128
+      ],
+      "bbox": [
+        32,
+        20,
+        96,
+        124
+      ],
+      "foot_pad": 4,
+      "content_h": 104,
+      "bytes": 747,
+      "classification": "procedural_placeholder",
+      "notes": "Tiny 747B flat procedural placeholder; requires full pixel-art replacement or modular composition."
+    },
+    {
+      "file": "assets/characters/chr_porter_ast_b1_016.png",
+      "dims": [
+        128,
+        128
+      ],
+      "bbox": [
+        20,
+        12,
+        96,
+        124
+      ],
+      "foot_pad": 4,
+      "content_h": 112,
+      "bytes": 847,
+      "classification": "procedural_placeholder",
+      "notes": "Tiny 847B flat procedural placeholder; requires full pixel-art replacement or modular composition."
+    },
+    {
+      "file": "assets/characters/chr_potter_ast_b1_018.png",
+      "dims": [
+        128,
+        128
+      ],
+      "bbox": [
+        32,
+        12,
+        112,
+        124
+      ],
+      "foot_pad": 4,
+      "content_h": 112,
+      "bytes": 849,
+      "classification": "procedural_placeholder",
+      "notes": "Tiny 849B flat procedural placeholder; requires full pixel-art replacement or modular composition."
+    },
+    {
+      "file": "assets/characters/chr_smith_ast_b1_019.png",
+      "dims": [
+        128,
+        128
+      ],
+      "bbox": [
+        32,
+        20,
+        112,
+        124
+      ],
+      "foot_pad": 4,
+      "content_h": 104,
+      "bytes": 862,
+      "classification": "procedural_placeholder",
+      "notes": "Tiny 862B flat procedural placeholder; requires full pixel-art replacement or modular composition."
+    },
+    {
+      "file": "assets/characters/chr_threeshadow_ast_b1_003.png",
+      "dims": [
+        128,
+        128
+      ],
+      "bbox": [
+        25,
+        10,
+        102,
+        124
+      ],
+      "foot_pad": 4,
+      "content_h": 114,
+      "bytes": 11423,
+      "classification": "reusable_after_correction",
+      "notes": "High-craft 128x128 static portrait/base (11423B, foot_pad=4px); reusable as reference/static base, lacks 16-dir sheets."
+    },
+    {
+      "file": "assets/characters/chr_unmarked_rider_a_ast_b1_007.png",
+      "dims": [
+        128,
+        128
+      ],
+      "bbox": [
+        37,
+        10,
+        90,
+        124
+      ],
+      "foot_pad": 4,
+      "content_h": 114,
+      "bytes": 792,
+      "classification": "procedural_placeholder",
+      "notes": "Tiny 792B flat procedural placeholder; requires full pixel-art replacement or modular composition."
+    },
+    {
+      "file": "assets/characters/chr_unmarked_rider_b_ast_b1_008.png",
+      "dims": [
+        128,
+        128
+      ],
+      "bbox": [
+        37,
+        10,
+        90,
+        124
+      ],
+      "foot_pad": 4,
+      "content_h": 114,
+      "bytes": 797,
+      "classification": "procedural_placeholder",
+      "notes": "Tiny 797B flat procedural placeholder; requires full pixel-art replacement or modular composition."
+    },
+    {
+      "file": "assets/characters/chr_wanderer_ast_b1_004.png",
+      "dims": [
+        128,
+        128
+      ],
+      "bbox": [
+        28,
+        2,
+        99,
+        126
+      ],
+      "foot_pad": 2,
+      "content_h": 124,
+      "bytes": 14988,
+      "classification": "reusable_after_correction",
+      "notes": "High-craft 128x128 static portrait/base (14988B, foot_pad=2px); reusable as reference/static base, lacks 16-dir sheets."
+    },
+    {
+      "file": "assets/characters/chr_water_farmer_ast_b1_011.png",
+      "dims": [
+        128,
+        128
+      ],
+      "bbox": [
+        37,
+        10,
+        90,
+        124
+      ],
+      "foot_pad": 4,
+      "content_h": 114,
+      "bytes": 803,
+      "classification": "procedural_placeholder",
+      "notes": "Tiny 803B flat procedural placeholder; requires full pixel-art replacement or modular composition."
+    },
+    {
+      "file": "assets/characters/chr_weaver_ast_b1_020.png",
+      "dims": [
+        128,
+        128
+      ],
+      "bbox": [
+        32,
+        12,
+        108,
+        124
+      ],
+      "foot_pad": 4,
+      "content_h": 112,
+      "bytes": 961,
+      "classification": "procedural_placeholder",
+      "notes": "Tiny 961B flat procedural placeholder; requires full pixel-art replacement or modular composition."
+    },
+    {
+      "file": "assets/characters/chr_west_merchant_ast_b1_013.png",
+      "dims": [
+        128,
+        128
+      ],
+      "bbox": [
+        31,
+        2,
+        96,
+        126
+      ],
+      "foot_pad": 2,
+      "content_h": 124,
+      "bytes": 12170,
+      "classification": "reusable_after_correction",
+      "notes": "High-craft 128x128 static portrait/base (12170B, foot_pad=2px); reusable as reference/static base, lacks 16-dir sheets."
+    },
+    {
+      "file": "assets/characters/chr_white_clad_ast_b1_005.png",
+      "dims": [
+        128,
+        128
+      ],
+      "bbox": [
+        38,
+        2,
+        90,
+        126
+      ],
+      "foot_pad": 2,
+      "content_h": 124,
+      "bytes": 10400,
+      "classification": "reusable_after_correction",
+      "notes": "High-craft 128x128 static portrait/base (10400B, foot_pad=2px); reusable as reference/static base, lacks 16-dir sheets."
+    },
+    {
+      "file": "assets/characters/player_traveler_b1.png",
+      "dims": [
+        128,
+        128
+      ],
+      "bbox": [
+        37,
+        4,
+        90,
+        124
+      ],
+      "foot_pad": 4,
+      "content_h": 120,
+      "bytes": 11027,
+      "classification": "reusable_after_correction",
+      "notes": "High-craft 128x128 static portrait/base (11027B, foot_pad=4px); reusable as reference/static base, lacks 16-dir sheets."
+    },
+    {
+      "file": "assets/characters/player_traveler_back_sheet_128.png",
+      "dims": [
+        1024,
+        1024
+      ],
+      "bbox": [
+        0,
+        15,
+        996,
+        1014
+      ],
+      "foot_pad": 10,
+      "content_h": 999,
+      "bytes": 165988,
+      "classification": "missing_required_directions",
+      "notes": "Legacy monolithic hero fallback sheet (2 views only, non-modular)."
+    },
+    {
+      "file": "assets/characters/player_traveler_back_sheet_128_n.png",
+      "dims": [
+        1024,
+        1024
+      ],
+      "bbox": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "foot_pad": 0,
+      "content_h": 1024,
+      "bytes": 304932,
+      "classification": "duplicate_or_obsolete",
+      "notes": "Baked monolithic 2-view hero sheet (front/back) — not modular; normal map unused in current gl_compatibility Sprite3D shader."
+    },
+    {
+      "file": "assets/characters/player_traveler_sheet_128.png",
+      "dims": [
+        1024,
+        1024
+      ],
+      "bbox": [
+        0,
+        16,
+        996,
+        1014
+      ],
+      "foot_pad": 10,
+      "content_h": 998,
+      "bytes": 311555,
+      "classification": "missing_required_directions",
+      "notes": "Legacy monolithic hero fallback sheet (2 views only, non-modular)."
+    },
+    {
+      "file": "assets/characters/player_traveler_sheet_128_n.png",
+      "dims": [
+        1024,
+        1024
+      ],
+      "bbox": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "foot_pad": 0,
+      "content_h": 1024,
+      "bytes": 427015,
+      "classification": "duplicate_or_obsolete",
+      "notes": "Baked monolithic 2-view hero sheet (front/back) — not modular; normal map unused in current gl_compatibility Sprite3D shader."
+    }
+  ],
+  "item_icon_assets": {
+    "assets_items_64x64": [
+      "eq_agri_tools_ast_b1_089.png",
+      "eq_civilian_cloth_ast_b1_095.png",
+      "eq_pottery_tools_ast_b1_091.png",
+      "eq_ranged_sling_ast_b1_087.png",
+      "eq_shield_bronze_ast_b1_088.png",
+      "eq_smith_tools_ast_b1_090.png",
+      "eq_travel_cloth_ast_b1_097.png",
+      "eq_travel_pack_ast_b1_094.png",
+      "eq_weaving_tools_ast_b1_092.png",
+      "eq_workwear_ast_b1_096.png",
+      "eq_writing_tools_ast_b1_093.png",
+      "eqp_melee_set_ast_b1_086.png",
+      "itm_black_stone_ast_b1_080.png",
+      "itm_clue_ledger_ast_b1_081.png",
+      "itm_coded_message_ast_b1_083.png",
+      "itm_forged_document_ast_b1_084.png",
+      "itm_inscription_copy_ast_b1_082.png",
+      "itm_last_archive_ast_b1_085.png"
+    ],
+    "assets_icons_items_64x64": [
+      "icon_hud_inventory.png",
+      "item_armor_bronze.png",
+      "item_armor_gold.png",
+      "item_armor_iron.png",
+      "item_axe_crimson.png",
+      "item_axe_sagaris.png",
+      "item_cloak_crimson.png",
+      "item_cloak_desert.png",
+      "item_cloak_lapis.png",
+      "item_dagger_khanjar.png",
+      "item_dagger_shadow.png",
+      "item_hammer_gorz.png",
+      "item_hammer_iron.png",
+      "item_head_crimson.png",
+      "item_head_crown.png",
+      "item_head_lapis.png",
+      "item_shield_crimson.png",
+      "item_shield_gold.png",
+      "item_shield_lapis.png",
+      "item_spear_bronze.png",
+      "item_spear_immortal.png",
+      "item_sword_bronze.png",
+      "item_sword_fire.png",
+      "item_sword_steel.png"
+    ],
+    "classification": "reusable_without_modification_for_inventory_ui",
+    "gap_note": "Icons exist for 23 SSNEItemCatalog items + 18 Book I quest/tool items, but zero modular multi-directional worn/held sprite layers exist for footwear, trousers, gloves, belts, pouches, backpacks, quivers, bows, or tools."
+  },
+  "npc_and_enemy_sheets_summary": {
+    "npcs_dir": "assets/animations/npcs/ (20 sheets, 512x384, 4x3 grid of 128x128 frames: Idle/Profession/Talk — single front-3/4 view only, missing 16-dir)",
+    "enemies_dir": "assets/animations/enemies/ (11 sheets at 512x640 + 1 Boss sheet at 768x960, 4x5 grid — single front-3/4 view only, missing 16-dir)"
+  }
+}
