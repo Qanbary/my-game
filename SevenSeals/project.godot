@@ -21,13 +21,14 @@ SSNEEventBus="*res://ssne_core/event_bus/event_bus.gd"
 SSNEDiagnostics="*res://ssne_core/diagnostics/diagnostics_service.gd"
 SSNESettings="*res://ssne_core/settings/settings_service.gd"
 SSNELocalization="*res://ssne_core/localization/localization_service.gd"
-SSNEContentData="*res://ssne_core/data/content_data_service.gd"
+SSNEContentData="res://ssne_core/data/content_data_service.gd"
 SSNEAudio="*res://ssne_core/audio/audio_service.gd"
 SSNEPlayerState="*res://ssne_core/player_state/player_state_service.gd"
 SSNEQuestSystem="*res://ssne_core/quests/quest_system_service.gd"
 SSNEWorldSim="*res://scripts/world/world_simulation_service.gd"
 SSNESceneFlow="*res://ssne_core/scene_flow/scene_flow_service.gd"
 SSNEOnlineClient="*res://ssne_core/online/online_client_service.gd"
+SSNEUiLocalizer="*res://ssne_core/localization/ui_localizer.gd"
 
 [display]
 
@@ -44,6 +45,10 @@ pointing/emulate_touch_from_mouse=true
 [internationalization]
 
 locale/fallback="fa"
+
+[gui]
+
+theme/custom_font="res://assets/fonts/ssne_ui_font.tres"
 
 [rendering]
 

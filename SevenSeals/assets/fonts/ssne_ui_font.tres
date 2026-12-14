@@ -1,0 +1,5 @@
+[gd_resource type="SystemFont" format=3]
+
+[resource]
+font_names = PackedStringArray("Vazirmatn", "Vazir", "Noto Naskh Arabic", "Noto Sans Arabic", "Droid Arabic Naskh", "sans-serif")
+allow_system_fallback = true
