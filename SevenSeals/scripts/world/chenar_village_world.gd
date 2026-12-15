@@ -323,6 +323,9 @@ func _build_region_geometry() -> void:
 	# 6b. East gate, paved approach road and the arrival steps onto the chenar square
 	_build_east_gate_and_approach()
 
+	# 6c. North stair axis dressing (lanterns, banners, jars on the new landings)
+	_build_north_stair_decor()
+
 	# 7. Terraced Retaining Walls, Street Lanterns, Bazaar Carpets, Banners, Well & Wheat Sheaves
 	# Legacy v2 retaining walls removed (replaced by TERRACE_MASONRY v3)
 	for amp in [
@@ -337,7 +340,7 @@ func _build_region_geometry() -> void:
 	]:
 		ARCH3D.build_amphora_cluster(_world_root, _plan_to_world((amp[0] as Vector2).x, (amp[0] as Vector2).y), float(amp[1]), float(amp[2]))
 
-	for lp in [Vector2(102, 96), Vector2(118, 96), Vector2(102, 84), Vector2(118, 84), Vector2(134, 88), Vector2(154, 88), Vector2(72, 90), Vector2(52, 90), Vector2(110, 76), Vector2(112, 116)]:
+	for lp in [Vector2(102, 96), Vector2(118, 96), Vector2(102, 84), Vector2(118, 84), Vector2(134, 88), Vector2(154, 88), Vector2(72, 90), Vector2(52, 90), Vector2(110, 76), Vector2(109.0, 115.0)]:
 		ARCH3D.build_street_lantern(_world_root, _plan_to_world(lp.x, lp.y), _night_fixtures)
 	_fireflies_fx = FX_KIT.add_night_fireflies(_world_root, _plan_to_world(110.0, 90.0, 1.4))
 	FX_KIT.add_valley_mist_layers(_world_root, _mist_mats)
@@ -435,6 +438,50 @@ func _build_east_gate_and_approach() -> void:
 	ARCH3D.build_street_lantern(_world_root, _plan_to_world(EAST_GATE_PLAN.x + 6.0, EAST_GATE_PLAN.y - 5.2), _night_fixtures)
 	ARCH3D.build_street_lantern(_world_root, _plan_to_world(EAST_GATE_PLAN.x + 6.0, EAST_GATE_PLAN.y + 5.2), _night_fixtures)
 	ARCH3D.build_royal_banner_post(_world_root, _plan_to_world(EAST_GATE_PLAN.x - 5.0, EAST_GATE_PLAN.y - 4.6), true)
+
+
+## North stair axis dressing: copper lanterns on each landing, banners at the stair foot, clay jars on the way.
+func _build_north_stair_decor() -> void:
+	for lp in [
+		Vector2(109.0, 99.4), Vector2(115.0, 99.4),
+		Vector2(109.0, 119.6), Vector2(116.6, 119.8),
+		Vector2(110.6, 130.2), Vector2(117.9, 131.4),
+		Vector2(112.6, 146.4), Vector2(123.0, 146.6),
+		Vector2(117.0, 158.8), Vector2(125.0, 158.8),
+	]:
+		ARCH3D.build_street_lantern(_world_root, _plan_to_world(lp.x, lp.y), _night_fixtures)
+	ARCH3D.build_royal_banner_post(_world_root, _plan_to_world(108.0, 103.6), true)
+	ARCH3D.build_royal_banner_post(_world_root, _plan_to_world(116.0, 103.6), false)
+	ARCH3D.build_amphora_cluster(_world_root, _plan_to_world(115.4, 112.4), 24.0, 1.05)
+	ARCH3D.build_amphora_cluster(_world_root, _plan_to_world(111.6, 135.6), -32.0, 1.0)
+	ARCH3D.build_amphora_cluster(_world_root, _plan_to_world(121.7, 148.0), 12.0, 1.05)
+
+
+## True when a plan point is within `margin` of a road from the master plan (e.g. the east approach road).
+func _is_near_plan_road(px: float, py: float, road_id: String, margin: float) -> bool:
+	for r_var in _plan_data.get("roads_and_alleys", []):
+		var r: Dictionary = r_var as Dictionary
+		if str(r.get("id", "")) != road_id:
+			continue
+		var pts: Array = r.get("points", [])
+		var half: float = float(r.get("width_m", 3.0)) * 0.5 + margin
+		var p := Vector2(px, py)
+		for i in range(pts.size() - 1):
+			var a := Vector2(float(pts[i][0]), float(pts[i][1]))
+			var b := Vector2(float(pts[i + 1][0]), float(pts[i + 1][1]))
+			var ab: Vector2 = b - a
+			var t: float = clampf((p - a).dot(ab) / maxf(0.0001, ab.length_squared()), 0.0, 1.0)
+			if p.distance_to(a + ab * t) < half:
+				return true
+	return false
+
+
+## True when a plan point lies on or beside the north stair corridor (walkable, kept free of trees).
+func _on_north_stair_corridor(px: float, py: float, margin: float = 2.0) -> bool:
+	if py < 95.5 or py > 162.5:
+		return false
+	var ax: Vector3 = TERRACE_TERRAIN.north_stair_axis_at(py)
+	return absf(px - ax.x) < ax.z * 0.5 + margin
 
 
 ## Inclined collider that lets a CharacterBody3D walk up a stair flight.
@@ -564,6 +611,15 @@ func _is_flora_spot_valid(px: float, py: float, wpos: Vector3, bldg_dist: float,
 	if Vector2(px - 110.0, py - 90.0).length() < 18.0:
 		return false
 	if Vector2(px - 144.0, py - 92.0).length() < 17.0:
+		return false
+	# Keep the east approach road (gate -> square) and the north stair axis clear of trees, shrubs and rocks
+	if _is_near_plan_road(px, py, "RD-01", 1.6):
+		return false
+	if _on_north_stair_corridor(px, py, 2.2):
+		return false
+	if px > 130.4 and px < 138.0 and py > 128.6 and py < 152.6:
+		return false
+	if px > 168.8 and px < 177.2 and py > 123.6 and py < 147.6:
 		return false
 	# Keep main East-West village road corridor clear (around py=86..94)
 	if absf(py - 90.0) < 5.0 and px > 32.0 and px < 192.0:

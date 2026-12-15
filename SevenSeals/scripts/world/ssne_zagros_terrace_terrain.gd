@@ -24,6 +24,34 @@ static var _mtn_mats: Array = []
 static var _current_day: int = 196
 static var _current_weather: String = "clear"
 
+## North stair axis (میدان چنار → سنگ بی‌نام): landings and flights from south to north.
+## Each row: [py_start, py_end, x_start, x_end, y_start, y_end, kind, width].
+## The terrain is cut to this profile, so the stone flights and landings sit flush with the ground.
+const NORTH_STAIR_AXIS: Array = [
+	[98.2, 102.8, 112.0, 112.0, 4.62, 4.62, "landing", 5.2],
+	[102.8, 110.8, 112.0, 112.0, 4.62, 8.20, "flight", 4.2],
+	[110.8, 120.8, 112.8, 112.8, 8.20, 8.20, "landing", 6.8],
+	[120.8, 129.2, 113.6, 113.6, 8.20, 11.60, "flight", 4.2],
+	[129.2, 137.4, 114.6, 114.6, 11.60, 11.60, "landing", 7.2],
+	[137.4, 145.6, 115.6, 115.6, 11.60, 15.20, "flight", 4.2],
+	[145.6, 149.2, 117.8, 117.8, 15.20, 15.20, "landing", 9.6],
+	[149.2, 157.0, 120.0, 120.0, 15.20, 19.30, "flight", 4.2],
+	[157.0, 159.6, 121.0, 121.0, 19.30, 19.30, "landing", 7.2],
+]
+
+
+## Returns (axis center x, profile y, width) of the north stair axis at plan py.
+static func north_stair_axis_at(py: float) -> Vector3:
+	for seg_v in NORTH_STAIR_AXIS:
+		var seg: Array = seg_v as Array
+		if py <= float(seg[1]):
+			var py0: float = float(seg[0])
+			var py1: float = float(seg[1])
+			var t: float = clampf((py - py0) / maxf(0.001, py1 - py0), 0.0, 1.0)
+			return Vector3(lerpf(float(seg[2]), float(seg[3]), t), lerpf(float(seg[4]), float(seg[5]), t), float(seg[7]))
+	var last: Array = NORTH_STAIR_AXIS[NORTH_STAIR_AXIS.size() - 1] as Array
+	return Vector3(float(last[3]), float(last[5]), float(last[7]))
+
 
 static func _smoothstep(edge0: float, edge1: float, x: float) -> float:
 	var t: float = clampf((x - edge0) / maxf(0.0001, edge1 - edge0), 0.0, 1.0)
@@ -124,6 +152,15 @@ static func get_height(wx: float, wz: float) -> float:
 	var river_carve: float = 1.0 - _smoothstep(6.0, 18.0, d_river)
 	h = lerpf(h, 0.0, river_carve)
 
+	# North stair corridor (میدان چنار → سنگ بی‌نام): cut the terrain to the stair profile,
+	# so the flights and landings sit flush and no grass bump pokes through a step.
+	var stair_w: float = 0.0
+	if py > 96.0 and py < 162.0 and px > 102.0 and px < 132.0:
+		var ax: Vector3 = north_stair_axis_at(py)
+		var stair_hw: float = ax.z * 0.5
+		stair_w = (1.0 - _smoothstep(stair_hw, stair_hw + 1.8, absf(px - ax.x))) * _smoothstep(96.0, 98.2, py) * (1.0 - _smoothstep(159.6, 161.6, py))
+		h = lerpf(h, ax.y, stair_w)
+
 	# Natural Foothill Rise beyond the playable northern & outer mountain perimeter
 	if py > 170.0:
 		var north_t: float = clampf((py - 170.0) / 42.0, 0.0, 1.0)
@@ -131,7 +168,7 @@ static func get_height(wx: float, wz: float) -> float:
 		h += north_t * north_t * (20.0 + ridge_n * 24.0)
 
 	# Subtle natural micro-undulation outside flat civic plazas & river bed
-	var micro_mask: float = clampf(1.0 - maxf(flat_c01, maxf(flat_c02, maxf(flat_l01, river_carve))), 0.0, 1.0)
+	var micro_mask: float = clampf(1.0 - maxf(flat_c01, maxf(flat_c02, maxf(flat_l01, river_carve))), 0.0, 1.0) * (1.0 - stair_w)
 	var micro: float = (_fbm(wx * 0.055, wz * 0.055) - 0.5) * 0.55 * micro_mask
 	h += micro
 

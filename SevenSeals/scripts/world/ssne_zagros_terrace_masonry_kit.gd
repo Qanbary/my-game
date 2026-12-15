@@ -272,6 +272,75 @@ static func _build_bridge_approaches(parent: Node3D, wall_mat: Material, step_ma
 			rnode.add_child(sb)
 
 
+## North stair axis (میدان چنار → سنگ بی‌نام): wide dressed-stone flights with cheek walls and paved landings.
+## The terrain is cut to the same profile (SSNEZagrosTerraceTerrain.NORTH_STAIR_AXIS).
+static func _build_north_stair_axis(parent: Node3D, wall_mat: Material, step_mat: Material, cap_mat: Material) -> void:
+	var root := Node3D.new()
+	root.name = "NorthStairAxis"
+	parent.add_child(root)
+	for seg_v in TERRACE_TERRAIN.NORTH_STAIR_AXIS:
+		var seg: Array = seg_v as Array
+		var py0: float = float(seg[0])
+		var py1: float = float(seg[1])
+		var x0: float = float(seg[2])
+		var x1: float = float(seg[3])
+		var y0: float = float(seg[4])
+		var y1: float = float(seg[5])
+		var kind: String = str(seg[6])
+		var w: float = float(seg[7])
+		if kind == "landing":
+			var cx: float = (x0 + x1) * 0.5 - PLAN_CENTER_X
+			var z_mid: float = (90.0 - py0 + 90.0 - py1) * 0.5
+			# Paved landing slab, 4 cm proud of the cut corridor.
+			_add_box(root, Vector3(cx, y0 - 0.11, z_mid), Vector3(w, 0.30, (py1 - py0) + 0.12), step_mat)
+			# Low dressed-stone edge kerbs, so the landing reads as a paved terrace.
+			for side: float in [-1.0, 1.0]:
+				_add_box(root, Vector3(cx + side * (w * 0.5 - 0.16), y0 + 0.10, z_mid), Vector3(0.32, 0.14, (py1 - py0) + 0.12), cap_mat)
+		else:
+			var run_x: float = x1 - x0
+			var run_y: float = py1 - py0
+			var run: float = sqrt(run_x * run_x + run_y * run_y)
+			var rise: float = y1 - y0
+			if run < 0.5 or rise < 0.2:
+				continue
+			var steps: int = clampi(int(round(rise / 0.19)), 6, 26)
+			var step_h: float = rise / float(steps)
+			var step_d: float = run / float(steps)
+			var a := Vector3(x0 - PLAN_CENTER_X, y0, 90.0 - py0)
+			var dir := Vector3(run_x, 0.0, -run_y).normalized()
+			var yaw_deg: float = rad_to_deg(atan2(dir.x, dir.z))
+			for i in range(steps):
+				var frac: float = (float(i) + 0.5) / float(steps)
+				var c: Vector3 = a + dir * (run * frac)
+				var top_y: float = y0 + float(i + 1) * step_h
+				var block_h: float = step_h + 0.34
+				_add_box(root, Vector3(c.x, top_y - block_h * 0.5, c.z), Vector3(w, block_h, step_d + 0.05), step_mat, yaw_deg)
+			# Dressed cheek walls and flat cap stones following the slope.
+			var mid := Vector3(x0 - PLAN_CENTER_X, 0.0, 90.0 - py0) + dir * (run * 0.5)
+			mid.y = (y0 + y1) * 0.5
+			var fl := Node3D.new()
+			fl.name = "NorthStairFlight"
+			fl.position = mid
+			fl.rotation_degrees.y = yaw_deg
+			root.add_child(fl)
+			var slope_len: float = sqrt(run * run + rise * rise)
+			var pitch_deg: float = -rad_to_deg(atan2(rise, run))
+			for side: float in [-1.0, 1.0]:
+				_add_box(fl, Vector3(side * (w * 0.5 + 0.22), 0.12, 0.0), Vector3(0.44, 1.30, slope_len + 0.55), wall_mat, 0.0, pitch_deg)
+				_add_box(fl, Vector3(side * (w * 0.5 + 0.22), 0.84, 0.0), Vector3(0.54, 0.14, slope_len + 0.60), cap_mat, 0.0, pitch_deg)
+			# One smooth ramp collider on the step nosings, flush with both landings.
+			var sb := StaticBody3D.new()
+			sb.name = "StairRamp"
+			var cs := CollisionShape3D.new()
+			var bx := BoxShape3D.new()
+			bx.size = Vector3(w + 0.5, 0.24, slope_len + 0.30)
+			cs.shape = bx
+			sb.add_child(cs)
+			sb.position = Vector3(0.0, 0.05 - 0.12 - 0.15 * (rise / run), -0.15)
+			sb.rotation_degrees.x = pitch_deg
+			fl.add_child(sb)
+
+
 static func build_terrace_masonry(world_root: Node3D) -> Node3D:
 	_stone_mats.clear()
 	_shader_mats.clear()
@@ -283,19 +352,18 @@ static func build_terrace_masonry(world_root: Node3D) -> Node3D:
 	var step_mat := _make_dry_stone_shader(Color(0.75, 0.69, 0.58), 2.8)
 	var cap_mat := _make_stone_mat(Color(0.80, 0.74, 0.62), 0.84)
 
-	# 1. Five Curved Dry-Stone Retaining Walls with Buttresses (EL-1 -> EL-6)
+	# 1. Five Curved Dry-Stone Retaining Walls with Buttresses (EL-1 -> EL-6); openings follow the stair corridors
 	_build_terrace_wall_plan(container, 72.5, 76.0, 174.0, [Vector2(108.0, 3.2), Vector2(154.0, 2.8)], wall_mat, cap_mat)
-	_build_terrace_wall_plan(container, 107.0, 74.0, 182.0, [Vector2(112.0, 3.2), Vector2(92.0, 2.4), Vector2(138.0, 2.4), Vector2(162.0, 2.2)], wall_mat, cap_mat)
-	_build_terrace_wall_plan(container, 125.5, 74.0, 178.0, [Vector2(114.0, 3.0), Vector2(90.0, 2.2), Vector2(138.0, 2.2)], wall_mat, cap_mat)
-	_build_terrace_wall_plan(container, 141.5, 78.0, 174.0, [Vector2(116.0, 3.0), Vector2(94.0, 2.2), Vector2(152.0, 2.2)], wall_mat, cap_mat)
-	_build_terrace_wall_plan(container, 158.0, 96.0, 154.0, [Vector2(120.0, 3.2)], wall_mat, cap_mat)
+	_build_terrace_wall_plan(container, 107.0, 74.0, 182.0, [Vector2(112.0, 4.0), Vector2(92.0, 2.4), Vector2(138.0, 2.4), Vector2(162.0, 2.2)], wall_mat, cap_mat)
+	_build_terrace_wall_plan(container, 125.5, 74.0, 178.0, [Vector2(113.6, 4.0), Vector2(90.0, 2.2), Vector2(138.0, 2.2)], wall_mat, cap_mat)
+	_build_terrace_wall_plan(container, 141.5, 78.0, 174.0, [Vector2(115.6, 4.4), Vector2(94.0, 2.2), Vector2(152.0, 2.2)], wall_mat, cap_mat)
+	_build_terrace_wall_plan(container, 158.0, 96.0, 154.0, [Vector2(120.0, 4.0)], wall_mat, cap_mat)
 
-	# 2. Central & Side-Alley Stone Stairways
+	# 2. North stair axis (square -> Nameless Stone) replaces the four old central flights
+	_build_north_stair_axis(container, wall_mat, step_mat, cap_mat)
+
+	# 2b. Side-Alley Stone Stairways
 	_build_stone_staircase_plan(container, 108.0, 68.0, 77.5, 5.2, step_mat, wall_mat, cap_mat)
-	_build_stone_staircase_plan(container, 112.0, 102.5, 111.5, 5.0, step_mat, wall_mat, cap_mat)
-	_build_stone_staircase_plan(container, 114.0, 121.0, 130.0, 4.6, step_mat, wall_mat, cap_mat)
-	_build_stone_staircase_plan(container, 116.0, 137.0, 146.0, 4.6, step_mat, wall_mat, cap_mat)
-	_build_stone_staircase_plan(container, 120.0, 153.5, 162.5, 5.0, step_mat, wall_mat, cap_mat)
 
 	_build_stone_staircase_plan(container, 154.0, 68.0, 77.5, 4.0, step_mat, wall_mat, cap_mat)
 	_build_stone_staircase_plan(container, 92.0, 102.5, 111.5, 3.4, step_mat, wall_mat, cap_mat)

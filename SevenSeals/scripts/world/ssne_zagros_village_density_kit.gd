@@ -204,6 +204,121 @@ static func _build_infill_house(parent: Node3D, pos: Vector3, w: float, d: float
 	hroot.add_child(sb)
 
 
+## 2b. Roof-yard house (بامِ خانه پایین = حیاطِ خانه بالا)
+## The lower house is tall enough that its flat roof reaches the upper terrace level, so the roof itself
+## is the yard of the upper house. Both face one stone-paved yard with a clay oven, jars and a hung kilim.
+static func _add_box_collider(parent: Node3D, pos: Vector3, sz: Vector3) -> void:
+	var sb := StaticBody3D.new()
+	var cs := CollisionShape3D.new()
+	var bx := BoxShape3D.new()
+	bx.size = sz
+	cs.shape = bx
+	sb.position = pos
+	sb.add_child(cs)
+	parent.add_child(sb)
+
+
+static func _add_roof_parapet(parent: Node3D, base: Vector3, size_xz: Vector2, mat: Material) -> void:
+	var ph: float = 0.42
+	var pt: float = 0.26
+	_add_box(parent, Vector3(base.x, base.y + ph * 0.5, base.z - size_xz.y * 0.5 + pt * 0.5), Vector3(size_xz.x, ph, pt), mat)
+	_add_box(parent, Vector3(base.x, base.y + ph * 0.5, base.z + size_xz.y * 0.5 - pt * 0.5), Vector3(size_xz.x, ph, pt), mat)
+	_add_box(parent, Vector3(base.x - size_xz.x * 0.5 + pt * 0.5, base.y + ph * 0.5, base.z), Vector3(pt, ph, size_xz.y), mat)
+	_add_box(parent, Vector3(base.x + size_xz.x * 0.5 - pt * 0.5, base.y + ph * 0.5, base.z), Vector3(pt, ph, size_xz.y), mat)
+
+
+static func _build_roof_yard_house(parent: Node3D, px: float, low_s: float, low_e: float, up_s: float, up_e: float, w: float, mud_low: Material, mud_up: Material, stone_mat: Material, wood_mat: Material, win_mat: Material, rug_mat: Material, pot_mat: Material) -> Node3D:
+	var xw: float = px - PLAN_CENTER_X
+	var g: float = TERRACE_TERRAIN.get_height(xw, -(low_s + 0.9 - PLAN_CENTER_Y))
+	var y_roof: float = 0.0
+	for sx: float in [-0.5, 0.0, 0.5]:
+		for dy: float in [0.2, 1.1]:
+			y_roof = maxf(y_roof, TERRACE_TERRAIN.get_height(xw + sx * w, -(up_s + dy - PLAN_CENTER_Y)))
+	y_roof += 0.04
+	var h_low: float = y_roof - g
+	if h_low < 2.4 or h_low > 4.6:
+		return null
+	var d_low: float = low_e - low_s
+	var d_yard: float = up_s - low_e
+	var d_up: float = up_e - up_s
+	var root := Node3D.new()
+	root.name = "RoofYardHouse"
+	parent.add_child(root)
+
+	# Lower house: stone plinth + mudbrick body that reaches the upper terrace level.
+	var z_low: float = PLAN_CENTER_Y - (low_s + low_e) * 0.5
+	_add_box(root, Vector3(xw, g + 0.40, z_low), Vector3(w + 0.36, 0.9, d_low + 0.36), stone_mat)
+	_add_box(root, Vector3(xw, g + h_low * 0.5, z_low), Vector3(w, h_low, d_low), mud_low)
+	var hc_low: float = h_low + 1.0
+	_add_box_collider(root, Vector3(xw, y_roof - hc_low * 0.5, z_low), Vector3(w, hc_low, d_low))
+	# Corner stones dress the tall lower facade.
+	for qx: float in [-1.0, 1.0]:
+		for qz: float in [-1.0, 1.0]:
+			_add_box(root, Vector3(xw + qx * (w * 0.5 - 0.16), g + h_low * 0.5, z_low + qz * (d_low * 0.5 - 0.16)), Vector3(0.36, h_low + 0.04, 0.36), stone_mat)
+
+	# One paved slab carries the lower roof and the open yard in front of the upper house.
+	var z_roof: float = PLAN_CENTER_Y - (low_s + up_s) * 0.5
+	_add_box(root, Vector3(xw, y_roof - 0.08, z_roof), Vector3(w, 0.20, d_low + d_yard), stone_mat)
+	var z_yard: float = PLAN_CENTER_Y - (low_e + up_s) * 0.5
+	_add_box_collider(root, Vector3(xw, y_roof - 0.8, z_yard), Vector3(w, 1.6, d_yard))
+	# Oak beam ends under the roof edge.
+	var z_south: float = PLAN_CENTER_Y - low_s
+	for bi in range(6):
+		var bx: float = lerpf(-w * 0.42, w * 0.42, float(bi) / 5.0)
+		_add_box(root, Vector3(xw + bx, y_roof - 0.32, z_south + 0.20), Vector3(0.14, 0.16, 0.48), wood_mat)
+
+	# Yard parapet: full on the south edge, and on both sides up to 1.8 m before the upper house,
+	# so the yard can be entered from the upper terrace lane beside the house.
+	var par_h: float = 0.95
+	var par_top: float = y_roof + 0.02 + par_h
+	_add_box(root, Vector3(xw, par_top - par_h * 0.5, z_south - 0.17), Vector3(w, par_h, 0.34), mud_low)
+	_add_box_collider(root, Vector3(xw, par_top - par_h * 0.5, z_south - 0.17), Vector3(w, par_h, 0.34))
+	_add_box(root, Vector3(xw, par_top + 0.05, z_south - 0.17), Vector3(w + 0.08, 0.10, 0.46), stone_mat)
+	var side_end: float = up_s - 1.8
+	var side_len: float = side_end - low_s
+	var z_side: float = PLAN_CENTER_Y - (low_s + side_end) * 0.5
+	for side: float in [-1.0, 1.0]:
+		var sx: float = xw + side * (w * 0.5 - 0.17)
+		_add_box(root, Vector3(sx, par_top - par_h * 0.5, z_side), Vector3(0.34, par_h, side_len), mud_low)
+		_add_box_collider(root, Vector3(sx, par_top - par_h * 0.5, z_side), Vector3(0.34, par_h, side_len))
+		_add_box(root, Vector3(sx, par_top + 0.05, z_side), Vector3(0.46, 0.10, side_len + 0.08), stone_mat)
+
+	# Upper house on the next terrace: its front door and window open straight onto the roof-yard.
+	var up_h: float = 3.05
+	var z_up: float = PLAN_CENTER_Y - (up_s + up_e) * 0.5
+	_add_box(root, Vector3(xw, y_roof + 0.15, z_up), Vector3(w + 0.34, 1.40, d_up + 0.34), stone_mat)
+	_add_box(root, Vector3(xw, y_roof + up_h * 0.5, z_up), Vector3(w, up_h, d_up), mud_up)
+	var hc_up: float = up_h + 1.6
+	_add_box_collider(root, Vector3(xw, y_roof + up_h - hc_up * 0.5, z_up), Vector3(w, hc_up, d_up))
+	_add_box(root, Vector3(xw, y_roof + up_h + 0.09, z_up), Vector3(w + 0.28, 0.18, d_up + 0.28), stone_mat)
+	_add_roof_parapet(root, Vector3(xw, y_roof + up_h + 0.18, z_up), Vector2(w + 0.28, d_up + 0.28), mud_up)
+	var z_front: float = PLAN_CENTER_Y - up_s
+	for bi in range(6):
+		var bx2: float = lerpf(-w * 0.42, w * 0.42, float(bi) / 5.0)
+		_add_box(root, Vector3(xw + bx2, y_roof + up_h - 0.17, z_front + 0.21), Vector3(0.15, 0.15, 0.44), wood_mat)
+	for fx: float in [-w * 0.30, w * 0.30]:
+		_add_box(root, Vector3(xw + fx, y_roof + up_h + 0.14, z_front + 0.48), Vector3(0.15, 0.12, 0.86), wood_mat)
+	var door_x: float = xw - w * 0.16
+	_add_box(root, Vector3(door_x, y_roof + 1.06, z_front + 0.055), Vector3(1.12, 2.06, 0.13), wood_mat)
+	_add_box(root, Vector3(door_x, y_roof + 2.22, z_front + 0.09), Vector3(1.62, 0.20, 0.34), wood_mat)
+	_add_box(root, Vector3(door_x, y_roof + 0.10, z_front + 0.44), Vector3(1.74, 0.16, 0.78), stone_mat)
+	var win_x: float = xw + w * 0.27
+	_add_box(root, Vector3(win_x, y_roof + 1.86, z_front + 0.05), Vector3(0.98, 1.06, 0.10), wood_mat)
+	_add_box(root, Vector3(win_x, y_roof + 1.86, z_front + 0.085), Vector3(0.76, 0.86, 0.07), win_mat)
+	_add_box(root, Vector3(win_x, y_roof + 2.45, z_front + 0.08), Vector3(1.24, 0.14, 0.28), wood_mat)
+
+	# Yard life: clay oven (tanoor), storage jars and a kilim hung over the roof edge.
+	var z_oven: float = PLAN_CENTER_Y - (up_s + 1.1)
+	_add_cyl(root, Vector3(xw + w * 0.30, y_roof + 0.47, z_oven), 0.42, 0.56, 0.90, pot_mat, 8)
+	_add_cyl(root, Vector3(xw + w * 0.30, y_roof + 0.94, z_oven), 0.30, 0.42, 0.14, pot_mat, 8)
+	var z_jars: float = PLAN_CENTER_Y - (low_e + 0.55)
+	_add_cyl(root, Vector3(xw - w * 0.36, y_roof + 0.30, z_jars), 0.24, 0.32, 0.62, pot_mat, 7)
+	_add_cyl(root, Vector3(xw - w * 0.24, y_roof + 0.24, z_jars + 0.35), 0.19, 0.26, 0.50, pot_mat, 7)
+	_add_box(root, Vector3(xw + w * 0.18, par_top - 0.56, z_south + 0.035), Vector3(1.55, 1.02, 0.06), rug_mat)
+	_add_box(root, Vector3(xw - w * 0.5 - 0.035, y_roof + 0.42, z_low + 0.4), Vector3(0.06, 0.92, 1.25), rug_mat)
+	return root
+
+
 ## 3. Arched Persian Sabat (ساباط / Shaded Vaulted Alley Bridge between Terraced Houses)
 static func _build_sabat_arch(parent: Node3D, pos: Vector3, span_w: float, depth_d: float, yaw_deg: float, mud_mat: Material, stone_mat: Material, wood_mat: Material) -> void:
 	var sroot := Node3D.new()
@@ -247,6 +362,7 @@ static func build_village_density(world_root: Node3D, rng: RandomNumberGenerator
 
 	# 2. 14 Dense Terraced Infill Houses (EL-3, EL-4, EL-5 & West Bank — carefully clear of roads, stairs & main buildings!)
 	# Format: [px, py, w, d, h, yaw_deg, has_veranda]
+	# Spots that held an infill house in the north block now belong to the north stair axis and the roof-yard houses.
 	var infill_specs: Array = [
 		# EL-3 East/North fill between main workshops & houses
 		[78.0, 114.0, 7.2, 6.0, 3.6, 4.0, true],
@@ -254,14 +370,10 @@ static func build_village_density(world_root: Node3D, rng: RandomNumberGenerator
 		[182.0, 108.0, 7.4, 6.0, 3.5, -8.0, false],
 		# EL-4 Dense Rooftop-Courtyard Residential Row
 		[72.0, 132.0, 7.4, 6.2, 4.2, 6.0, true],
-		[112.0, 134.0, 6.8, 5.8, 3.8, 0.0, false],
-		[135.0, 131.0, 7.2, 6.0, 4.1, -3.0, true],
 		[158.0, 129.0, 7.8, 6.4, 3.9, -6.0, true],
-		[172.0, 126.0, 7.0, 5.8, 3.6, -10.0, false],
 		# EL-5 Upper Terraced Hillside Row overlooking the valley
 		[80.0, 147.0, 7.6, 6.2, 4.4, 5.0, true],
 		[104.0, 148.0, 7.2, 6.0, 4.0, 2.0, true],
-		[130.0, 148.0, 7.4, 6.0, 4.2, -3.0, false],
 		[152.0, 145.0, 7.6, 6.2, 3.9, -7.0, true],
 		# West-Bank Terraced Cluster across BR-01 & BR-02 (completes the two-bank village of Image 2!)
 		[22.0, 98.0, 7.4, 6.2, 4.0, 14.0, true],
@@ -279,11 +391,26 @@ static func build_village_density(world_root: Node3D, rng: RandomNumberGenerator
 			m_mat, stone_mat, wood_mat, win_mat, r_mat
 		)
 
-	# 3. Three Iconic Persian Sabats (ساباط) spanning over narrow terraced alleys
+	# 2b. Two roof-yard houses (بامِ خانه پایین = حیاطِ خانه بالا): one west of the north stair, one on the east slope
+	var pot_mat := _mat(Color(0.64, 0.37, 0.24), 0.86)
+	var yard_specs: Array = [
+		# [center_px, low_s, low_e, up_s, up_e, width]
+		[134.2, 129.4, 136.8, 146.4, 151.8, 6.0],
+		[173.0, 124.4, 131.8, 141.4, 146.8, 6.8],
+	]
+	for yi in range(yard_specs.size()):
+		var ys: Array = yard_specs[yi] as Array
+		_build_roof_yard_house(
+			container, float(ys[0]), float(ys[1]), float(ys[2]), float(ys[3]), float(ys[4]), float(ys[5]),
+			mud_mats[yi % mud_mats.size()] as Material, mud_mats[(yi + 1) % mud_mats.size()] as Material,
+			stone_mat, wood_mat, win_mat, rug_mats[yi % rug_mats.size()] as Material, pot_mat
+		)
+
+	# 3. Three Iconic Persian Sabats (ساباط) spanning over narrow terraced alleys; the third covers the EL-5 stair landing
 	var sabat_specs: Array = [
 		[96.0, 127.0, 3.6, 4.2, 90.0],
 		[138.0, 125.0, 3.6, 4.2, 90.0],
-		[114.0, 144.0, 4.2, 4.4, 0.0],
+		[117.8, 147.0, 5.4, 3.6, 0.0],
 	]
 	for si in range(sabat_specs.size()):
 		var sb: Array = sabat_specs[si] as Array
