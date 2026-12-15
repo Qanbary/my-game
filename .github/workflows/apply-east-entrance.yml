@@ -10,9 +10,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Apply the east entrance patch
+      - name: Apply the east entrance
         run: |
-          git apply --verbose tools/east_entrance.patch
+          python3 tools/patch_east_entrance.py
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add SevenSeals/data/book1/chenar_village/chenar_village_master_plan_v2.json SevenSeals/scripts/world/chenar_village_world.gd
