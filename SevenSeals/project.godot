@@ -49,6 +49,7 @@ locale/fallback="fa"
 [gui]
 
 theme/custom_font="res://assets/fonts/ssne_ui_font.tres"
+theme/custom="res://assets/themes/ssne_ui_theme.tres"
 
 [rendering]
 
