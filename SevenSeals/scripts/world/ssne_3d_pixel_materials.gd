@@ -46,15 +46,15 @@ void fragment() {
 	float w1 = sin(p.x * 2.4 - t * 2.0 + sin(p.y * 1.8)) * 0.5 + 0.5;
 	float w2 = cos(p.x * 3.9 - t * 1.3 - p.y * 3.0) * 0.5 + 0.5;
 	float ripple = w1 * 0.62 + w2 * 0.38;
-	vec3 deep_c = vec3(0.05, 0.16, 0.20);
-	vec3 mid_c  = vec3(0.11, 0.32, 0.36);
-	vec3 foam_c = vec3(0.32, 0.58, 0.58);
+	vec3 deep_c = vec3(0.03, 0.10, 0.12);
+	vec3 mid_c  = vec3(0.07, 0.22, 0.24);
+	vec3 foam_c = vec3(0.20, 0.38, 0.38);
 	vec3 col = mix(deep_c, mid_c, ripple);
-	col = mix(col, foam_c, smoothstep(0.84, 0.96, ripple) * 0.45);
+	col = mix(col, foam_c, smoothstep(0.86, 0.97, ripple) * 0.32);
 	ALBEDO = col;
-	ROUGHNESS = mix(0.20, 0.08, ripple);
-	METALLIC = 0.10;
-	EMISSION = col * 0.18;
+	ROUGHNESS = mix(0.34, 0.16, ripple);
+	METALLIC = 0.06;
+	EMISSION = col * 0.05;
 }
 """
 	_water_mat = ShaderMaterial.new()

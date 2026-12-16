@@ -156,6 +156,8 @@ static func _add_ladder(parent: Node3D, pos: Vector3, height: float = 2.8, rot_y
 	ld.rotation_degrees.y = rot_y
 	ld.rotation_degrees.x = -14.0
 	parent.add_child(ld)
+	# Stone footing, so the ladder never looks like it floats above the yard.
+	_box(parent, pos + Vector3(0.0, 0.06, 0.0), Vector3(0.78, 0.12, 0.56), "carved_limestone")
 	_box(ld, Vector3(-0.24, height * 0.5, 0.0), Vector3(0.08, height, 0.08), "cedar_timber")
 	_box(ld, Vector3(0.24, height * 0.5, 0.0), Vector3(0.08, height, 0.08), "cedar_timber")
 	var rungs: int = int(height / 0.45)
@@ -795,32 +797,10 @@ static func _build_c01_chenar_square(r: Node3D, water_mats: Array = []) -> void:
 	r.add_child(pool_mi)
 	water_mats.append(pool_mat)
 	_cyl(r, Vector3(0.0, 0.88, 0.0), 1.65, 1.88, 0.58, "carved_limestone", false, 8)
-	var ancient_glb := FX_KIT.instantiate_sculptural_glb("res://assets/models/sculptural_lowpoly/chenar_ancient_tree.glb", true)
-	if ancient_glb != null:
-		ancient_glb.position = Vector3(0.0, 1.05, 0.0)
-		ancient_glb.scale = Vector3.ONE * 1.24
-		var ancient_mat := FX_KIT.make_ancient_chenar_material()
-		var a_stack: Array = [ancient_glb]
-		while not a_stack.is_empty():
-			var a_nd: Node = a_stack.pop_back() as Node
-			for a_ch in a_nd.get_children():
-				a_stack.append(a_ch)
-			if a_nd is MeshInstance3D:
-				var a_mi := a_nd as MeshInstance3D
-				a_mi.material_override = ancient_mat
-				a_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
-		r.add_child(ancient_glb)
-	else:
-		_cyl(r, Vector3(0.0, 2.75, 0.0), 0.72, 1.18, 3.6, "cedar_timber", false, 10)
-		var chenar_fol := FX_KIT.make_foliage_wind_material("chenar")
-		for b_i in range(6):
-			var ang: float = float(b_i) * (TAU / 6.0)
-			var bx: float = cos(ang) * 1.65
-			var bz: float = sin(ang) * 1.65
-			_box(r, Vector3(bx * 0.65, 4.35, bz * 0.65), Vector3(0.38, 2.4, 0.38), "cedar_timber", false, rad_to_deg(ang), 36.0)
-			_sphere_shader(r, Vector3(bx * 1.42, 5.45, bz * 1.42), 1.85, Vector3(1.28, 0.80, 1.28), chenar_fol)
-		_sphere_shader(r, Vector3(0.0, 6.35, 0.0), 2.45, Vector3(1.38, 0.84, 1.38), chenar_fol)
-	FX_KIT.add_falling_chenar_leaves(r, Vector3(0.0, 5.1, 0.0))
+	# Monumental ancient Chenar: real trunk, branches and airy leaf cards (no faceted crown).
+	var ancient := FLORA_KIT.spawn_tree(r, "chenar", Vector3(0.0, 0.86, 0.0), 1.95, 18.0, false)
+	ancient.name = "AncientChenarTree"
+	FX_KIT.add_falling_chenar_leaves(r, Vector3(0.0, 5.4, 0.0))
 	# 4 Carved stone plaza benches around the octagonal pool
 	for a_i in range(4):
 		var ang: float = float(a_i) * (TAU / 4.0) + PI * 0.25

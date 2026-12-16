@@ -8,6 +8,7 @@ class_name SSNEZagrosStreetscapeKit
 ## 4. تیرک‌های راهنمای چوبی و سنگی محله‌ها با نشانگر فارسی در چهارراه‌های اصلی
 ## 5. هماهنگی کامل با شب و روز (روشن‌شدن نرم فانوس‌های زیر ساباط‌ها) و آب‌وهوا (باد/خیس‌شدگی/برف)
 
+const TERRACE_TERRAIN = preload("res://scripts/world/ssne_zagros_terrace_terrain.gd")
 const PLAN_CENTER_X: float = 92.0
 const PLAN_CENTER_Y: float = 78.0
 const SCALE_XY: float = 0.92
@@ -21,6 +22,11 @@ static var _current_weather: String = "clear"
 
 static func _plan_to_world(px: float, py: float, y_out: float = 0.0) -> Vector3:
 	return Vector3((px - PLAN_CENTER_X) * SCALE_XY, y_out, -(py - PLAN_CENTER_Y) * SCALE_XY)
+
+
+## Terrain height under a world point, so street props never float over a terrace step.
+static func _ground_at(wx: float, wz: float) -> float:
+	return TERRACE_TERRAIN.get_height(wx, wz)
 
 
 static func _make_std_mat(col: Color, rough: float = 0.90, metal: float = 0.0) -> StandardMaterial3D:
@@ -245,6 +251,7 @@ static func _build_workshop_story_props(parent: Node3D, zone_world_pos: Dictiona
 	# 1. Herbalist (W11) — Colorful Persian Spice & Dried Herb Stand
 	if zone_world_pos.has("W11"):
 		var wp: Vector3 = (zone_world_pos["W11"] as Vector3) + Vector3(2.8, 0.0, 3.6)
+		wp.y = _ground_at(wp.x, wp.z) + 0.02
 		var stand := Node3D.new()
 		stand.position = wp
 		stand.rotation_degrees.y = -18.0
@@ -267,6 +274,7 @@ static func _build_workshop_story_props(parent: Node3D, zone_world_pos: Dictiona
 	# 2. Pottery (W05) — Sun-Drying Amphora & Clay Vessel Rack
 	if zone_world_pos.has("W05"):
 		var pp: Vector3 = (zone_world_pos["W05"] as Vector3) + Vector3(-2.6, 0.0, 4.2)
+		pp.y = _ground_at(pp.x, pp.z) + 0.02
 		var rack := Node3D.new()
 		rack.position = pp
 		rack.rotation_degrees.y = 24.0
@@ -283,6 +291,7 @@ static func _build_workshop_story_props(parent: Node3D, zone_world_pos: Dictiona
 	# 3. Blacksmith (W04) — Stone Quenching Trough & Weapon Rack
 	if zone_world_pos.has("W04"):
 		var fp: Vector3 = (zone_world_pos["W04"] as Vector3) + Vector3(2.8, 0.0, 4.4)
+		fp.y = _ground_at(fp.x, fp.z) + 0.02
 		var forge_p := Node3D.new()
 		forge_p.position = fp
 		parent.add_child(forge_p)
@@ -296,6 +305,7 @@ static func _build_workshop_story_props(parent: Node3D, zone_world_pos: Dictiona
 	# 4. Bakery (W03) — Stacked Oak Firewood Pile & Bread Cooling Table
 	if zone_world_pos.has("W03"):
 		var bp: Vector3 = (zone_world_pos["W03"] as Vector3) + Vector3(-2.6, 0.0, 4.4)
+		bp.y = _ground_at(bp.x, bp.z) + 0.02
 		var b_node := Node3D.new()
 		b_node.position = bp
 		b_node.rotation_degrees.y = -12.0

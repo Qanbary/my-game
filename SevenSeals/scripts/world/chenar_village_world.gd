@@ -267,6 +267,13 @@ func _add_ribbon_path(points: Array, width_m: float, mat: Material, y_layer: flo
 				continue
 			var yaw: float = rad_to_deg(atan2(diff.x, diff.z))
 			var sub := Vector2i(4, maxi(2, int(flat_len * 1.2))) if is_water_subdiv else Vector2i.ZERO
+			if is_water_subdiv:
+				# Sunken dressed-stone channel: dark bed under the water and low kerbs on both sides.
+				var wdir := Vector3(diff.x, 0.0, diff.z).normalized()
+				var wperp := Vector3(-wdir.z, 0.0, wdir.x)
+				SSNE3DArchKit.add_box(_world_root, mid + Vector3(0.0, y_layer - 0.09, 0.0), Vector3(w_world + 0.30, 0.16, flat_len + 0.14), "dark_basalt", false, yaw)
+				for side_w: float in [-1.0, 1.0]:
+					SSNE3DArchKit.add_box(_world_root, mid + wperp * (side_w * (w_world * 0.5 + 0.11)) + Vector3(0.0, y_layer + 0.03, 0.0), Vector3(0.22, 0.20, flat_len + 0.14), "carved_limestone", false, yaw)
 			_add_textured_plane(mid, Vector2(w_world, flat_len + 0.10), mat, mid.y + y_layer, yaw, sub)
 			if add_stone_banks:
 				var flat_dir := Vector3(diff.x, 0.0, diff.z).normalized()
@@ -298,7 +305,7 @@ func _build_region_geometry() -> void:
 	# Continuous terrain-conforming river + dense terraced infill houses & sabats (Fix Package 2)
 	VILLAGE_DENSITY_KIT.build_village_density(_world_root, _rng)
 	if ws.has("mill_race_canal"):
-		_add_ribbon_path(ws["mill_race_canal"].get("points", []), 2.6, water_mat, ART_BIBLE.GROUND_LAYER_MOSAIC_Y, false, true)
+		_add_ribbon_path(ws["mill_race_canal"].get("points", []), 2.2, water_mat, ART_BIBLE.GROUND_LAYER_MOSAIC_Y, false, true)
 	var q_obj: Dictionary = ws.get("qanat_surface_channel", ws.get("qanat_channel", {}))
 	if not q_obj.is_empty():
 		# The qanat feeds the raised pool of the chenar square; skip the stretch inside the pool,
@@ -313,14 +320,14 @@ func _build_region_geometry() -> void:
 			var qt: float = clampf((pool_c - qa).dot(qab) / maxf(0.0001, qab.length_squared()), 0.0, 1.0)
 			if (qa + qab * qt).distance_to(pool_c) < 7.8:
 				if q_run.size() >= 2:
-					_add_ribbon_path(q_run, 1.9, water_mat, ART_BIBLE.GROUND_LAYER_MOSAIC_Y, false, true)
+					_add_ribbon_path(q_run, 1.5, water_mat, ART_BIBLE.GROUND_LAYER_MOSAIC_Y, false, true)
 				q_run = []
 				continue
 			if q_run.is_empty():
 				q_run.append([qa.x, qa.y])
 			q_run.append([qb.x, qb.y])
 		if q_run.size() >= 2:
-			_add_ribbon_path(q_run, 1.9, water_mat, ART_BIBLE.GROUND_LAYER_MOSAIC_Y, false, true)
+			_add_ribbon_path(q_run, 1.5, water_mat, ART_BIBLE.GROUND_LAYER_MOSAIC_Y, false, true)
 
 	# 5. All 24 High-Detail Volumetric 3D Buildings, Workshops & Landmarks
 	var buildings: Array = _plan_data.get("buildings_and_zones", [])

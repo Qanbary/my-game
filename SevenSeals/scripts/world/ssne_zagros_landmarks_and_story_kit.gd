@@ -62,9 +62,11 @@ static func _add_cyl(parent: Node3D, pos: Vector3, r_top: float, r_bot: float, h
 
 ## 1. Royal Road Merchant Caravan Camp outside Caravanserai (C02)
 static func _build_caravan_camp(parent: Node3D) -> void:
-	var tent_cream := _mat(Color(0.90, 0.84, 0.70), 0.90)
-	var tent_crimson := _mat(Color(0.68, 0.20, 0.16), 0.88)
-	var tent_lapis := _mat(Color(0.18, 0.34, 0.56), 0.88)
+	# Dark goat-hair canvas, the real material of a Zagros caravan camp.
+	var tent_cream := _mat(Color(0.30, 0.26, 0.22), 0.97)
+	var tent_crimson := _mat(Color(0.40, 0.18, 0.14), 0.94)
+	var tent_lapis := _mat(Color(0.18, 0.24, 0.32), 0.94)
+	var rope_mat := _mat(Color(0.36, 0.30, 0.22), 0.96)
 	var wood_mat := _mat(Color(0.40, 0.27, 0.16), 0.90)
 	var sack_mat := _mat(Color(0.74, 0.62, 0.42), 0.94)
 	var stone_mat := _mat(Color(0.44, 0.41, 0.37), 0.92)
@@ -91,14 +93,25 @@ static func _build_caravan_camp(parent: Node3D) -> void:
 		tnode.rotation_degrees.y = tyaw
 		croot.add_child(tnode)
 
-		# Center wooden pole + conical pavilion canopy + colored scalloped valance
-		_add_cyl(tnode, Vector3(0.0, 1.85, 0.0), 0.06, 0.08, 3.7, wood_mat, 6)
-		_add_cyl(tnode, Vector3(0.0, 2.75, 0.0), 0.12, 2.35, 1.55, tent_cream, 8)
-		_add_cyl(tnode, Vector3(0.0, 1.92, 0.0), 2.35, 2.38, 0.32, trim_m, 8)
-		# Back & side canvas drapes
-		_add_box(tnode, Vector3(0.0, 0.95, -1.75), Vector3(3.2, 1.9, 0.10), tent_cream)
+		# Center wooden pole + low conical canopy + muted valance
+		_add_cyl(tnode, Vector3(0.0, 1.70, 0.0), 0.06, 0.08, 3.40, wood_mat, 6)
+		_add_cyl(tnode, Vector3(0.0, 2.45, 0.0), 0.10, 2.15, 1.25, tent_cream, 8)
+		_add_cyl(tnode, Vector3(0.0, 1.78, 0.0), 2.15, 2.18, 0.26, trim_m, 8)
+		# Back canvas drape and dark door slit
+		_add_box(tnode, Vector3(0.0, 0.85, -1.62), Vector3(2.9, 1.70, 0.10), tent_cream)
+		_add_box(tnode, Vector3(0.0, 0.72, 1.55), Vector3(0.62, 1.44, 0.08), rope_mat)
 		# Ground rug inside tent
-		_add_box(tnode, Vector3(0.0, 0.04, 0.0), Vector3(2.4, 0.06, 2.0), trim_m)
+		_add_box(tnode, Vector3(0.0, 0.04, 0.0), Vector3(2.2, 0.06, 1.9), trim_m)
+		# Guy ropes and wooden pegs
+		for gi in range(4):
+			var ga: float = float(gi) * (TAU / 4.0) + 0.6
+			var top_p := Vector3(cos(ga) * 2.02, 2.02, sin(ga) * 2.02)
+			var bot_p := Vector3(cos(ga) * 2.95, 0.05, sin(ga) * 2.95)
+			var rope_d: Vector3 = bot_p - top_p
+			var rope_yaw: float = rad_to_deg(atan2(rope_d.x, rope_d.z))
+			var rope_pitch: float = -rad_to_deg(atan2(rope_d.y, Vector2(rope_d.x, rope_d.z).length()))
+			_add_box(tnode, (top_p + bot_p) * 0.5, Vector3(0.035, 0.035, rope_d.length()), rope_mat, rope_yaw, rope_pitch)
+			_add_box(tnode, bot_p + Vector3(0.0, 0.06, 0.0), Vector3(0.10, 0.22, 0.10), wood_mat)
 
 	# Stacked Silk & Spice Trade Bales
 	for b_off in [Vector3(-1.8, 0.0, 2.2), Vector3(-0.9, 0.0, 2.5), Vector3(2.4, 0.0, 1.8)]:
