@@ -48,6 +48,8 @@ uniform float wave_amp = 0.028;
 uniform float foam_width = 0.14;
 uniform float is_radial_pool = 0.0;
 uniform float roughness_val = 0.12;
+uniform float fresnel_mix = 0.48;
+uniform float foam_mix = 0.82;
 
 varying vec3 v_world_pos;
 
@@ -85,8 +87,8 @@ void fragment() {
 	base_col += vec3(0.14, 0.20, 0.22) * caustics;
 
 	float fresnel = pow(1.0 - clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0), 3.0);
-	vec3 water_col = mix(base_col, sky_sheen_color.rgb, fresnel * 0.48);
-	water_col = mix(water_col, foam_color.rgb, foam_mask * 0.82);
+	vec3 water_col = mix(base_col, sky_sheen_color.rgb, fresnel * fresnel_mix);
+	water_col = mix(water_col, foam_color.rgb, foam_mask * foam_mix);
 
 	ALBEDO = water_col;
 	ALPHA = clamp(mix(deep_color.a, foam_color.a, foam_mask), 0.78, 0.98);

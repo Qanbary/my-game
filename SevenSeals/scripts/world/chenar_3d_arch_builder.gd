@@ -780,27 +780,55 @@ static func _build_w11_herbalist(r: Node3D) -> void:
 	_add_collider(r, Vector3(0.0, 1.4, 0.0), Vector3(4.8, 2.8, 3.4))
 
 
+static func _make_water_disc(radius: float, segs: int = 40) -> ArrayMesh:
+	# Flat disc with UVs centred on the middle, so the radial-pool foam ring and depth gradient work.
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in range(segs):
+		var a0: float = TAU * float(i) / float(segs)
+		var a1: float = TAU * float(i + 1) / float(segs)
+		var p0 := Vector3(cos(a0) * radius, 0.0, sin(a0) * radius)
+		var p1 := Vector3(cos(a1) * radius, 0.0, sin(a1) * radius)
+		var uv0 := Vector2(p0.x / (radius * 2.0) + 0.5, p0.z / (radius * 2.0) + 0.5)
+		var uv1 := Vector2(p1.x / (radius * 2.0) + 0.5, p1.z / (radius * 2.0) + 0.5)
+		st.set_normal(Vector3.UP)
+		st.set_uv(Vector2(0.5, 0.5))
+		st.add_vertex(Vector3.ZERO)
+		st.set_normal(Vector3.UP)
+		st.set_uv(uv0)
+		st.add_vertex(p0)
+		st.set_normal(Vector3.UP)
+		st.set_uv(uv1)
+		st.add_vertex(p1)
+	return st.commit()
+
+
 static func _build_c01_chenar_square(r: Node3D, water_mats: Array = []) -> void:
 	# Stepped Octagonal Stone Pool (Stylized Water Shader) + Wind-Swaying 3D Ancient Chenar Tree + Drifting Leaves
 	_cyl(r, Vector3(0.0, 0.24, 0.0), 4.8, 5.15, 0.48, "carved_limestone", false, 8)
 	_cyl(r, Vector3(0.0, 0.56, 0.0), 4.05, 4.25, 0.48, "turquoise_tile", false, 8)
 	var pool_mi := MeshInstance3D.new()
-	var pool_pm := PlaneMesh.new()
-	pool_pm.size = Vector2(6.9, 6.9)
-	pool_pm.subdivide_width = 6
-	pool_pm.subdivide_depth = 6
-	pool_mi.mesh = pool_pm
+	pool_mi.mesh = _make_water_disc(4.02, 40)
 	var pool_mat := FX_KIT.make_stylized_water_material(true, 0.26)
+	pool_mat.set_shader_parameter("deep_color", Color(0.05, 0.30, 0.38, 0.985))
+	pool_mat.set_shader_parameter("shallow_color", Color(0.09, 0.46, 0.50, 0.975))
+	pool_mat.set_shader_parameter("foam_color", Color(0.78, 0.90, 0.90, 0.97))
+	pool_mat.set_shader_parameter("foam_width", 0.09)
+	pool_mat.set_shader_parameter("roughness_val", 0.34)
+	pool_mat.set_shader_parameter("fresnel_mix", 0.14)
+	pool_mat.set_shader_parameter("foam_mix", 0.55)
+	pool_mat.set_shader_parameter("wave_amp", 0.012)
 	pool_mi.material_override = pool_mat
-	pool_mi.position = Vector3(0.0, 0.78, 0.0)
+	# Round water disc resting just above the turquoise tile floor (0.80), so the basin shows water.
+	pool_mi.position = Vector3(0.0, 0.806, 0.0)
 	pool_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	r.add_child(pool_mi)
 	water_mats.append(pool_mat)
 	_cyl(r, Vector3(0.0, 0.88, 0.0), 1.65, 1.88, 0.58, "carved_limestone", false, 8)
 	# Monumental ancient Chenar: real trunk, branches and airy leaf cards (no faceted crown).
-	var ancient := FLORA_KIT.spawn_tree(r, "chenar", Vector3(0.0, 0.86, 0.0), 1.95, 18.0, false)
+	var ancient := FLORA_KIT.spawn_tree(r, "chenar", Vector3(0.0, 0.86, 0.0), 1.65, 18.0, false)
 	ancient.name = "AncientChenarTree"
-	FX_KIT.add_falling_chenar_leaves(r, Vector3(0.0, 5.4, 0.0))
+	FX_KIT.add_falling_chenar_leaves(r, Vector3(0.0, 4.6, 0.0))
 	# 4 Carved stone plaza benches around the octagonal pool
 	for a_i in range(4):
 		var ang: float = float(a_i) * (TAU / 4.0) + PI * 0.25

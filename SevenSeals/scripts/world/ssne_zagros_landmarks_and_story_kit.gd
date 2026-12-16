@@ -127,10 +127,29 @@ static func _build_caravan_camp(parent: Node3D) -> void:
 	_camp_flames.append(flame)
 
 
+static func _add_leaf_pad(parent: Node3D, pos: Vector3, radius: float, mat: Material, flat: float = 0.55) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = radius
+	sm.height = radius * 2.0
+	sm.radial_segments = 10
+	sm.rings = 6
+	mi.mesh = sm
+	mi.material_override = mat
+	mi.position = pos
+	mi.scale = Vector3(1.0, flat, 0.85)
+	parent.add_child(mi)
+	return mi
+
+
 ## 2. Shaded Zagros Grapevine Pergolas (تاکستان‌های داربستی) over Alleyways & Southern Orchards
 static func _build_grapevine_pergolas(parent: Node3D) -> void:
 	var wood_mat := _mat(Color(0.42, 0.29, 0.18), 0.90)
-	var leaf_mat := _mat(Color(0.26, 0.50, 0.20), 0.86)
+	var leaf_mats: Array = [
+		_mat(Color(0.22, 0.36, 0.16), 0.90),
+		_mat(Color(0.28, 0.42, 0.18), 0.90),
+		_mat(Color(0.18, 0.30, 0.14), 0.90),
+	]
 	var grape_purple := _mat(Color(0.38, 0.14, 0.42), 0.68)
 	var grape_gold := _mat(Color(0.78, 0.72, 0.24), 0.68)
 
@@ -164,8 +183,21 @@ static func _build_grapevine_pergolas(parent: Node3D) -> void:
 			_add_box(proot, Vector3(0.0, 2.86, rz), Vector3(pw + 0.35, 0.12, 0.12), wood_mat)
 		for rx in [-pw * 0.35, 0.0, pw * 0.35]:
 			_add_box(proot, Vector3(rx, 2.94, 0.0), Vector3(0.10, 0.10, pd + 0.35), wood_mat)
-		# Lush grapevine canopy pads
-		_add_box(proot, Vector3(0.0, 3.06, 0.0), Vector3(pw * 0.94, 0.22, pd * 0.92), leaf_mat)
+		# Lush grapevine canopy: overlapping leaf pads on the rafters (never one flat green slab)
+		var pad_spots: Array = [
+			[-0.34, -0.24, 0.78], [0.02, -0.26, 0.86], [0.34, -0.22, 0.74],
+			[-0.36, 0.02, 0.82], [-0.02, 0.04, 0.92], [0.34, 0.02, 0.80],
+			[-0.30, 0.26, 0.74], [0.04, 0.27, 0.84], [0.33, 0.25, 0.72],
+		]
+		for pi2 in range(pad_spots.size()):
+			var ps: Array = pad_spots[pi2] as Array
+			var pad_pos := Vector3(float(ps[0]) * pw, 3.08 + 0.05 * float(pi2 % 3), float(ps[1]) * pd)
+			_add_leaf_pad(proot, pad_pos, float(ps[2]), leaf_mats[pi2 % leaf_mats.size()] as Material)
+		# Hanging vine runners along the two long edges
+		for vi in range(6):
+			var vx: float = lerpf(-pw * 0.42, pw * 0.42, float(vi) / 5.0)
+			var vz: float = (pd * 0.44) * (1.0 if (vi % 2 == 0) else -1.0)
+			_add_leaf_pad(proot, Vector3(vx, 2.72, vz), 0.30, leaf_mats[(vi + 1) % leaf_mats.size()] as Material, 1.15)
 		# Hanging grape clusters under the rafters
 		for gi in range(4):
 			var gx: float = lerpf(-pw * 0.34, pw * 0.34, float(gi) / 3.0)

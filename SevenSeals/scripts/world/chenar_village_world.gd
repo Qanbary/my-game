@@ -100,6 +100,7 @@ var _tex_cache: Dictionary = {}
 var _villager_agents: Array = []
 var _animal_agents: Array = []
 var _water_materials: Array = []
+var _qanat_kerb_mat: StandardMaterial3D = null
 var _animated_wheels: Array = []
 var _smoke_puffs: Array = []
 var _birds: Array = []
@@ -234,11 +235,19 @@ func _add_textured_plane(pos: Vector3, size: Vector2, mat: Material, y_layer: fl
 	return mi
 
 
+func _get_qanat_kerb_mat() -> StandardMaterial3D:
+	if _qanat_kerb_mat == null:
+		_qanat_kerb_mat = StandardMaterial3D.new()
+		_qanat_kerb_mat.albedo_color = Color(0.72, 0.65, 0.53)
+		_qanat_kerb_mat.roughness = 0.86
+	return _qanat_kerb_mat
+
+
 func _add_ribbon_path(points: Array, width_m: float, mat: Material, y_layer: float, add_stone_banks: bool = false, is_water_subdiv: bool = false) -> void:
 	if points.size() < 2:
 		return
 	var w_world: float = width_m * SCALE_XY
-	var step_len: float = 2.0 if is_water_subdiv else 3.2
+	var step_len: float = 1.4 if is_water_subdiv else 3.2
 	# Break every segment into short pieces, so the ribbon follows the terraced terrain instead of
 	# cutting straight through a slope or floating over a stair cut.
 	for i in range(points.size() - 1):
@@ -252,6 +261,8 @@ func _add_ribbon_path(points: Array, width_m: float, mat: Material, y_layer: flo
 		if span < 0.2:
 			continue
 		var pieces: int = maxi(1, int(ceil(span / step_len)))
+		var prev_water_y: float = -9999.0
+		var prev_water_mid: Vector3 = Vector3.ZERO
 		for k in range(pieces):
 			var t0: float = float(k) / float(pieces)
 			var t1: float = float(k + 1) / float(pieces)
@@ -263,17 +274,30 @@ func _add_ribbon_path(points: Array, width_m: float, mat: Material, y_layer: flo
 			if flat_len < 0.05:
 				continue
 			# Water runs into a terrace wall opening (culvert) instead of stretching over the drop.
-			if is_water_subdiv and absf(diff.y) > 0.55:
+			if is_water_subdiv and absf(diff.y) > 1.15:
+				prev_water_y = -9999.0
 				continue
 			var yaw: float = rad_to_deg(atan2(diff.x, diff.z))
 			var sub := Vector2i(4, maxi(2, int(flat_len * 1.2))) if is_water_subdiv else Vector2i.ZERO
 			if is_water_subdiv:
-				# Sunken dressed-stone channel: dark bed under the water and low kerbs on both sides.
+				# Sunken stone-lined channel: gravel bed, low dressed kerbs and clear water between them.
 				var wdir := Vector3(diff.x, 0.0, diff.z).normalized()
 				var wperp := Vector3(-wdir.z, 0.0, wdir.x)
-				SSNE3DArchKit.add_box(_world_root, mid + Vector3(0.0, y_layer - 0.09, 0.0), Vector3(w_world + 0.30, 0.16, flat_len + 0.14), "dark_basalt", false, yaw)
+				# Small dressed-stone weir at each terrace step, so the channel never breaks into loose basins.
+				var cur_water_y: float = mid.y + y_layer
+				if prev_water_y > -9000.0 and absf(cur_water_y - prev_water_y) > 0.18:
+					var step_mid: Vector3 = (prev_water_mid + mid) * 0.5
+					var step_h: float = absf(cur_water_y - prev_water_y) + 0.26
+					var riser := SSNE3DArchKit.add_box(_world_root, Vector3(step_mid.x, (prev_water_y + cur_water_y) * 0.5 - 0.04, step_mid.z), Vector3(w_world + 0.52, step_h, 0.30), "carved_limestone", false, yaw)
+					riser.material_override = _get_qanat_kerb_mat()
+				prev_water_y = cur_water_y
+				prev_water_mid = mid
+				SSNE3DArchKit.add_box(_world_root, mid + Vector3(0.0, y_layer - 0.10, 0.0), Vector3(w_world + 0.30, 0.16, flat_len + 0.12), "gravel_path", false, yaw)
 				for side_w: float in [-1.0, 1.0]:
-					SSNE3DArchKit.add_box(_world_root, mid + wperp * (side_w * (w_world * 0.5 + 0.11)) + Vector3(0.0, y_layer + 0.03, 0.0), Vector3(0.22, 0.20, flat_len + 0.14), "carved_limestone", false, yaw)
+					var kbody := SSNE3DArchKit.add_box(_world_root, mid + wperp * (side_w * (w_world * 0.5 + 0.11)) + Vector3(0.0, y_layer - 0.02, 0.0), Vector3(0.22, 0.20, flat_len + 0.12), "carved_limestone", false, yaw)
+					kbody.material_override = _get_qanat_kerb_mat()
+					var kcap := SSNE3DArchKit.add_box(_world_root, mid + wperp * (side_w * (w_world * 0.5 + 0.11)) + Vector3(0.0, y_layer + 0.095, 0.0), Vector3(0.30, 0.06, flat_len + 0.14), "carved_limestone", false, yaw)
+					kcap.material_override = _get_qanat_kerb_mat()
 			_add_textured_plane(mid, Vector2(w_world, flat_len + 0.10), mat, mid.y + y_layer, yaw, sub)
 			if add_stone_banks:
 				var flat_dir := Vector3(diff.x, 0.0, diff.z).normalized()
@@ -308,6 +332,16 @@ func _build_region_geometry() -> void:
 		_add_ribbon_path(ws["mill_race_canal"].get("points", []), 2.2, water_mat, ART_BIBLE.GROUND_LAYER_MOSAIC_Y, false, true)
 	var q_obj: Dictionary = ws.get("qanat_surface_channel", ws.get("qanat_channel", {}))
 	if not q_obj.is_empty():
+		# Clear turquoise channel water, so the stream reads as water, not dark paving.
+		var qanat_mat := FX_KIT.make_stylized_water_material(false, 0.62)
+		qanat_mat.set_shader_parameter("deep_color", Color(0.02, 0.20, 0.28, 0.985))
+		qanat_mat.set_shader_parameter("shallow_color", Color(0.04, 0.32, 0.38, 0.975))
+		qanat_mat.set_shader_parameter("foam_color", Color(0.76, 0.88, 0.90, 0.97))
+		qanat_mat.set_shader_parameter("foam_width", 0.14)
+		qanat_mat.set_shader_parameter("roughness_val", 0.30)
+		qanat_mat.set_shader_parameter("fresnel_mix", 0.16)
+		qanat_mat.set_shader_parameter("foam_mix", 0.55)
+		_water_materials.append(qanat_mat)
 		# The qanat feeds the raised pool of the chenar square; skip the stretch inside the pool,
 		# so the ribbon never shows as a stray plane across the pool or the paving around it.
 		var q_points: Array = q_obj.get("points", [])
@@ -320,14 +354,14 @@ func _build_region_geometry() -> void:
 			var qt: float = clampf((pool_c - qa).dot(qab) / maxf(0.0001, qab.length_squared()), 0.0, 1.0)
 			if (qa + qab * qt).distance_to(pool_c) < 7.8:
 				if q_run.size() >= 2:
-					_add_ribbon_path(q_run, 1.5, water_mat, ART_BIBLE.GROUND_LAYER_MOSAIC_Y, false, true)
+					_add_ribbon_path(q_run, 1.8, qanat_mat, ART_BIBLE.GROUND_LAYER_MOSAIC_Y, false, true)
 				q_run = []
 				continue
 			if q_run.is_empty():
 				q_run.append([qa.x, qa.y])
 			q_run.append([qb.x, qb.y])
 		if q_run.size() >= 2:
-			_add_ribbon_path(q_run, 1.5, water_mat, ART_BIBLE.GROUND_LAYER_MOSAIC_Y, false, true)
+			_add_ribbon_path(q_run, 1.8, qanat_mat, ART_BIBLE.GROUND_LAYER_MOSAIC_Y, false, true)
 
 	# 5. All 24 High-Detail Volumetric 3D Buildings, Workshops & Landmarks
 	var buildings: Array = _plan_data.get("buildings_and_zones", [])

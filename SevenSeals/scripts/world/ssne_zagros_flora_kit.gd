@@ -166,32 +166,43 @@ static func _build_tree_geometry(st_wood: SurfaceTool, st_leaf: SurfaceTool, spe
 	match species:
 		"chenar":
 			var trunk_pts: Array[Vector3] = [
-				Vector3(0.0, -0.18, 0.0), Vector3(0.06, 0.85, 0.02),
-				Vector3(-0.04, 1.95, 0.05), Vector3(0.08, 3.05, -0.04), Vector3(0.02, 4.10, 0.0)
+				Vector3(0.0, -0.18, 0.0), Vector3(0.05, 0.70, 0.02),
+				Vector3(-0.04, 1.55, 0.05), Vector3(0.06, 2.35, -0.04), Vector3(0.02, 3.05, 0.0)
 			]
-			var trunk_rads: Array[float] = [0.68, 0.44, 0.36, 0.30, 0.20]
-			_add_tapered_tube(st_wood, _simplify_path(trunk_pts, lod), _simplify_rads(trunk_rads, lod), trunk_sides, Color(0.74, 0.72, 0.68), Color(0.98, 0.96, 0.92))
-			_add_buttress_roots(st_wood, 5, 0.42, 1.38, 0.24, Color(0.66, 0.64, 0.59), rng, root_sides, lod)
+			var trunk_rads: Array[float] = [0.48, 0.35, 0.30, 0.26, 0.20]
+			_add_tapered_tube(st_wood, _simplify_path(trunk_pts, lod), _simplify_rads(trunk_rads, lod), trunk_sides, Color(0.56, 0.53, 0.47), Color(0.82, 0.78, 0.70))
+			_add_buttress_roots(st_wood, 5, 0.40, 1.32, 0.23, Color(0.66, 0.64, 0.59), rng, root_sides, lod)
 
+			# Low, wide fork: the crown starts around 3.5 m on the square tree, so it reads from eye height.
 			var branches: Array = [
-				[Vector3(0.04, 2.75, 0.0), Vector3(-1.45, 3.85, 0.65), Vector3(-2.65, 4.55, 1.05), 0.19, 0.07],
-				[Vector3(0.05, 2.95, 0.0), Vector3(1.55, 4.05, -0.45), Vector3(2.70, 4.75, -0.85), 0.18, 0.07],
-				[Vector3(0.02, 3.15, 0.0), Vector3(0.45, 4.35, 1.55), Vector3(0.95, 5.15, 2.45), 0.17, 0.06],
-				[Vector3(0.02, 3.25, 0.0), Vector3(-0.75, 4.45, -1.45), Vector3(-1.35, 5.25, -2.35), 0.16, 0.06],
-				[Vector3(0.02, 3.85, 0.0), Vector3(0.18, 5.25, 0.15), Vector3(-0.10, 6.20, 0.22), 0.15, 0.05],
+				[Vector3(0.04, 2.20, 0.0), Vector3(-1.65, 3.35, 0.70), Vector3(-3.15, 4.05, 1.20), 0.18, 0.06],
+				[Vector3(0.05, 2.35, 0.0), Vector3(1.75, 3.45, -0.55), Vector3(3.20, 4.10, -1.00), 0.17, 0.06],
+				[Vector3(0.02, 2.45, 0.0), Vector3(0.55, 3.65, 1.80), Vector3(1.10, 4.30, 2.90), 0.16, 0.05],
+				[Vector3(0.02, 2.55, 0.0), Vector3(-0.85, 3.70, -1.70), Vector3(-1.55, 4.35, -2.85), 0.16, 0.05],
+				[Vector3(0.02, 2.85, 0.0), Vector3(0.20, 4.30, 0.12), Vector3(-0.10, 5.25, 0.20), 0.15, 0.05],
+				[Vector3(0.03, 2.65, 0.0), Vector3(1.65, 3.80, 1.25), Vector3(2.65, 4.35, 2.05), 0.14, 0.04],
+				[Vector3(0.03, 2.70, 0.0), Vector3(-1.55, 3.85, -1.15), Vector3(-2.55, 4.40, -1.90), 0.14, 0.04],
 			]
-			_add_tree_branches(st_wood, branches, lod, branch_sides, Color(0.88, 0.85, 0.80))
+			_add_tree_branches(st_wood, branches, lod, branch_sides, Color(0.66, 0.63, 0.56))
 
 			var clusters: Array = [
-				[Vector3(0.0, 6.35, 0.10), 1.95, 1.35],
-				[Vector3(-2.35, 4.85, 0.95), 1.65, 1.15],
-				[Vector3(2.40, 5.00, -0.75), 1.65, 1.15],
-				[Vector3(0.85, 5.35, 2.15), 1.55, 1.10],
-				[Vector3(-1.25, 5.40, -2.05), 1.55, 1.10],
-				[Vector3(1.55, 5.75, 1.25), 1.45, 1.05],
-				[Vector3(-1.65, 5.65, -0.65), 1.45, 1.05],
+				[Vector3(0.0, 5.55, 0.10), 1.85, 1.30],
+				[Vector3(-2.95, 4.35, 1.15), 1.55, 1.15],
+				[Vector3(3.00, 4.45, -0.95), 1.55, 1.15],
+				[Vector3(1.05, 4.65, 2.70), 1.50, 1.10],
+				[Vector3(-1.55, 4.70, -2.65), 1.50, 1.10],
+				[Vector3(2.05, 4.85, 1.50), 1.45, 1.05],
+				[Vector3(-2.15, 4.80, -0.85), 1.45, 1.05],
+				[Vector3(2.55, 4.75, 2.15), 1.35, 1.00],
+				[Vector3(-2.45, 4.70, 2.20), 1.35, 1.00],
+				[Vector3(0.45, 5.15, -1.40), 1.40, 1.05],
+				[Vector3(-0.65, 5.20, 1.60), 1.40, 1.05],
+				[Vector3(1.65, 4.20, -1.95), 1.35, 1.00],
+				[Vector3(-1.95, 4.25, 1.85), 1.35, 1.00],
+				[Vector3(0.95, 4.90, -2.45), 1.35, 1.00],
+				[Vector3(-1.05, 4.95, 2.50), 1.35, 1.00],
 			]
-			_add_canopy_clusters(st_leaf, clusters, Vector3(0.0, 5.15, 0.0), 3.4, lod, Color(0.62, 0.48, 0.24), Color(1.06, 0.92, 0.56), rng)
+			_add_canopy_clusters(st_leaf, clusters, Vector3(0.0, 4.60, 0.0), 4.2, lod, Color(0.34, 0.42, 0.20), Color(0.80, 0.88, 0.46), rng)
 
 		"baloot":
 			var trunk_pts: Array[Vector3] = [
@@ -415,7 +426,7 @@ static func _add_tree_branches(st: SurfaceTool, branches: Array, lod: int, sides
 static func _add_canopy_clusters(st: SurfaceTool, clusters: Array, canopy_center: Vector3, max_r: float, lod: int, col_inner: Color, col_outer: Color, rng: RandomNumberGenerator) -> void:
 	# 100% IDENTICAL card count, positions, sizes & angles across LOD0, LOD1, LOD2!
 	# Only per-card vertex tessellation scales down: 8 tris (LOD0) -> 4 tris (LOD1) -> 2 tris (LOD2)
-	var cards_per_cluster: int = 4
+	var cards_per_cluster: int = 8
 	for cl_idx in range(clusters.size()):
 		var cl: Array = clusters[cl_idx]
 		var cpos: Vector3 = cl[0] as Vector3
@@ -431,12 +442,12 @@ static func _add_canopy_clusters(st: SurfaceTool, clusters: Array, canopy_center
 			var light_f: float = clampf(radial_t * 0.55 + height_t * 0.45, 0.08, 1.0)
 			var c_bot: Color = col_inner.lerp(col_outer, light_f * 0.52)
 			var c_top: Color = col_inner.lerp(col_outer, clampf(light_f + 0.28, 0.0, 1.0))
-			var cw: float = rad * rng.randf_range(1.24, 1.48)
-			var ch: float = h_r * rng.randf_range(1.18, 1.40)
+			var cw: float = rad * rng.randf_range(1.04, 1.26)
+			var ch: float = h_r * rng.randf_range(1.05, 1.28)
 			var tilt: float = rng.randf_range(-0.42, 0.42)
 			_add_tessellated_foliage_card(st, p, cw, ch, ang + PI * 0.5, tilt, c_bot, c_top, lod)
-		# Top crown cap card ALWAYS present at all LOD tiers
-		_add_tessellated_foliage_card(st, cpos + Vector3(0.0, h_r * 0.30, 0.0), rad * 1.50, rad * 1.50, float(cl_idx) * 1.1, 1.18, col_inner.lerp(col_outer, 0.55), col_outer, lod)
+		# Top crown cap: slightly bowed, never a flat horizontal plate
+		_add_tessellated_foliage_card(st, cpos + Vector3(0.0, h_r * 0.30, 0.0), rad * 1.14, rad * 1.10, float(cl_idx) * 1.1, 0.52, col_inner.lerp(col_outer, 0.55), col_outer, lod)
 
 
 static func _add_cypress_plumes(st: SurfaceTool, tiers: Array, lod: int, col_inner: Color, col_outer: Color, rng: RandomNumberGenerator) -> void:
@@ -582,9 +593,9 @@ static func _generate_bark_texture(species: String) -> ImageTexture:
 
 	match species:
 		"chenar":
-			base_c = Color(0.68, 0.65, 0.58)
-			stripe_c = Color(0.46, 0.44, 0.39)
-			mottle_c = Color(0.84, 0.80, 0.72)
+			base_c = Color(0.46, 0.43, 0.37)
+			stripe_c = Color(0.26, 0.24, 0.20)
+			mottle_c = Color(0.70, 0.66, 0.56)
 			mottled = true
 		"baloot":
 			base_c = Color(0.32, 0.24, 0.18)
@@ -628,7 +639,7 @@ static func _generate_leaf_texture(species: String) -> ImageTexture:
 
 	match species:
 		"chenar":
-			_paint_leaf_cluster(img, 24, Color(0.46, 0.36, 0.16), Color(0.92, 0.64, 0.20), Color(0.68, 0.58, 0.24), 14.0, 0.78, true, rng)
+			_paint_leaf_cluster(img, 36, Color(0.14, 0.28, 0.10), Color(0.62, 0.74, 0.30), Color(0.38, 0.54, 0.20), 10.0, 0.72, true, rng)
 		"baloot":
 			_paint_leaf_cluster(img, 26, Color(0.26, 0.35, 0.22), Color(0.58, 0.68, 0.46), Color(0.44, 0.54, 0.36), 13.0, 0.66, false, rng)
 		"sarv":
