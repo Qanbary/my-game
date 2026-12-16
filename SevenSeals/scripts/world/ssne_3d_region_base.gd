@@ -549,8 +549,11 @@ func spawn_npc(pos: Vector3, tex_path: String, label_text: String, action_key: S
 	lbl.text = label_text
 	lbl.position = Vector3(0.0, 2.52, 0.0)
 	lbl.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	lbl.no_depth_test = true
-	lbl.render_priority = 4
+	lbl.no_depth_test = false
+	lbl.render_priority = 1
+	lbl.visibility_range_end = 15.0
+	lbl.visibility_range_end_margin = 3.0
+	lbl.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 	lbl.font_size = 24
 	lbl.outline_size = 6
 	lbl.modulate = Color(0.95, 0.88, 0.68, 1.0)
@@ -629,8 +632,11 @@ func spawn_portal_arch(pos: Vector3, portal_key: String, label_text: String, glo
 	lbl.text = label_text
 	lbl.position = Vector3(0.0, 3.80, 0.0)
 	lbl.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	lbl.no_depth_test = true
-	lbl.render_priority = 4
+	lbl.no_depth_test = false
+	lbl.render_priority = 1
+	lbl.visibility_range_end = 15.0
+	lbl.visibility_range_end_margin = 3.0
+	lbl.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 	lbl.font_size = 24
 	lbl.outline_size = 6
 	lbl.modulate = Color(0.94, 0.86, 0.66, 1.0)

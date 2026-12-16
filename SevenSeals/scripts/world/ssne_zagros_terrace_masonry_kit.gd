@@ -354,10 +354,10 @@ static func build_terrace_masonry(world_root: Node3D) -> Node3D:
 
 	# 1. Five Curved Dry-Stone Retaining Walls with Buttresses (EL-1 -> EL-6); openings follow the stair corridors
 	_build_terrace_wall_plan(container, 72.5, 76.0, 174.0, [Vector2(108.0, 3.2), Vector2(154.0, 2.8)], wall_mat, cap_mat)
-	_build_terrace_wall_plan(container, 107.0, 74.0, 182.0, [Vector2(112.0, 4.0), Vector2(92.0, 2.4), Vector2(138.0, 2.4), Vector2(162.0, 2.2)], wall_mat, cap_mat)
-	_build_terrace_wall_plan(container, 125.5, 74.0, 178.0, [Vector2(113.6, 4.0), Vector2(90.0, 2.2), Vector2(138.0, 2.2)], wall_mat, cap_mat)
-	_build_terrace_wall_plan(container, 141.5, 78.0, 174.0, [Vector2(115.6, 4.4), Vector2(94.0, 2.2), Vector2(152.0, 2.2)], wall_mat, cap_mat)
-	_build_terrace_wall_plan(container, 158.0, 96.0, 154.0, [Vector2(120.0, 4.0)], wall_mat, cap_mat)
+	_build_terrace_wall_plan(container, 107.0, 74.0, 182.0, [Vector2(112.0, 4.0), Vector2(120.9, 1.7), Vector2(92.0, 2.4), Vector2(138.0, 2.4), Vector2(162.0, 2.2)], wall_mat, cap_mat)
+	_build_terrace_wall_plan(container, 125.5, 74.0, 178.0, [Vector2(113.6, 4.0), Vector2(121.3, 1.7), Vector2(90.0, 2.2), Vector2(138.0, 2.2)], wall_mat, cap_mat)
+	_build_terrace_wall_plan(container, 141.5, 78.0, 174.0, [Vector2(115.6, 4.4), Vector2(123.8, 1.7), Vector2(94.0, 2.2), Vector2(152.0, 2.2)], wall_mat, cap_mat)
+	_build_terrace_wall_plan(container, 158.0, 96.0, 154.0, [Vector2(120.0, 4.6)], wall_mat, cap_mat)
 
 	# 2. North stair axis (square -> Nameless Stone) replaces the four old central flights
 	_build_north_stair_axis(container, wall_mat, step_mat, cap_mat)

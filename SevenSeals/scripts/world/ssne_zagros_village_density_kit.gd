@@ -170,6 +170,8 @@ static func _build_infill_house(parent: Node3D, pos: Vector3, w: float, d: float
 	for bi in range(beam_count):
 		var bx: float = lerpf(-w * 0.42, w * 0.42, float(bi) / float(maxi(1, beam_count - 1)))
 		_add_box(hroot, Vector3(bx, h - 0.16, d * 0.5 + 0.22), Vector3(0.14, 0.14, 0.48), wood_mat)
+	# Continuous oak eave plate ties the projecting rafters to the wall, so they never read as floating blocks.
+	_add_box(hroot, Vector3(0.0, h - 0.16, d * 0.5 + 0.05), Vector3(w + 0.16, 0.15, 0.14), wood_mat)
 	# Iconic Iranian wooden rain-spouts (ناودان) & mudbrick chimney
 	for nx in [-w * 0.30, w * 0.30]:
 		_add_box(hroot, Vector3(nx, h + 0.18, d * 0.5 + 0.36), Vector3(0.16, 0.12, 0.85), wood_mat)
@@ -266,6 +268,7 @@ static func _build_roof_yard_house(parent: Node3D, px: float, low_s: float, low_
 	for bi in range(6):
 		var bx: float = lerpf(-w * 0.42, w * 0.42, float(bi) / 5.0)
 		_add_box(root, Vector3(xw + bx, y_roof - 0.32, z_south + 0.20), Vector3(0.14, 0.16, 0.48), wood_mat)
+	_add_box(root, Vector3(xw, y_roof - 0.32, z_south + 0.07), Vector3(w + 0.1, 0.16, 0.12), wood_mat)
 
 	# Yard parapet: full on the south edge, and on both sides up to 1.8 m before the upper house,
 	# so the yard can be entered from the upper terrace lane beside the house.

@@ -1337,6 +1337,35 @@ static func make_cloth_wind_material(variant: String = "crimson") -> ShaderMater
 	return mat
 
 
+## Opaque woven stripe cloth for market awnings (no vertex sway, so it never warps a box mesh).
+static func make_striped_awning_material(primary: Color, stripe: Color, trim: Color) -> ShaderMaterial:
+	var sh := Shader.new()
+	sh.code = """shader_type spatial;
+render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
+
+uniform vec4 primary_color : source_color = vec4(0.68, 0.18, 0.16, 1.0);
+uniform vec4 stripe_color : source_color = vec4(0.92, 0.86, 0.70, 1.0);
+uniform vec4 trim_color : source_color = vec4(0.24, 0.18, 0.12, 1.0);
+
+void fragment() {
+	float band = step(0.5, fract(UV.x * 6.0));
+	vec3 col = mix(primary_color.rgb, stripe_color.rgb, band);
+	float border = step(0.90, abs(UV.x - 0.5) * 2.0) + step(0.84, abs(UV.y - 0.5) * 2.0);
+	col = mix(col, trim_color.rgb, clamp(border, 0.0, 1.0));
+	col *= 0.92 + 0.08 * sin(UV.x * 70.0);
+	ALBEDO = col;
+	ROUGHNESS = 0.90;
+	SPECULAR = 0.08;
+}
+"""
+	var mat := ShaderMaterial.new()
+	mat.shader = sh
+	mat.set_shader_parameter("primary_color", primary)
+	mat.set_shader_parameter("stripe_color", stripe)
+	mat.set_shader_parameter("trim_color", trim)
+	return mat
+
+
 # ==============================================================================
 # 13. STAGE 4 PRO HYDRO-ARCHITECTURE: WATERWHEEL SPLASH, WET STONES & RIPPLE RINGS
 # ==============================================================================

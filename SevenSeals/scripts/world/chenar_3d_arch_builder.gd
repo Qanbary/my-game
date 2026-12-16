@@ -105,8 +105,11 @@ static func _add_label(parent: Node3D, text_fa: String, height_y: float) -> void
 	lbl.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	lbl.font_size = 24
 	lbl.pixel_size = 0.0095
-	lbl.no_depth_test = true
-	lbl.render_priority = 4
+	lbl.no_depth_test = false
+	lbl.render_priority = 1
+	lbl.visibility_range_end = 34.0
+	lbl.visibility_range_end_margin = 6.0
+	lbl.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 	lbl.modulate = Color(0.98, 0.94, 0.80, 0.96)
 	lbl.outline_modulate = Color(0.08, 0.06, 0.05, 0.94)
 	lbl.outline_size = 6

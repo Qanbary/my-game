@@ -4,6 +4,7 @@ class_name SSNEZagrosVillageLifeKit
 ## OpenGL ES 3.0 Mobile Safe — الهام مستقیم از تصاویر مصوب روستا
 
 const TERRACE_TERRAIN = preload("res://scripts/world/ssne_zagros_terrace_terrain.gd")
+const FX_KIT = preload("res://scripts/world/chenar_visual_fx_kit.gd")
 const PLAN_CENTER_X: float = 110.0
 const PLAN_CENTER_Y: float = 90.0
 
@@ -55,11 +56,12 @@ static func _add_cyl(parent: Node3D, pos: Vector3, r_top: float, r_bot: float, h
 ## 1. Colorful Persian Bazaar Stalls & Awnings around Maidan (C01) & Caravanserai (C02)
 static func _build_bazaar_stalls(parent: Node3D) -> void:
 	var wood_mat := _mat(Color(0.42, 0.28, 0.17), 0.90)
+	# Woven striped awnings instead of flat bright boxes
 	var awning_mats: Array = [
-		_mat(Color(0.68, 0.20, 0.16), 0.86), # Crimson
-		_mat(Color(0.18, 0.34, 0.56), 0.86), # Lapis
-		_mat(Color(0.86, 0.62, 0.18), 0.86), # Saffron
-		_mat(Color(0.82, 0.75, 0.60), 0.88), # Cream linen
+		FX_KIT.make_striped_awning_material(Color(0.62, 0.17, 0.14), Color(0.90, 0.80, 0.56), Color(0.20, 0.14, 0.12)), # Crimson
+		FX_KIT.make_striped_awning_material(Color(0.16, 0.30, 0.54), Color(0.88, 0.82, 0.62), Color(0.62, 0.20, 0.14)), # Lapis
+		FX_KIT.make_striped_awning_material(Color(0.82, 0.56, 0.16), Color(0.93, 0.86, 0.68), Color(0.42, 0.20, 0.12)), # Saffron
+		FX_KIT.make_striped_awning_material(Color(0.84, 0.78, 0.64), Color(0.24, 0.40, 0.50), Color(0.62, 0.22, 0.16)), # Cream linen
 	]
 	var goods_mats: Array = [
 		_mat(Color(0.86, 0.18, 0.16), 0.72), # Pomegranates
@@ -72,8 +74,8 @@ static func _build_bazaar_stalls(parent: Node3D) -> void:
 	var stall_specs: Array = [
 		[100.0, 96.0, -16.0, 0],
 		[104.0, 82.0, 14.0, 1],
-		[118.0, 97.0, 22.0, 2],
-		[122.0, 84.0, -18.0, 3],
+		[126.5, 93.0, 22.0, 2],
+		[114.5, 77.5, -18.0, 3],
 		[132.0, 86.0, -6.0, 0],
 		[136.0, 97.0, 10.0, 2],
 		[92.0, 91.0, 84.0, 1],
@@ -98,8 +100,19 @@ static func _build_bazaar_stalls(parent: Node3D) -> void:
 				var post_h: float = 2.45 if pz < 0.0 else 2.15
 				_add_cyl(sroot, Vector3(px, post_h * 0.5, pz), 0.055, 0.065, post_h, wood_mat, 6)
 
-		# Sloped colorful fabric awning
-		_add_box(sroot, Vector3(0.0, 2.32, 0.0), Vector3(3.25, 0.08, 2.35), awning_mats[a_idx % awning_mats.size()] as Material, 0.0, 9.0)
+		# Sloped woven fabric awning with a short hanging front valance
+		var awn_mat: Material = awning_mats[a_idx % awning_mats.size()] as Material
+		_add_box(sroot, Vector3(0.0, 2.32, 0.0), Vector3(3.25, 0.08, 2.35), awn_mat, 0.0, 9.0)
+		_add_box(sroot, Vector3(0.0, 2.10, 1.12), Vector3(3.25, 0.30, 0.05), awn_mat)
+		# Solid counter collider, so the player walks around the stall instead of through the table
+		var sb := StaticBody3D.new()
+		var cs := CollisionShape3D.new()
+		var bx := BoxShape3D.new()
+		bx.size = Vector3(3.0, 1.0, 1.15)
+		cs.shape = bx
+		sb.position = Vector3(0.0, 0.5, 0.35)
+		sb.add_child(cs)
+		sroot.add_child(sb)
 		# Front wooden counter table
 		_add_box(sroot, Vector3(0.0, 0.82, 0.35), Vector3(2.85, 0.10, 0.95), wood_mat)
 		_add_box(sroot, Vector3(-1.2, 0.41, 0.35), Vector3(0.12, 0.82, 0.85), wood_mat)

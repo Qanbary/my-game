@@ -237,24 +237,42 @@ func _add_textured_plane(pos: Vector3, size: Vector2, mat: Material, y_layer: fl
 func _add_ribbon_path(points: Array, width_m: float, mat: Material, y_layer: float, add_stone_banks: bool = false, is_water_subdiv: bool = false) -> void:
 	if points.size() < 2:
 		return
+	var w_world: float = width_m * SCALE_XY
+	var step_len: float = 2.0 if is_water_subdiv else 3.2
+	# Break every segment into short pieces, so the ribbon follows the terraced terrain instead of
+	# cutting straight through a slope or floating over a stair cut.
 	for i in range(points.size() - 1):
 		var p0: Array = points[i]
 		var p1: Array = points[i + 1]
-		var a := _plan_to_world(float(p0[0]), float(p0[1]), 0.0)
-		var b := _plan_to_world(float(p1[0]), float(p1[1]), 0.0)
-		var diff := b - a
-		var seg_len: float = diff.length()
-		if seg_len < 0.2:
+		var x0: float = float(p0[0])
+		var y0: float = float(p0[1])
+		var x1: float = float(p1[0])
+		var y1: float = float(p1[1])
+		var span: float = Vector2(x1 - x0, y1 - y0).length()
+		if span < 0.2:
 			continue
-		var mid := (a + b) * 0.5
-		var yaw: float = rad_to_deg(atan2(diff.x, diff.z))
-		var w_world: float = width_m * SCALE_XY
-		var sub := Vector2i(4, maxi(4, int(seg_len * 0.7))) if is_water_subdiv else Vector2i.ZERO
-		_add_textured_plane(mid, Vector2(w_world, seg_len + w_world * 0.35), mat, mid.y + y_layer, yaw, sub)
-		if add_stone_banks:
-			var perp := Vector3(-diff.z, 0.0, diff.x).normalized() * (w_world * 0.54)
-			SSNE3DArchKit.add_box(_world_root, mid + perp + Vector3(0.0, 0.14, 0.0), Vector3(0.30, 0.28, seg_len), "carved_limestone", false, yaw)
-			SSNE3DArchKit.add_box(_world_root, mid - perp + Vector3(0.0, 0.14, 0.0), Vector3(0.30, 0.28, seg_len), "carved_limestone", false, yaw)
+		var pieces: int = maxi(1, int(ceil(span / step_len)))
+		for k in range(pieces):
+			var t0: float = float(k) / float(pieces)
+			var t1: float = float(k + 1) / float(pieces)
+			var a := _plan_to_world(lerpf(x0, x1, t0), lerpf(y0, y1, t0), 0.0)
+			var b := _plan_to_world(lerpf(x0, x1, t1), lerpf(y0, y1, t1), 0.0)
+			var mid := _plan_to_world(lerpf(x0, x1, (t0 + t1) * 0.5), lerpf(y0, y1, (t0 + t1) * 0.5), 0.0)
+			var diff := b - a
+			var flat_len: float = Vector2(diff.x, diff.z).length()
+			if flat_len < 0.05:
+				continue
+			# Water runs into a terrace wall opening (culvert) instead of stretching over the drop.
+			if is_water_subdiv and absf(diff.y) > 0.55:
+				continue
+			var yaw: float = rad_to_deg(atan2(diff.x, diff.z))
+			var sub := Vector2i(4, maxi(2, int(flat_len * 1.2))) if is_water_subdiv else Vector2i.ZERO
+			_add_textured_plane(mid, Vector2(w_world, flat_len + 0.10), mat, mid.y + y_layer, yaw, sub)
+			if add_stone_banks:
+				var flat_dir := Vector3(diff.x, 0.0, diff.z).normalized()
+				var perp := Vector3(-flat_dir.z, 0.0, flat_dir.x) * (w_world * 0.54)
+				for side: float in [-1.0, 1.0]:
+					SSNE3DArchKit.add_box(_world_root, mid + perp * side + Vector3(0.0, 0.14, 0.0), Vector3(0.30, 0.28, flat_len + 0.12), "carved_limestone", false, yaw)
 
 
 func _build_region_geometry() -> void:
@@ -283,7 +301,26 @@ func _build_region_geometry() -> void:
 		_add_ribbon_path(ws["mill_race_canal"].get("points", []), 2.6, water_mat, ART_BIBLE.GROUND_LAYER_MOSAIC_Y, false, true)
 	var q_obj: Dictionary = ws.get("qanat_surface_channel", ws.get("qanat_channel", {}))
 	if not q_obj.is_empty():
-		_add_ribbon_path(q_obj.get("points", []), 1.9, water_mat, ART_BIBLE.GROUND_LAYER_MOSAIC_Y, false, true)
+		# The qanat feeds the raised pool of the chenar square; skip the stretch inside the pool,
+		# so the ribbon never shows as a stray plane across the pool or the paving around it.
+		var q_points: Array = q_obj.get("points", [])
+		var q_run: Array = []
+		var pool_c := Vector2(110.0, 90.0)
+		for qi in range(q_points.size() - 1):
+			var qa := Vector2(float(q_points[qi][0]), float(q_points[qi][1]))
+			var qb := Vector2(float(q_points[qi + 1][0]), float(q_points[qi + 1][1]))
+			var qab: Vector2 = qb - qa
+			var qt: float = clampf((pool_c - qa).dot(qab) / maxf(0.0001, qab.length_squared()), 0.0, 1.0)
+			if (qa + qab * qt).distance_to(pool_c) < 7.8:
+				if q_run.size() >= 2:
+					_add_ribbon_path(q_run, 1.9, water_mat, ART_BIBLE.GROUND_LAYER_MOSAIC_Y, false, true)
+				q_run = []
+				continue
+			if q_run.is_empty():
+				q_run.append([qa.x, qa.y])
+			q_run.append([qb.x, qb.y])
+		if q_run.size() >= 2:
+			_add_ribbon_path(q_run, 1.9, water_mat, ART_BIBLE.GROUND_LAYER_MOSAIC_Y, false, true)
 
 	# 5. All 24 High-Detail Volumetric 3D Buildings, Workshops & Landmarks
 	var buildings: Array = _plan_data.get("buildings_and_zones", [])
@@ -373,7 +410,6 @@ func _build_region_geometry() -> void:
 	for wr_pt in [Vector2(62.0, 134.0), Vector2(64.0, 104.0), Vector2(56.0, 74.0), Vector2(64.0, 48.0), Vector2(74.0, 24.0), Vector2(82.0, 10.0)]:
 		ARCH3D.build_wet_riverbank_cluster(_world_root, _plan_to_world(wr_pt.x, wr_pt.y), _rng)
 	ARCH3D.build_river_stepping_stones(_world_root, _plan_to_world(68.0, 36.0), -28.0)
-	FX_KIT.add_water_ripple_ring(_world_root, _plan_to_world(110.0, 90.0, 1.18), 3.3, _water_ripples)
 	FX_KIT.add_water_ripple_ring(_world_root, _plan_to_world(110.0, 90.0, 1.18), 3.3, _water_ripples)
 	FX_KIT.add_water_ripple_ring(_world_root, _plan_to_world(72.0, 110.0, 0.10), 2.4, _water_ripples)
 
@@ -734,8 +770,11 @@ func _register_living_agent(vid: String, vdata: Dictionary, start_pos: Vector3, 
 	var bark := Label3D.new()
 	bark.text = ""
 	bark.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	bark.no_depth_test = true
-	bark.render_priority = 5
+	bark.no_depth_test = false
+	bark.render_priority = 2
+	bark.visibility_range_end = 14.0
+	bark.visibility_range_end_margin = 3.0
+	bark.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 	bark.font_size = 20
 	bark.outline_size = 5
 	bark.modulate = Color(1.0, 0.96, 0.78, 0.95)
