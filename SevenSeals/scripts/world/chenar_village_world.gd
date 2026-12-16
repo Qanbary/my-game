@@ -1404,26 +1404,30 @@ func _apply_time_phase(idx: int) -> void:
 		"dawn":
 			_target_night_factor = 0.42
 			if _sun_light != null:
-				_sun_light.light_color = Color(1.0, 0.76, 0.56)
-				_sun_light.light_energy = 0.80
+				_sun_light.light_color = Color(1.0, 0.78, 0.60)
+				_sun_light.light_energy = 0.76
+				_sun_light.shadow_opacity = 0.76
 				_sun_light.rotation_degrees = Vector3(-24.0, 66.0, 0.0)
 		"midday":
 			_target_night_factor = 0.0
 			if _sun_light != null:
 				_sun_light.light_color = Color(1.0, 0.96, 0.86)
-				_sun_light.light_energy = 0.96
+				_sun_light.light_energy = 0.90
+				_sun_light.shadow_opacity = 0.70
 				_sun_light.rotation_degrees = Vector3(-54.0, 32.0, 0.0)
 		"afternoon":
 			_target_night_factor = 0.56
 			if _sun_light != null:
-				_sun_light.light_color = Color(1.0, 0.68, 0.38)
-				_sun_light.light_energy = 1.04
+				_sun_light.light_color = Color(1.0, 0.70, 0.42)
+				_sun_light.light_energy = 0.98
+				_sun_light.shadow_opacity = 0.80
 				_sun_light.rotation_degrees = Vector3(-26.0, -56.0, 0.0)
 		"night":
 			_target_night_factor = 1.0
 			if _sun_light != null:
-				_sun_light.light_color = Color(0.38, 0.52, 0.84)
-				_sun_light.light_energy = 0.30
+				_sun_light.light_color = Color(0.40, 0.54, 0.86)
+				_sun_light.light_energy = 0.34
+				_sun_light.shadow_opacity = 0.55
 				_sun_light.rotation_degrees = Vector3(-42.0, -24.0, 0.0)
 
 	FX_KIT.apply_atmosphere_phase(_world_env, _water_materials, key, _sky_fill)

@@ -209,10 +209,14 @@ func _setup_region_atmosphere(cfg: Dictionary) -> void:
 	sun.light_energy = float(preset.get("sun_energy", 1.18))
 	sun.shadow_enabled = true
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
-	sun.directional_shadow_max_distance = 64.0
-	sun.shadow_bias = 0.08
-	sun.shadow_normal_bias = 1.4
-	sun.shadow_blur = 1.25
+	sun.directional_shadow_max_distance = 72.0
+	sun.directional_shadow_fade_start = 0.86
+	sun.shadow_bias = 0.05
+	sun.shadow_normal_bias = 0.9
+	sun.shadow_blur = 2.2
+	sun.shadow_opacity = 0.82
+	sun.light_angular_distance = 1.2
+	sun.light_specular = 0.35
 	add_child(sun)
 
 

@@ -36,8 +36,8 @@ static func _make_std_mat(col: Color, rough: float = 0.90, metal: float = 0.0) -
 static func _make_canopy_mesh(span_x: float, depth_z: float, sag: float = 0.42) -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var nx: int = 8
-	var nz: int = 4
+	var nx: int = 12
+	var nz: int = 6
 	for iz in range(nz):
 		var tz0: float = float(iz) / float(nz)
 		var tz1: float = float(iz + 1) / float(nz)
@@ -75,39 +75,64 @@ static func _make_cloth_shader_mat(base_col: Color, stripe_col: Color) -> Shader
 	var sh := Shader.new()
 	sh.code = """
 shader_type spatial;
-render_mode cull_disabled, diffuse_burley;
+render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 
-uniform vec3 cloth_color : source_color = vec3(0.76, 0.24, 0.18);
-uniform vec3 stripe_color : source_color = vec3(0.92, 0.78, 0.42);
-uniform float wind_amp = 0.12;
+uniform vec3 cloth_color : source_color = vec3(0.70, 0.26, 0.20);
+uniform vec3 stripe_color : source_color = vec3(0.86, 0.74, 0.44);
+uniform float wind_amp = 0.10;
 uniform float wetness = 0.0;
 uniform float snow_amount = 0.0;
+uniform float fabric_gain = 0.86;
 
 varying vec2 v_uv;
 
+float hash21(vec2 p) {
+	p = fract(p * vec2(123.34, 456.21));
+	p += dot(p, p + 45.32);
+	return fract(p.x * p.y);
+}
+
+float vnoise(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	float a = hash21(i);
+	float b = hash21(i + vec2(1.0, 0.0));
+	float c = hash21(i + vec2(0.0, 1.0));
+	float d = hash21(i + vec2(1.0, 1.0));
+	return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+
 void vertex() {
 	v_uv = UV;
-	// Pin both ends (UV.x == 0 and UV.x == 1), allow center to ripple in the breeze
-	float pin = sin(UV.x * 3.14159);
+	// Pin both ends (UV.x == 0 and UV.x == 1), allow center to ripple gently in the breeze
+	float pin = sin(clamp(UV.x, 0.0, 1.0) * 3.14159);
 	vec3 wv = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	float wave = sin(TIME * 2.6 + wv.x * 0.9 + wv.z * 0.7) * 0.65
-		+ cos(TIME * 4.1 + wv.z * 1.4) * 0.35;
+	float ph = wv.x * 0.5 + wv.z * 0.4;
+	float wave = sin(TIME * 2.1 + ph + UV.x * 2.4) * 0.6
+		+ cos(TIME * 3.4 + wv.z * 1.1 + UV.y * 2.0) * 0.3;
 	VERTEX.y += wave * wind_amp * pin;
-	VERTEX.z += sin(TIME * 1.9 + wv.x * 0.6) * (wind_amp * 0.35) * pin;
+	VERTEX.z += sin(TIME * 1.6 + wv.x * 0.6 + UV.y * 1.5) * (wind_amp * 0.42) * pin;
 }
 
 void fragment() {
-	// Woven Persian textile border stripes
-	float border = step(0.86, abs(v_uv.y - 0.5) * 2.0);
-	float inner_stripe = step(0.74, abs(v_uv.y - 0.5) * 2.0) * (1.0 - step(0.80, abs(v_uv.y - 0.5) * 2.0));
-	float weave = sin(v_uv.x * 64.0) * sin(v_uv.y * 48.0) * 0.04;
-	vec3 col = mix(cloth_color, stripe_color, clamp(border + inner_stripe * 0.8, 0.0, 1.0));
-	col += weave;
-	col = mix(col, col * 0.62, wetness * 0.75);
-	col = mix(col, vec3(0.92, 0.94, 0.97), snow_amount * 0.55);
+	// Matte woven Persian textile: soft selvedge bands, running stripe and cloth grain (no gloss)
+	float edge_d = abs(v_uv.y - 0.5) * 2.0;
+	float border = smoothstep(0.84, 0.90, edge_d);
+	float inner_stripe = smoothstep(0.68, 0.72, edge_d) * (1.0 - smoothstep(0.76, 0.80, edge_d));
+	float run = (0.5 + 0.5 * sin(v_uv.x * 42.0)) * 0.10 * (1.0 - smoothstep(0.86, 0.92, edge_d));
+	float weave = (vnoise(v_uv * vec2(120.0, 90.0)) - 0.5) * 0.08;
+	float dye = (vnoise(v_uv * vec2(3.5, 2.5) + 5.0) - 0.5) * 0.10;
+	vec3 col = cloth_color;
+	col = mix(col, stripe_color, clamp(border + inner_stripe * 0.55, 0.0, 0.85));
+	col += stripe_color * run * 0.22 * (1.0 - border);
+	col *= fabric_gain * (1.0 + weave + dye);
+	col = mix(col, col * 0.68, wetness * 0.7);
+	col = mix(col, vec3(0.88, 0.90, 0.94), snow_amount * 0.5);
 	ALBEDO = col;
-	ROUGHNESS = mix(0.88, 0.42, wetness);
-	BACKLIGHT = col * 0.32 * (1.0 - snow_amount * 0.5);
+	ROUGHNESS = mix(0.95, 0.55, wetness);
+	SPECULAR = mix(0.03, 0.35, wetness);
+	BACKLIGHT = col * 0.10 * (1.0 - snow_amount * 0.6);
 }
 """
 	var mat := ShaderMaterial.new()
@@ -202,13 +227,13 @@ static func _build_bazaar_canopy(parent: Node3D, wpos: Vector3, yaw_deg: float, 
 	root.rotation_degrees.y = yaw_deg
 	parent.add_child(root)
 
-	var h: float = 3.65
+	var h: float = 3.55
 	for sx in [-span * 0.5, span * 0.5]:
 		for sz in [-depth * 0.42, depth * 0.42]:
 			_add_cyl_local(root, Vector3(sx, h * 0.5, sz), 0.07, 0.09, h, wood_mat, 6)
 
 	var canopy := MeshInstance3D.new()
-	canopy.mesh = _make_canopy_mesh(span, depth, 0.38)
+	canopy.mesh = _make_canopy_mesh(span, depth, 0.34)
 	canopy.material_override = cloth_mat
 	canopy.position = Vector3(0.0, h - 0.06, 0.0)
 	canopy.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -346,17 +371,17 @@ static func build_streetscape(world_root: Node3D, zone_world_pos: Dictionary) ->
 		_build_sabat_arch(container, _plan_to_world(pt.x, pt.y, 0.0), float(sb[1]), adobe_mat, trim_mat, wood_mat, copper_mat)
 
 	# 2. Five Wind-Animated Persian Bazaar Cloth Canopies (Saffron, Crimson, Lapis, Cream)
-	var c_crimson := _make_cloth_shader_mat(Color(0.68, 0.18, 0.16), Color(0.92, 0.78, 0.40))
-	var c_lapis := _make_cloth_shader_mat(Color(0.16, 0.32, 0.56), Color(0.90, 0.80, 0.52))
-	var c_saffron := _make_cloth_shader_mat(Color(0.84, 0.58, 0.18), Color(0.56, 0.16, 0.14))
-	var c_linen := _make_cloth_shader_mat(Color(0.88, 0.82, 0.68), Color(0.22, 0.42, 0.48))
+	var c_crimson := _make_cloth_shader_mat(Color(0.62, 0.22, 0.18), Color(0.84, 0.72, 0.44))
+	var c_lapis := _make_cloth_shader_mat(Color(0.18, 0.31, 0.50), Color(0.84, 0.76, 0.52))
+	var c_saffron := _make_cloth_shader_mat(Color(0.78, 0.56, 0.22), Color(0.55, 0.22, 0.18))
+	var c_linen := _make_cloth_shader_mat(Color(0.82, 0.76, 0.64), Color(0.24, 0.40, 0.46))
 
 	var canopies: Array = [
-		[Vector2(103.5, 76.0), 12.0, 4.8, 2.8, c_crimson],
-		[Vector2(81.0, 75.5), -14.0, 4.6, 2.7, c_lapis],
-		[Vector2(88.0, 68.5), 4.0, 4.4, 2.5, c_saffron],
-		[Vector2(108.0, 82.0), -8.0, 4.8, 2.6, c_linen],
-		[Vector2(142.0, 79.0), 90.0, 5.2, 2.8, c_crimson],
+		[Vector2(103.5, 76.0), 12.0, 4.3, 2.4, c_crimson],
+		[Vector2(81.0, 75.5), -14.0, 4.2, 2.4, c_lapis],
+		[Vector2(88.0, 68.5), 4.0, 4.0, 2.3, c_saffron],
+		[Vector2(108.0, 82.0), -8.0, 4.3, 2.4, c_linen],
+		[Vector2(142.0, 79.0), 90.0, 4.5, 2.5, c_crimson],
 	]
 	for cn in canopies:
 		var pt: Vector2 = cn[0] as Vector2
@@ -385,7 +410,7 @@ static func apply_day_of_year(day_of_year: int) -> void:
 static func set_weather_mode(mode: String) -> void:
 	_current_weather = mode
 	var wet: float = 0.90 if mode == "rain" else 0.0
-	var wind: float = 0.26 if mode == "rain" else (0.18 if mode == "snow" else 0.12)
+	var wind: float = 0.20 if mode == "rain" else (0.14 if mode == "snow" else 0.10)
 	for cm in _cloth_mats:
 		if cm is ShaderMaterial:
 			var sm: ShaderMaterial = cm as ShaderMaterial

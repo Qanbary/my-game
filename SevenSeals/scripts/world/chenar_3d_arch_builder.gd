@@ -167,8 +167,8 @@ static func _add_cloth_panel(parent: Node3D, pos: Vector3, w: float, h: float, v
 	var mi := MeshInstance3D.new()
 	var qm := QuadMesh.new()
 	qm.size = Vector2(w, h)
-	qm.subdivide_width = 4
-	qm.subdivide_depth = 6
+	qm.subdivide_width = 8
+	qm.subdivide_depth = 12
 	mi.mesh = qm
 	mi.material_override = FX_KIT.make_cloth_wind_material(variant)
 	mi.position = pos
@@ -722,7 +722,7 @@ static func _build_w08_weaver_dye(r: Node3D) -> void:
 	_add_apron(r, 7.8, 6.6, "limestone_courtyard")
 	_box(r, Vector3(0.6, 1.85, -1.0), Vector3(5.2, 3.5, 3.1), "mudbrick_wall")
 	_add_parapet_roof(r, Vector2(0.6, -1.0), Vector2(5.3, 3.2), 3.65)
-	_add_draped_rug(r, Vector3(1.6, 3.3, 0.64), 1.4, 1.15, "crimson_cloth")
+	_add_draped_rug(r, Vector3(1.6, 3.3, 0.64), 1.12, 0.94, "crimson_cloth")
 	_box(r, Vector3(-0.2, 0.18, 1.55), Vector3(6.6, 0.36, 3.1), "limestone_courtyard")
 	var dye_mats: Array = ["lapis_frieze", "crimson_cloth", "turquoise_tile", "aged_copper"]
 	for i in range(4):
@@ -798,7 +798,17 @@ static func _build_c01_chenar_square(r: Node3D, water_mats: Array = []) -> void:
 	var ancient_glb := FX_KIT.instantiate_sculptural_glb("res://assets/models/sculptural_lowpoly/chenar_ancient_tree.glb", true)
 	if ancient_glb != null:
 		ancient_glb.position = Vector3(0.0, 1.05, 0.0)
-		ancient_glb.scale = Vector3.ONE * 1.18
+		ancient_glb.scale = Vector3.ONE * 1.24
+		var ancient_mat := FX_KIT.make_ancient_chenar_material()
+		var a_stack: Array = [ancient_glb]
+		while not a_stack.is_empty():
+			var a_nd: Node = a_stack.pop_back() as Node
+			for a_ch in a_nd.get_children():
+				a_stack.append(a_ch)
+			if a_nd is MeshInstance3D:
+				var a_mi := a_nd as MeshInstance3D
+				a_mi.material_override = ancient_mat
+				a_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		r.add_child(ancient_glb)
 	else:
 		_cyl(r, Vector3(0.0, 2.75, 0.0), 0.72, 1.18, 3.6, "cedar_timber", false, 10)
@@ -1004,8 +1014,12 @@ static func build_royal_banner_post(parent: Node3D, pos: Vector3, use_crimson: b
 	parent.add_child(p)
 	_box(p, Vector3(0.0, 0.18, 0.0), Vector3(0.55, 0.36, 0.55), "carved_limestone")
 	_cyl(p, Vector3(0.0, 2.1, 0.0), 0.08, 0.11, 3.9, "cedar_timber", false, 8)
-	_box(p, Vector3(0.45, 3.65, 0.0), Vector3(0.95, 0.10, 0.10), "cedar_timber")
-	_add_cloth_panel(p, Vector3(0.48, 2.75, 0.0), 0.84, 1.72, "crimson" if use_crimson else "lapis")
+	_box(p, Vector3(0.45, 3.62, 0.0), Vector3(0.92, 0.09, 0.09), "cedar_timber")
+	_box(p, Vector3(0.48, 2.02, 0.0), Vector3(0.74, 0.06, 0.06), "cedar_timber")
+	_add_cloth_panel(p, Vector3(0.48, 2.82, 0.0), 0.68, 1.52, "crimson" if use_crimson else "lapis")
+	for ti in range(5):
+		var tx: float = 0.22 + float(ti) * 0.13
+		_box(p, Vector3(tx, 1.95, 0.0), Vector3(0.032, 0.12, 0.032), "aged_copper")
 
 
 static func build_river_reeds(parent: Node3D, pos: Vector3) -> void:

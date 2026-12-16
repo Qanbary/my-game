@@ -16,6 +16,8 @@ static var _cached_terrain_shader: Shader = null
 static var _cached_sunbeam_shader: Shader = null
 static var _cached_hd2d_char_shader: Shader = null
 static var _cached_cloth_shader: Shader = null
+static var _cached_chenar_leaf_tex: ImageTexture = null
+static var _cached_ancient_chenar_shader: Shader = null
 static var _cached_mist_shader: Shader = null
 static var _cached_wet_stone_mat: StandardMaterial3D = null
 static var _cached_ripple_tex: ImageTexture = null
@@ -390,30 +392,75 @@ static func add_forge_sparks(parent: Node3D, local_pos: Vector3, amount: int = 1
 	return p
 
 
+static func _get_chenar_leaf_texture() -> ImageTexture:
+	if _cached_chenar_leaf_tex != null:
+		return _cached_chenar_leaf_tex
+	var sz: int = 48
+	var img := Image.create(sz, sz, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0.0, 0.0, 0.0, 0.0))
+	var half: float = float(sz) * 0.5
+	for y in range(sz):
+		for x in range(sz):
+			var u: float = (float(x) + 0.5 - half) / half
+			var v: float = (float(y) + 0.5 - half) / half
+			# Almond-shaped chenar leaf with a short stem at the bottom (v = +1)
+			var t: float = clampf((0.86 - v) / 1.56, 0.0, 1.0)
+			var half_w: float = 0.54 * pow(sin(t * PI), 0.78) * (1.0 - 0.28 * t)
+			var d: float = abs(u) - half_w
+			var a: float = clampf(0.5 - d * half, 0.0, 1.0)
+			if v > 0.84 and absf(u) < 0.055:
+				a = maxf(a, 0.9)
+			if a <= 0.0:
+				continue
+			var midrib: float = smoothstep(0.07, 0.0, absf(u)) * 0.35
+			var vein: float = pow(absf(sin((u * 9.0 - v * 5.0))), 12.0) * 0.18
+			var base_col: Color = Color(0.70, 0.42, 0.13).lerp(Color(0.95, 0.74, 0.27), t)
+			var col: Color = base_col.lerp(Color(0.52, 0.34, 0.12), clampf(midrib + vein, 0.0, 1.0))
+			img.set_pixel(x, y, Color(col.r, col.g, col.b, a))
+	img.generate_mipmaps()
+	_cached_chenar_leaf_tex = ImageTexture.create_from_image(img)
+	return _cached_chenar_leaf_tex
+
+
 static func add_falling_chenar_leaves(parent: Node3D, local_pos: Vector3) -> CPUParticles3D:
 	var p := CPUParticles3D.new()
 	p.position = local_pos
-	p.mesh = _make_particle_quad_mesh(Vector2(0.24, 0.18), false)
-	p.amount = 18
-	p.lifetime = 5.4
-	p.preprocess = 2.5
+	var q := QuadMesh.new()
+	q.size = Vector2(0.30, 0.34)
+	var lmat := StandardMaterial3D.new()
+	lmat.albedo_texture = _get_chenar_leaf_texture()
+	lmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	lmat.alpha_scissor_threshold = 0.45
+	lmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	lmat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	lmat.vertex_color_use_as_albedo = true
+	lmat.no_depth_test = false
+	q.material = lmat
+	p.mesh = q
+	p.amount = 26
+	p.lifetime = 6.2
+	p.preprocess = 3.0
 	p.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
-	p.emission_box_extents = Vector3(3.6, 0.6, 3.6)
+	p.emission_box_extents = Vector3(4.2, 0.9, 4.2)
 	p.direction = Vector3(0.85, -0.55, 0.45)
-	p.spread = 28.0
-	p.gravity = Vector3(0.36, -0.45, 0.18)
-	p.initial_velocity_min = 0.35
-	p.initial_velocity_max = 0.80
-	p.scale_amount_min = 0.75
-	p.scale_amount_max = 1.25
+	p.spread = 30.0
+	p.gravity = Vector3(0.34, -0.42, 0.17)
+	p.initial_velocity_min = 0.30
+	p.initial_velocity_max = 0.75
+	p.angle_min = -180.0
+	p.angle_max = 180.0
+	p.angular_velocity_min = -70.0
+	p.angular_velocity_max = 70.0
+	p.scale_amount_min = 0.80
+	p.scale_amount_max = 1.30
 
 	var grad := Gradient.new()
-	grad.offsets = PackedFloat32Array([0.0, 0.2, 0.82, 1.0])
+	grad.offsets = PackedFloat32Array([0.0, 0.12, 0.84, 1.0])
 	grad.colors = PackedColorArray([
-		Color(0.86, 0.66, 0.22, 0.0),
-		Color(0.90, 0.68, 0.24, 0.92),
-		Color(0.78, 0.48, 0.18, 0.85),
-		Color(0.70, 0.42, 0.14, 0.0),
+		Color(1.0, 0.92, 0.72, 0.0),
+		Color(1.0, 0.95, 0.78, 0.96),
+		Color(0.96, 0.86, 0.66, 0.90),
+		Color(0.88, 0.74, 0.54, 0.0),
 	])
 	p.color_ramp = grad
 	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -594,18 +641,18 @@ static func apply_atmosphere_phase(world_env: WorldEnvironment, water_mats: Arra
 		env.fog_light_color = fog_col
 		env.fog_density = fog_dens
 		env.fog_aerial_perspective = 0.62
-		env.fog_sun_scatter = 0.52 if phase_key != "night" else 0.12
-		env.fog_sky_affect = 0.42
+		env.fog_sun_scatter = 0.34 if phase_key != "night" else 0.10
+		env.fog_sky_affect = 0.36
 		env.tonemap_mode = Environment.TONE_MAPPER_ACES
 		env.tonemap_exposure = exp_val
 		env.glow_enabled = true
-		env.glow_intensity = glow_i
-		env.glow_bloom = glow_b
-		env.glow_hdr_threshold = 1.45
-		env.glow_hdr_threshold = 0.88
+		env.glow_intensity = glow_i * 0.82
+		env.glow_bloom = glow_b * 0.85
+		env.glow_hdr_threshold = 1.08
 		env.adjustment_enabled = true
+		env.adjustment_brightness = 1.02
 		env.adjustment_saturation = sat_v
-		env.adjustment_contrast = con_v
+		env.adjustment_contrast = con_v * 0.94
 
 	if sky_fill != null and is_instance_valid(sky_fill):
 		sky_fill.light_color = fill_col
@@ -810,22 +857,34 @@ static func setup_architectural_lighting(parent: Node3D, sun: DirectionalLight3D
 	if sun != null:
 		sun.shadow_enabled = true
 		sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
-		sun.directional_shadow_split_1 = 0.28
-		sun.directional_shadow_max_distance = 112.0
-		sun.directional_shadow_fade_start = 0.82
-		sun.shadow_bias = 0.045
-		sun.shadow_normal_bias = 1.25
-		sun.shadow_blur = 1.15
+		sun.directional_shadow_split_1 = 0.22
+		sun.directional_shadow_max_distance = 120.0
+		sun.directional_shadow_fade_start = 0.86
+		sun.shadow_bias = 0.035
+		sun.shadow_normal_bias = 0.85
+		sun.shadow_blur = 2.4
+		sun.shadow_opacity = 0.82
+		sun.light_angular_distance = 1.4
+		sun.light_specular = 0.35
 
 	var fill := parent.get_node_or_null("ZagrosSkyFillLight") as DirectionalLight3D
 	if fill == null:
 		fill = DirectionalLight3D.new()
 		fill.name = "ZagrosSkyFillLight"
 		fill.shadow_enabled = false
-		fill.light_color = Color(0.72, 0.82, 0.96)
-		fill.light_energy = 0.22
+		fill.light_color = Color(0.74, 0.84, 0.98)
+		fill.light_energy = 0.30
 		fill.rotation_degrees = Vector3(-35.0, -145.0, 0.0)
 		parent.add_child(fill)
+	var bounce := parent.get_node_or_null("ZagrosGroundBounceLight") as DirectionalLight3D
+	if bounce == null:
+		bounce = DirectionalLight3D.new()
+		bounce.name = "ZagrosGroundBounceLight"
+		bounce.shadow_enabled = false
+		bounce.light_color = Color(0.88, 0.74, 0.56)
+		bounce.light_energy = 0.11
+		bounce.rotation_degrees = Vector3(58.0, 24.0, 0.0)
+		parent.add_child(bounce)
 	return fill
 
 
@@ -1276,39 +1335,66 @@ static func _get_cloth_wind_shader() -> Shader:
 	sh.code = """shader_type spatial;
 render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 
-uniform vec4 primary_color : source_color = vec4(0.68, 0.16, 0.14, 1.0);
-uniform vec4 pattern_color : source_color = vec4(0.88, 0.72, 0.34, 1.0);
-uniform vec4 trim_color : source_color = vec4(0.14, 0.24, 0.46, 1.0);
-uniform float sway_strength = 0.14;
-uniform float wind_speed = 2.6;
+uniform vec4 primary_color : source_color = vec4(0.60, 0.17, 0.15, 1.0);
+uniform vec4 pattern_color : source_color = vec4(0.82, 0.68, 0.36, 1.0);
+uniform vec4 trim_color : source_color = vec4(0.14, 0.24, 0.44, 1.0);
+uniform float sway_strength = 0.11;
+uniform float wind_speed = 1.9;
 
 varying vec2 v_uv;
+
+float hash21(vec2 p) {
+	p = fract(p * vec2(123.34, 456.21));
+	p += dot(p, p + 45.32);
+	return fract(p.x * p.y);
+}
+
+float vnoise(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	float a = hash21(i);
+	float b = hash21(i + vec2(1.0, 0.0));
+	float c = hash21(i + vec2(0.0, 1.0));
+	float d = hash21(i + vec2(1.0, 1.0));
+	return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
 
 void vertex() {
 	v_uv = UV;
 	vec3 wp = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
 	// Pinned cleanly at top edge (UV.y = 0), fluttering toward bottom hem (UV.y = 1)
-	float pin = pow(clamp(UV.y, 0.0, 1.0), 1.35);
-	float wave = sin(TIME * wind_speed + wp.x * 0.6 + wp.z * 0.5 + UV.y * 5.2 + UV.x * 2.4);
-	float ripple = cos(TIME * (wind_speed * 1.7) + UV.x * 6.0 - UV.y * 3.5) * 0.32;
-	VERTEX.z += (wave + ripple) * sway_strength * pin;
-	VERTEX.x += wave * (sway_strength * 0.25) * pin;
+	float pin = pow(clamp(UV.y, 0.0, 1.0), 1.55);
+	float ph = wp.x * 0.55 + wp.z * 0.45;
+	float wave = sin(TIME * wind_speed + ph - UV.y * 4.2 + UV.x * 2.6);
+	float bill = cos(TIME * (wind_speed * 0.62) + ph * 0.7 + UV.y * 2.1) * 0.45;
+	float flutter = sin(TIME * (wind_speed * 1.9) + UV.x * 5.5 + UV.y * 7.0) * 0.18 * UV.y;
+	VERTEX.z += (wave + bill + flutter) * sway_strength * pin;
+	VERTEX.x += sin(TIME * (wind_speed * 0.8) + ph + UV.y * 3.0) * sway_strength * 0.22 * pin;
+	VERTEX.y -= abs(wave) * sway_strength * 0.10 * pin;
 }
 
 void fragment() {
-	// Hand-woven Persian kilim border & geometric diamond motif
-	float border = step(0.86, abs(v_uv.x - 0.5) * 2.0) + step(0.88, abs(v_uv.y - 0.5) * 2.0);
-	vec2 cell = fract(v_uv * vec2(4.0, 6.0)) - 0.5;
-	float diamond = step(abs(cell.x) + abs(cell.y), 0.24);
-	float stripe = step(0.82, sin(v_uv.y * 28.0) * 0.5 + 0.5) * 0.35;
-	float weave = 0.94 + 0.06 * sin(v_uv.x * 90.0) * sin(v_uv.y * 90.0);
-
+	// Matte hand-woven kilim: soft borders, muted motif and cloth grain (no gloss)
+	float bx = abs(v_uv.x - 0.5) * 2.0;
+	float by = abs(v_uv.y - 0.5) * 2.0;
+	float border = clamp(smoothstep(0.84, 0.88, bx) + smoothstep(0.86, 0.90, by), 0.0, 1.0);
+	float fade = 1.0 - smoothstep(0.80, 0.92, max(bx, by));
+	vec2 rep = v_uv * vec2(3.0, 5.0);
+	vec2 cell = fract(rep) - 0.5;
+	float motif = (1.0 - smoothstep(0.16, 0.22, abs(cell.x) + abs(cell.y))) * fade;
+	float stripe = (0.5 + 0.5 * sin(v_uv.y * 22.0)) * 0.14 * fade;
+	float band = smoothstep(0.70, 0.74, bx) * (1.0 - smoothstep(0.78, 0.82, bx));
+	float weave = 0.95 + 0.05 * (vnoise(v_uv * vec2(140.0, 170.0)) - 0.5) * 2.0;
+	float dye = 0.95 + 0.05 * vnoise(v_uv * vec2(3.0, 5.0) + 7.0);
 	vec3 col = primary_color.rgb;
-	col = mix(col, pattern_color.rgb, clamp(diamond * 0.75 + stripe, 0.0, 0.85));
-	col = mix(col, trim_color.rgb, clamp(border, 0.0, 1.0));
-	ALBEDO = col * weave;
-	ROUGHNESS = 0.92;
-	SPECULAR = 0.08;
+	col = mix(col, pattern_color.rgb * 0.82, clamp(motif * 0.42 + stripe * 0.7, 0.0, 0.55));
+	col = mix(col, pattern_color.rgb * 0.78, band * 0.35);
+	col = mix(col, trim_color.rgb, border * 0.9);
+	ALBEDO = col * weave * dye;
+	ROUGHNESS = 0.96;
+	SPECULAR = 0.03;
+	BACKLIGHT = col * 0.10;
 }
 """
 	_cached_cloth_shader = sh
@@ -1320,20 +1406,98 @@ static func make_cloth_wind_material(variant: String = "crimson") -> ShaderMater
 	mat.shader = _get_cloth_wind_shader()
 	match variant:
 		"lapis":
-			mat.set_shader_parameter("primary_color", Color(0.14, 0.28, 0.56))
-			mat.set_shader_parameter("pattern_color", Color(0.90, 0.76, 0.36))
-			mat.set_shader_parameter("trim_color", Color(0.76, 0.24, 0.16))
-			mat.set_shader_parameter("sway_strength", 0.16)
-		"ivory":
-			mat.set_shader_parameter("primary_color", Color(0.86, 0.80, 0.66))
-			mat.set_shader_parameter("pattern_color", Color(0.64, 0.26, 0.16))
-			mat.set_shader_parameter("trim_color", Color(0.24, 0.38, 0.56))
+			mat.set_shader_parameter("primary_color", Color(0.16, 0.28, 0.50))
+			mat.set_shader_parameter("pattern_color", Color(0.84, 0.72, 0.38))
+			mat.set_shader_parameter("trim_color", Color(0.68, 0.24, 0.17))
 			mat.set_shader_parameter("sway_strength", 0.12)
+		"ivory":
+			mat.set_shader_parameter("primary_color", Color(0.80, 0.75, 0.63))
+			mat.set_shader_parameter("pattern_color", Color(0.58, 0.26, 0.17))
+			mat.set_shader_parameter("trim_color", Color(0.24, 0.36, 0.52))
+			mat.set_shader_parameter("sway_strength", 0.09)
 		_:
-			mat.set_shader_parameter("primary_color", Color(0.68, 0.16, 0.14))
-			mat.set_shader_parameter("pattern_color", Color(0.90, 0.74, 0.34))
-			mat.set_shader_parameter("trim_color", Color(0.14, 0.24, 0.46))
-			mat.set_shader_parameter("sway_strength", 0.15)
+			mat.set_shader_parameter("primary_color", Color(0.60, 0.17, 0.15))
+			mat.set_shader_parameter("pattern_color", Color(0.84, 0.69, 0.36))
+			mat.set_shader_parameter("trim_color", Color(0.14, 0.24, 0.44))
+			mat.set_shader_parameter("sway_strength", 0.11)
+	return mat
+
+
+static func _get_ancient_chenar_shader() -> Shader:
+	if _cached_ancient_chenar_shader != null:
+		return _cached_ancient_chenar_shader
+	var sh := Shader.new()
+	sh.code = """shader_type spatial;
+render_mode diffuse_burley, specular_schlick_ggx;
+
+uniform vec4 leaf_shadow_color : source_color = vec4(0.20, 0.31, 0.12, 1.0);
+uniform vec4 leaf_sun_color : source_color = vec4(0.52, 0.58, 0.19, 1.0);
+uniform vec4 leaf_gold_color : source_color = vec4(0.80, 0.60, 0.18, 1.0);
+uniform vec4 bark_light_color : source_color = vec4(0.70, 0.66, 0.56, 1.0);
+uniform vec4 bark_dark_color : source_color = vec4(0.40, 0.36, 0.30, 1.0);
+uniform vec2 wind_dir = vec2(0.86, 0.51);
+uniform float sway_amp = 0.17;
+uniform float sway_speed = 1.25;
+
+varying vec3 v_wpos;
+varying vec3 v_vcol;
+
+float hash21(vec2 p) {
+	p = fract(p * vec2(123.34, 456.21));
+	p += dot(p, p + 45.32);
+	return fract(p.x * p.y);
+}
+
+float vnoise(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	float a = hash21(i);
+	float b = hash21(i + vec2(1.0, 0.0));
+	float c = hash21(i + vec2(0.0, 1.0));
+	float d = hash21(i + vec2(1.0, 1.0));
+	return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+
+void vertex() {
+	v_wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	v_vcol = COLOR.rgb;
+	float green_ratio = COLOR.g / max(COLOR.r, 0.001);
+	float leaf = smoothstep(0.78, 1.02, green_ratio) * smoothstep(2.4, 4.2, VERTEX.y);
+	float ph = v_wpos.x * 0.38 + v_wpos.z * 0.34 + VERTEX.y * 0.6;
+	float sway = sin(TIME * sway_speed + ph) * 0.7 + cos(TIME * (sway_speed * 1.7) + ph * 1.3) * 0.3;
+	VERTEX.x += wind_dir.x * sway * sway_amp * leaf;
+	VERTEX.z += wind_dir.y * sway * sway_amp * leaf;
+	VERTEX.y += sin(TIME * (sway_speed * 1.4) + ph * 1.2) * sway_amp * 0.32 * leaf;
+}
+
+void fragment() {
+	float green_ratio = v_vcol.g / max(v_vcol.r, 0.001);
+	float leaf = smoothstep(0.78, 1.02, green_ratio) * smoothstep(0.02, 0.05, v_vcol.g);
+	float macro_n = vnoise(vec2(v_wpos.x + v_wpos.z, v_wpos.y) * 0.55);
+	float micro_n = vnoise(v_wpos.xz * 2.2 + vec2(v_wpos.y * 1.1, 0.0));
+	float n = macro_n * 0.6 + micro_n * 0.4;
+	float h_t = smoothstep(3.0, 11.5, v_wpos.y);
+	vec3 leaf_col = mix(leaf_shadow_color.rgb, leaf_sun_color.rgb, clamp(h_t * 0.72 + n * 0.42, 0.0, 1.0));
+	leaf_col = mix(leaf_col, leaf_gold_color.rgb, smoothstep(0.56, 0.92, n) * 0.42);
+	leaf_col *= 0.90 + 0.18 * micro_n;
+	vec3 bark_col = mix(bark_dark_color.rgb, bark_light_color.rgb, smoothstep(0.24, 0.76, n));
+	bark_col = mix(bark_col, bark_light_color.rgb * 1.06, smoothstep(0.62, 0.86, macro_n) * 0.45);
+	vec3 col = mix(bark_col, leaf_col, leaf);
+	ALBEDO = col;
+	ROUGHNESS = mix(0.86, 0.95, leaf);
+	SPECULAR = 0.06;
+	BACKLIGHT = leaf_col * 0.20 * leaf;
+}
+"""
+	_cached_ancient_chenar_shader = sh
+	return sh
+
+
+## Lighter, wind-swaying material for the ancient Chenar mesh (replaces its dark baked vertex colors).
+static func make_ancient_chenar_material() -> ShaderMaterial:
+	var mat := ShaderMaterial.new()
+	mat.shader = _get_ancient_chenar_shader()
 	return mat
 
 
