@@ -114,7 +114,7 @@ const CLASSES: Dictionary = {
 				"id": "warrior_faravahar_covenant",
 				"name_fa": "پیمان فروهر",
 				"short_fa": "پیمان فروهر",
-				"icon_emoji": "🪽",
+				"icon_emoji": "✦",
 				"icon_path": "res://assets/icons/abilities/warrior_faravahar_covenant.png",
 				"unlocked": true,
 				"level_req": 1,
@@ -127,7 +127,7 @@ const CLASSES: Dictionary = {
 				"resist_types": ["physical", "fire", "frost", "shadow", "nature"],
 				"accent_color": Color(1.0, 0.84, 0.34, 0.98),
 				"bullets_fa": [
-					"🪽 فراخوانی نماد زرین فروهر بالای سر سلحشور و گرفتن حلقه پیمان",
+					"✦ فراخوانی نماد زرین فروهر بالای سر سلحشور و گرفتن حلقه پیمان",
 					"💚 درمان ۴۰٪ سلامتی در ۱۰ ثانیه",
 					"🛡 ۷۰٪ مقاومت در برابر آسیب فیزیکی، آتش، سرمایی، سایه و طبیعت (۱۰ ثانیه)",
 					"💨 مصرف ۲۰ نفس • زمان بازیابی: ۳۰ ثانیه",

@@ -3237,8 +3237,8 @@ func _trigger_warrior_faravahar_covenant(spec: Dictionary) -> void:
 		SSNEAudio.play_sfx("seal_burst", -2.5, 0.86)
 	if get_parent() != null:
 		SSNE3DCombatVFX.spawn_seal_shockwave(get_parent() as Node3D, global_position, 2.4)
-		SSNE3DCombatVFX.spawn_floating_damage(get_parent() as Node3D, global_position + Vector3(0.0, 1.5, 0.0), "🪽 پیمان فروهر — ۴۰٪ درمان و ۷۰٪ مقاومت", Color(1.0, 0.88, 0.42), true)
-	combat_feedback.emit("🪽 پیمان فروهر فعال شد! ۴۰٪ درمان در ۱۰ ثانیه و ۷۰٪ مقاومت در برابر آسیب‌ها.")
+		SSNE3DCombatVFX.spawn_floating_damage(get_parent() as Node3D, global_position + Vector3(0.0, 1.5, 0.0), "✦ پیمان فروهر — ۴۰٪ درمان و ۷۰٪ مقاومت", Color(1.0, 0.88, 0.42), true)
+	combat_feedback.emit("✦ پیمان فروهر فعال شد! ۴۰٪ درمان در ۱۰ ثانیه و ۷۰٪ مقاومت در برابر آسیب‌ها.")
 	yellow_abilities_changed.emit(get_yellow_abilities_state())
 
 
@@ -3340,7 +3340,7 @@ func get_active_tactical_buff_fa() -> String:
 	if _rage_aura_timer > 0.05:
 		parts.append("🔥 هاله خشم سلحشور %.1fث" % _rage_aura_timer)
 	if _faravahar_timer > 0.05:
-		parts.append("🪽 پیمان فروهر (۷۰٪ مقاومت) %.1fث" % _faravahar_timer)
+		parts.append("✦ پیمان فروهر (۷۰٪ مقاومت) %.1fث" % _faravahar_timer)
 	return "  •  ".join(parts)
 
 
