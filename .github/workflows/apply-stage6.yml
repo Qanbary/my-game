@@ -1,0 +1,51 @@
+name: Apply Stage 6
+
+on:
+  push:
+    paths:
+      - '.github/workflows/apply-stage6.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply Seven Lines of Names patch and icon
+        run: |
+          cat tools/apply_stage6.part* | base64 -d | gzip -dc > /tmp/stage6.patch
+          if git apply --check /tmp/stage6.patch; then
+            git apply /tmp/stage6.patch
+          else
+            echo "Patch already applied or not applicable; skipping."
+            exit 0
+          fi
+          python3 -m pip install --quiet pillow
+          curl -sS -L -o /tmp/seven_src.png "https://www.codebuff.com/api/v1/generate-image/dce26055-b8fc-429b-8f02-decf6e5c6746.jpg"
+          python3 - <<'PY'
+          from PIL import Image
+          import math
+          im = Image.open('/tmp/seven_src.png').convert('RGBA').resize((256, 256), Image.LANCZOS)
+          px = im.load()
+          for y in range(256):
+              for x in range(256):
+                  dx = x + 0.5 - 128.0
+                  dy = y + 0.5 - 128.0
+                  d = math.hypot(dx, dy)
+                  r, g, b, a = px[x, y]
+                  if d > 126.0:
+                      px[x, y] = (r, g, b, 0)
+                  elif d > 122.0:
+                      px[x, y] = (r, g, b, int(a * max(0.0, min(1.0, (126.0 - d) / 4.0))))
+          im.save('SevenSeals/assets/icons/abilities/warrior_seven_lines.png')
+          PY
+          git config user.name "SevenSeals Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add SevenSeals/scripts/character/ssne_lowpoly_humanoid_rig.gd SevenSeals/scripts/world/ssne_3d_diablo_hud.gd SevenSeals/scripts/world/ssne_3d_player.gd SevenSeals/scripts/world/ssne_class_ability_catalog.gd SevenSeals/assets/icons/abilities/warrior_seven_lines.png
+          git commit -m "feat(warrior): add Seven Lines of Names ability with earth seal, name-lines, root wave and hurt extension"
+          git push origin HEAD:master
