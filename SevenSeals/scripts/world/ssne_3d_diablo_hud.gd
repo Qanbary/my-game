@@ -54,6 +54,7 @@ var _aa_is_active: bool = false
 var _btn_ab1: Button = null
 var _btn_ab2: Button = null
 var _btn_ab3: Button = null
+var _btn_ab4: Button = null
 var _ab_widgets: Dictionary = {}
 var _ab_tex_cache: Dictionary = {}
 var _cd_ring_tex: Texture2D = null
@@ -782,7 +783,7 @@ func _build_ui() -> void:
 	_right_cluster = Control.new()
 	_right_cluster.name = "RightAbilityCluster"
 	_right_cluster.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	_right_cluster.offset_left = -290
+	_right_cluster.offset_left = -356
 	_right_cluster.offset_top = -208
 	_right_cluster.offset_right = -16
 	_right_cluster.offset_bottom = -14
@@ -820,6 +821,10 @@ func _build_ui() -> void:
 	var ab3_slot := _create_circular_ability_slot(3, "res://assets/icons/abilities/warrior_faravahar_covenant.png", Color(1.0, 0.84, 0.34, 1.0))
 	ab_hb.add_child(ab3_slot)
 	_btn_ab3 = (_ab_widgets[3] as Dictionary).get("btn") as Button
+
+	var ab4_slot := _create_circular_ability_slot(4, "res://assets/icons/abilities/warrior_seven_lines.png", Color(1.0, 0.80, 0.30, 1.0))
+	ab_hb.add_child(ab4_slot)
+	_btn_ab4 = (_ab_widgets[4] as Dictionary).get("btn") as Button
 
 	var act_hb := HBoxContainer.new()
 	act_hb.add_theme_constant_override("separation", 8)
@@ -1829,6 +1834,7 @@ func _on_yellow_abilities_changed(state: Dictionary) -> void:
 		[1, state.get("ab1", {}) as Dictionary],
 		[2, state.get("ab2", {}) as Dictionary],
 		[3, state.get("ab3", {}) as Dictionary],
+		[4, state.get("ab4", {}) as Dictionary],
 	]
 	for pair in pairs:
 		var slot_idx: int = int(pair[0])
@@ -2218,11 +2224,11 @@ func _apply_hud_layout() -> void:
 		var rdx: float = clampf(float(_hud_layout_cfg.get("right_dx", 0.0)), -420.0, 14.0)
 		var rdy: float = clampf(float(_hud_layout_cfg.get("right_dy", 0.0)), -380.0, 14.0)
 		_right_cluster.modulate.a = op
-		_right_cluster.offset_left = -226.0 + rdx
+		_right_cluster.offset_left = -356.0 + rdx
 		_right_cluster.offset_right = -16.0 + rdx
 		_right_cluster.offset_top = -208.0 + rdy
 		_right_cluster.offset_bottom = -14.0 + rdy
-		_right_cluster.pivot_offset = Vector2(210.0, 194.0)
+		_right_cluster.pivot_offset = Vector2(276.0, 194.0)
 		_right_cluster.scale = Vector2(rs, rs)
 
 	if _center_cluster != null:
@@ -3120,6 +3126,14 @@ func _bind_hud_button_tooltips() -> void:
 				var cdef: Dictionary = CLASS_CATALOG.get_class_def(cid)
 				var sp3: Dictionary = CLASS_CATALOG.get_ability_by_slot(cid, 3)
 				_hud_tooltip.show_info_tooltip(str(sp3.get("name_fa", "پیمان فروهر")), "کلاس %s • مهارت ۳ از ۵" % str(cdef.get("name_fa", "سلحشور")), sp3.get("bullets_fa", []) as Array, str(sp3.get("desc_fa", "")), _btn_ab3.get_global_rect(), sp3.get("accent_color", Color(1.0, 0.84, 0.34, 0.98)) as Color)
+		)
+	if _btn_ab4 != null:
+		_attach_long_press(_btn_ab4, func() -> void:
+			if _hud_tooltip != null:
+				var cid: String = _player.player_class_id if (_player != null and "player_class_id" in _player) else "warrior"
+				var cdef: Dictionary = CLASS_CATALOG.get_class_def(cid)
+				var sp4: Dictionary = CLASS_CATALOG.get_ability_by_slot(cid, 4)
+				_hud_tooltip.show_info_tooltip(str(sp4.get("name_fa", "هفت‌خط نام‌ها")), "کلاس %s • مهارت ۴ از ۵" % str(cdef.get("name_fa", "سلحشور")), sp4.get("bullets_fa", []) as Array, str(sp4.get("desc_fa", "")), _btn_ab4.get_global_rect(), sp4.get("accent_color", Color(1.0, 0.80, 0.30, 0.98)) as Color)
 		)
 	if _btn_seal != null:
 		_attach_long_press(_btn_seal, func() -> void:

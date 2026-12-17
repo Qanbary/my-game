@@ -2170,6 +2170,23 @@ func update_pose(delta: float, state_name: String, speed_ratio: float = 0.0, tur
 			kn_l_rot = Vector3(-6.0, 0.0, 0.0); kn_r_rot = Vector3(-6.0, 0.0, 0.0)
 			c1_x = 14.0; c2_x = 10.0; c3_x = 8.0
 
+		"seven_lines_slam":
+			# Dropping to one knee and driving the weapon into the earth to draw the seven lines
+			var sl_b: float = sin(_anim_t * 2.6) * 1.2
+			pelv_pos = Vector3(0.0, 0.82, 0.03)
+			pelv_rot = Vector3(-14.0, 4.0, 0.0)
+			sp_low_rot = Vector3(-10.0, 0.0, 0.0); sp_up_rot = Vector3(-8.0, 0.0, 0.0)
+			chest_rot = Vector3(8.0, 2.0, 0.0)
+			neck_rot = Vector3(10.0, 0.0, 0.0); head_rot = Vector3(16.0, 0.0, 0.0)
+			clav_r_rot = Vector3(0.0, -6.0, -10.0)
+			sh_r_rot = Vector3(30.0 + sl_b, -14.0, -18.0); el_r_rot = Vector3(20.0, 0.0, 0.0)
+			wr_r_rot = Vector3(24.0, 0.0, 0.0); fg_r_rot = Vector3(72.0, 0.0, 0.0)
+			sh_l_rot = Vector3(38.0, 24.0, 26.0); el_l_rot = Vector3(42.0, 0.0, 0.0)
+			fg_l_rot = Vector3(60.0, 0.0, 0.0)
+			hip_l_rot = Vector3(52.0, 8.0, -6.0); kn_l_rot = Vector3(-82.0, 0.0, 0.0); an_l_rot = Vector3(18.0, 0.0, 0.0)
+			hip_r_rot = Vector3(-34.0, -8.0, 4.0); kn_r_rot = Vector3(-64.0, 0.0, 0.0); toe_r_rot = Vector3(40.0, 0.0, 0.0)
+			c1_x = 30.0; c2_x = 16.0; c_sway_z = 8.0
+
 		"seal_cast":
 			var p: float = clampf(_state_time / 0.55, 0.0, 1.0)
 			if p < 0.42:

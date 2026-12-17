@@ -247,6 +247,7 @@ var _gcd_total: float = 1.5
 var _ab1_cd: float = 0.0
 var _ab2_cd: float = 0.0
 var _ab3_cd: float = 0.0
+var _ab4_cd: float = 0.0
 
 # Warrior Ability 3: Faravahar Covenant (golden emblem, hand-raised ring, 10s heal-over-time & 70% ward)
 var _faravahar_timer: float = 0.0
@@ -264,6 +265,27 @@ var _faravahar_ring: MeshInstance3D = null
 var _faravahar_ward_ring: MeshInstance3D = null
 var _faravahar_sparks: CPUParticles3D = null
 var _faravahar_light: OmniLight3D = null
+
+# Warrior Ability 4: Seven Lines of Names (ground seal, 7 name-lines per enemy, root + wave, duration extended when hurt)
+var _seven_lines_timer: float = 0.0
+var _seven_lines_duration: float = 6.0
+var _seven_lines_max_duration: float = 12.0
+var _seven_lines_extend_sec: float = 1.0
+var _seven_lines_marks_required: int = 7
+var _seven_lines_stun_sec: float = 2.0
+var _seven_lines_dmg_mult: float = 1.5
+var _seven_lines_radius: float = 5.6
+var _seven_lines_age: float = 0.0
+var _seven_lines_slam_timer: float = 0.0
+var _seven_lines_pulse_timer: float = 0.0
+var _seven_lines_extend_flash: float = 0.0
+var _seven_lines_root: Node3D = null
+var _seven_lines_ring: MeshInstance3D = null
+var _seven_lines_inner: MeshInstance3D = null
+var _seven_lines_strokes: Array = []
+var _seven_lines_sparks: CPUParticles3D = null
+var _seven_lines_light: OmniLight3D = null
+var _seven_lines_marks: Dictionary = {}
 var _ab_emit_accum: float = 0.0
 var _buffered_ability_slot: int = 0
 var _buffered_ability_timer: float = 0.0
@@ -329,6 +351,7 @@ func _ready() -> void:
 	_build_gps_guide_rig()
 	_build_rage_visual_rig()
 	_build_faravahar_visual_rig()
+	_build_seven_lines_visual_rig()
 	_enter_state(AnimState.IDLE, true)
 
 
@@ -1604,6 +1627,7 @@ func get_yellow_abilities_state() -> Dictionary:
 	var s1: Dictionary = CLASS_CATALOG.get_ability_by_slot(player_class_id, 1)
 	var s2: Dictionary = CLASS_CATALOG.get_ability_by_slot(player_class_id, 2)
 	var s3: Dictionary = CLASS_CATALOG.get_ability_by_slot(player_class_id, 3)
+	var s4: Dictionary = CLASS_CATALOG.get_ability_by_slot(player_class_id, 4)
 	if s1.is_empty():
 		s1 = WoWMath.get_yellow_ability_spec(_resource_type, 1)
 	if s2.is_empty():
@@ -1611,6 +1635,7 @@ func get_yellow_abilities_state() -> Dictionary:
 	var c1: float = float(s1.get("cost", 0))
 	var c2: float = float(s2.get("cost", 0))
 	var c3: float = float(s3.get("cost", 0))
+	var c4: float = float(s4.get("cost", 0))
 	var cdef: Dictionary = CLASS_CATALOG.get_class_def(player_class_id)
 	return {
 		"class_id": player_class_id,
@@ -1655,6 +1680,18 @@ func get_yellow_abilities_state() -> Dictionary:
 			"can_afford": _combat_resource + 0.01 >= c3,
 			"ready": _gcd_rem <= 0.0 and _ab3_cd <= 0.0 and (_combat_resource + 0.01 >= c3),
 		},
+		"ab4": {
+			"id": str(s4.get("id", "warrior_seven_lines")),
+			"name_fa": str(s4.get("name_fa", "هفت‌خط نام‌ها")),
+			"short_fa": str(s4.get("short_fa", "هفت‌خط نام‌ها")),
+			"icon_path": str(s4.get("icon_path", "res://assets/icons/abilities/warrior_seven_lines.png")),
+			"accent_color": s4.get("accent_color", Color(1.0, 0.80, 0.30, 0.98)),
+			"cost": int(c4),
+			"cd_rem": _ab4_cd,
+			"cd_total": float(s4.get("cooldown", 14.0)),
+			"can_afford": _combat_resource + 0.01 >= c4,
+			"ready": _gcd_rem <= 0.0 and _ab4_cd <= 0.0 and (_combat_resource + 0.01 >= c4),
+		},
 	}
 
 
@@ -1671,6 +1708,9 @@ func _step_yellow_abilities(delta: float) -> void:
 		changed = true
 	if _ab3_cd > 0.0:
 		_ab3_cd = maxf(0.0, _ab3_cd - delta)
+		changed = true
+	if _ab4_cd > 0.0:
+		_ab4_cd = maxf(0.0, _ab4_cd - delta)
 		changed = true
 	_ab_emit_accum += delta
 	if _buffered_ability_timer > 0.0:
@@ -1710,6 +1750,9 @@ func trigger_yellow_ability(slot_idx: int) -> void:
 			return
 		elif aid == "warrior_faravahar_covenant":
 			_trigger_warrior_faravahar_covenant(cspec)
+			return
+		elif aid == "warrior_seven_lines":
+			_trigger_warrior_seven_lines(cspec)
 			return
 	if _gcd_rem > 0.0:
 		combat_feedback.emit("صبر کن (GCD: %.1f ثانیه)" % _gcd_rem)
@@ -2044,6 +2087,7 @@ func _execute_melee_impact_frame() -> void:
 			var is_glancing: bool = bool(res["is_glancing"])
 			var dmg: int = int(res["damage"])
 			en.take_damage(dmg, diff * kb_mult, is_crit, wtype if has_weapon else "sword")
+			_seven_lines_on_weapon_hit(en)
 			_dps_events.append({"t": _t, "dmg": dmg})
 			_combat_timer = 5.0
 			if _resource_type == WoWMath.ResourceType.RAGE:
@@ -2289,6 +2333,7 @@ func take_player_hit(damage: int, from_pos: Vector3, dmg_type: String = "physica
 			var blocked_dmg: int = maxi(1, int(round(float(damage) * 0.20)))
 			if SSNEPlayerState != null:
 				SSNEPlayerState.apply_damage(blocked_dmg)
+			_seven_lines_on_player_hurt()
 			if SSNEAudio != null:
 				SSNEAudio.play_sfx("block_heavy" if is_heavy else "block_shield", -1.5, _rng.randf_range(0.95, 1.05))
 			if kb.length() > 0.01:
@@ -2308,6 +2353,7 @@ func take_player_hit(damage: int, from_pos: Vector3, dmg_type: String = "physica
 			var parry_dmg: int = maxi(1, int(round(float(damage) * 0.12)))
 			if SSNEPlayerState != null:
 				SSNEPlayerState.apply_damage(parry_dmg)
+			_seven_lines_on_player_hurt()
 			if SSNEAudio != null:
 				SSNEAudio.play_sfx("parry_steel", -1.2, _rng.randf_range(0.96, 1.08))
 			_hitstop_timer = 0.048
@@ -2331,6 +2377,7 @@ func take_player_hit(damage: int, from_pos: Vector3, dmg_type: String = "physica
 	var final_dmg: int = maxi(2, damage - int(floor(float(def_val) * 0.45)))
 	if SSNEPlayerState != null:
 		SSNEPlayerState.apply_damage(final_dmg)
+	_seven_lines_on_player_hurt()
 	_combat_timer = 5.0
 	if _resource_type == WoWMath.ResourceType.RAGE:
 		var def_lvl3: int = SSNEPlayerState.level if SSNEPlayerState != null else 1
@@ -2638,6 +2685,8 @@ func _physics_process(delta: float) -> void:
 				lp_state = "jump_run_land" if _jump_mode == "run" else "jump_stand_land"
 		if _faravahar_raise_timer > 0.0 and lp_state == "idle" and not is_moving and not _is_dying:
 			lp_state = "faravahar"
+		if _seven_lines_slam_timer > 0.0 and lp_state == "idle" and not is_moving and not _is_dying:
+			lp_state = "seven_lines_slam"
 		var turn_lean_v: float = clampf(-facing_dir_2d.x, -1.0, 1.0) if is_moving else 0.0
 		_lowpoly_rig.update_pose(delta, lp_state, _move_speed_ratio if is_moving else 0.0, turn_lean_v, _t)
 	if _dir_resolver_16 != null:
@@ -2960,6 +3009,118 @@ func _build_faravahar_visual_rig() -> void:
 	_faravahar_root.add_child(_faravahar_light)
 
 
+func _build_seven_lines_visual_rig() -> void:
+	_seven_lines_root = Node3D.new()
+	_seven_lines_root.name = "WarriorSevenLinesSeal"
+	_seven_lines_root.visible = false
+	add_child(_seven_lines_root)
+
+	# Outer golden sigil ring drawn on the earth under the warrior
+	_seven_lines_ring = MeshInstance3D.new()
+	_seven_lines_ring.name = "SevenLinesRing"
+	var tm := TorusMesh.new()
+	tm.inner_radius = 2.02
+	tm.outer_radius = 2.20
+	tm.rings = 40
+	tm.ring_segments = 8
+	_seven_lines_ring.mesh = tm
+	_seven_lines_ring.position = Vector3(0.0, 0.06, 0.0)
+	_seven_lines_ring.scale = Vector3(1.0, 0.10, 1.0)
+	var rmat := StandardMaterial3D.new()
+	rmat.albedo_color = Color(1.0, 0.72, 0.22, 0.86)
+	rmat.emission_enabled = true
+	rmat.emission = Color(1.0, 0.62, 0.16)
+	rmat.emission_energy_multiplier = 1.5
+	rmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	rmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_seven_lines_ring.material_override = rmat
+	_seven_lines_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_seven_lines_root.add_child(_seven_lines_ring)
+
+	# Thin inner guide circle of the seal
+	_seven_lines_inner = MeshInstance3D.new()
+	_seven_lines_inner.name = "SevenLinesInnerCircle"
+	var im := TorusMesh.new()
+	im.inner_radius = 0.52
+	im.outer_radius = 0.56
+	im.rings = 28
+	im.ring_segments = 6
+	_seven_lines_inner.mesh = im
+	_seven_lines_inner.position = Vector3(0.0, 0.055, 0.0)
+	_seven_lines_inner.scale = Vector3(1.0, 0.10, 1.0)
+	var imat := StandardMaterial3D.new()
+	imat.albedo_color = Color(1.0, 0.82, 0.36, 0.58)
+	imat.emission_enabled = true
+	imat.emission = Color(1.0, 0.72, 0.24)
+	imat.emission_energy_multiplier = 1.2
+	imat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	imat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_seven_lines_inner.material_override = imat
+	_seven_lines_inner.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_seven_lines_root.add_child(_seven_lines_inner)
+
+	# Seven radiant tally strokes placed radially around the ring
+	_seven_lines_strokes.clear()
+	for i in range(7):
+		var ang: float = -PI * 0.5 + TAU * float(i) / 7.0
+		var sm := MeshInstance3D.new()
+		sm.name = "SevenLineStroke%d" % (i + 1)
+		var bm := BoxMesh.new()
+		bm.size = Vector3(0.085, 0.025, 0.78)
+		sm.mesh = bm
+		sm.position = Vector3(cos(ang) * 1.44, 0.075, sin(ang) * 1.44)
+		sm.rotation.y = -ang
+		var smat := StandardMaterial3D.new()
+		smat.albedo_color = Color(0.16, 0.11, 0.04, 0.58)
+		smat.emission_enabled = true
+		smat.emission = Color(1.0, 0.72, 0.22)
+		smat.emission_energy_multiplier = 0.05
+		smat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		smat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		sm.material_override = smat
+		sm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_seven_lines_root.add_child(sm)
+		_seven_lines_strokes.append(sm)
+
+	# Rising golden motes during the seal
+	_seven_lines_sparks = CPUParticles3D.new()
+	_seven_lines_sparks.name = "SevenLinesSparks"
+	_seven_lines_sparks.position = Vector3(0.0, 0.35, 0.0)
+	_seven_lines_sparks.amount = 34
+	_seven_lines_sparks.lifetime = 1.7
+	_seven_lines_sparks.emitting = false
+	_seven_lines_sparks.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	_seven_lines_sparks.emission_sphere_radius = 2.0
+	_seven_lines_sparks.direction = Vector3(0.0, 1.0, 0.0)
+	_seven_lines_sparks.spread = 18.0
+	_seven_lines_sparks.gravity = Vector3(0.0, 0.55, 0.0)
+	_seven_lines_sparks.initial_velocity_min = 0.45
+	_seven_lines_sparks.initial_velocity_max = 1.25
+	_seven_lines_sparks.scale_amount_min = 0.5
+	_seven_lines_sparks.scale_amount_max = 1.05
+	var pmesh := BoxMesh.new()
+	pmesh.size = Vector3(0.05, 0.05, 0.05)
+	var pmat := StandardMaterial3D.new()
+	pmat.albedo_color = Color(1.0, 0.86, 0.40, 1.0)
+	pmat.emission_enabled = true
+	pmat.emission = Color(1.0, 0.74, 0.22)
+	pmat.emission_energy_multiplier = 4.0
+	pmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	pmesh.material = pmat
+	_seven_lines_sparks.mesh = pmesh
+	_seven_lines_sparks.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_seven_lines_root.add_child(_seven_lines_sparks)
+
+	_seven_lines_light = OmniLight3D.new()
+	_seven_lines_light.name = "SevenLinesLight"
+	_seven_lines_light.position = Vector3(0.0, 0.9, 0.0)
+	_seven_lines_light.light_color = Color(1.0, 0.78, 0.34)
+	_seven_lines_light.light_energy = 0.0
+	_seven_lines_light.omni_range = 7.5
+	_seven_lines_light.shadow_enabled = false
+	_seven_lines_root.add_child(_seven_lines_light)
+
+
 func _trigger_warrior_wrath_flurry(spec: Dictionary) -> void:
 	if _ab1_cd > 0.0:
 		combat_feedback.emit("یورش خشمگین در حال بازیابی است (%.1f ثانیه)" % _ab1_cd)
@@ -3066,6 +3227,7 @@ func _execute_single_flurry_strike() -> void:
 	var dmg: int = maxi(2, int(round(rolled * (1.55 if is_crit else 1.0))))
 
 	tgt.take_damage(dmg, diff.normalized() * 0.45, is_crit, wtype if has_weapon else "sword")
+	_seven_lines_on_weapon_hit(tgt)
 	if get_parent() != null:
 		var combo_tag: String = str(syn_mod.get("combo_tag_fa", ""))
 		var pos_tag: String = str(pos_mod.get("tag_fa", ""))
@@ -3177,6 +3339,7 @@ func _complete_thunder_charge_impact() -> void:
 		_counter_ready_timer = 0.0
 	var dmg: int = maxi(8, int(round((_rng.randf_range(wbase * 0.90, wbase * 1.22) * _charge_dmg_mult + ap_c * 0.22) * float(syn_c.get("dmg_mult", 1.0)) * (1.20 if was_interrupt else 1.0))))
 	tgt.take_damage(dmg, diff.normalized() * 0.35, true, wtype if has_weapon else "hammer")
+	_seven_lines_on_weapon_hit(tgt)
 	tgt.apply_status("stunned", _charge_stun_sec, 0.0)
 	_dps_events.append({"t": _t, "dmg": dmg})
 
@@ -3240,6 +3403,286 @@ func _trigger_warrior_faravahar_covenant(spec: Dictionary) -> void:
 		SSNE3DCombatVFX.spawn_floating_damage(get_parent() as Node3D, global_position + Vector3(0.0, 1.5, 0.0), "✦ پیمان فروهر — ۴۰٪ درمان و ۷۰٪ مقاومت", Color(1.0, 0.88, 0.42), true)
 	combat_feedback.emit("✦ پیمان فروهر فعال شد! ۴۰٪ درمان در ۱۰ ثانیه و ۷۰٪ مقاومت در برابر آسیب‌ها.")
 	yellow_abilities_changed.emit(get_yellow_abilities_state())
+
+
+func _seven_lines_spawn_enemy_overlay(en: SSNE3DEnemy) -> Node3D:
+	var root := Node3D.new()
+	root.name = "SevenLinesMarks"
+	en.add_child(root)
+	root.top_level = true
+	root.global_position = en.global_position + Vector3(0.0, 3.05, 0.0)
+	root.scale = Vector3(1.0, 1.0, 1.0)
+	var quads: Array = []
+	var req: int = _seven_lines_marks_required
+	for i in range(req):
+		var q := MeshInstance3D.new()
+		q.name = "NameLine%d" % (i + 1)
+		var qm := QuadMesh.new()
+		qm.size = Vector2(0.060, 0.27)
+		q.mesh = qm
+		q.position = Vector3((float(i) - float(req - 1) * 0.5) * 0.135, 0.0, 0.0)
+		q.scale = Vector3.ONE
+		var mat := StandardMaterial3D.new()
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		mat.albedo_color = Color(1.0, 0.76, 0.26, 1.0)
+		mat.emission_enabled = true
+		mat.emission = Color(1.0, 0.60, 0.14)
+		mat.emission_energy_multiplier = 1.25
+		q.material_override = mat
+		q.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		q.visible = false
+		root.add_child(q)
+		quads.append(q)
+	root.set_meta("quads", quads)
+	return root
+
+
+func _seven_lines_clear_marks() -> void:
+	for k in _seven_lines_marks.keys():
+		var e: Dictionary = _seven_lines_marks[k] as Dictionary
+		var rt: Variant = e.get("root")
+		if is_instance_valid(rt):
+			(rt as Node).queue_free()
+	_seven_lines_marks.clear()
+
+
+func _seven_lines_update_stroke_visuals(lit: int, pulse: float) -> void:
+	for i in range(_seven_lines_strokes.size()):
+		var sm: MeshInstance3D = _seven_lines_strokes[i] as MeshInstance3D
+		if sm == null:
+			continue
+		var smat: StandardMaterial3D = sm.material_override as StandardMaterial3D
+		if smat == null:
+			continue
+		if i < lit or pulse > 0.0:
+			smat.albedo_color = Color(1.0, 0.78, 0.28, 0.98)
+			smat.emission_energy_multiplier = (2.4 + 1.4 * maxf(0.0, pulse)) * (1.0 + 0.10 * sin(_t * 9.0 + float(i)))
+		else:
+			smat.albedo_color = Color(0.16, 0.11, 0.04, 0.58)
+			smat.emission_energy_multiplier = 0.05
+
+
+func _seven_lines_on_weapon_hit(en: SSNE3DEnemy) -> void:
+	if _seven_lines_timer <= 0.0:
+		return
+	if not is_instance_valid(en):
+		return
+	if en.hp <= 0 or en._state == SSNE3DEnemy.State.DEAD:
+		return
+	var diff: Vector3 = en.global_position - global_position
+	diff.y = 0.0
+	if diff.length() > _seven_lines_radius + 0.35:
+		return
+	var eid: int = en.get_instance_id()
+	var entry: Dictionary = {}
+	if _seven_lines_marks.has(eid):
+		entry = _seven_lines_marks[eid] as Dictionary
+		var en_old: Variant = entry.get("en")
+		var root_old: Variant = entry.get("root")
+		if not is_instance_valid(en_old) or not is_instance_valid(root_old):
+			_seven_lines_marks.erase(eid)
+			entry = {}
+	if entry.is_empty():
+		var root: Node3D = _seven_lines_spawn_enemy_overlay(en)
+		entry = {"en": en, "marks": 0, "root": root}
+		_seven_lines_marks[eid] = entry
+	entry["marks"] = int(entry["marks"]) + 1
+	var marks: int = int(entry["marks"])
+	var mark_root: Node3D = entry["root"] as Node3D
+	var quads: Array = mark_root.get_meta("quads", []) as Array
+	if marks - 1 >= 0 and marks - 1 < quads.size():
+		var q: MeshInstance3D = quads[marks - 1] as MeshInstance3D
+		if q != null:
+			q.visible = true
+			q.scale = Vector3(1.9, 1.9, 1.0)
+			var tw := q.create_tween()
+			tw.tween_property(q, "scale", Vector3.ONE, 0.17).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			var qmat := q.material_override as StandardMaterial3D
+			if qmat != null:
+				qmat.albedo_color = Color(1.0, 0.88, 0.46, 1.0)
+	if marks >= _seven_lines_marks_required:
+		entry["marks"] = 0
+		for qv in quads:
+			var q2 := qv as MeshInstance3D
+			if q2 != null:
+				q2.visible = false
+		_seven_lines_complete(en)
+
+
+func _seven_lines_complete(en: SSNE3DEnemy) -> void:
+	if not is_instance_valid(en) or en.hp <= 0 or en._state == SSNE3DEnemy.State.DEAD:
+		return
+	var prof: Dictionary = _get_wow_combat_profile()
+	var wtype: String = get_equipped_weapon_type()
+	var has_weapon: bool = not wtype.is_empty()
+	var race_mult: float = float(CLASS_CATALOG.get_race(player_race_id).get("atk_mult", 1.0))
+	var wbase: float = float(prof.get("weapon_base_dmg", 14.0))
+	var ap: float = float(prof.get("attack_power", 30.0)) * race_mult
+	var dmg: int = maxi(8, int(round((wbase * 1.15 + ap * 0.22) * _seven_lines_dmg_mult)))
+	var diff: Vector3 = en.global_position - global_position
+	diff.y = 0.0
+	if diff.length() > 0.05:
+		diff = diff.normalized()
+	else:
+		diff = Vector3.FORWARD
+	en.take_damage(dmg, diff * 1.15, true, wtype if has_weapon else "hammer")
+	if en.hp > 0 and en._state != SSNE3DEnemy.State.DEAD:
+		en.apply_status("stunned", _seven_lines_stun_sec, 0.0)
+	_dps_events.append({"t": _t, "dmg": dmg})
+	_live_dps = WoWMath.compute_rolling_dps(_dps_events, _t, 6.0)
+	_combat_timer = maxf(_combat_timer, 5.0)
+	_seven_lines_pulse_timer = 0.60
+	_spawn_ground_impact_ring(en.global_position, Color(1.0, 0.86, 0.34, 0.95), 0.40, 2.8, 0.38)
+	if get_parent() != null:
+		SSNE3DCombatVFX.spawn_hit_burst(get_parent() as Node3D, en.global_position + Vector3(0.0, 1.1, 0.0), Color(1.0, 0.86, 0.36), 4.2)
+		SSNE3DCombatVFX.spawn_floating_damage(get_parent() as Node3D, en.global_position + Vector3(0.0, 3.55, 0.0), "✦ هفت‌خط کامل! %d" % dmg, Color(1.0, 0.92, 0.52), true)
+	if SSNEAudio != null:
+		SSNEAudio.play_sfx("seal_stamp", -2.2, 1.05)
+	hit_camera_shake.emit(0.40)
+	set_locked_enemy_target(en, true)
+	combat_feedback.emit("✦ هفت‌خط نام‌ها کامل شد! %s ۲ ثانیه میخ شد و %d آسیب دید." % [en.enemy_name_fa, dmg])
+
+
+func _seven_lines_on_player_hurt() -> void:
+	if _seven_lines_timer <= 0.0 or _seven_lines_extend_sec <= 0.0:
+		return
+	var before: float = _seven_lines_timer
+	_seven_lines_timer = minf(_seven_lines_max_duration, _seven_lines_timer + _seven_lines_extend_sec)
+	if _seven_lines_timer > before + 0.01:
+		_seven_lines_extend_flash = 0.6
+		_spawn_ground_impact_ring(global_position, Color(1.0, 0.86, 0.34, 0.85), 0.5, 2.6, 0.3)
+		if get_parent() != null:
+			SSNE3DCombatVFX.spawn_floating_damage(get_parent() as Node3D, global_position + Vector3(0.0, 1.75, 0.0), "✦ +۱ ثانیه هفت‌خط", Color(1.0, 0.88, 0.40), false)
+		if SSNEAudio != null:
+			SSNEAudio.play_sfx("ui_click", -4.0, 1.35)
+
+
+func _trigger_warrior_seven_lines(spec: Dictionary) -> void:
+	if _ab4_cd > 0.0:
+		combat_feedback.emit("هفت‌خط نام‌ها در حال بازیابی است (%.1f ثانیه)" % _ab4_cd)
+		return
+	var cost: float = float(spec.get("cost", 25))
+	if cost > 0.01 and not _spend_combat_resource(cost):
+		combat_feedback.emit("نفس کافی برای هفت‌خط نام‌ها نداری!")
+		return
+	_ab4_cd = float(spec.get("cooldown", 14.0))
+	_gcd_rem = 0.45
+	_combat_timer = maxf(_combat_timer, 5.0)
+	_seven_lines_duration = maxf(1.0, float(spec.get("line_sec", 6.0)))
+	_seven_lines_timer = _seven_lines_duration
+	_seven_lines_max_duration = maxf(_seven_lines_duration, float(spec.get("line_max_sec", 12.0)))
+	_seven_lines_extend_sec = maxf(0.0, float(spec.get("line_extend_sec", 1.0)))
+	_seven_lines_marks_required = clampi(int(spec.get("marks_required", 7)), 3, 7)
+	_seven_lines_stun_sec = maxf(0.0, float(spec.get("stun_sec", 2.0)))
+	_seven_lines_dmg_mult = maxf(0.1, float(spec.get("dmg_mult", 1.5)))
+	_seven_lines_radius = maxf(1.5, float(spec.get("ring_radius", 5.6)))
+	_seven_lines_slam_timer = 0.58
+	_seven_lines_pulse_timer = 0.55
+	_seven_lines_extend_flash = 0.0
+	_seven_lines_age = 0.0
+	_seven_lines_clear_marks()
+	if _seven_lines_root != null and is_instance_valid(_seven_lines_root):
+		_seven_lines_root.visible = true
+		_seven_lines_root.scale = Vector3(0.35, 1.0, 0.35)
+	if _seven_lines_sparks != null:
+		_seven_lines_sparks.emitting = true
+		_seven_lines_sparks.restart()
+	_seven_lines_update_stroke_visuals(0, 1.0)
+	if SSNEAudio != null:
+		SSNEAudio.play_sfx("seal_burst", -2.8, 0.78)
+		SSNEAudio.play_sfx("hit_impact", -3.5, 0.58)
+	_spawn_ground_impact_ring(global_position, Color(1.0, 0.84, 0.30, 0.92), 0.45, 5.0, 0.55)
+	if get_parent() != null:
+		SSNE3DCombatVFX.spawn_seal_shockwave(get_parent() as Node3D, global_position, 2.8)
+		SSNE3DCombatVFX.spawn_floating_damage(get_parent() as Node3D, global_position + Vector3(0.0, 1.55, 0.0), "✦ هفت‌خط نام‌ها", Color(1.0, 0.88, 0.44), true)
+	hit_camera_shake.emit(0.34)
+	combat_feedback.emit("✦ هفت‌خط نام‌ها روی خاک نقش بست! با ضربه‌هایت هفت خط را کامل کن.")
+	yellow_abilities_changed.emit(get_yellow_abilities_state())
+
+
+func _step_seven_lines_runtime(delta: float) -> void:
+	if _seven_lines_slam_timer > 0.0:
+		_seven_lines_slam_timer = maxf(0.0, _seven_lines_slam_timer - delta)
+	if _seven_lines_extend_flash > 0.0:
+		_seven_lines_extend_flash = maxf(0.0, _seven_lines_extend_flash - delta)
+	if _seven_lines_pulse_timer > 0.0:
+		_seven_lines_pulse_timer = maxf(0.0, _seven_lines_pulse_timer - delta)
+	if _seven_lines_timer <= 0.0:
+		if _seven_lines_root != null and is_instance_valid(_seven_lines_root) and _seven_lines_root.visible:
+			_seven_lines_root.visible = false
+			if _seven_lines_sparks != null:
+				_seven_lines_sparks.emitting = false
+			if _seven_lines_light != null:
+				_seven_lines_light.light_energy = 0.0
+			_seven_lines_clear_marks()
+		return
+	_seven_lines_timer = maxf(0.0, _seven_lines_timer - delta)
+	_seven_lines_age += delta
+	var stale: Array = []
+	for k in _seven_lines_marks.keys():
+		var e: Dictionary = _seven_lines_marks[k] as Dictionary
+		var en: Variant = e.get("en")
+		var rt: Variant = e.get("root")
+		if not is_instance_valid(en) or not is_instance_valid(rt):
+			stale.append(k)
+			continue
+		var en_obj: SSNE3DEnemy = en as SSNE3DEnemy
+		if en_obj.hp <= 0 or en_obj._state == SSNE3DEnemy.State.DEAD:
+			stale.append(k)
+			continue
+		var rt_node: Node3D = rt as Node3D
+		if rt_node != null and rt_node.top_level:
+			rt_node.global_position = en_obj.global_position + Vector3(0.0, 3.05, 0.0)
+			var cam: Camera3D = get_viewport().get_camera_3d() if is_inside_tree() else null
+			if cam != null:
+				rt_node.rotation.y = atan2(cam.global_position.x - rt_node.global_position.x, cam.global_position.z - rt_node.global_position.z)
+	for k in stale:
+		var e2: Dictionary = _seven_lines_marks[k] as Dictionary
+		var rt2: Variant = e2.get("root")
+		if is_instance_valid(rt2):
+			(rt2 as Node).queue_free()
+		_seven_lines_marks.erase(k)
+	if _seven_lines_timer <= 0.0:
+		if get_parent() != null:
+			SSNE3DCombatVFX.spawn_floating_damage(get_parent() as Node3D, global_position + Vector3(0.0, 1.6, 0.0), "✦ حلقه هفت‌خط خاموش شد", Color(0.86, 0.78, 0.56), false)
+		if _seven_lines_root != null and is_instance_valid(_seven_lines_root):
+			_seven_lines_root.visible = false
+		if _seven_lines_sparks != null:
+			_seven_lines_sparks.emitting = false
+		if _seven_lines_light != null:
+			_seven_lines_light.light_energy = 0.0
+		_seven_lines_clear_marks()
+		return
+	if _seven_lines_root != null and is_instance_valid(_seven_lines_root):
+		_seven_lines_root.visible = true
+		var f_fade: float = clampf(_seven_lines_timer / 0.65, 0.0, 1.0)
+		var intro: float = clampf(_seven_lines_age / 0.32, 0.0, 1.0)
+		var ease_i: float = 1.0 - pow(1.0 - intro, 3.0)
+		var sc: float = lerpf(0.35, 1.0, ease_i) * (1.0 + 0.018 * sin(_t * 4.6) + 0.05 * _seven_lines_pulse_timer)
+		_seven_lines_root.scale = Vector3(sc, 1.0, sc)
+		if _seven_lines_ring != null:
+			_seven_lines_ring.rotation.y += delta * (0.35 + 1.6 * _seven_lines_pulse_timer)
+			_seven_lines_ring.transparency = 1.0 - f_fade
+		if _seven_lines_inner != null:
+			_seven_lines_inner.rotation.y -= delta * 0.8
+			_seven_lines_inner.transparency = 1.0 - f_fade
+		var lit: int = 0
+		for k in _seven_lines_marks.keys():
+			var e3: Dictionary = _seven_lines_marks[k] as Dictionary
+			lit = maxi(lit, int(e3.get("marks", 0)))
+		_seven_lines_update_stroke_visuals(lit, clampf(_seven_lines_pulse_timer / 0.55, 0.0, 1.0) + clampf(_seven_lines_extend_flash / 0.6, 0.0, 1.0) * 0.5)
+		for i in range(_seven_lines_strokes.size()):
+			var sm: MeshInstance3D = _seven_lines_strokes[i] as MeshInstance3D
+			if sm != null:
+				sm.transparency = 1.0 - f_fade
+		if _seven_lines_sparks != null:
+			_seven_lines_sparks.emitting = true
+			_seven_lines_sparks.transparency = 1.0 - f_fade
+		if _seven_lines_light != null:
+			var le: float = 1.5 + 0.3 * sin(_t * 5.5) + 2.4 * _seven_lines_pulse_timer + 0.8 * _seven_lines_extend_flash
+			_seven_lines_light.light_energy = le * f_fade
 
 
 func _step_class_abilities_runtime(delta: float) -> void:
@@ -3331,6 +3774,7 @@ func _step_class_abilities_runtime(delta: float) -> void:
 				_faravahar_sparks.emitting = false
 			if _faravahar_ring != null:
 				_faravahar_ring.visible = false
+	_step_seven_lines_runtime(delta)
 
 
 func get_active_tactical_buff_fa() -> String:
@@ -3341,6 +3785,8 @@ func get_active_tactical_buff_fa() -> String:
 		parts.append("🔥 هاله خشم سلحشور %.1fث" % _rage_aura_timer)
 	if _faravahar_timer > 0.05:
 		parts.append("✦ پیمان فروهر (۷۰٪ مقاومت) %.1fث" % _faravahar_timer)
+	if _seven_lines_timer > 0.05:
+		parts.append("✦ هفت‌خط نام‌ها %.1fث" % _seven_lines_timer)
 	return "  •  ".join(parts)
 
 
