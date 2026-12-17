@@ -2,7 +2,7 @@ class_name SSNEClassAbilityCatalog
 extends RefCounted
 ## Seven Seals — Extensible Race & Class Ability Architecture (5 Starter Abilities per Class)
 ## - Clean data-driven definitions for Races (نژادها) and Classes (کلاس‌ها)
-## - Active Starter Class: "warrior" (سلحشور) with Slots 1 & 2 fully playable and Slots 3..5 pre-architected
+## - Active Starter Class: "warrior" (سلحشور) with Slots 1..3 fully playable and Slots 4..5 pre-architected
 
 const DEFAULT_RACE_ID: String = "parsi"
 const DEFAULT_CLASS_ID: String = "warrior"
@@ -111,17 +111,28 @@ const CLASSES: Dictionary = {
 			},
 			{
 				"slot": 3,
-				"id": "warrior_shield_wall",
-				"name_fa": "دیوار سپر",
-				"short_fa": "دیوار سپر",
-				"icon_emoji": "🛡",
-				"unlocked": false,
-				"level_req": 2,
-				"cost": 15,
-				"cooldown": 14.0,
-				"accent_color": Color(0.36, 0.74, 0.96, 0.98),
-				"bullets_fa": ["🛡 کاهش ۵۰٪ آسیب دریافتی (به‌زودی)"],
-				"desc_fa": "قابلیت سوم کلاس سلحشور (در مراحل بعدی آزاد می‌شود).",
+				"id": "warrior_faravahar_covenant",
+				"name_fa": "پیمان فروهر",
+				"short_fa": "پیمان فروهر",
+				"icon_emoji": "🪽",
+				"icon_path": "res://assets/icons/abilities/warrior_faravahar_covenant.png",
+				"unlocked": true,
+				"level_req": 1,
+				"cost": 20,
+				"rage_gain": 0.0,
+				"cooldown": 30.0,
+				"ward_sec": 10.0,
+				"heal_pct": 0.40,
+				"resist_pct": 0.70,
+				"resist_types": ["physical", "fire", "frost", "shadow", "nature"],
+				"accent_color": Color(1.0, 0.84, 0.34, 0.98),
+				"bullets_fa": [
+					"🪽 فراخوانی نماد زرین فروهر بالای سر سلحشور و گرفتن حلقه پیمان",
+					"💚 درمان ۴۰٪ سلامتی در ۱۰ ثانیه",
+					"🛡 ۷۰٪ مقاومت در برابر آسیب فیزیکی، آتش، سرمایی، سایه و طبیعت (۱۰ ثانیه)",
+					"💨 مصرف ۲۰ نفس • زمان بازیابی: ۳۰ ثانیه",
+				],
+				"desc_fa": "سلحشور دستش را بالا می‌برد و حلقه زرین پیمان فروهر را از نماد نورانی بالای سر می‌گیرد. تا ۱۰ ثانیه ۴۰٪ از سلامت خود را بازیابی می‌کند و ۷۰٪ مقاومت در برابر آسیب فیزیکی، آتش، سرمایی، سایه و طبیعت دارد.",
 			},
 			{
 				"slot": 4,

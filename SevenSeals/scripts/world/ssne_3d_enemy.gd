@@ -569,7 +569,7 @@ func _build_lowpoly_bandit_rig() -> void:
 			shield.add_child(boss_rim)
 
 
-func _fire_ranged_projectile(target_player: SSNE3DPlayer, dmg_out: int) -> void:
+func _fire_ranged_projectile(target_player: SSNE3DPlayer, dmg_out: int, dmg_type: String = "physical") -> void:
 	var parent_3d: Node3D = get_parent() as Node3D
 	if parent_3d == null or target_player == null or not is_instance_valid(target_player):
 		return
@@ -624,7 +624,7 @@ func _fire_ranged_projectile(target_player: SSNE3DPlayer, dmg_out: int) -> void:
 		if is_instance_valid(target_player) and is_alive():
 			var d_hit: float = target_player.global_position.distance_to(end_pos)
 			if d_hit <= 2.35:
-				target_player.take_player_hit(dmg_out, origin_snap)
+				target_player.take_player_hit(dmg_out, origin_snap, dmg_type)
 	)
 
 
@@ -761,7 +761,8 @@ func _physics_process(delta: float) -> void:
 			if p != null:
 				var dmg_out: int = int(round(float(attack_damage) * (1.25 if (is_boss and boss_phase >= 2) else 1.0)))
 				if attack_range > 3.5:
-					_fire_ranged_projectile(p, dmg_out)
+					var proj_dmg_type: String = "shadow" if enemy_archetype == "mage" else "physical"
+					_fire_ranged_projectile(p, dmg_out, proj_dmg_type)
 				elif dist_to_player <= attack_range + 0.85:
 					p.take_player_hit(dmg_out, global_position)
 			_state = State.ATTACK

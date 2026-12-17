@@ -53,6 +53,7 @@ var _aa_info_lbl: Label = null
 var _aa_is_active: bool = false
 var _btn_ab1: Button = null
 var _btn_ab2: Button = null
+var _btn_ab3: Button = null
 var _ab_widgets: Dictionary = {}
 var _ab_tex_cache: Dictionary = {}
 var _cd_ring_tex: Texture2D = null
@@ -781,7 +782,7 @@ func _build_ui() -> void:
 	_right_cluster = Control.new()
 	_right_cluster.name = "RightAbilityCluster"
 	_right_cluster.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	_right_cluster.offset_left = -210
+	_right_cluster.offset_left = -290
 	_right_cluster.offset_top = -208
 	_right_cluster.offset_right = -16
 	_right_cluster.offset_bottom = -14
@@ -815,6 +816,10 @@ func _build_ui() -> void:
 	var ab2_slot := _create_circular_ability_slot(2, "res://assets/icons/abilities/warrior_thunder_charge.png", Color(0.42, 0.86, 1.0, 1.0))
 	ab_hb.add_child(ab2_slot)
 	_btn_ab2 = (_ab_widgets[2] as Dictionary).get("btn") as Button
+
+	var ab3_slot := _create_circular_ability_slot(3, "res://assets/icons/abilities/warrior_faravahar_covenant.png", Color(1.0, 0.84, 0.34, 1.0))
+	ab_hb.add_child(ab3_slot)
+	_btn_ab3 = (_ab_widgets[3] as Dictionary).get("btn") as Button
 
 	var act_hb := HBoxContainer.new()
 	act_hb.add_theme_constant_override("separation", 8)
@@ -1823,6 +1828,7 @@ func _on_yellow_abilities_changed(state: Dictionary) -> void:
 	var pairs: Array = [
 		[1, state.get("ab1", {}) as Dictionary],
 		[2, state.get("ab2", {}) as Dictionary],
+		[3, state.get("ab3", {}) as Dictionary],
 	]
 	for pair in pairs:
 		var slot_idx: int = int(pair[0])
@@ -3106,6 +3112,14 @@ func _bind_hud_button_tooltips() -> void:
 				var cdef: Dictionary = CLASS_CATALOG.get_class_def(cid)
 				var sp2: Dictionary = CLASS_CATALOG.get_ability_by_slot(cid, 2)
 				_hud_tooltip.show_info_tooltip(str(sp2.get("name_fa", "یورش رعدآسا")), "کلاس %s • مهارت ۲ از ۵" % str(cdef.get("name_fa", "سلحشور")), sp2.get("bullets_fa", []) as Array, str(sp2.get("desc_fa", "")), _btn_ab2.get_global_rect(), sp2.get("accent_color", Color(0.98, 0.78, 0.24, 0.98)) as Color)
+		)
+	if _btn_ab3 != null:
+		_attach_long_press(_btn_ab3, func() -> void:
+			if _hud_tooltip != null:
+				var cid: String = _player.player_class_id if (_player != null and "player_class_id" in _player) else "warrior"
+				var cdef: Dictionary = CLASS_CATALOG.get_class_def(cid)
+				var sp3: Dictionary = CLASS_CATALOG.get_ability_by_slot(cid, 3)
+				_hud_tooltip.show_info_tooltip(str(sp3.get("name_fa", "پیمان فروهر")), "کلاس %s • مهارت ۳ از ۵" % str(cdef.get("name_fa", "سلحشور")), sp3.get("bullets_fa", []) as Array, str(sp3.get("desc_fa", "")), _btn_ab3.get_global_rect(), sp3.get("accent_color", Color(1.0, 0.84, 0.34, 0.98)) as Color)
 		)
 	if _btn_seal != null:
 		_attach_long_press(_btn_seal, func() -> void:

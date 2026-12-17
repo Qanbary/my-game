@@ -2152,6 +2152,24 @@ func update_pose(delta: float, state_name: String, speed_ratio: float = 0.0, tur
 			hip_r_rot = Vector3(-36.0, 0.0, 4.0); kn_r_rot = Vector3(-54.0, 0.0, 0.0); toe_r_rot = Vector3(42.0, 0.0, 0.0)
 			c1_x = 58.0; c2_x = 34.0; c3_x = 22.0
 
+		"faravahar":
+			# Holding the golden covenant ring high above the head
+			var rg: float = sin(_anim_t * 1.9) * 1.4
+			pelv_pos = Vector3(0.0, 0.925, 0.0)
+			pelv_rot = Vector3(-2.0, -4.0, -1.5)
+			sp_low_rot = Vector3(-3.0 + rg * 0.4, 5.0, 0.0)
+			sp_up_rot = Vector3(-4.0 + rg * 0.4, 5.0, 0.0)
+			chest_rot = Vector3(-3.0 + rg * 0.3, 4.0, 0.0)
+			neck_rot = Vector3(-10.0, -4.0, 0.0); head_rot = Vector3(-20.0 + rg, -6.0, 0.0)
+			clav_r_rot = Vector3(0.0, 6.0, 22.0)
+			sh_r_rot = Vector3(170.0 + rg * 0.6, -6.0, -8.0); el_r_rot = Vector3(10.0, 0.0, 0.0)
+			fa_r_rot = Vector3(0.0, 16.0, 0.0); wr_r_rot = Vector3(-14.0, 0.0, 0.0)
+			fg_r_rot = Vector3(18.0 + rg * 2.0, 0.0, 0.0)
+			sh_l_rot = Vector3(6.0, 0.0, -16.0); el_l_rot = Vector3(24.0, 0.0, 0.0)
+			fg_l_rot = Vector3(30.0, 0.0, 0.0)
+			kn_l_rot = Vector3(-6.0, 0.0, 0.0); kn_r_rot = Vector3(-6.0, 0.0, 0.0)
+			c1_x = 14.0; c2_x = 10.0; c3_x = 8.0
+
 		"seal_cast":
 			var p: float = clampf(_state_time / 0.55, 0.0, 1.0)
 			if p < 0.42:

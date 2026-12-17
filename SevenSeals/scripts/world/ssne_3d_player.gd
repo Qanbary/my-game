@@ -246,6 +246,24 @@ var _gcd_rem: float = 0.0
 var _gcd_total: float = 1.5
 var _ab1_cd: float = 0.0
 var _ab2_cd: float = 0.0
+var _ab3_cd: float = 0.0
+
+# Warrior Ability 3: Faravahar Covenant (golden emblem, hand-raised ring, 10s heal-over-time & 70% ward)
+var _faravahar_timer: float = 0.0
+var _faravahar_duration: float = 10.0
+var _faravahar_heal_rate: float = 0.0
+var _faravahar_heal_acc: float = 0.0
+var _faravahar_resist_pct: float = 0.70
+var _faravahar_resist_types: Array = ["physical", "fire", "frost", "shadow", "nature"]
+var _faravahar_raise_timer: float = 0.0
+var _faravahar_ring_t: float = 0.0
+var _faravahar_ring_grabbed: bool = false
+var _faravahar_root: Node3D = null
+var _faravahar_emblem: MeshInstance3D = null
+var _faravahar_ring: MeshInstance3D = null
+var _faravahar_ward_ring: MeshInstance3D = null
+var _faravahar_sparks: CPUParticles3D = null
+var _faravahar_light: OmniLight3D = null
 var _ab_emit_accum: float = 0.0
 var _buffered_ability_slot: int = 0
 var _buffered_ability_timer: float = 0.0
@@ -310,6 +328,7 @@ func _ready() -> void:
 	_apply_visual_gear()
 	_build_gps_guide_rig()
 	_build_rage_visual_rig()
+	_build_faravahar_visual_rig()
 	_enter_state(AnimState.IDLE, true)
 
 
@@ -1584,12 +1603,14 @@ func _step_combat_resource(delta: float) -> void:
 func get_yellow_abilities_state() -> Dictionary:
 	var s1: Dictionary = CLASS_CATALOG.get_ability_by_slot(player_class_id, 1)
 	var s2: Dictionary = CLASS_CATALOG.get_ability_by_slot(player_class_id, 2)
+	var s3: Dictionary = CLASS_CATALOG.get_ability_by_slot(player_class_id, 3)
 	if s1.is_empty():
 		s1 = WoWMath.get_yellow_ability_spec(_resource_type, 1)
 	if s2.is_empty():
 		s2 = WoWMath.get_yellow_ability_spec(_resource_type, 2)
 	var c1: float = float(s1.get("cost", 0))
 	var c2: float = float(s2.get("cost", 0))
+	var c3: float = float(s3.get("cost", 0))
 	var cdef: Dictionary = CLASS_CATALOG.get_class_def(player_class_id)
 	return {
 		"class_id": player_class_id,
@@ -1622,6 +1643,18 @@ func get_yellow_abilities_state() -> Dictionary:
 			"can_afford": _combat_resource + 0.01 >= c2,
 			"ready": _gcd_rem <= 0.0 and _ab2_cd <= 0.0 and (_combat_resource + 0.01 >= c2),
 		},
+		"ab3": {
+			"id": str(s3.get("id", "warrior_faravahar_covenant")),
+			"name_fa": str(s3.get("name_fa", "پیمان فروهر")),
+			"short_fa": str(s3.get("short_fa", "پیمان فروهر")),
+			"icon_path": str(s3.get("icon_path", "res://assets/icons/abilities/warrior_faravahar_covenant.png")),
+			"accent_color": s3.get("accent_color", Color(1.0, 0.84, 0.34, 0.98)),
+			"cost": int(c3),
+			"cd_rem": _ab3_cd,
+			"cd_total": float(s3.get("cooldown", 30.0)),
+			"can_afford": _combat_resource + 0.01 >= c3,
+			"ready": _gcd_rem <= 0.0 and _ab3_cd <= 0.0 and (_combat_resource + 0.01 >= c3),
+		},
 	}
 
 
@@ -1635,6 +1668,9 @@ func _step_yellow_abilities(delta: float) -> void:
 		changed = true
 	if _ab2_cd > 0.0:
 		_ab2_cd = maxf(0.0, _ab2_cd - delta)
+		changed = true
+	if _ab3_cd > 0.0:
+		_ab3_cd = maxf(0.0, _ab3_cd - delta)
 		changed = true
 	_ab_emit_accum += delta
 	if _buffered_ability_timer > 0.0:
@@ -1671,6 +1707,9 @@ func trigger_yellow_ability(slot_idx: int) -> void:
 			return
 		elif aid == "warrior_thunder_charge":
 			_trigger_warrior_thunder_charge(cspec)
+			return
+		elif aid == "warrior_faravahar_covenant":
+			_trigger_warrior_faravahar_covenant(cspec)
 			return
 	if _gcd_rem > 0.0:
 		combat_feedback.emit("صبر کن (GCD: %.1f ثانیه)" % _gcd_rem)
@@ -2204,7 +2243,7 @@ func _spawn_dodge_afterimage() -> void:
 	tw.tween_callback(ghost.queue_free)
 
 
-func take_player_hit(damage: int, from_pos: Vector3) -> void:
+func take_player_hit(damage: int, from_pos: Vector3, dmg_type: String = "physical") -> void:
 	if is_invulnerable():
 		if not _is_dying:
 			if _dodge_timer > 0.0 and _perfect_dodge_cd <= 0.0:
@@ -2228,6 +2267,13 @@ func take_player_hit(damage: int, from_pos: Vector3) -> void:
 	var wtype: String = str(stats["weapon_type"])
 	var def_val: int = int(stats["def"])
 	var block_prob: float = float(stats["block_chance"])
+
+	# Faravahar Covenant Ward: 70% resistance to physical, fire, frost, shadow & nature damage
+	var ward_resisted: bool = false
+	if _faravahar_timer > 0.0 and _faravahar_resist_pct > 0.0 and _faravahar_resist_types.has(dmg_type):
+		var warded: int = maxi(1, int(round(float(damage) * (1.0 - _faravahar_resist_pct))))
+		ward_resisted = warded < damage
+		damage = warded
 
 	var kb: Vector3 = global_position - from_pos
 	kb.y = 0.0
@@ -2294,8 +2340,8 @@ func take_player_hit(damage: int, from_pos: Vector3) -> void:
 		var has_armor: bool = not str(visual_gear.get("armor", "")).is_empty()
 		SSNEAudio.play_sfx("block_heavy" if has_armor and def_val >= 10 else "hit_impact", -2.2, _rng.randf_range(0.94, 1.04))
 
-	SSNE3DCombatVFX.spawn_hit_burst(get_parent() as Node3D, global_position + Vector3(0.0, 1.0, 0.0), Color(0.95, 0.14, 0.14), 3.0)
-	SSNE3DCombatVFX.spawn_floating_damage(get_parent() as Node3D, global_position, "-%d" % final_dmg, Color(1.0, 0.28, 0.24), false)
+	SSNE3DCombatVFX.spawn_hit_burst(get_parent() as Node3D, global_position + Vector3(0.0, 1.0, 0.0), Color(1.0, 0.84, 0.32) if ward_resisted else Color(0.95, 0.14, 0.14), 3.0)
+	SSNE3DCombatVFX.spawn_floating_damage(get_parent() as Node3D, global_position, "-%d" % final_dmg, Color(1.0, 0.86, 0.36) if ward_resisted else Color(1.0, 0.28, 0.24), false)
 	hit_camera_shake.emit(0.36)
 
 	_hurt_tint_val = 1.0
@@ -2590,6 +2636,8 @@ func _physics_process(delta: float) -> void:
 					lp_state = "jump_run_apex" if is_run_j else "jump_stand_apex"
 			elif _jump_land_timer > 0.0:
 				lp_state = "jump_run_land" if _jump_mode == "run" else "jump_stand_land"
+		if _faravahar_raise_timer > 0.0 and lp_state == "idle" and not is_moving and not _is_dying:
+			lp_state = "faravahar"
 		var turn_lean_v: float = clampf(-facing_dir_2d.x, -1.0, 1.0) if is_moving else 0.0
 		_lowpoly_rig.update_pose(delta, lp_state, _move_speed_ratio if is_moving else 0.0, turn_lean_v, _t)
 	if _dir_resolver_16 != null:
@@ -2800,6 +2848,116 @@ func _build_rage_visual_rig() -> void:
 	smesh.material = smat
 	_rage_sparks.mesh = smesh
 	add_child(_rage_sparks)
+
+
+func _build_faravahar_visual_rig() -> void:
+	_faravahar_root = Node3D.new()
+	_faravahar_root.name = "WarriorFaravaharWard"
+	_faravahar_root.visible = false
+	add_child(_faravahar_root)
+
+	# Golden winged Faravahar emblem hovering above the hero's head (additive billboard)
+	_faravahar_emblem = MeshInstance3D.new()
+	_faravahar_emblem.name = "FaravaharEmblem"
+	var qm := QuadMesh.new()
+	qm.size = Vector2(2.15, 2.15)
+	_faravahar_emblem.mesh = qm
+	_faravahar_emblem.position = Vector3(0.0, 3.15, 0.0)
+	var emat := StandardMaterial3D.new()
+	emat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	emat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	emat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	emat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	emat.albedo_color = Color(1.0, 0.96, 0.86, 1.0)
+	var em_path: String = "res://assets/icons/abilities/faravahar_emblem.png"
+	if ResourceLoader.exists(em_path):
+		emat.albedo_texture = load(em_path) as Texture2D
+	_faravahar_emblem.material_override = emat
+	_faravahar_emblem.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_faravahar_root.add_child(_faravahar_emblem)
+
+	# Golden covenant ring lowered from the emblem into the hero's raised palm
+	_faravahar_ring = MeshInstance3D.new()
+	_faravahar_ring.name = "FaravaharCovenantRing"
+	var tm := TorusMesh.new()
+	tm.inner_radius = 0.14
+	tm.outer_radius = 0.21
+	tm.rings = 18
+	tm.ring_segments = 8
+	_faravahar_ring.mesh = tm
+	_faravahar_ring.rotation_degrees = Vector3(90.0, 0.0, 0.0)
+	_faravahar_ring.position = Vector3(0.0, 2.85, 0.0)
+	var rmat := StandardMaterial3D.new()
+	rmat.albedo_color = Color(1.0, 0.86, 0.36, 0.96)
+	rmat.emission_enabled = true
+	rmat.emission = Color(1.0, 0.76, 0.24)
+	rmat.emission_energy_multiplier = 3.8
+	rmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	rmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_faravahar_ring.material_override = rmat
+	_faravahar_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_faravahar_root.add_child(_faravahar_ring)
+
+	# Golden ward ring around the hero's feet for the 10-second protection window
+	_faravahar_ward_ring = MeshInstance3D.new()
+	_faravahar_ward_ring.name = "FaravaharWardRing"
+	var wm := TorusMesh.new()
+	wm.inner_radius = 1.22
+	wm.outer_radius = 1.40
+	wm.rings = 24
+	wm.ring_segments = 8
+	_faravahar_ward_ring.mesh = wm
+	_faravahar_ward_ring.position = Vector3(0.0, 0.10, 0.0)
+	_faravahar_ward_ring.scale = Vector3(1.0, 0.12, 1.0)
+	var wmat := StandardMaterial3D.new()
+	wmat.albedo_color = Color(1.0, 0.80, 0.30, 0.72)
+	wmat.emission_enabled = true
+	wmat.emission = Color(1.0, 0.72, 0.22)
+	wmat.emission_energy_multiplier = 2.6
+	wmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	wmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_faravahar_ward_ring.material_override = wmat
+	_faravahar_ward_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_faravahar_root.add_child(_faravahar_ward_ring)
+
+	# Rising golden motes during the ward
+	_faravahar_sparks = CPUParticles3D.new()
+	_faravahar_sparks.name = "FaravaharSparks"
+	_faravahar_sparks.position = Vector3(0.0, 0.55, 0.0)
+	_faravahar_sparks.amount = 26
+	_faravahar_sparks.lifetime = 1.5
+	_faravahar_sparks.emitting = false
+	_faravahar_sparks.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	_faravahar_sparks.emission_sphere_radius = 1.1
+	_faravahar_sparks.direction = Vector3(0.0, 1.0, 0.0)
+	_faravahar_sparks.spread = 16.0
+	_faravahar_sparks.gravity = Vector3(0.0, 0.9, 0.0)
+	_faravahar_sparks.initial_velocity_min = 0.6
+	_faravahar_sparks.initial_velocity_max = 1.5
+	_faravahar_sparks.scale_amount_min = 0.5
+	_faravahar_sparks.scale_amount_max = 1.1
+	var smesh := BoxMesh.new()
+	smesh.size = Vector3(0.055, 0.055, 0.055)
+	var smat := StandardMaterial3D.new()
+	smat.albedo_color = Color(1.0, 0.86, 0.40, 1.0)
+	smat.emission_enabled = true
+	smat.emission = Color(1.0, 0.74, 0.22)
+	smat.emission_energy_multiplier = 4.0
+	smat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	smesh.material = smat
+	_faravahar_sparks.mesh = smesh
+	_faravahar_sparks.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_faravahar_root.add_child(_faravahar_sparks)
+
+	# Warm golden light around the emblem (no shadows -> cheap on OpenGL ES 3.0)
+	_faravahar_light = OmniLight3D.new()
+	_faravahar_light.name = "FaravaharLight"
+	_faravahar_light.position = Vector3(0.0, 2.3, 0.0)
+	_faravahar_light.light_color = Color(1.0, 0.80, 0.40)
+	_faravahar_light.light_energy = 2.2
+	_faravahar_light.omni_range = 6.5
+	_faravahar_light.shadow_enabled = false
+	_faravahar_root.add_child(_faravahar_light)
 
 
 func _trigger_warrior_wrath_flurry(spec: Dictionary) -> void:
@@ -3042,6 +3200,48 @@ func _complete_thunder_charge_impact() -> void:
 	combat_feedback.emit("⚡ برخورد رعدآسا! %s برای ۳ ثانیه دچار سرگیجه شد!" % tgt.enemy_name_fa)
 
 
+func _trigger_warrior_faravahar_covenant(spec: Dictionary) -> void:
+	if _ab3_cd > 0.0:
+		combat_feedback.emit("پیمان فروهر در حال بازیابی است (%.1f ثانیه)" % _ab3_cd)
+		return
+	var cost: float = float(spec.get("cost", 20))
+	if cost > 0.01 and not _spend_combat_resource(cost):
+		combat_feedback.emit("نفس کافی برای پیمان فروهر نداری!")
+		return
+	_ab3_cd = float(spec.get("cooldown", 30.0))
+	_gcd_rem = 0.35
+	_combat_timer = maxf(_combat_timer, 5.0)
+	_faravahar_duration = maxf(0.5, float(spec.get("ward_sec", 10.0)))
+	_faravahar_timer = _faravahar_duration
+	_faravahar_resist_pct = clampf(float(spec.get("resist_pct", 0.70)), 0.0, 0.95)
+	var rtypes: Array = spec.get("resist_types", ["physical", "fire", "frost", "shadow", "nature"]) as Array
+	_faravahar_resist_types = rtypes.duplicate()
+	_faravahar_heal_acc = 0.0
+	var max_hp_now: float = float(SSNEPlayerState.max_hp) if SSNEPlayerState != null else 100.0
+	_faravahar_heal_rate = (max_hp_now * float(spec.get("heal_pct", 0.40))) / _faravahar_duration
+	_faravahar_raise_timer = 2.4
+	_faravahar_ring_t = 0.0
+	_faravahar_ring_grabbed = false
+	if _faravahar_root != null and is_instance_valid(_faravahar_root):
+		_faravahar_root.visible = true
+		if _faravahar_emblem != null:
+			_faravahar_emblem.visible = true
+			_faravahar_emblem.scale = Vector3.ONE * 0.2
+		if _faravahar_ring != null:
+			_faravahar_ring.visible = true
+			_faravahar_ring.position = Vector3(0.0, 2.85, 0.0)
+			_faravahar_ring.scale = Vector3.ONE * 0.55
+		if _faravahar_ward_ring != null:
+			_faravahar_ward_ring.visible = true
+	if SSNEAudio != null:
+		SSNEAudio.play_sfx("seal_burst", -2.5, 0.86)
+	if get_parent() != null:
+		SSNE3DCombatVFX.spawn_seal_shockwave(get_parent() as Node3D, global_position, 2.4)
+		SSNE3DCombatVFX.spawn_floating_damage(get_parent() as Node3D, global_position + Vector3(0.0, 1.5, 0.0), "🪽 پیمان فروهر — ۴۰٪ درمان و ۷۰٪ مقاومت", Color(1.0, 0.88, 0.42), true)
+	combat_feedback.emit("🪽 پیمان فروهر فعال شد! ۴۰٪ درمان در ۱۰ ثانیه و ۷۰٪ مقاومت در برابر آسیب‌ها.")
+	yellow_abilities_changed.emit(get_yellow_abilities_state())
+
+
 func _step_class_abilities_runtime(delta: float) -> void:
 	# Step Furious Flurry rapid weapon strikes (3..5 hits)
 	if _flurry_hits_remaining > 0:
@@ -3074,6 +3274,64 @@ func _step_class_abilities_runtime(delta: float) -> void:
 		if _lowpoly_rig != null and is_instance_valid(_lowpoly_rig) and _lowpoly_rig.scale != Vector3.ONE:
 			_lowpoly_rig.scale = _lowpoly_rig.scale.lerp(Vector3.ONE, minf(1.0, delta * 8.0))
 
+	# Step Faravahar Covenant: emblem over head, ring lowered into the raised hand, heal-over-time & ward
+	if _faravahar_raise_timer > 0.0:
+		_faravahar_raise_timer = maxf(0.0, _faravahar_raise_timer - delta)
+	if _faravahar_timer > 0.0:
+		_faravahar_timer = maxf(0.0, _faravahar_timer - delta)
+		var f_elapsed: float = _faravahar_duration - _faravahar_timer
+		# Heal 40% of max health smoothly over the ward duration
+		if SSNEPlayerState != null and SSNEPlayerState.hp < SSNEPlayerState.max_hp and _faravahar_heal_rate > 0.0:
+			_faravahar_heal_acc += _faravahar_heal_rate * delta
+			var heal_i: int = int(_faravahar_heal_acc)
+			if heal_i > 0:
+				_faravahar_heal_acc -= float(heal_i)
+				SSNEPlayerState.heal(heal_i)
+		_faravahar_ring_t += delta
+		if _faravahar_root != null and is_instance_valid(_faravahar_root):
+			_faravahar_root.visible = true
+			var f_fade: float = clampf(_faravahar_timer / 0.6, 0.0, 1.0)
+			if _faravahar_emblem != null:
+				var app: float = clampf(f_elapsed / 0.28, 0.0, 1.0)
+				_faravahar_emblem.visible = true
+				_faravahar_emblem.scale = Vector3.ONE * (0.35 + 0.65 * app) * (1.0 + 0.03 * sin(_t * 4.2))
+				_faravahar_emblem.position = Vector3(0.0, 3.15 + 0.06 * sin(_t * 2.4), 0.0)
+				_faravahar_emblem.transparency = 1.0 - f_fade
+			if _faravahar_ring != null:
+				if f_elapsed < 0.85:
+					_faravahar_ring.visible = true
+					var k: float = clampf((f_elapsed - 0.12) / 0.52, 0.0, 1.0)
+					var e: float = k * k * (3.0 - 2.0 * k)
+					_faravahar_ring.position = Vector3(lerpf(0.0, 0.34, e), lerpf(2.85, 2.18, e), lerpf(0.0, 0.12, e))
+					_faravahar_ring.scale = Vector3.ONE * lerpf(0.55, 1.0, e) * (1.0 + 0.06 * sin(_t * 14.0))
+					_faravahar_ring.rotation_degrees = Vector3(90.0, _t * 140.0, 0.0)
+				else:
+					_faravahar_ring.visible = false
+					if not _faravahar_ring_grabbed:
+						_faravahar_ring_grabbed = true
+						if get_parent() != null:
+							SSNE3DCombatVFX.spawn_hit_burst(get_parent() as Node3D, global_position + Vector3(0.0, 1.9, 0.0), Color(1.0, 0.86, 0.36), 3.2)
+						if SSNEAudio != null:
+							SSNEAudio.play_sfx("seal_stamp", -3.0, 1.15)
+			if _faravahar_ward_ring != null:
+				_faravahar_ward_ring.visible = true
+				var wp: float = 1.0 + 0.06 * sin(_t * 5.2)
+				_faravahar_ward_ring.scale = Vector3(wp, 0.12, wp)
+				_faravahar_ward_ring.transparency = 1.0 - f_fade
+			if _faravahar_sparks != null:
+				_faravahar_sparks.emitting = true
+				_faravahar_sparks.transparency = 1.0 - f_fade
+			if _faravahar_light != null:
+				_faravahar_light.visible = true
+				_faravahar_light.light_energy = (2.2 + 0.35 * sin(_t * 6.0)) * f_fade
+	else:
+		if _faravahar_root != null and is_instance_valid(_faravahar_root) and _faravahar_root.visible:
+			_faravahar_root.visible = false
+			if _faravahar_sparks != null:
+				_faravahar_sparks.emitting = false
+			if _faravahar_ring != null:
+				_faravahar_ring.visible = false
+
 
 func get_active_tactical_buff_fa() -> String:
 	var parts: Array[String] = []
@@ -3081,6 +3339,8 @@ func get_active_tactical_buff_fa() -> String:
 		parts.append("⚡ آماده ضدحمله (+۲۵٪) %.1fث" % _counter_ready_timer)
 	if _rage_aura_timer > 0.05:
 		parts.append("🔥 هاله خشم سلحشور %.1fث" % _rage_aura_timer)
+	if _faravahar_timer > 0.05:
+		parts.append("🪽 پیمان فروهر (۷۰٪ مقاومت) %.1fث" % _faravahar_timer)
 	return "  •  ".join(parts)
 
 
