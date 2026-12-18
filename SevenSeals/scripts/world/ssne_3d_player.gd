@@ -248,6 +248,7 @@ var _ab1_cd: float = 0.0
 var _ab2_cd: float = 0.0
 var _ab3_cd: float = 0.0
 var _ab4_cd: float = 0.0
+var _ab5_cd: float = 0.0
 
 # Warrior Ability 3: Faravahar Covenant (golden emblem, hand-raised ring, 10s heal-over-time & 70% ward)
 var _faravahar_timer: float = 0.0
@@ -286,6 +287,9 @@ var _seven_lines_strokes: Array = []
 var _seven_lines_sparks: CPUParticles3D = null
 var _seven_lines_light: OmniLight3D = null
 var _seven_lines_marks: Dictionary = {}
+
+# Warrior Ability 5: Execute (two-handed overhead finishing blow, bonus damage under 35% HP, kill resets cooldown and refunds half cost)
+var _execute_pose_timer: float = 0.0
 var _ab_emit_accum: float = 0.0
 var _buffered_ability_slot: int = 0
 var _buffered_ability_timer: float = 0.0
@@ -1628,6 +1632,7 @@ func get_yellow_abilities_state() -> Dictionary:
 	var s2: Dictionary = CLASS_CATALOG.get_ability_by_slot(player_class_id, 2)
 	var s3: Dictionary = CLASS_CATALOG.get_ability_by_slot(player_class_id, 3)
 	var s4: Dictionary = CLASS_CATALOG.get_ability_by_slot(player_class_id, 4)
+	var s5: Dictionary = CLASS_CATALOG.get_ability_by_slot(player_class_id, 5)
 	if s1.is_empty():
 		s1 = WoWMath.get_yellow_ability_spec(_resource_type, 1)
 	if s2.is_empty():
@@ -1636,6 +1641,7 @@ func get_yellow_abilities_state() -> Dictionary:
 	var c2: float = float(s2.get("cost", 0))
 	var c3: float = float(s3.get("cost", 0))
 	var c4: float = float(s4.get("cost", 0))
+	var c5: float = float(s5.get("cost", 0))
 	var cdef: Dictionary = CLASS_CATALOG.get_class_def(player_class_id)
 	return {
 		"class_id": player_class_id,
@@ -1692,6 +1698,18 @@ func get_yellow_abilities_state() -> Dictionary:
 			"can_afford": _combat_resource + 0.01 >= c4,
 			"ready": _gcd_rem <= 0.0 and _ab4_cd <= 0.0 and (_combat_resource + 0.01 >= c4),
 		},
+		"ab5": {
+			"id": str(s5.get("id", "warrior_execute")),
+			"name_fa": str(s5.get("name_fa", "ضربه نهایی")),
+			"short_fa": str(s5.get("short_fa", "ضربه نهایی")),
+			"icon_path": str(s5.get("icon_path", "res://assets/icons/abilities/warrior_execute.png")),
+			"accent_color": s5.get("accent_color", Color(0.92, 0.24, 0.30, 0.98)),
+			"cost": int(c5),
+			"cd_rem": _ab5_cd,
+			"cd_total": float(s5.get("cooldown", 12.0)),
+			"can_afford": _combat_resource + 0.01 >= c5,
+			"ready": _gcd_rem <= 0.0 and _ab5_cd <= 0.0 and (_combat_resource + 0.01 >= c5),
+		},
 	}
 
 
@@ -1711,6 +1729,9 @@ func _step_yellow_abilities(delta: float) -> void:
 		changed = true
 	if _ab4_cd > 0.0:
 		_ab4_cd = maxf(0.0, _ab4_cd - delta)
+		changed = true
+	if _ab5_cd > 0.0:
+		_ab5_cd = maxf(0.0, _ab5_cd - delta)
 		changed = true
 	_ab_emit_accum += delta
 	if _buffered_ability_timer > 0.0:
@@ -1753,6 +1774,9 @@ func trigger_yellow_ability(slot_idx: int) -> void:
 			return
 		elif aid == "warrior_seven_lines":
 			_trigger_warrior_seven_lines(cspec)
+			return
+		elif aid == "warrior_execute":
+			_trigger_warrior_execute(cspec)
 			return
 	if _gcd_rem > 0.0:
 		combat_feedback.emit("صبر کن (GCD: %.1f ثانیه)" % _gcd_rem)
@@ -2687,6 +2711,8 @@ func _physics_process(delta: float) -> void:
 			lp_state = "faravahar"
 		if _seven_lines_slam_timer > 0.0 and lp_state == "idle" and not is_moving and not _is_dying:
 			lp_state = "seven_lines_slam"
+		if _execute_pose_timer > 0.0 and lp_state == "idle" and not is_moving and not _is_dying:
+			lp_state = "execute"
 		var turn_lean_v: float = clampf(-facing_dir_2d.x, -1.0, 1.0) if is_moving else 0.0
 		_lowpoly_rig.update_pose(delta, lp_state, _move_speed_ratio if is_moving else 0.0, turn_lean_v, _t)
 	if _dir_resolver_16 != null:
@@ -3559,6 +3585,134 @@ func _seven_lines_on_player_hurt() -> void:
 			SSNEAudio.play_sfx("ui_click", -4.0, 1.35)
 
 
+func _build_execute_slash(world_pos: Vector3, dir: Vector3, wounded: bool) -> void:
+	if get_parent() == null:
+		return
+	var parent := get_parent() as Node3D
+	var root := Node3D.new()
+	root.name = "ExecuteSlashArc"
+	parent.add_child(root)
+	root.global_position = world_pos
+	var cam: Camera3D = get_viewport().get_camera_3d() if is_inside_tree() else null
+	if cam != null:
+		root.rotation.y = atan2(cam.global_position.x - root.global_position.x, cam.global_position.z - root.global_position.z)
+	else:
+		root.rotation.y = atan2(dir.x, dir.z)
+	var arc_r: float = 1.12
+	var col: Color = Color(1.0, 0.24, 0.20, 1.0) if wounded else Color(1.0, 0.58, 0.16, 1.0)
+	var emi: Color = Color(1.0, 0.12, 0.10) if wounded else Color(1.0, 0.42, 0.08)
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mat.albedo_color = col
+	mat.emission_enabled = true
+	mat.emission = emi
+	mat.emission_energy_multiplier = 3.0
+	for i in range(13):
+		var t: float = float(i) / 12.0
+		var ang: float = lerpf(-1.22, 1.22, t)
+		var seg := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = Vector3(0.13, 0.82, 0.10)
+		seg.mesh = bm
+		seg.material_override = mat
+		seg.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		seg.position = Vector3(cos(ang) * arc_r, 0.1 + sin(ang) * arc_r, 0.0)
+		seg.rotation.z = ang + PI * 0.5
+		root.add_child(seg)
+	root.scale = Vector3(1.45, 1.45, 1.0)
+	var tw := root.create_tween()
+	tw.set_parallel(true)
+	tw.tween_property(root, "scale", Vector3(0.55, 0.55, 1.0), 0.34).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_property(root, "position:y", root.position.y - 0.55, 0.34).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_property(mat, "albedo_color:a", 0.0, 0.34).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.chain().tween_callback(root.queue_free)
+
+
+func _trigger_warrior_execute(spec: Dictionary) -> void:
+	if _ab5_cd > 0.0:
+		combat_feedback.emit("ضربه نهایی در حال بازیابی است (%.1f ثانیه)" % _ab5_cd)
+		return
+	var prof: Dictionary = _get_wow_combat_profile()
+	var reach: float = maxf(float(prof.get("reach", 2.4)) + 0.9, float(spec.get("range_max", 3.8)))
+	var tgt: SSNE3DEnemy = _locked_target if (is_instance_valid(_locked_target) and _locked_target.hp > 0 and _locked_target._state != SSNE3DEnemy.State.DEAD) else null
+	if tgt != null:
+		var d_t: float = Vector2(tgt.global_position.x - global_position.x, tgt.global_position.z - global_position.z).length()
+		if d_t > reach:
+			tgt = null
+	if tgt == null:
+		tgt = _find_best_auto_attack_target(reach)
+	if tgt == null:
+		combat_feedback.emit("دشمنی در برد ضربه نهایی نیست!")
+		return
+	var cost: float = float(spec.get("cost", 30))
+	if cost > 0.01 and not _spend_combat_resource(cost):
+		combat_feedback.emit("نفس کافی برای ضربه نهایی نداری! (نیاز: %d)" % int(cost))
+		return
+	var threshold: float = clampf(float(spec.get("wounded_threshold", 0.35)), 0.0, 0.9)
+	var hp_ratio: float = float(tgt.hp) / float(maxi(1, tgt.max_hp))
+	var wounded: bool = hp_ratio <= threshold
+	var mult: float = float(spec.get("execute_dmg_mult", 4.2)) if wounded else float(spec.get("dmg_mult", 2.0))
+	var wtype: String = str(prof.get("weapon_type", ""))
+	var has_weapon: bool = not wtype.is_empty()
+	var race_mult: float = float(CLASS_CATALOG.get_race(player_race_id).get("atk_mult", 1.0))
+	var wbase: float = float(prof.get("weapon_base_dmg", 14.0))
+	var ap: float = float(prof.get("attack_power", 30.0)) * race_mult
+	var dmg: int = maxi(8, int(round((wbase * 1.15 + ap * 0.22) * mult)))
+	var diff: Vector3 = tgt.global_position - global_position
+	diff.y = 0.0
+	if diff.length() > 0.05:
+		diff = diff.normalized()
+		_update_facing_from_screen_dir(_world_dir_to_screen_2d(diff))
+	else:
+		diff = Vector3.FORWARD
+	_locked_target = tgt
+	_auto_attack_active = true
+	_combat_timer = maxf(_combat_timer, 5.0)
+	_gcd_total = 0.4
+	_gcd_rem = 0.4
+	_ab5_cd = float(spec.get("cooldown", 12.0))
+	_execute_pose_timer = 0.66
+	tgt.take_damage(dmg, diff * 1.6, wounded, wtype if has_weapon else "hammer")
+	var killed: bool = tgt.hp <= 0 or tgt._state == SSNE3DEnemy.State.DEAD
+	_dps_events.append({"t": _t, "dmg": dmg})
+	_live_dps = WoWMath.compute_rolling_dps(_dps_events, _t, 6.0)
+	var refunded: int = 0
+	if killed and bool(spec.get("kill_reset_cooldown", true)):
+		_ab5_cd = 0.0
+		var refund: float = cost * clampf(float(spec.get("kill_refund_pct", 0.5)), 0.0, 1.0)
+		if refund > 0.01:
+			_add_combat_resource(refund, false)
+			refunded = int(round(refund))
+	var hit_wpos: Vector3 = tgt.global_position + Vector3(0.0, 1.15, 0.0)
+	_build_execute_slash(hit_wpos, diff, wounded)
+	_spawn_ground_impact_ring(tgt.global_position, Color(1.0, 0.34, 0.26, 0.92) if wounded else Color(1.0, 0.68, 0.28, 0.9), 0.45, 3.2 if wounded else 2.6, 0.40)
+	if get_parent() != null:
+		var par := get_parent() as Node3D
+		SSNE3DCombatVFX.spawn_hit_burst(par, hit_wpos, Color(1.0, 0.28, 0.24) if wounded else Color(1.0, 0.66, 0.28), 5.4 if wounded else 3.8)
+		var float_txt: String = ("💀 اجرای نهایی! %d" % dmg) if wounded else ("💀 ضربه نهایی! %d" % dmg)
+		SSNE3DCombatVFX.spawn_floating_damage(par, tgt.global_position + Vector3(0.0, 3.45, 0.0), float_txt, Color(1.0, 0.86, 0.36), true)
+		if killed and refunded > 0:
+			SSNE3DCombatVFX.spawn_floating_damage(par, global_position + Vector3(0.0, 2.05, 0.0), "♻ ضربه نهایی آماده شد +%d نفس" % refunded, Color(0.62, 1.0, 0.72), true)
+	if SSNEAudio != null:
+		SSNEAudio.play_sfx("seal_burst", -3.0, 0.72 if wounded else 0.9)
+		SSNEAudio.play_sfx("seal_stamp", -1.8, 0.86)
+		SSNEAudio.play_sfx("hit_impact", -1.4, 0.7)
+	hit_camera_shake.emit(0.58 if wounded else 0.40)
+	set_locked_enemy_target(tgt, true)
+	if killed:
+		if refunded > 0:
+			combat_feedback.emit("💀 ضربه نهایی! %s از پا درآمد — مهارت فوراً آماده شد و %d نفس برگشت." % [tgt.enemy_name_fa, refunded])
+		else:
+			combat_feedback.emit("💀 ضربه نهایی! %s از پا درآمد." % tgt.enemy_name_fa)
+	elif wounded:
+		combat_feedback.emit("💀 اجرای نهایی! %s برای %d آسیب دید (زیر ۳۵٪ جان)." % [tgt.enemy_name_fa, dmg])
+	else:
+		combat_feedback.emit("💀 ضربه نهایی %s را برای %d آسیب زد." % [tgt.enemy_name_fa, dmg])
+	yellow_abilities_changed.emit(get_yellow_abilities_state())
+
+
 func _trigger_warrior_seven_lines(spec: Dictionary) -> void:
 	if _ab4_cd > 0.0:
 		combat_feedback.emit("هفت‌خط نام‌ها در حال بازیابی است (%.1f ثانیه)" % _ab4_cd)
@@ -3686,6 +3840,8 @@ func _step_seven_lines_runtime(delta: float) -> void:
 
 
 func _step_class_abilities_runtime(delta: float) -> void:
+	if _execute_pose_timer > 0.0:
+		_execute_pose_timer = maxf(0.0, _execute_pose_timer - delta)
 	# Step Furious Flurry rapid weapon strikes (3..5 hits)
 	if _flurry_hits_remaining > 0:
 		if _is_dying:

@@ -2187,6 +2187,48 @@ func update_pose(delta: float, state_name: String, speed_ratio: float = 0.0, tur
 			hip_r_rot = Vector3(-34.0, -8.0, 4.0); kn_r_rot = Vector3(-64.0, 0.0, 0.0); toe_r_rot = Vector3(40.0, 0.0, 0.0)
 			c1_x = 30.0; c2_x = 16.0; c_sway_z = 8.0
 
+		"execute":
+			# Two-handed overhead execution: raise the weapon high, then drive it down into the target
+			var ep: float = clampf(_state_time / 0.62, 0.0, 1.0)
+			var w_up: float = 0.0
+			var w_dn: float = 0.0
+			if ep < 0.36:
+				w_up = ep / 0.36
+				w_up = w_up * w_up * (3.0 - 2.0 * w_up)
+			elif ep < 0.62:
+				var k_dn: float = (ep - 0.36) / 0.26
+				k_dn = k_dn * k_dn
+				w_up = 1.0 - k_dn
+				w_dn = k_dn
+			else:
+				w_dn = 1.0 - clampf((ep - 0.62) / 0.38, 0.0, 1.0)
+			pelv_pos = Vector3(0.0, 0.92 - 0.03 * w_up - 0.13 * w_dn, 0.0)
+			pelv_rot = Vector3(-8.0 * w_up - 22.0 * w_dn, -4.0 * w_up + 4.0 * w_dn, 0.0)
+			sp_low_rot = Vector3(-14.0 * w_up + 24.0 * w_dn, 0.0, 0.0)
+			sp_up_rot = Vector3(-12.0 * w_up + 20.0 * w_dn, 0.0, 0.0)
+			chest_rot = Vector3(-6.0 * w_up + 12.0 * w_dn, 0.0, 0.0)
+			neck_rot = Vector3(-8.0 * w_up + 6.0 * w_dn, 0.0, 0.0)
+			head_rot = Vector3(-16.0 * w_up + 16.0 * w_dn, 0.0, 0.0)
+			clav_r_rot = Vector3(0.0, 6.0 * w_up, 20.0 * w_up - 6.0 * w_dn)
+			clav_l_rot = Vector3(0.0, -6.0 * w_up, -20.0 * w_up + 6.0 * w_dn)
+			sh_r_rot = Vector3(3.0 + 160.0 * w_up + 40.0 * w_dn, -4.0 * w_up + 0.0 * w_dn, 10.0 - 32.0 * w_up - 22.0 * w_dn)
+			el_r_rot = Vector3(16.0 - 2.0 * w_up + 10.0 * w_dn, 0.0, 0.0)
+			fa_r_rot = Vector3(0.0, 46.0 * w_up, 0.0)
+			wr_r_rot = Vector3(-22.0 * w_up + 34.0 * w_dn, 0.0, 0.0)
+			fg_r_rot = Vector3(22.0 - 10.0 * w_up + 52.0 * w_dn, 0.0, 0.0)
+			sh_l_rot = Vector3(3.0 + 154.0 * w_up + 46.0 * w_dn, 4.0 * w_up, -10.0 + 32.0 * w_up + 22.0 * w_dn)
+			el_l_rot = Vector3(14.0 + 4.0 * w_up + 20.0 * w_dn, 0.0, 0.0)
+			fa_l_rot = Vector3(0.0, -46.0 * w_up, 0.0)
+			wr_l_rot = Vector3(-22.0 * w_up + 24.0 * w_dn, 0.0, 0.0)
+			fg_l_rot = Vector3(18.0 - 8.0 * w_up + 46.0 * w_dn, 0.0, 0.0)
+			hip_l_rot = Vector3(6.0 * w_up + 46.0 * w_dn, 6.0 * w_dn, -4.0 * w_dn)
+			kn_l_rot = Vector3(-4.0 - 10.0 * w_up - 66.0 * w_dn, 0.0, 0.0)
+			an_l_rot = Vector3(16.0 * w_dn, 0.0, 0.0)
+			hip_r_rot = Vector3(6.0 * w_up - 30.0 * w_dn, -6.0 * w_dn, 4.0 * w_dn)
+			kn_r_rot = Vector3(-4.0 - 10.0 * w_up - 48.0 * w_dn, 0.0, 0.0)
+			toe_r_rot = Vector3(36.0 * w_dn, 0.0, 0.0)
+			c1_x = 12.0 + 26.0 * w_dn; c2_x = 8.0 + 16.0 * w_dn; c3_x = 6.0 + 12.0 * w_dn; c_sway_z = 8.0 * w_dn
+
 		"seal_cast":
 			var p: float = clampf(_state_time / 0.55, 0.0, 1.0)
 			if p < 0.42:
